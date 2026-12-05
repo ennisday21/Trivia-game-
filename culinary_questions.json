@@ -1,0 +1,129 @@
+// culinary_questions.json
+{
+  "easy": [
+    {
+      "q": "Which appliance is used to bake bread?",
+      "options": ["Microwave", "Oven", "Toaster", "Air Fryer"],
+      "a": "Oven"
+    },
+    {
+      "q": "What is the primary ingredient in guacamole?",
+      "options": ["Tomato", "Avocado", "Bean", "Cheese"],
+      "a": "Avocado"
+    },
+    {
+      "q": "Which of these is a citrus fruit?",
+      "options": ["Apple", "Banana", "Lemon", "Grape"],
+      "a": "Lemon"
+    },
+    {
+      "q": "What cooking method uses hot fat?",
+      "options": ["Boiling", "Steaming", "Frying", "Baking"],
+      "a": "Frying"
+    },
+    {
+      "q": "Which herb is essential for traditional pesto?",
+      "options": ["Basil", "Mint", "Rosemary", "Thyme"],
+      "a": "Basil"
+    },
+    {
+      "q": "What is the main ingredient in traditional hummus?",
+      "options": ["Lentils", "Black beans", "Peas", "Chickpeas"],
+      "a": "Chickpeas"
+    },
+    {
+      "q": "Which sweetener is produced by bees?",
+      "options": ["Molasses", "Maple syrup", "Honey", "Agave"],
+      "a": "Honey"
+    },
+    {
+      "q": "What type of food is penne?",
+      "options": ["Cheese", "Bread", "Pasta", "Meat"],
+      "a": "Pasta"
+    },
+    {
+      "q": "Which dairy product is churned cream?",
+      "options": ["Yogurt", "Butter", "Cheese", "Milk"],
+      "a": "Butter"
+    },
+    {
+      "q": "Which of these is a root vegetable?",
+      "options": ["Carrot", "Celery", "Lettuce", "Cucumber"],
+      "a": "Carrot"
+    }
+  ],
+  "medium": [
+    {
+      "q": "What does 'mise en place' mean?",
+      "options": ["Cook slowly", "Put everything in its place", "Taste test", "Boil water"],
+      "a": "Put everything in its place"
+    },
+    {
+      "q": "What does 'julienne' mean?",
+      "options": ["Cube", "Grate", "Thin matchstick strips", "Caramelize"],
+      "a": "Thin matchstick strips"
+    },
+    {
+      "q": "Which thickener is made from equal parts fat and flour?",
+      "options": ["Roux", "Slurry", "Cornstarch", "Arrowroot"],
+      "a": "Roux"
+    },
+    {
+      "q": "Which chemical compound makes chili peppers spicy?",
+      "options": ["Capsaicin", "Piperine", "Allicin", "Curcumin"],
+      "a": "Capsaicin"
+    },
+    {
+      "q": "What is the process of browning meat called?",
+      "options": ["Poaching", "Braising", "Searing", "Stewing"],
+      "a": "Searing"
+    },
+    {
+      "q": "Which cut involves cutting into irregular chunks?",
+      "options": ["Chop", "Mince", "Dice", "Brunoise"],
+      "a": "Chop"
+    },
+    {
+      "q": "What is the emulsion of oil and egg yolk called?",
+      "options": ["Vinaigrette", "Hollandaise", "Mayonnaise", "Bechamel"],
+      "a": "Mayonnaise"
+    },
+    {
+      "q": "Which rice is traditionally used for risotto?",
+      "options": ["Basmati", "Jasmine", "Arborio", "Wild"],
+      "a": "Arborio"
+    }
+  ],
+  "hard": [
+    {
+      "q": "What is the highest quality grade of beef in the US?",
+      "options": ["Select", "Choice", "Prime", "Standard"],
+      "a": "Prime"
+    },
+    {
+      "q": "What tool is used to strain stocks and purees?",
+      "options": ["Chinois", "Whisk", "Mandoline", "Spatula"],
+      "a": "Chinois"
+    },
+    {
+      "q": "Which dough is laminated to create flaky layers?",
+      "options": ["Brioche", "Puff pastry", "Shortcrust", "Choux"],
+      "a": "Puff pastry"
+    },
+    {
+      "q": "What is the correct term for cooking food in a water bath?",
+      "options": ["Sous vide", "Bain-marie", "Flambé", "Deglaze"],
+      "a": "Bain-marie"
+    },
+    {
+      "q": "Which emulsifying agent is found in egg yolks?",
+      "options": ["Lecithin", "Casein", "Gluten", "Albumin"],
+      "a": "Lecithin"
+    },
+    {
+      "q": "What is the French term for cooking 'to the tooth'?",
+      "options": ["Al dente", "Au gratin", "En croute", "Sous vide"],
+      "a": "Al dente"
+    }
+  ]
+}
