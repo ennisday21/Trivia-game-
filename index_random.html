@@ -812,11 +812,12 @@
         function advanceToNextQuestion() {
             milestoneScreen.style.display = 'none';
 
-            if (gauntletTargetCount === 0 && questionCount > 0 && questionCount % 10 === 0) {
+            if (currentMode === 'survival' && gauntletTargetCount === 0 && !milestoneClaimedInPhase && questionCount > 0 && questionCount % 10 === 0) {
                 triggerMilestoneChoice();
                 return;
             }
 
+            milestoneClaimedInPhase = false;
             questionCount++;
             questionCountDisplay.textContent = questionCount;
             awaitingAnswer = true;
@@ -907,6 +908,7 @@
             milestoneScreen.style.display = 'none';
             gameContainer.classList.remove('hidden');
 
+            advanceToNextQuestion();
         });
 
         milestoneGauntletBtn.addEventListener('click', () => {
