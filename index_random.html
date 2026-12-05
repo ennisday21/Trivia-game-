@@ -1033,6 +1033,66 @@
                 window.loadLeaderboard(currentMode, currentCategory);
             }
         }
+import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs, serverTimestamp } from "firebase/firestore";
+
+window.submitScore = async (mode, category, score, streak) => {
+    try {
+        const db = getFirestore();
+        const scoreData = {
+            playerName: document.getElementById('player-name-input').value.trim() || "Anonymous",
+            score: parseInt(score) || 0,
+            maxStreak: parseInt(streak) || 0,
+            mode: mode,
+            category: category,
+            timestamp: serverTimestamp()
+        };
+        
+        await addDoc(collection(db, "global_scores"), scoreData);
+        return true;
+    } catch (e) {
+        console.error("Error adding score to flat collection: ", e);
+        return false;
+    }
+};
+
+window.loadLeaderboard = async (mode, category) => {
+    const scoresList = document.getElementById('global-scores-list');
+    if (!scoresList) return;
+    
+    scoresList.innerHTML = "<li>Loading scores...</li>";
+    
+    try {
+        const db = getFirestore();
+        const scoresRef = collection(db, "global_scores");
+        
+        // Query for top scores
+        const q = query(scoresRef, orderBy("score", "desc"), limit(10));
+        const querySnapshot = await getDocs(q);
+        
+        scoresList.innerHTML = "";
+        
+        if (querySnapshot.empty) {
+            scoresList.innerHTML = "<li>No scores yet for this category. Be the first!</li>";
+            return;
+        }
+        
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${escapeHtml(data.playerName || "Anonymous")}</strong> - ${data.score} pts <small>(Max Streak: ${data.maxStreak ?? 0})</small>`;
+            scoresList.appendChild(li);
+        });
+    } catch (e) {
+        console.error("Error loading leaderboard: ", e);
+        scoresList.innerHTML = "<li>Failed to load leaderboard.</li>";
+    }
+};
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}  
     </script>
 </body>
 </html>
