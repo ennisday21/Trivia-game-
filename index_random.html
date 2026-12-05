@@ -6,7 +6,7 @@
     <title>DJ's Trivia Party - Global Ultimate Platform</title>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB9bFcgwo49IVijAtAtqRhqW95eqEBPad8",
@@ -40,17 +40,18 @@
         }
 
         async function submitGlobalScore(playerName, score, maxStreak, mode, category) {
-            const collectionPath = `leaderboards/${mode}/${category}/scores`;
             try {
-                await addDoc(collection(db, collectionPath), {
+                await addDoc(collection(db, "global_scores"), {
                     name: playerName,
                     score: score,
                     maxStreak: maxStreak,
+                    mode: mode,
+                    category: category,
                     timestamp: new Date()
                 });
                 return true;
             } catch (e) {
-                console.error("Error adding score: ", e);
+                console.error("Error adding score to flat collection: ", e);
                 return false;
             }
         }
@@ -58,9 +59,14 @@
         async function displayGlobalLeaderboard(mode, category) {
             const scoresList = document.getElementById('global-scores-list');
             scoresList.innerHTML = '<li>Loading Hall of Fame...</li>';
-            const collectionPath = `leaderboards/${mode}/${category}/scores`;
             try {
-                const q = query(collection(db, collectionPath), orderBy("score", "desc"), limit(10));
+                const q = query(
+                    collection(db, "global_scores"),
+                    where("mode", "==", mode),
+                    where("category", "==", category),
+                    orderBy("score", "desc"),
+                    limit(10)
+                );
                 const querySnapshot = await getDocs(q);
                 scoresList.innerHTML = '';
 
@@ -86,7 +92,7 @@
                     scoresList.appendChild(li);
                 });
             } catch (e) {
-                console.error("Error fetching scores: ", e);
+                console.error("Error fetching scores from flat collection: ", e);
                 scoresList.innerHTML = '<li>Failed to load leaderboard.</li>';
             }
         }
@@ -248,7 +254,7 @@
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
                     <h3>Endless Arcade</h3>
-                    <p>No life limit—play as long as you want.</p>
+                    <p>No life limit—play as you want.</p>
                     <button id="select-arcade-btn">Select Arcade</button>
                 </div>
                 <div class="mode-card active" id="mode-survival-card">
@@ -415,7 +421,7 @@
                         { q: "What is frozen sweetened fruit juice called?", options: ["Sorbet", "Gelato", "Ice cream", "Sherbet"], a: "Sorbet" },
                         { q: "Which vegetable is used to make pickles?", options: ["Carrot", "Cucumber", "Zucchini", "Radish"], a: "Cucumber" },
                         { q: "What spice comes from the bark of a tree?", options: ["Cinnamon", "Nutmeg", "Ginger", "Clove"], a: "Cinnamon" },
-                        { q: "Which citrus fruit is known for being extremely sour?", options: ["Orange", "Lemon", "Tangerine", "Clementine"], a: "Lemon" },
+                        { q: "Which citrus fruit is known for being extremely sour?", options: ["Orange", "Lemon", "Tangerine", "clementine"], a: "Lemon" },
                         { q: "What is the common term for unpolished rice?", options: ["White rice", "Brown rice", "Basmati", "Jasmine"], a: "Brown rice" }
                     ],
                     medium: [
@@ -509,6 +515,7 @@
         const configScreen = document.getElementById('config-screen');
         const configTitle = document.getElementById('config-title');
         const difficultySelect = document.getElementById('difficulty-select');
+        const tierSelectionWrapper = document.getElementById('tier-selection-wrapper');
         const gameContainer = document.getElementById('game-container');
         const milestoneScreen = document.getElementById('milestone-screen');
         const resultsScreen = document.getElementById('results-screen');
@@ -589,6 +596,12 @@
             homeBtn.classList.remove('hidden');
 
             configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
+            
+            if (selectedMode === 'survival') {
+                tierSelectionWrapper.classList.add('hidden');
+            } else {
+                tierSelectionWrapper.classList.remove('hidden');
+            }
         }
 
         document.getElementById('select-arcade-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('arcade'); });
@@ -598,7 +611,7 @@
 
         document.getElementById('start-run-btn').addEventListener('click', () => {
             currentCategory = document.getElementById('category-select').value;
-            currentDifficulty = difficultySelect.value;
+            currentDifficulty = currentMode === 'survival' ? 'easy' : difficultySelect.value;
             
             if (customQuestionBanks.hasOwnProperty(currentCategory)) {
                 categorySource = 'custom';
