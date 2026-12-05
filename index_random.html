@@ -421,7 +421,7 @@
                         { q: "What is frozen sweetened fruit juice called?", options: ["Sorbet", "Gelato", "Ice cream", "Sherbet"], a: "Sorbet" },
                         { q: "Which vegetable is used to make pickles?", options: ["Carrot", "Cucumber", "Zucchini", "Radish"], a: "Cucumber" },
                         { q: "What spice comes from the bark of a tree?", options: ["Cinnamon", "Nutmeg", "Ginger", "Clove"], a: "Cinnamon" },
-                        { q: "Which citrus fruit is known for being extremely sour?", options: ["Orange", "Lemon", "Tangerine", "clementine"], a: "Lemon" },
+                        { q: "Which citrus fruit is known for being extremely sour?", options: ["Orange", "Lemon", "Tangerine", "Clementine"], a: "Lemon" },
                         { q: "What is the common term for unpolished rice?", options: ["White rice", "Brown rice", "Basmati", "Jasmine"], a: "Brown rice" }
                     ],
                     medium: [
@@ -508,6 +508,7 @@
         let awaitingAnswer = true;
         
         let isMilestoneTurn = false;
+        let milestoneClaimedInPhase = false;
         let gauntletTargetCount = 0;
         let gauntletCorrectCount = 0;
 
@@ -545,6 +546,9 @@
         const chatTextInput = document.getElementById('chat-text-input');
         const sendChatBtn = document.getElementById('send-chat-btn');
         const closeChatBtn = document.getElementById('close-chat-btn');
+
+        const milestoneSafeBtn = document.getElementById('milestone-safe-btn');
+        const milestoneGauntletBtn = document.getElementById('milestone-gauntlet-btn');
 
         window.addEventListener('DOMContentLoaded', () => {
             initChatListener();
@@ -687,6 +691,7 @@
             maxStreak = 0;
             activeQuestionIndex = 0;
             isMilestoneTurn = false;
+            milestoneClaimedInPhase = false;
             gauntletTargetCount = 0;
             gauntletCorrectCount = 0;
 
@@ -877,15 +882,24 @@
 
         function triggerMilestoneChoice() {
             isMilestoneTurn = true;
+            milestoneClaimedInPhase = false;
             gameContainer.classList.add('hidden');
             
+            milestoneSafeBtn.disabled = false;
+            milestoneGauntletBtn.disabled = false;
+
             const infoBox = document.getElementById('milestone-info-box');
             infoBox.innerHTML = `Current Score: ${score} pts | Current Streak: ${currentStreak}<br><span style="color: var(--accent-gold); font-size: 1rem;">Choose your path for the next phase of the run.</span>`;
             
             milestoneScreen.style.display = 'flex';
         }
 
-        document.getElementById('milestone-safe-btn').addEventListener('click', () => {
+        milestoneSafeBtn.addEventListener('click', () => {
+            if (milestoneClaimedInPhase) return;
+            milestoneClaimedInPhase = true;
+            milestoneSafeBtn.disabled = true;
+            milestoneGauntletBtn.disabled = true;
+
             isMilestoneTurn = false;
             score += 30;
             scoreDisplay.textContent = score;
@@ -896,7 +910,12 @@
             advanceToNextQuestion();
         });
 
-        document.getElementById('milestone-gauntlet-btn').addEventListener('click', () => {
+        milestoneGauntletBtn.addEventListener('click', () => {
+            if (milestoneClaimedInPhase) return;
+            milestoneClaimedInPhase = true;
+            milestoneSafeBtn.disabled = true;
+            milestoneGauntletBtn.disabled = true;
+
             isMilestoneTurn = false;
             gauntletTargetCount = 5;
             gauntletCorrectCount = 0;
