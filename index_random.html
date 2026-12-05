@@ -1083,7 +1083,7 @@ window.loadLeaderboard = async (mode, category) => {
             scoresList.appendChild(li);
         });
     } catch (e) {
-        console.error("Error loading leaderboard: ", e);
+console.erroralert("Error:"+ e.message);("Error loading leaderboard: ", e);        
         scoresList.innerHTML = "<li>Failed to load leaderboard.</li>";
     }
 };
