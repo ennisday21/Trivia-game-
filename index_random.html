@@ -113,22 +113,22 @@
         function initChatListener() {
             const chatMessagesContainer = document.getElementById('chat-messages-container');
             const q = query(collection(db, "global_chat"), orderBy("timestamp", "asc"), limit(50));
-            
+
             onSnapshot(q, (snapshot) => {
                 chatMessagesContainer.innerHTML = '';
                 snapshot.forEach((doc) => {
                     const data = doc.data();
                     const msgDiv = document.createElement('div');
                     msgDiv.className = 'chat-message';
-                    
+
                     const senderSpan = document.createElement('span');
                     senderSpan.className = 'chat-sender';
                     senderSpan.textContent = data.sender || 'Anonymous';
-                    
+
                     const textSpan = document.createElement('span');
                     textSpan.className = 'chat-text';
                     textSpan.textContent = data.message || '';
-                    
+
                     msgDiv.appendChild(senderSpan);
                     msgDiv.appendChild(textSpan);
                     chatMessagesContainer.appendChild(msgDiv);
@@ -144,6 +144,9 @@
         window.setStoredUsername = setStoredUsername;
         window.sendChatMessage = sendChatMessage;
         window.initChatListener = initChatListener;
+
+        // Initialize chat as soon as the module is ready
+        initChatListener();
     </script>
     <style>
         :root {
@@ -213,7 +216,7 @@
         .global-score-badge { color: var(--accent-purple); white-space: nowrap; }
 
         /* Milestone Choice Screen Styles */
-        #milestone-screen { display: none; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; padding: 2rem; background: #334155; border-radius: 16px; border: 2px solid var(--accent-gold); }
+        #milestone-screen { display: none; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; padding: 2rem; background: #334155; border-radius: 16px; border: 2px solid var(--accent-gold); max-width: 800px; width: 100%; }
         .milestone-options { display: flex; gap: 1rem; width: 100%; margin-top: 1rem; flex-wrap: wrap; }
         .milestone-btn { flex: 1; padding: 1.5rem; border-radius: 12px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; min-width: 250px; }
         .milestone-btn.safe { background-color: var(--accent-green); color: white; }
@@ -224,12 +227,12 @@
         /* Profile Modal & Chat Styles */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
         .modal-content { background: var(--bg-card); padding: 2rem; border-radius: 16px; max-width: 450px; width: 100%; border: 1px solid #475569; }
-        
+
         #chat-main { display: flex; flex-direction: column; height: 500px; }
         #chat-messages-container { flex: 1; overflow-y: auto; background: #0f172a; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid #334155; margin-bottom: 1rem; }
         .chat-message { display: flex; gap: 0.5rem; font-size: 0.95rem; }
         .chat-sender { font-weight: bold; color: var(--accent-purple); }
-        .chat-text { color: #f8fafc; word-break: break-all; }
+        .chat-text { color: #f8fafc; word-break: break-word; }
         .chat-input-area { display: flex; gap: 0.5rem; }
     </style>
 </head>
@@ -310,7 +313,7 @@
             <div id="milestone-info-box" style="background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold;"></div>
             <div class="milestone-options">
                 <button id="milestone-safe-btn" class="milestone-btn safe">SAFE ROUTE<br><small style="font-size: 0.9rem; font-weight: normal;">+30 Bonus Points & Continue Scaling</small></button>
-                <button id="milestone-gauntlet-btn" class="milestone-btn gauntlet">HIGH STAKES GAUNTLET<br><small style="font-size: 0.9rem; font-weight: normal;">5 Questions | +1 Extra Life If Perfect</small></button>
+                <button id="milestone-gauntlet-btn" class="milestone-btn gauntlet">HIGH STAKES GAUNTLET<br><small style="font-size: 0.9rem; font-weight: normal;">5 Hard Questions | +1 Extra Life If Perfect</small></button>
             </div>
         </section>
 
@@ -493,10 +496,10 @@
             sports: { title: "Sports", slug: "sport_and_leisure" }
         };
 
-        let currentMode = 'survival'; 
+        let currentMode = 'survival';
         let currentCategory = 'culinary';
         let currentDifficulty = 'easy';
-        let categorySource = 'custom'; 
+        let categorySource = 'custom';
 
         let score = 0;
         let lives = 3;
@@ -505,9 +508,10 @@
         let maxStreak = 0;
         let activeQuestionPool = [];
         let activeQuestionIndex = 0;
+        let customPools = { easy: [], medium: [], hard: [] };
+        let customPoolIndices = { easy: 0, medium: 0, hard: 0 };
         let awaitingAnswer = true;
-        
-        let isMilestoneTurn = false;
+
         let milestoneClaimedInPhase = false;
         let gauntletTargetCount = 0;
         let gauntletCorrectCount = 0;
@@ -551,11 +555,12 @@
         const milestoneGauntletBtn = document.getElementById('milestone-gauntlet-btn');
 
         window.addEventListener('DOMContentLoaded', () => {
-            initChatListener();
-            const storedUser = window.getStoredUsername();
-            if (storedUser) {
-                profileNameInput.value = storedUser;
-                playerNameInput.value = storedUser;
+            if (typeof window.getStoredUsername === 'function') {
+                const storedUser = window.getStoredUsername();
+                if (storedUser) {
+                    profileNameInput.value = storedUser;
+                    playerNameInput.value = storedUser;
+                }
             }
         });
 
@@ -576,7 +581,7 @@
         chatBtn.addEventListener('click', () => chatModal.classList.remove('hidden'));
         closeChatBtn.addEventListener('click', () => chatModal.classList.add('hidden'));
 
-        sendChatBtn.addEventListener('click', async () => {
+        async function handleSendChat() {
             const sender = window.getStoredUsername() || "Anonymous";
             const text = chatTextInput.value;
             if (text.trim()) {
@@ -584,7 +589,13 @@
                 await window.sendChatMessage(sender, text);
                 chatTextInput.value = '';
                 sendChatBtn.disabled = false;
+                chatTextInput.focus();
             }
+        }
+
+        sendChatBtn.addEventListener('click', handleSendChat);
+        chatTextInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleSendChat();
         });
 
         function selectMode(selectedMode) {
@@ -600,7 +611,7 @@
             homeBtn.classList.remove('hidden');
 
             configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
-            
+
             if (selectedMode === 'survival') {
                 tierSelectionWrapper.classList.add('hidden');
             } else {
@@ -616,7 +627,7 @@
         document.getElementById('start-run-btn').addEventListener('click', () => {
             currentCategory = document.getElementById('category-select').value;
             currentDifficulty = currentMode === 'survival' ? 'easy' : difficultySelect.value;
-            
+
             if (customQuestionBanks.hasOwnProperty(currentCategory)) {
                 categorySource = 'custom';
             } else if (OTDB_CATEGORIES.hasOwnProperty(currentCategory)) {
@@ -690,7 +701,6 @@
             currentStreak = 0;
             maxStreak = 0;
             activeQuestionIndex = 0;
-            isMilestoneTurn = false;
             milestoneClaimedInPhase = false;
             gauntletTargetCount = 0;
             gauntletCorrectCount = 0;
@@ -706,9 +716,18 @@
             endRunBtn.classList.remove('hidden');
 
             if (categorySource === 'custom') {
-                const basePool = customQuestionBanks[currentCategory].difficulties[currentDifficulty] || [];
-                activeQuestionPool = window.shuffleArray([...basePool]);
-                evaluateDifficultyTier();
+                const bank = customQuestionBanks[currentCategory].difficulties;
+                customPools = {
+                    easy: window.shuffleArray([...(bank.easy || [])]),
+                    medium: window.shuffleArray([...(bank.medium || [])]),
+                    hard: window.shuffleArray([...(bank.hard || [])])
+                };
+                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+
+                if (currentMode === 'arcade') {
+                    activeQuestionPool = customPools[currentDifficulty];
+                }
+
                 gameContainer.classList.remove('hidden');
                 advanceToNextQuestion();
             } else {
@@ -716,7 +735,7 @@
                 tierBadge.textContent = 'API Live';
                 questionText.textContent = "Fetching questions from external API...";
                 answerOptions.innerHTML = '';
-                
+
                 let fetched = [];
                 if (categorySource === 'otdb') {
                     fetched = await fetchOTDBQuestions(OTDB_CATEGORIES[currentCategory].id);
@@ -726,7 +745,6 @@
 
                 if (fetched.length > 0) {
                     activeQuestionPool = fetched;
-                    evaluateDifficultyTier();
                     gameContainer.classList.remove('hidden');
                     advanceToNextQuestion();
                 } else {
@@ -742,13 +760,13 @@
                 const res = await fetch(url);
                 const data = await res.json();
                 if (data.response_code !== 0) return [];
-                
+
                 const parser = new DOMParser();
                 return data.results.map(item => {
                     const cleanQ = parser.parseFromString(item.question, 'text/html').body.textContent;
                     const cleanCorrect = parser.parseFromString(item.correct_answer, 'text/html').body.textContent;
                     const cleanIncorrect = item.incorrect_answers.map(inc => parser.parseFromString(inc, 'text/html').body.textContent);
-                    
+
                     return {
                         q: cleanQ,
                         options: [...cleanIncorrect, cleanCorrect],
@@ -779,6 +797,12 @@
             }
         }
 
+        function getSurvivalDifficultyForCurrentQuestion() {
+            if (gauntletTargetCount > 0) return 'hard';
+            const cyclePos = (questionCount - 1) % 10;
+            return cyclePos <= 4 ? 'easy' : 'medium';
+        }
+
         function evaluateDifficultyTier() {
             if (currentMode === 'arcade') {
                 updateTierBadgeUI(currentDifficulty);
@@ -791,15 +815,8 @@
                 return;
             }
 
-            const cyclePos = (questionCount - 1) % 10; 
-            if (cyclePos >= 0 && cyclePos <= 4) {
-                updateTierBadgeUI('easy');
-            } else if (cyclePos >= 5 && cyclePos <= 8) {
-                updateTierBadgeUI('medium');
-            } else {
-                tierBadge.className = 'tier-badge tier-scaling';
-                tierBadge.textContent = '⚡ Milestone Choice';
-            }
+            const diff = getSurvivalDifficultyForCurrentQuestion();
+            updateTierBadgeUI(diff);
         }
 
         function updateTierBadgeUI(diff) {
@@ -812,7 +829,8 @@
         function advanceToNextQuestion() {
             milestoneScreen.style.display = 'none';
 
-            if (currentMode === 'survival' && gauntletTargetCount === 0 && !milestoneClaimedInPhase && questionCount > 0 && questionCount % 10 === 0) {
+            // Trigger Milestone Choice after every 10th question (only once per milestone)
+            if (currentMode === 'survival' && gauntletTargetCount === 0 && questionCount > 0 && questionCount % 10 === 0 && !milestoneClaimedInPhase) {
                 triggerMilestoneChoice();
                 return;
             }
@@ -825,6 +843,18 @@
             nextBtn.disabled = true;
 
             evaluateDifficultyTier();
+
+            if (categorySource === 'custom' && currentMode === 'survival') {
+                const diff = getSurvivalDifficultyForCurrentQuestion();
+                if (customPoolIndices[diff] >= customPools[diff].length) {
+                    customPools[diff] = window.shuffleArray([...customPools[diff]]);
+                    customPoolIndices[diff] = 0;
+                }
+                const qData = customPools[diff][customPoolIndices[diff]];
+                customPoolIndices[diff]++;
+                renderQuestion(qData);
+                return;
+            }
 
             if (activeQuestionIndex >= activeQuestionPool.length) {
                 if (categorySource === 'custom') {
@@ -840,7 +870,9 @@
                 }
             }
 
-            renderActiveQuestion();
+            const qData = activeQuestionPool[activeQuestionIndex];
+            activeQuestionIndex++;
+            renderQuestion(qData);
         }
 
         async function loadMoreAPIQuestions() {
@@ -853,7 +885,9 @@
 
             if (fetched.length > 0) {
                 activeQuestionPool.push(...fetched);
-                renderActiveQuestion();
+                const qData = activeQuestionPool[activeQuestionIndex];
+                activeQuestionIndex++;
+                renderQuestion(qData);
             } else {
                 feedbackText.style.color = "var(--accent-red)";
                 feedbackText.textContent = "Failed to fetch more questions. Run ending.";
@@ -861,11 +895,10 @@
             }
         }
 
-        function renderActiveQuestion() {
-            const qData = activeQuestionPool[activeQuestionIndex];
+        function renderQuestion(qData) {
             questionText.textContent = qData.q;
 
-            const allAnswers = [...qData.options].sort(() => Math.random() - 0.5);
+            const allAnswers = window.shuffleArray([...qData.options]);
 
             answerOptions.innerHTML = '';
             allAnswers.forEach(ans => {
@@ -882,16 +915,15 @@
         }
 
         function triggerMilestoneChoice() {
-            isMilestoneTurn = true;
             milestoneClaimedInPhase = false;
             gameContainer.classList.add('hidden');
-            
+
             milestoneSafeBtn.disabled = false;
             milestoneGauntletBtn.disabled = false;
 
             const infoBox = document.getElementById('milestone-info-box');
             infoBox.innerHTML = `Current Score: ${score} pts | Current Streak: ${currentStreak}<br><span style="color: var(--accent-gold); font-size: 1rem;">Choose your path for the next phase of the run.</span>`;
-            
+
             milestoneScreen.style.display = 'flex';
         }
 
@@ -901,7 +933,6 @@
             milestoneSafeBtn.disabled = true;
             milestoneGauntletBtn.disabled = true;
 
-            isMilestoneTurn = false;
             score += 30;
             scoreDisplay.textContent = score;
 
@@ -917,7 +948,6 @@
             milestoneSafeBtn.disabled = true;
             milestoneGauntletBtn.disabled = true;
 
-            isMilestoneTurn = false;
             gauntletTargetCount = 5;
             gauntletCorrectCount = 0;
 
@@ -944,9 +974,9 @@
                 if (gauntletTargetCount > 0) {
                     pointsEarned = 20;
                     gauntletCorrectCount++;
-                } else {
-                    const cyclePos = (questionCount - 1) % 10;
-                    if (cyclePos >= 5 && cyclePos <= 8) pointsEarned = 15;
+                } else if (currentMode === 'survival') {
+                    const diff = getSurvivalDifficultyForCurrentQuestion();
+                    if (diff === 'medium') pointsEarned = 15;
                 }
 
                 score += pointsEarned;
@@ -964,7 +994,7 @@
 
                 if (currentMode === 'survival') {
                     if (gauntletTargetCount > 0) {
-                        gauntletTargetCount = 0; 
+                        gauntletTargetCount = 0;
                         lives--;
                         livesDisplay.textContent = lives;
                         feedbackText.style.color = "var(--accent-red)";
@@ -980,8 +1010,6 @@
                     feedbackText.textContent = "✗ Wrong Answer! Streak reset.";
                 }
             }
-
-            activeQuestionIndex++;
 
             if (gauntletTargetCount > 0) {
                 if (gauntletCorrectCount === gauntletTargetCount) {
