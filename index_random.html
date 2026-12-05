@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DJ's Trivia Party - Global Platform</title>
+    <title>DJ's Trivia Party - Global Ultimate Platform</title>
     <script src="https://www.gstatic.com/charts/loader.js"></script>
-    <!-- Firebase SDKs -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB9bFcgwo49IVijAtAtqRhqW95eqEBPad8",
@@ -23,11 +22,33 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        async function submitGlobalScore(playerName, score) {
+        // Persistent Profile Handling
+        function getStoredUsername() {
+            return localStorage.getItem('dj_trivia_username') || '';
+        }
+
+        function setStoredUsername(name) {
+            if (name && name.trim()) {
+                localStorage.setItem('dj_trivia_username', name.trim());
+            }
+        }
+
+        // Fisher-Yates Shuffle Algorithm
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        async function submitGlobalScore(playerName, score, maxStreak, mode, category) {
+            const collectionPath = `leaderboards/${mode}/${category}/scores`;
             try {
-                await addDoc(collection(db, "leaderboard"), {
+                await addDoc(collection(db, collectionPath), {
                     name: playerName,
                     score: score,
+                    maxStreak: maxStreak,
                     timestamp: new Date()
                 });
                 return true;
@@ -37,16 +58,17 @@
             }
         }
 
-        async function displayGlobalLeaderboard() {
+        async function displayGlobalLeaderboard(mode, category) {
             const scoresList = document.getElementById('global-scores-list');
-            scoresList.innerHTML = '<li>Loading Global Hall of Fame...</li>';
+            scoresList.innerHTML = '<li>Loading Hall of Fame...</li>';
+            const collectionPath = `leaderboards/${mode}/${category}/scores`;
             try {
-                const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(10));
+                const q = query(collection(db, collectionPath), orderBy("score", "desc"), limit(10));
                 const querySnapshot = await getDocs(q);
                 scoresList.innerHTML = '';
 
                 if (querySnapshot.empty) {
-                    scoresList.innerHTML = '<li>No scores yet. Be the first!</li>';
+                    scoresList.innerHTML = '<li>No scores yet for this mode/category. Be the first!</li>';
                     return;
                 }
 
@@ -58,22 +80,68 @@
                     const nameSpan = document.createElement('span');
                     nameSpan.textContent = data.name || 'Anonymous';
 
-                    const scoreSpan = document.createElement('span');
-                    scoreSpan.className = 'global-score-badge';
-                    scoreSpan.textContent = `${data.score ?? 0} pts`;
+                    const detailsSpan = document.createElement('span');
+                    detailsSpan.className = 'global-score-badge';
+                    detailsSpan.innerHTML = `${data.score ?? 0} pts <small>(Streak: ${data.maxStreak ?? 0})</small>`;
 
                     li.appendChild(nameSpan);
-                    li.appendChild(scoreSpan);
+                    li.appendChild(detailsSpan);
                     scoresList.appendChild(li);
                 });
             } catch (e) {
                 console.error("Error fetching scores: ", e);
-                scoresList.innerHTML = '<li>Failed to load global scores.</li>';
+                scoresList.innerHTML = '<li>Failed to load leaderboard.</li>';
             }
+        }
+
+        // Global Chatroom Integration
+        async function sendChatMessage(senderName, text) {
+            if (!text.trim() || !senderName.trim()) return;
+            try {
+                await addDoc(collection(db, "global_chat"), {
+                    sender: senderName.trim(),
+                    message: text.trim(),
+                    timestamp: serverTimestamp()
+                });
+            } catch (e) {
+                console.error("Error sending chat message: ", e);
+            }
+        }
+
+        function initChatListener() {
+            const chatMessagesContainer = document.getElementById('chat-messages-container');
+            const q = query(collection(db, "global_chat"), orderBy("timestamp", "asc"), limit(50));
+            
+            onSnapshot(q, (snapshot) => {
+                chatMessagesContainer.innerHTML = '';
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'chat-message';
+                    
+                    const senderSpan = document.createElement('span');
+                    senderSpan.className = 'chat-sender';
+                    senderSpan.textContent = data.sender || 'Anonymous';
+                    
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'chat-text';
+                    textSpan.textContent = data.message || '';
+                    
+                    msgDiv.appendChild(senderSpan);
+                    msgDiv.appendChild(textSpan);
+                    chatMessagesContainer.appendChild(msgDiv);
+                });
+                chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+            });
         }
 
         window.submitScore = submitGlobalScore;
         window.loadLeaderboard = displayGlobalLeaderboard;
+        window.shuffleArray = shuffleArray;
+        window.getStoredUsername = getStoredUsername;
+        window.setStoredUsername = setStoredUsername;
+        window.sendChatMessage = sendChatMessage;
+        window.initChatListener = initChatListener;
     </script>
     <style>
         :root {
@@ -97,13 +165,13 @@
         button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
         button:active:not(:disabled) { transform: translateY(0); }
         button:disabled { background-color: #64748b; cursor: not-allowed; }
+        .btn-secondary { background-color: #475569; }
 
         main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; }
         .card { background-color: var(--bg-card); border-radius: 16px; padding: 2rem; max-width: 800px; width: 100%; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); border: 1px solid #334155; }
 
         .hidden { display: none !important; }
 
-        /* Dashboard Styles */
         .mode-select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
         @media (max-width: 768px) { .mode-select-grid { grid-template-columns: 1fr; } }
         .mode-card { background-color: #334155; padding: 1.5rem; border-radius: 12px; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
@@ -112,7 +180,6 @@
         .mode-card h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--accent-blue); }
         .mode-card p { font-size: 0.95rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 1.5rem; }
 
-        /* Game Elements */
         #game-container { display: flex; flex-direction: column; gap: 1.5rem; }
         #game-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-weight: bold; font-size: 1.1rem; color: #94a3b8; padding-bottom: 0.5rem; border-bottom: 1px solid #334155; }
         #question-area { display: flex; flex-direction: column; gap: 1rem; }
@@ -131,23 +198,11 @@
         .tier-hard { background-color: var(--accent-red); color: white; }
         .tier-scaling { background-color: var(--accent-purple); color: white; }
 
-        /* Milestone Overlay */
-        #milestone-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.9); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
-        .milestone-content { background: var(--bg-card); padding: 2.5rem; border-radius: 16px; max-width: 600px; width: 100%; text-align: center; border: 2px solid var(--accent-gold); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
-        .milestone-content h2 { color: var(--accent-gold); font-size: 1.8rem; margin-bottom: 1rem; }
-        .milestone-options { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
-        .milestone-btn { padding: 1rem; font-size: 1.05rem; border-radius: 8px; cursor: pointer; border: none; font-weight: bold; transition: transform 0.1s; }
-        .milestone-btn:active { transform: scale(0.98); }
-        .btn-safe { background-color: var(--accent-blue); color: white; }
-        .btn-challenge { background-color: var(--accent-gold); color: #0f172a; }
-
-        /* Results Screen */
         #results-screen { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; width: 100%; }
         #score-summary { font-size: 1.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
         .stat-box { background: #334155; padding: 1rem 2rem; border-radius: 12px; min-width: 140px; }
         .stat-value { font-size: 2.5rem; font-weight: bold; color: var(--accent-purple); display: block; }
 
-        /* Global Leaderboard Styles */
         .leaderboard-container { width: 100%; max-width: 500px; background: #334155; border-radius: 12px; padding: 1.5rem; margin-top: 1rem; text-align: left; }
         .leaderboard-container h3 { color: var(--accent-gold); text-align: center; margin-bottom: 1rem; }
         #global-scores-list { list-style: none; }
@@ -155,9 +210,19 @@
         .leaderboard-item:last-child { border-bottom: none; }
         .global-score-badge { color: var(--accent-purple); white-space: nowrap; }
 
-        /* Responsive Chart Container */
         .chart-wrapper { width: 100%; overflow: hidden; padding: 10px 0; display: flex; justify-content: center; }
         #chart_div { width: 100%; height: 280px; background: transparent; }
+
+        /* Profile Modal & Chat Styles */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+        .modal-content { background: var(--bg-card); padding: 2rem; border-radius: 16px; max-width: 450px; width: 100%; border: 1px solid #475569; }
+        
+        #chat-main { display: flex; flex-direction: column; height: 500px; }
+        #chat-messages-container { flex: 1; overflow-y: auto; background: #0f172a; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid #334155; margin-bottom: 1rem; }
+        .chat-message { display: flex; gap: 0.5rem; font-size: 0.95rem; }
+        .chat-sender { font-weight: bold; color: var(--accent-purple); }
+        .chat-text { color: #f8fafc; word-break: break-all; }
+        .chat-input-area { display: flex; gap: 0.5rem; }
     </style>
 </head>
 <body>
@@ -166,49 +231,61 @@
         <div class="nav-brand">DJ's Trivia Party</div>
         <div class="nav-controls">
             <span id="streak-counter">🔥 Streak: 0</span>
+            <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
+            <button id="chat-btn">💬 Global Chat</button>
             <button id="leaderboard-btn">Leaderboard</button>
             <button id="home-btn" class="hidden">Home</button>
         </div>
     </header>
 
     <main>
-        <!-- Dashboard / Mode Selection -->
+        <!-- DASHBOARD -->
         <section id="dashboard" class="card">
             <h1>Select Game Mode</h1>
-            <p style="margin-top: 0.5rem; color: #cbd5e1;">Choose your trivia experience. Each mode features dynamic live questions from The Trivia API v2.</p>
+            <p style="margin-top: 0.5rem; color: #cbd5e1;">Choose your trivia experience.</p>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
                     <h3>Endless Arcade</h3>
-                    <p>No life limit—play as long as you want across Science, History, Pop Culture, TV & Culinary, or Mixed Topics, then save your score anytime.</p>
+                    <p>No life limit—play as long as you want.</p>
                     <button id="select-arcade-btn">Select Arcade</button>
                 </div>
                 <div class="mode-card active" id="mode-survival-card">
                     <h3>Specialty Survival</h3>
-                    <p>Classic survival with 3 lives. Choose a Category & Difficulty or select the Special Option, which triggers a Milestone Choice every 10th question.</p>
+                    <p>Classic survival with 3 lives.</p>
                     <button id="select-survival-btn">Select Survival</button>
                 </div>
             </div>
         </section>
 
-        <!-- Configuration Screen -->
+        <!-- CONFIG SCREEN -->
         <section id="config-screen" class="card hidden">
-            <h2 id="config-title">Configure Survival Run</h2>
+            <h2 id="config-title">Configure Run</h2>
             <div style="margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1rem;">
                 <div>
                     <label for="category-select" style="display:block; margin-bottom:0.5rem; font-weight:bold;">Select Category:</label>
                     <select id="category-select" style="width:100%; padding:0.8rem; border-radius:8px; background:#334155; color:white; border:1px solid #475569; font-size:1rem;">
-                        <option value="random">Random / Mixed Topics</option>
-                        <option value="science">Science & Technology</option>
-                        <option value="history">History & Geography</option>
-                        <option value="pop-culture">Pop Culture & Arts</option>
-                        <option value="tv-culinary">TV & Culinary Arts</option>
+                        <optgroup label="Custom Categories">
+                            <option value="culinary">Culinary Master</option>
+                            <option value="medical">Medical Pro</option>
+                        </optgroup>
+                        <optgroup label="Open Trivia Database">
+                            <option value="videogames">Entertainment: Video Games</option>
+                        </optgroup>
+                        <optgroup label="The Trivia API v2">
+                            <option value="science">Science & Technology</option>
+                            <option value="history">History & Geography</option>
+                            <option value="society">Society & Culture</option>
+                            <option value="arts">Arts & Literature</option>
+                            <option value="film">Film & TV</option>
+                            <option value="food">Food & Drink</option>
+                            <option value="general">General Knowledge</option>
+                            <option value="sports">Sports</option>
+                        </optgroup>
                     </select>
                 </div>
-                <div>
+                <div id="tier-selection-wrapper">
                     <label for="difficulty-select" style="display:block; margin-bottom:0.5rem; font-weight:bold;">Select Difficulty Tier:</label>
                     <select id="difficulty-select" style="width:100%; padding:0.8rem; border-radius:8px; background:#334155; color:white; border:1px solid #475569; font-size:1rem;">
-                        <option value="standard">Standard Scaling (Easy -> Hard)</option>
-                        <option value="special" id="special-tier-option">🔥 SPECIAL OPTION (Q1-5 Easy, Q6-9 Medium, Q10+ Milestone)</option>
                         <option value="easy">Easy Only</option>
                         <option value="medium">Medium Only</option>
                         <option value="hard">Hard Only</option>
@@ -218,12 +295,12 @@
             <button id="start-run-btn" style="width:100%; padding:1rem; font-size:1.1rem; background-color:var(--accent-green);">Initialize Run</button>
         </section>
 
-        <!-- Active Game Screen -->
+        <!-- GAME SCREEN -->
         <section id="game-container" class="card hidden">
             <div id="game-info">
                 <span>Score: <span id="score-display">0</span></span>
                 <span>Lives: <span id="lives-display">3</span></span>
-                <span>Q#: <span id="question-count-display">1/10+</span></span>
+                <span>Q#: <span id="question-count-display">1</span></span>
             </div>
 
             <div id="difficulty-indicator">
@@ -242,7 +319,7 @@
             </div>
         </section>
 
-        <!-- Final Results Screen -->
+        <!-- RESULTS / LEADERBOARD SCREEN -->
         <section id="results-screen" class="card hidden">
             <h2>Run Complete!</h2>
             <div id="score-summary">
@@ -256,15 +333,13 @@
                 </div>
             </div>
 
-            <!-- Name Input for Global Submission -->
             <div style="margin-top: 1rem; width: 100%; max-width: 400px;">
                 <input type="text" id="player-name-input" placeholder="Enter Name for Global Leaderboard" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 0.5rem; text-align: center; font-size: 1rem;">
                 <button id="submit-score-btn" style="width: 100%; background-color: var(--accent-blue);">Submit Score Globally</button>
             </div>
 
-            <!-- Global Leaderboard Display -->
             <div class="leaderboard-container">
-                <h3>🌍 Global Hall of Fame</h3>
+                <h3 id="leaderboard-title">🌍 Global Hall of Fame</h3>
                 <ul id="global-scores-list">
                     <li>Loading scores...</li>
                 </ul>
@@ -277,65 +352,267 @@
         </section>
     </main>
 
-    <!-- Milestone Modal overlay -->
-    <div id="milestone-modal" class="hidden">
-        <div class="milestone-content">
-            <h2 id="milestone-title">🔥 MILESTONE REACHED! 🔥</h2>
-            <p id="milestone-desc" style="font-size: 1.1rem; color: #94a3b8; line-height: 1.4; margin-bottom: 1.5rem;"></p>
-            <div class="milestone-options">
-                <button id="milestone-safe-btn" class="milestone-btn btn-safe">Take Safe Option</button>
-                <button id="milestone-challenge-btn" class="milestone-btn btn-challenge">Accept Challenge</button>
+    <!-- MODALS: Profile & Chat -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>Your Profile</h2>
+            <p style="margin: 0.5rem 0 1.5rem; color: #94a3b8;">Set your username for global activities.</p>
+            <input type="text" id="profile-name-input" placeholder="Enter your username" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 1.5rem; font-size: 1rem;">
+            <div style="display: flex; gap: 1rem;">
+                <button id="save-profile-btn" style="flex: 1; background-color: var(--accent-ground);">Save Profile</button>
+                <button id="close-profile-btn" class="btn-secondary" style="flex: 1;">Cancel</button>
             </div>
         </div>
     </div>
 
+    <div id="chat-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 600px;">
+            <h2>💬 Global Chatroom</h2>
+            <p style="margin: 0.5rem 0 1.5rem; color: #94a3b8;">Chat with trivia players worldwide!</p>
+            <div id="chat-main">
+                <div id="chat-messages-container"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-text-input" placeholder="Type a message..." style="flex: 1; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white;">
+                    <button id="send-chat-btn">Send</button>
+                </div>
+            </div>
+            <button id="close-chat-btn" class="btn-secondary" style="width: 100%; margin-top: 1rem;">Close Chat</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
     <script>
-        // Global Game State
-        let currentMode = 'survival'; // 'arcade' or 'survival'
-        let currentCategory = 'random';
-        let currentTierMode = 'special'; // 'standard', 'special', 'easy', 'medium', 'hard'
+        const customQuestionBanks = {
+            culinary: {
+                title: "Culinary Master",
+                difficulties: {
+                    easy: [
+                        { q: "Which appliance is used to bake bread?", options: ["Microwave", "Oven", "Toaster", "Air Fryer"], a: "Oven" },
+                        { q: "What is the primary ingredient in guacamole?", options: ["Tomato", "Avocado", "Bean", "Cheese"], a: "Avocado" },
+                        { q: "Which of these is a citrus fruit?", options: ["Apple", "Banana", "Lemon", "Grape"], a: "Lemon" },
+                        { q: "What cooking method uses hot fat?", options: ["Boiling", "Steaming", "Frying", "Baking"], a: "Frying" },
+                        { q: "Which herb is essential for traditional pesto?", options: ["Basil", "Mint", "Rosemary", "Thyme"], a: "Basil" },
+                        { q: "What temperature does water boil at (Celsius)?", options: ["50°C", "90°C", "100°C", "120°C"], a: "100°C" },
+                        { q: "Which cut is known as the most tender beef steak?", options: ["Flank", "Filet Mignon", "Chuck", "Rump"], a: "Filet Mignon" },
+                        { q: "What is the main ingredient in traditional hummus?", options: ["Black beans", "Chickpeas", "Lentils", "Peas"], a: "Chickpeas" },
+                        { q: "Which herb pairs traditionally with roasted lamb?", options: ["Dill", "Rosemary", "Cilantro", "Tarragon"], a: "Rosemary" },
+                        { q: "What gives red wine its characteristic color?", options: ["Grape skins", "Oak barrels", "Yeast", "Sulfites"], a: "Grape skins" },
+                        { q: "Which tool is used to measure liquid volume?", options: ["Measuring spoon", "Measuring cup", "Scale", "Tongs"], a: "Measuring cup" },
+                        { q: "What sweet substance is made by bees?", options: ["Maple syrup", "Molasses", "Honey", "Agave"], a: "Honey" },
+                        { q: "Which dairy product is churned cream?", options: ["Cheese", "Yogurt", "Butter", "Sour cream"], a: "Butter" },
+                        { q: "What type of food is sushi traditionally wrapped in?", options: ["Rice paper", "Nori", "Lettuce", "Tortilla"], a: "Nori" },
+                        { q: "Which nut is used to make marzipan?", options: ["Walnut", "Almond", "Pecan", "Cashew"], a: "Almond" },
+                        { q: "What is frozen sweetened fruit juice called?", options: ["Sorbet", "Gelato", "Ice cream", "Sherbet"], a: "Sorbet" },
+                        { q: "Which vegetable is used to make pickles?", options: ["Carrot", "Cucumber", "Zucchini", "Radish"], a: "Cucumber" },
+                        { q: "What spice comes from the bark of a tree?", options: ["Cinnamon", "Nutmeg", "Ginger", "Clove"], a: "Cinnamon" },
+                        { q: "Which citrus fruit is known for being extremely sour?", options: ["Orange", "Lemon", "Tangerine", "Clementine"], a: "Lemon" },
+                        { q: "What is the common term for unpolished rice?", options: ["White rice", "Brown rice", "Basmati", "Jasmine"], a: "Brown rice" },
+                        { q: "Which Italian dish consists of layered pasta, sauce, and cheese?", options: ["Spaghetti", "Lasagna", "Ravioli", "Risotto"], a: "Lasagna" },
+                        { q: "What breakfast food is made from batter poured onto a hot griddle?", options: ["Waffle", "Pancake", "Toast", "Muffin"], a: "Pancake" },
+                        { q: "Which fruit is known as 'the king of fruits' but has a strong odor?", options: ["Durian", "Jackfruit", "Mango", "Papaya"], a: "Durian" },
+                        { q: "What liquid is used as the base for vinaigrette dressing?", options: ["Milk", "Vinegar", "Water", "Broth"], a: "Vinegar" },
+                        { q: "Which bread is known for its distinctive holes?", options: ["Sourdough", "Ciabatta", "Baguette", "Rye"], a: "Ciabatta" },
+                        { q: "What is the main ingredient in guacamole?", options: ["Tomato", "Avocado", "Bean", "Cheese"], a: "Avocado" },
+                        { q: "Which of these is a root vegetable?", options: ["Carrot", "Lettuce", "Tomato", "Apple"], a: "Carrot" },
+                        { q: "What flavor profile is associated with soy sauce?", options: ["Sweet", "Salty", "Sour", "Bitter"], a: "Salty" },
+                        { q: "Which cooking oil has a very high smoke point?", options: ["Olive oil", "Avocado oil", "Butter", "Sesame oil"], a: "Avocado oil" },
+                        { q: "What is the solid part of milk used to make cheese?", options: ["Whey", "Curd", "Cream", "Lactose"], a: "Curd" },
+                        { q: "Which spice is yellow and commonly used in curry?", options: ["Cumin", "Turmeric", "Paprika", "Coriander"], a: "Turmeric" },
+                        { q: "What kind of pastry is used for baklava?", options: ["Puff pastry", "Phyllo", "Shortcrust", "Choux"], a: "Phyllo" },
+                        { q: "Which sweetener comes from a type of grass?", options: ["Honey", "Maple syrup", "Sugar cane", "Agave"], a: "Sugar cane" },
+                        { q: "What is the Japanese word for raw fish served over vinegared rice?", options: ["Sashimi", "Sushi", "Ramen", "Tempura"], a: "Sushi" },
+                        { q: "Which herb is commonly paired with tomato and mozzarella?", options: ["Basil", "Cilantro", "Dill", "Mint"], a: "Basil" },
+                        { q: "What is the main ingredient in traditional hummus?", options: ["Chickpeas", "Lentils", "Black beans", "Peas"], a: "Chickpeas" },
+                        { q: "Which fruit is dried to make prunes?", options: ["Grape", "Plum", "Apricot", "Fig"], a: "Plum" },
+                        { q: "What gives mustard its yellow color?", options: ["Saffron", "Turmeric", "Mustard seeds", "Egg yolk"], a: "Mustard seeds" },
+                        { q: "Which vegetable is technically a fruit botanically?", options: ["Potato", "Tomato", "Carrot", "Onion"], a: "Tomato" },
+                        { q: "What is the process of cooking food in steam?", options: ["Boiling", "Steaming", "Poaching", "Baking"], a: "Steaming" }
+                    ],
+                    medium: [
+                        { q: "What is the common term for putting everything in its place before cooking?", options: ["Mise en place", "Prep work", "Stage", "Garnish"], a: "Mise en place" },
+                        { q: "What does 'julienne' mean in cooking?", options: ["Dice", "Grate", "Thin matchstick strips", "Caramelize"], a: "Thin matchstick strips" },
+                        { q: "Which thickener is made from equal parts fat and flour?", options: ["Roux", "Slurry", "Cornstarch", "Arrowroot"], a: "Roux" },
+                        { q: "Which chemical compound makes chili peppers spicy?", options: ["Capsaicin", "Piperine", "Allicin", "Curcumin"], a: "Capsaicin" },
+                        { q: "What cut of meat comes from the rib section?", options: ["Ribeye", "Sirloin", "Tenderloin", "Brisket"], a: "Ribeye" },
+                        { q: "What does 'al dente' mean for pasta?", options: ["Mushy", "Firm to the bite", "Overcooked", "Raw in the center"], a: "Firm to the bite" },
+                        { q: "Which citrus fruit is a hybrid of a pomelo and a sweet orange?", options: ["Lime", "Grapefruit", "Lemon", "Tangerine"], a: "Grapefruit" },
+                        { q: "What is a culinary emulsion of oil and vinegar stabilized with egg yolk?", options: ["Vinaigrette", "Mayonnaise", "Aioli", "Hollandaise"], a: "Mayonnaise" },
+                        { q: "Which vegetable is known as the 'crown jewel' of the onion family?", options: ["Garlic", "Leek", "Shallot", "Scallion"], a: "Shallot" },
+                        { q: "Which type of rice is ideal for making creamy risotto?", options: ["Basmati", "Arborio", "Jasmine", "Wild rice"], a: "Arborio" },
+                        { q: "What is the process of cooking sugar until it browns and develops a complex flavor?", options: ["Caramelization", "Reduction", "Emulsification", "Poaching"], a: "Caramelization" },
+                        { q: "Which culinary term means to cook food gently in liquid just below the boiling point?", options: ["Boil", "Simmer", "Poach", "Blanch"], a: "Simmer" },
+                        { q: "What is the French term for cooking food sealed in a plastic pouch in a water bath?", options: ["Sous vide", "En papillote", "Confit", "Flambé"], a: "Sous vide" },
+                        { q: "Which pepper is smoked and dried jalapeño?", options: ["Poblano", "Chipotle", "Habanero", "Serrano"], a: "Chipotle" },
+                        { q: "What is the main alcoholic ingredient in a traditional Margarita?", options: ["Vodka", "Rum", "Tequila", "Gin"], a: "Tequila" },
+                        { q: "Which cheese is traditionally used in authentic Carbonara?", options: ["Mozzarella", "Pecorino Romano", "Cheddar", "Feta"], a: "Pecorino Romano" },
+                        { q: "What is the process of soaking meat in a seasoned liquid before cooking?", options: ["Brining", "Marinating", "Curing", "Glazing"], a: "Marinating" },
+                        { q: "Which part of the chili pepper contains the most capsaicin?", options: ["Flesh", "Seeds", "Placental tissue (pith)", "Stem"], a: "Placental tissue (pith)" },
+                        { q: "What type of flour has a very high protein content, ideal for bread making?", options: ["Cake flour", "Bread flour", "Pastry flour", "Self-rising flour"], a: "Bread flour" },
+                        { q: "Which culinary fat has the highest smoke point?", options: ["Butter", "Extra virgin olive oil", "Refined avocado oil", "Coconut oil"], a: "Refined avocado oil" },
+                        { q: "What is the term for a dish cooked in parchment paper in the oven?", options: ["En papillote", "Au gratin", "En croûte", "Sous vide"], a: "En papillote" },
+                        { q: "Which compound gives truffles their distinct earthy aroma?", options: ["Limonene", "2,4-Dithiapentane", "Geosmin", "Vanillin"], a: "2,4-Dithiapentane" },
+                        { q: "What is the process of rapidly cooling blanched vegetables in ice water?", options: ["Shocking", "Tempering", "Sweating", "Resting"], a: "Shocking" },
+                        { q: "Which starch is extracted from the cassava root?", options: ["Cornstarch", "Arrowroot", "Tapioca", "Potato starch"], a: "Tapioca" },
+                        { q: "What is the term for raw meat or fish finely minced and seasoned?", options: ["Tartare", "Carpaccio", "Ceviche", "Terrine"], a: "Tartare" },
+                        { q: "Which mushroom is prized in Japanese cuisine for its rich umami flavor?", options: ["Button", "Shiitake", "Portobello", "Oyster"], a: "Shiitake" },
+                        { q: "What is the process of gently heating chocolate to stabilize it for glossy finish?", options: ["Melting", "Tempering", "Ganache", "Conching"], a: "Tempering" },
+                        { q: "Which acid is predominantly found in lemons?", options: ["Malic acid", "Tartaric acid", "Citric acid", "Acetic acid"], a: "Citric acid" },
+                        { q: "What is the term for meat cooked very slowly in its own fat?", options: ["Braise", "Stew", "Confit", "Roast"], a: "Confit" },
+                        { q: "Which cut of pork comes from the loin and includes a T-shaped bone?", options: ["Pork belly", "Pork chop", "Boston butt", "Tenderloin"], a: "Pork chop" }
+                    ],
+                    hard: [
+                        { q: "What is the process of browning meat sugars for flavor?", options: ["Caramelization", "Maillard reaction", "Emulsification", "Poaching"], a: "Maillard reaction" },
+                        { q: "Which French mother sauce is made with emulsified egg yolk and butter?", options: ["Béchamel", "Hollandaise", "Velouté", "Espagnole"], a: "Hollandaise" },
+                        { q: "What is the highest quality grade of beef in the US?", options: ["Select", "Choice", "Prime", "Standard"], a: "Prime" },
+                        { q: "What tool is used to strain stocks and purees?", options: ["Chinois", "Whisk", "Mandoline", "Spatula"], a: "Chinois" },
+                        { q: "Which dough is laminated to create flaky layers?", options: ["Brioche", "Puff pastry", "Shortcrust", "Choux"], a: "Puff pastry" },
+                        { q: "Which fungus is prized for its earthy aroma and grows underground?", options: ["Truffle", "Shiitake", "Morel", "Chanterelle"], a: "Truffle" },
+                        { q: "Which spice is derived from the stigma of a crocus flower?", options: ["Saffron", "Turmeric", "Cumin", "Paprika"], a: "Saffron" },
+                        { q: "What is the base liquid for a Béchamel sauce?", options: ["Milk", "Chicken stock", "Tomato purée", "Fish stock"], a: "Milk" },
+                        { q: "What is the process of removing impurities from melted butter?", options: ["Clarifying", "Tempering", "Deglazing", "Reducing"], a: "Clarifying" },
+                        { q: "Which cooking method uses dry heat in a closed oven?", options: ["Roasting", "Simmering", "Steaming", "Blanching"], a: "Roasting" },
+                        { q: "What is the term for the Japanese culinary art of artistic vegetable carving?", options: ["Kaiseki", "Mukimono", "Shojin ryori", "Teppanyaki"], a: "Mukimono" },
+                        { q: "Which protein in flour forms the elastic network essential for bread structure?", options: ["Gliadin and Glutenin", "Albumin", "Globulin", "Casein"], a: "Gliadin and Glutenin" },
+                        { q: "What is the chemical process responsible for the rise of yeast breads?", options: ["Fermentation", "Oxidation", "Coagulation", "Gelatinization"], a: "Fermentation" },
+                        { q: "Which classic French sauce is made by mounting cold butter into a reduction of white wine and shallots?", options: ["Beurre Blanc", "Velouté", "Hollandaise", "Demi-glace"], a: "Beurre Blanc" },
+                        { q: "What is the term for cooking food completely submerged in oil at precise lower temperatures to cook through without browning?", options: ["Deep frying", "Blanching", "Poaching in oil", "Sweating"], a: "Poaching in oil" },
+                        { q: "Which enzyme found in fresh pineapple prevents gelatin from setting?", options: ["Papain", "Bromelain", "Ficin", "Actinidin"], a: "Bromelain" },
+                        { q: "What is the culinary term for trussing a bird with butcher's twine?", options: ["Bridar", "Bard", "Baste", "Butterfly"], a: "Bridar" },
+                        { q: "Which cut of beef is located below the loin and is extremely flavorful but tough, requiring slow cooking?", options: ["Ribeye", "Filet Mignon", "Short Plate / Skirt", "Striploin"], a: "Short Plate / Skirt" },
+                        { q: "What is the process of clarifying stock using a raft of egg whites and ground meat?", options: ["Skimming", "Decanting", "Consommé filtering", "Raft clarification"], a: "Raft clarification" },
+                        { q: "Which specific type of bacteria is responsible for the fermentation of authentic sourdough starter?", options: ["Saccharomyces cerevisiae", "Lactobacillus sanfranciscensis", "Acetobacter aceti", "Escherichia coli"], a: "Lactobacillus sanfranciscensis" }
+                    ]
+                }
+            },
+            medical: {
+                title: "Medical Pro",
+                difficulties: {
+                    easy: [
+                        { q: "What is the basic structural unit of all living organisms?", options: ["Tissue", "Organ", "Cell", "Atom"], a: "Cell" },
+                        { q: "Which organ is primarily responsible for pumping blood?", options: ["Lungs", "Liver", "Heart", "Kidney"], a: "Heart" },
+                        { q: "Which bone protects the brain?", options: ["Femur", "Ribcage", "Cranium", "Pelvis"], a: "Cranium" },
+                        { q: "Which organ produces insulin?", options: ["Pancreas", "Kidney", "Spleen", "Gallbladder"], a: "Pancreas" },
+                        { q: "What is the largest organ of the human body?", options: ["Lungs", "Liver", "Skin", "Brain"], a: "Skin" },
+                        { q: "Which vitamin is synthesized when skin is exposed to sunlight?", options: ["Vitamin C", "Vitamin D", "Vitamin A", "Vitamin B12"], a: "Vitamin D" },
+                        { q: "What vessel carries oxygenated blood away from the heart?", options: ["Vein", "Artery", "Capillary", "Vena cava"], a: "Artery" },
+                        { q: "What is the main function of red blood cells?", options: ["Clotting", "Immunity", "Oxygen transport", "Hormone production"], a: "Oxygen transport" },
+                        { q: "What is the medical term for the kneecap?", options: ["Clavicle", "Patella", "Scapula", "Sternum"], a: "Patella" },
+                        { q: "Which gas do humans exhale as a waste product?", options: ["Oxygen", "Carbon monoxide", "Carbon dioxide", "Nitrogen"], a: "Carbon dioxide" },
+                        { q: "Which blood cells fight infections?", options: ["Red blood cells", "Platelets", "White blood cells", "Plasma"], a: "White blood cells" },
+                        { q: "What is the medical term for high blood pressure?", options: ["Hypoglycemia", "Hypertension", "Hypotension", "Arrhythmia"], a: "Hypertension" },
+                        { q: "Which part of the brain controls balance and coordination?", options: ["Cerebrum", "Cerebellum", "Brainstem", "Thalamus"], a: "Cerebellum" },
+                        { q: "What is the medical term for a heart attack?", options: ["Stroke", "Cardiac arrest", "Myocardial infarction", "Heart failure"], a: "Myocardial infarction" },
+                        { q: "Which blood type is known as the universal donor?", options: ["A positive", "O negative", "AB positive", "B negative"], a: "O negative" },
+                        { q: "What is the hardest substance in the human body?", options: ["Bone", "Dentin", "Enamel", "Cementum"], a: "Enamel" },
+                        { q: "Which condition is characterized by high blood sugar?", options: ["Diabetes", "Anemia", "Leukemia", "Epilepsy"], a: "Diabetes" },
+                        { q: "Which cells are responsible for blood clotting?", options: ["Leukocytes", "Erythrocytes", "Platelets", "Plasma cells"], a: "Platelets" },
+                        { q: "What is the longest bone in the human body?", options: ["Humerus", "Tibia", "Femur", "Fibula"], a: "Femur" },
+                        { q: "Which organ filters waste from the blood?", options: ["Liver", "Kidneys", "Stomach", "Lungs"], a: "Kidneys" },
+                        { q: "What is the medical term for inflammation of the joints?", options: ["Arthritis", "Tendonitis", "Bursitis", "Osteoporosis"], a: "Arthritis" },
+                        { q: "What is the normal resting heart rate for adults?", options: ["40-50 bpm", "60-100 bpm", "110-140 bpm", "150-180 bpm"], a: "60-100 bpm" },
+                        { q: "Which condition affects the lungs' airways, causing breathing difficulty?", options: ["Asthma", "Cirrhosis", "Gastritis", "Dermatitis"], a: "Asthma" },
+                        { q: "What are the chemical messengers of the endocrine system called?", options: ["Neurotransmitters", "Enzymes", "Hormones", "Antibodies"], a: "Hormones" },
+                        { q: "Which blood vessels have valves to prevent backflow?", options: ["Arteries", "Veins", "Capillaries", "Arterioles"], a: "Veins" },
+                        { q: "What is the medical term for the voice box?", options: ["Pharynx", "Trachea", "Larynx", "Epiglottis"], a: "Larynx" },
+                        { q: "Which deficiency causes scurvy?", options: ["Vitamin A", "Vitamin C", "Iron", "Calcium"], a: "Vitamin C" },
+                        { q: "What is the fluid surrounding the brain and spinal cord?", options: ["Synovial fluid", "Lymph", "Cerebrospinal fluid", "Plasma"], a: "Cerebrospinal fluid" },
+                        { q: "Which structure connects muscles to bones?", options: ["Ligament", "Tendon", "Cartilage", "Joint"], a: "Tendon" },
+                        { q: "What is the medical term for nearsightedness?", options: ["Hyperopia", "Myopia", "Astigmatism", "Presbyopia"], a: "Myopia" },
+                        { q: "Which cells in the retina are responsible for color vision?", options: ["Rod cells", "Cone cells", "Ganglion cells", "Bipolar cells"], a: "Cone cells" },
+                        { q: "What is the primary function of the large intestine?", options: ["Nutrient absorption", "Water absorption", "Protein digestion", "Bile production"], a: "Water absorption" },
+                        { q: "Which antibody is most abundant in primary immune responses?", options: ["IgA", "IgE", "IgM", "IgG"], a: "IgM" },
+                        { q: "What is the medical term for fainting?", options: ["Vertigo", "Syncope", "Seizure", "Tinnitus"], a: "Syncope" },
+                        { q: "Which organ secretes bile to aid digestion?", options: ["Gallbladder", "Liver", "Pancreas", "Stomach"], a: "Liver" },
+                        { q: "What is the structural unit of the nervous system?", options: ["Nephron", "Neuron", "Axon", "Dendrite"], a: "Neuron" },
+                        { q: "Which disease is caused by a deficiency of dopamine-producing neurons?", options: ["Alzheimer's", "Parkinson's", "Huntington's", "Epilepsy"], a: "Parkinson's" },
+                        { q: "What is the medical term for the collarbone?", options: ["Scapula", "Clavicle", "Sternum", "Humerus"], a: "Clavicle" },
+                        { q: "Which part of the eye regulates the amount of light entering?", options: ["Cornea", "Lens", "Iris", "Retina"], a: "Iris" },
+                        { q: "What is the condition of having weak and brittle bones?", options: ["Osteoarthritis", "Osteoporosis", "Osteomyelitis", "Osteosarcoma"], a: "Osteoporosis" }
+                    ],
+                    medium: [
+                        { q: "What type of blood cells fight infections?", options: ["Red blood cells", "Platelets", "White blood cells", "Plasma"], a: "White blood cells" },
+                        { q: "What is the medical term for high blood pressure?", options: ["Hypoglycemia", "Hypertension", "Hypotension", "Arrhythmia"], a: "Hypertension" },
+                        { q: "Which part of the brain controls balance and coordination?", options: ["Cerebrum", "Cerebellum", "Brainstem", "Thalamus"], a: "Cerebellum" },
+                        { q: "Which condition is characterized by high blood sugar?", options: ["Diabetes", "Anemia", "Leukemia", "Epilepsy"], a: "Diabetes" },
+                        { q: "Which cells are responsible for blood clotting?", options: ["Leukocytes", "Erythrocytes", "Platelets", "Plasma cells"], a: "Platelets" },
+                        { q: "Which organ filters waste from the blood?", options: ["Liver", "Kidneys", "Stomach", "Lungs"], a: "Kidneys" },
+                        { q: "What is the normal resting heart rate for adults?", options: ["40-50 bpm", "60-100 bpm", "110-140 bpm", "150-180 bpm"], a: "60-100 bpm" },
+                        { q: "Which condition affects the lungs' airways, causing breathing difficulty?", options: ["Asthma", "Cirrhosis", "Gastritis", "Dermatitis"], a: "Asthma" },
+                        { q: "Which blood vessels have valves to prevent backflow?", options: ["Arteries", "Veins", "Capillaries", "Arterioles"], a: "Veins" },
+                        { q: "What is the medical term for the voice box?", options: ["Pharynx", "Trachea", "Larynx", "Epiglottis"], a: "Larynx" },
+                        { q: "What is the medical term for inflammation of the stomach lining?", options: ["Gastroenteritis", "Gastritis", "Colitis", "Esophagitis"], a: "Gastritis" },
+                        { q: "Which cranial nerve controls facial expression?", options: ["Trigeminal", "Facial", "Vagus", "Oculomotor"], a: "Facial" },
+                        { q: "What is the term for a localized collection of pus in a tissue cavity?", options: ["Abscess", "Cist", "Edema", "Ulcer"], a: "Abscess" },
+                        { q: "Which hormone regulates the body's circadian rhythm?", options: ["Cortisol", "Melatonin", "Thyroxine", "Adrenaline"], a: "Melatonin" },
+                        { q: "What is the medical term for nearsightedness?", options: ["Hyperopia", "Myopia", "Astigmatism", "Presbyopia"], a: "Myopia" },
+                        { q: "Which structure prevents food from entering the trachea during swallowing?", options: ["Pharynx", "Epiglottis", "Larynx", "Esophagus"], a: "Epiglottis" },
+                        { q: "What is the primary neurotransmitter involved in muscle contraction?", options: ["Dopamine", "Serotonin", "Acetylcholine", "GABA"], a: "Acetylcholine" },
+                        { q: "Which blood vessel carries deoxygenated blood to the lungs?", options: ["Pulmonary artery", "Pulmonary vein", "Superior vena cava", "Aorta"], a: "Pulmonary artery" },
+                        { q: "What is the condition of having an abnormally low white blood cell count?", options: ["Leukocytosis", "Leukopenia", "Anemia", "Thrombocytopenia"], a: "Leukopenia" },
+                        { q: "Which organ is responsible for detoxifying chemicals and metabolizing drugs?", options: ["Kidneys", "Liver", "Spleen", "Pancreas"], a: "Liver" }
+                    ],
+                    hard: [
+                        { q: "What is the medical term for a heart attack?", options: ["Stroke", "Cardiac arrest", "Myocardial infarction", "Heart failure"], a: "Myocardial infarction" },
+                        { q: "Which blood type is known as the universal donor?", options: ["A positive", "O negative", "AB positive", "B negative"], a: "O negative" },
+                        { q: "What is the hardest substance in the human body?", options: ["Bone", "Dentin", "Enamel", "Cementum"], a: "Enamel" },
+                        { q: "What is the longest bone in the human body?", options: ["Humerus", "Tibia", "Femur", "Fibula"], a: "Femur" },
+                        { q: "Which deficiency causes scurvy?", options: ["Vitamin A", "Vitamin C", "Iron", "Calcium"], a: "Vitamin C" },
+                        { q: "What is the fluid surrounding the brain and spinal cord?", options: ["Synovial fluid", "Lymph", "Cerebrospinal fluid", "Plasma"], a: "Cerebrospinal fluid" },
+                        { q: "Which structure connects muscles to bones?", options: ["Ligament", "Tendon", "Cartilage", "Joint"], a: "Tendon" },
+                        { q: "Which disease is caused by a deficiency of dopamine-producing neurons?", options: ["Alzheimer's", "Parkinson's", "Huntington's", "Epilepsy"], a: "Parkinson's" },
+                        { q: "What is the condition of having weak and brittle bones?", options: ["Osteoarthritis", "Osteoporosis", "Osteomyelitis", "Osteosarcoma"], a: "Osteoporosis" },
+                        { q: "Which part of the brain regulates body temperature, hunger, and thirst?", options: ["Thalamus", "Hypothalamus", "Hippocampus", "Amygdala"], a: "Hypothalamus" },
+                        { q: "What is the medical term for the surgical removal of the gallbladder?", options: ["Appendectomy", "Cholecystectomy", "hysterectomy", "Mastectomy"], a: "Cholecystectomy" },
+                        { q: "Which condition is characterized by the abnormal growth of endometrial tissue outside the uterus?", options: ["PCOS", "Endometriosis", "Fibroids", "Pelvic Inflammatory Disease"], a: "Endometriosis" },
+                        { q: "What is the term for a sudden disruption of blood supply to the brain?", options: ["Stroke", "Aneurysm", "Transient Ischemic Attack", "Seizure"], a: "Stroke" },
+                        { q: "Which valve separates the left atrium and left ventricle?", options: ["Tricuspid", "Mitral (Bicuspid)", "Aortic", "Pulmonary"], a: "Mitral (Bicuspid)" },
+                        { q: "What is the primary pacemaker of the heart?", options: ["Atrioventricular (AV) node", "Sinoatrial (SA) node", "Bundle of His", "Purkinje fibers"], a: "Sinoatrial (SA) node" },
+                        { q: "Which type of shock is caused by a severe allergic reaction?", options: ["Hypovolemic", "Septic", "Anaphylactic", "Cardiogenic"], a: "Anaphylactic" },
+                        { q: "What is the medical term for inflammation of the meninges?", options: ["Encephalitis", "Meningitis", "Neuritis", "Myelitis"], a: "Meningitis" },
+                        { q: "Which cranial nerve is the longest and extends to the abdomen?", options: ["Trigeminal", "Facial", "Vagus", "Glossopharyngeal"], a: "Vagus" },
+                        { q: "What is the term for the accumulation of fluid in the peritoneal cavity?", options: ["Pleural effusion", "Edema", "Ascites", "Lymphedema"], a: "Ascites" },
+                        { q: "Which condition is caused by the autoimmune destruction of myelin sheaths in the central nervous system?", options: ["Guillain-Barré syndrome", "Multiple Sclerosis", "Myasthenia Gravis", "ALS"], a: "Multiple Sclerosis" }
+                    ]
+                }
+            }
+        };
+
+        const OTDB_CATEGORIES = {
+            videogames: { title: "Entertainment: Video Games", id: 15 }
+        };
+
+        const API_CATEGORIES = {
+            science: { title: "Science & Technology", slug: "science" },
+            history: { title: "History & Geography", slug: "history,geography" },
+            society: { title: "Society & Culture", slug: "society_and_culture" },
+            arts: { title: "Arts & Literature", slug: "arts_and_literature" },
+            film: { title: "Film & TV", slug: "film_and_tv" },
+            food: { title: "Food & Drink", slug: "food_and_drink" },
+            general: { title: "General Knowledge", slug: "general_knowledge" },
+            sports: { title: "Sports", slug: "sport_and_leisure" }
+        };
+
+        let currentMode = 'survival'; 
+        let currentCategory = 'culinary';
+        let currentDifficulty = 'easy';
+        let categorySource = 'custom'; // 'custom', 'otdb', 'triviapiv2'
 
         let score = 0;
         let lives = 3;
         let questionCount = 0;
         let currentStreak = 0;
         let maxStreak = 0;
-        let currentTriviaQuestions = [];
+        let activeQuestionPool = [];
         let activeQuestionIndex = 0;
-        let cachedDifficulty = null;
-        let currentQuestionDifficulty = 'easy';
         let scoreHistory = [['Question', 'Score', { role: 'style' }]];
         let awaitingAnswer = true;
 
-        // Challenge State
-        let inGauntlet = false;
-        let gauntletTargetCount = 0;
-        let gauntletCurrentCount = 0;
-
-        // Valid The Trivia API v2 Category Slugs
-        const CATEGORY_MAP = {
-            'science': 'science',
-            'history': 'history,geography',
-            'pop-culture': 'society_and_culture,arts_and_literature',
-            'tv-culinary': 'film_and_tv,food_and_drink',
-            'random': ''
-        };
-
-        const DIFF_MAP = {
-            'easy': 'easy',
-            'medium': 'medium',
-            'hard': 'hard'
-        };
-
-        // DOM Elements
         const dashboard = document.getElementById('dashboard');
         const configScreen = document.getElementById('config-screen');
         const configTitle = document.getElementById('config-title');
-        const specialTierOption = document.getElementById('special-tier-option');
         const difficultySelect = document.getElementById('difficulty-select');
         const gameContainer = document.getElementById('game-container');
         const resultsScreen = document.getElementById('results-screen');
-        const milestoneModal = document.getElementById('milestone-modal');
 
         const scoreDisplay = document.getElementById('score-display');
         const livesDisplay = document.getElementById('lives-display');
@@ -351,8 +628,56 @@
         const leaderboardBtn = document.getElementById('leaderboard-btn');
         const submitScoreBtn = document.getElementById('submit-score-btn');
         const playerNameInput = document.getElementById('player-name-input');
+        const profileBtn = document.getElementById('profile-btn');
+        const profileModal = document.getElementById('profile-modal');
+        const profileNameInput = document.getElementById('profile-name-input');
+        const saveProfileBtn = document.getElementById('save-profile-btn');
+        const closeProfileBtn = document.getElementById('close-profile-btn');
 
-        // Mode Selection Handler
+        const chatBtn = document.getElementById('chat-btn');
+        const chatModal = document.getElementById('chat-modal');
+        const chatTextInput = document.getElementById('chat-text-input');
+        const sendChatBtn = document.getElementById('send-chat-btn');
+        const closeChatBtn = document.getElementById('close-chat-btn');
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            initChatListener();
+            const storedUser = window.getStoredUsername();
+            if (storedUser) {
+                profileNameInput.value = storedUser;
+                playerNameInput.value = storedUser;
+            }
+        });
+
+        profileBtn.addEventListener('click', () => {
+            profileNameInput.value = window.getStoredUsername();
+            profileModal.classList.remove('hidden');
+        });
+
+        closeProfileBtn.addEventListener('click', () => profileModal.classList.add('hidden'));
+
+        saveProfileBtn.addEventListener('click', () => {
+            const newName = profileNameInput.value;
+            window.setStoredUsername(newName);
+            playerNameInput.value = newName;
+            profileModal.classList.add('hidden');
+        });
+
+        chatBtn.addEventListener('click', () => chatModal.classList.remove('hidden'));
+        closeChatBtn.addEventListener('click', () => chatModal.classList.add('hidden'));
+
+        sendChatBtn.addEventListener('click', async () => {
+            const sender = window.getStoredUsername() || "Anonymous";
+            const text = chatTextInput.value;
+            if (text.trim()) {
+                sendChatBtn.disabled = true;
+                await window.sendChatMessage(sender, text);
+                chatTextInput.value = '';
+                sendChatBtn.disabled = false;
+            }
+        });
+
         function selectMode(selectedMode) {
             currentMode = selectedMode;
             document.querySelectorAll('.mode-card').forEach(card => card.classList.remove('active'));
@@ -364,41 +689,31 @@
             configScreen.classList.remove('hidden');
             homeBtn.classList.remove('hidden');
 
-            if (currentMode === 'arcade') {
-                configTitle.textContent = 'Configure Endless Arcade';
-                specialTierOption.disabled = true;
-                specialTierOption.hidden = true;
-                if (difficultySelect.value === 'special') {
-                    difficultySelect.value = 'standard';
-                }
-            } else {
-                configTitle.textContent = 'Configure Survival Run';
-                specialTierOption.disabled = false;
-                specialTierOption.hidden = false;
-            }
+            configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
         }
 
-        document.getElementById('select-arcade-btn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            selectMode('arcade');
-        });
+        document.getElementById('select-arcade-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('arcade'); });
         document.getElementById('mode-arcade-card').addEventListener('click', () => selectMode('arcade'));
-
-        document.getElementById('select-survival-btn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            selectMode('survival');
-        });
+        document.getElementById('select-survival-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('survival'); });
         document.getElementById('mode-survival-card').addEventListener('click', () => selectMode('survival'));
 
         document.getElementById('start-run-btn').addEventListener('click', () => {
             currentCategory = document.getElementById('category-select').value;
-            currentTierMode = difficultySelect.value;
+            currentDifficulty = difficultySelect.value;
+            
+            if (customQuestionBanks.hasOwnProperty(currentCategory)) {
+                categorySource = 'custom';
+            } else if (OTDB_CATEGORIES.hasOwnProperty(currentCategory)) {
+                categorySource = 'otdb';
+            } else {
+                categorySource = 'triviapiv2';
+            }
+
             configScreen.classList.add('hidden');
             initGameSession();
         });
 
         function resetToDashboard() {
-            milestoneModal.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
             configScreen.classList.add('hidden');
@@ -410,9 +725,7 @@
         document.getElementById('dashboard-return-btn').addEventListener('click', resetToDashboard);
         endRunBtn.addEventListener('click', endGameSession);
 
-        // Persistent Leaderboard Button Handler
         leaderboardBtn.addEventListener('click', () => {
-            milestoneModal.classList.add('hidden');
             dashboard.classList.add('hidden');
             configScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
@@ -422,181 +735,185 @@
             document.getElementById('final-score').textContent = score;
             document.getElementById('final-streak').textContent = maxStreak;
 
+            let categoryTitle = "";
+            if (categorySource === 'custom') categoryTitle = customQuestionBanks[currentCategory].title;
+            else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
+            else categoryTitle = API_CATEGORIES[currentCategory].title;
+
+            document.getElementById('leaderboard-title').textContent = `🌍 Hall of Fame: ${categoryTitle}`;
+
             if (typeof window.loadLeaderboard === 'function') {
-                window.loadLeaderboard();
+                window.loadLeaderboard(currentMode, currentCategory);
             }
 
             google.charts.load('current', {'packages':['corechart']});
             google.charts.setOnLoadCallback(drawChart);
         });
 
-        // Global Score Submission
         submitScoreBtn.addEventListener('click', async () => {
-            const name = playerNameInput.value.trim() || "Anonymous";
+            const name = playerNameInput.value.trim() || window.getStoredUsername() || "Anonymous";
             if (typeof window.submitScore === 'function') {
                 submitScoreBtn.disabled = true;
                 submitScoreBtn.textContent = "Submitting...";
-                const ok = await window.submitScore(name, score);
+                const ok = await window.submitScore(name, score, maxStreak, currentMode, currentCategory);
                 if (ok) {
                     submitScoreBtn.textContent = "✓ Submitted!";
                     if (typeof window.loadLeaderboard === 'function') {
-                        window.loadLeaderboard();
+                        window.loadLeaderboard(currentMode, currentCategory);
                     }
                 } else {
                     submitScoreBtn.disabled = false;
                     submitScoreBtn.textContent = "Retry Submit";
                 }
-            } else {
-                alert("Global leaderboard functionality is not initialized.");
             }
         });
 
-        // Initialize Game Session
-        function initGameSession() {
+        async function initGameSession() {
             score = 0;
             lives = currentMode === 'arcade' ? Infinity : 3;
             questionCount = 0;
             currentStreak = 0;
             maxStreak = 0;
-            currentTriviaQuestions = [];
             activeQuestionIndex = 0;
-            cachedDifficulty = null;
             scoreHistory = [['Question', 'Score', { role: 'style' }]];
-            inGauntlet = false;
-            gauntletTargetCount = 0;
-            gauntletCurrentCount = 0;
 
             submitScoreBtn.disabled = false;
             submitScoreBtn.textContent = "Submit Score Globally";
+            playerNameInput.value = window.getStoredUsername();
 
             scoreDisplay.textContent = score;
             livesDisplay.textContent = currentMode === 'arcade' ? '∞' : lives;
             streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
-            if (currentMode === 'arcade') {
-                endRunBtn.classList.remove('hidden');
+            endRunBtn.classList.remove('hidden');
+
+            if (categorySource === 'custom') {
+                const basePool = customQuestionBanks[currentCategory].difficulties[currentDifficulty] || [];
+                activeQuestionPool = window.shuffleArray([...basePool]);
+                updateTierBadgeUI(currentDifficulty);
+                gameContainer.classList.remove('hidden');
+                advanceToNextQuestion();
             } else {
-                endRunBtn.classList.add('hidden');
-            }
+                tierBadge.className = 'tier-badge tier-scaling';
+                tierBadge.textContent = 'API Live';
+                questionText.textContent = "Fetching questions from external API...";
+                answerOptions.innerHTML = '';
+                
+                let fetched = [];
+                if (categorySource === 'otdb') {
+                    fetched = await fetchOTDBQuestions(OTDB_CATEGORIES[currentCategory].id, currentDifficulty);
+                } else {
+                    fetched = await fetchAPICategoryQuestions(API_CATEGORIES[currentCategory].slug, currentDifficulty);
+                }
 
-            gameContainer.classList.remove('hidden');
-            advanceToNextQuestion();
+                if (fetched.length > 0) {
+                    activeQuestionPool = fetched;
+                    gameContainer.classList.remove('hidden');
+                    advanceToNextQuestion();
+                } else {
+                    alert("Failed to fetch questions. Returning to dashboard.");
+                    resetToDashboard();
+                }
+            }
         }
 
-        // Determine target difficulty based on current mode and question count
-        function determineCurrentDifficulty() {
-            if (inGauntlet) return 'hard';
-            if (currentTierMode === 'easy') return 'easy';
-            if (currentTierMode === 'medium') return 'medium';
-            if (currentTierMode === 'hard') return 'hard';
-
-            // Special Option Logic (Survival only)
-            if (currentMode === 'survival' && currentTierMode === 'special') {
-                const qNum = (questionCount - 1) % 10 + 1;
-                if (qNum <= 5) return 'easy';
-                if (qNum <= 9) return 'medium';
-                if (qNum === 10) return 'milestone_trigger';
-            }
-
-            // Standard Scaling Logic (Q1-5 Easy, Q6-10 Medium, Q11+ Hard)
-            if (questionCount <= 5) return 'easy';
-            if (questionCount <= 10) return 'medium';
-            return 'hard';
-        }
-
-        // Fetch questions from external API
-        async function fetchQuestions(difficulty, limit = 5) {
-            let apiUrl = 'https://the-trivia-api.com/v2/questions';
-            const params = [];
-
-            if (currentCategory !== 'random' && CATEGORY_MAP[currentCategory]) {
-                params.push(`categories=${CATEGORY_MAP[currentCategory]}`);
-            }
-            if (difficulty !== 'milestone_trigger' && DIFF_MAP[difficulty]) {
-                params.push(`difficulties=${DIFF_MAP[difficulty]}`);
-            }
-            params.push(`limit=${limit}`);
-
-            if (params.length > 0) {
-                apiUrl += '?' + params.join('&');
-            }
-
+        async function fetchOTDBQuestions(catId, difficulty) {
+            const url = `https://opentdb.com/api.php?amount=20&category=${catId}&difficulty=${difficulty}&type=multiple`;
             try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const data = await response.json();
-                if (!Array.isArray(data) || data.length === 0) throw new Error('Empty API response');
-                return data;
-            } catch (error) {
-                console.warn('API fetch failed, using offline fallback', error);
-                return getOfflineFallbackQuestions(difficulty, limit);
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.response_code !== 0) return [];
+                
+                const parser = new DOMParser();
+                return data.results.map(item => {
+                    const cleanQ = parser.parseFromString(item.question, 'text/html').body.textContent;
+                    const cleanCorrect = parser.parseFromString(item.correct_answer, 'text/html').body.textContent;
+                    const cleanIncorrect = item.incorrect_answers.map(inc => parser.parseFromString(inc, 'text/html').body.textContent);
+                    
+                    return {
+                        q: cleanQ,
+                        options: [...cleanIncorrect, cleanCorrect],
+                        a: cleanCorrect
+                    };
+                });
+            } catch (e) {
+                console.error("OTDB Error:", e);
+                return [];
             }
         }
 
-        // Offline Fallback Data Generator
-        function getOfflineFallbackQuestions(difficulty, limit) {
-            const topics = ['Science', 'History', 'Pop Culture', 'Geography', 'Culinary'];
-            const diffLabel = difficulty.toUpperCase();
-            return Array.from({ length: limit }, (_, i) => ({
-                question: { text: `[OFFLINE] Sample ${topics[i % topics.length]} question (${diffLabel} Tier)?` },
-                correctAnswer: 'Correct Option',
-                incorrectAnswers: ['Distractor A', 'Distractor B', 'Distractor C'],
-                difficulty: difficulty === 'milestone_trigger' ? 'hard' : difficulty
-            }));
+        async function fetchAPICategoryQuestions(categorySlug, difficulty) {
+            const limit = 20;
+            const url = `https://the-trivia-api.com/v2/questions?categories=${categorySlug}&difficulties=${difficulty}&limit=${limit}`;
+            try {
+                const res = await fetch(url);
+                if (!res.ok) return [];
+                const data = await res.json();
+                return data.map(item => ({
+                    q: item.question.text,
+                    options: [...item.incorrectAnswers, item.correctAnswer],
+                    a: item.correctAnswer
+                }));
+            } catch (e) {
+                console.error("API Error:", e);
+                return [];
+            }
         }
 
-        // Advance to next question (handles counter, state reset, batching, and milestone)
-        async function advanceToNextQuestion() {
+        function updateTierBadgeUI(diff) {
+            tierBadge.className = 'tier-badge';
+            if (diff === 'easy') { tierBadge.textContent = '● Easy'; tierBadge.classList.add('tier-easy'); }
+            else if (diff === 'medium') { tierBadge.textContent = '▲ Medium'; tierBadge.classList.add('tier-medium'); }
+            else if (diff === 'hard') { tierBadge.textContent = '★ Hard'; tierBadge.classList.add('tier-hard'); }
+        }
+
+        function advanceToNextQuestion() {
             questionCount++;
-            questionCountDisplay.textContent = currentMode === 'arcade' ? `${questionCount}` : `${questionCount}/10+`;
+            questionCountDisplay.textContent = questionCount;
             awaitingAnswer = true;
             feedbackText.textContent = '';
             nextBtn.disabled = true;
 
-            const targetDifficulty = determineCurrentDifficulty();
-
-            if (targetDifficulty === 'milestone_trigger') {
-                triggerMilestone();
-                return;
-            }
-
-            currentQuestionDifficulty = targetDifficulty;
-            updateTierBadgeUI(targetDifficulty);
-
-            // Fetch a new batch if cache is empty, exhausted, or difficulty tier changed
-            if (activeQuestionIndex >= currentTriviaQuestions.length || cachedDifficulty !== targetDifficulty) {
-                questionText.textContent = "Fetching fresh questions...";
-                answerOptions.innerHTML = '';
-                currentTriviaQuestions = await fetchQuestions(targetDifficulty, 5);
-                activeQuestionIndex = 0;
-                cachedDifficulty = targetDifficulty;
+            if (activeQuestionIndex >= activeQuestionPool.length) {
+                if (categorySource === 'custom') {
+                    feedbackText.style.color = "var(--accent-blue)";
+                    feedbackText.textContent = "🔄 Question pool exhausted! Looping and reshuffling.";
+                    activeQuestionPool = window.shuffleArray([...activeQuestionPool]);
+                    activeQuestionIndex = 0;
+                } else {
+                    feedbackText.style.color = "var(--accent-blue)";
+                    feedbackText.textContent = "Fetching more questions...";
+                    loadMoreAPIQuestions();
+                    return;
+                }
             }
 
             renderActiveQuestion();
         }
 
-        function updateTierBadgeUI(diff) {
-            tierBadge.className = 'tier-badge';
-            if (inGauntlet) {
-                tierBadge.textContent = `⚔️ Gauntlet (${gauntletCurrentCount + 1}/${gauntletTargetCount})`;
-                tierBadge.classList.add('tier-hard');
-            } else if (diff === 'easy') {
-                tierBadge.textContent = '● Easy Tier';
-                tierBadge.classList.add('tier-easy');
-            } else if (diff === 'medium') {
-                tierBadge.textContent = '▲ Medium Tier';
-                tierBadge.classList.add('tier-medium');
-            } else if (diff === 'hard') {
-                tierBadge.textContent = '★ Hard Tier';
-                tierBadge.classList.add('tier-hard');
+        async function loadMoreAPIQuestions() {
+            let fetched = [];
+            if (categorySource === 'otdb') {
+                fetched = await fetchOTDBQuestions(OTDB_CATEGORIES[currentCategory].id, currentDifficulty);
+            } else {
+                fetched = await fetchAPICategoryQuestions(API_CATEGORIES[currentCategory].slug, currentDifficulty);
+            }
+
+            if (fetched.length > 0) {
+                activeQuestionPool.push(...fetched);
+                renderActiveQuestion();
+            } else {
+                feedbackText.style.color = "var(--accent-red)";
+                feedbackText.textContent = "Failed to fetch more questions. Run ending.";
+                setTimeout(endGameSession, 1500);
             }
         }
 
         function renderActiveQuestion() {
-            const qData = currentTriviaQuestions[activeQuestionIndex];
-            questionText.textContent = qData.question.text;
+            const qData = activeQuestionPool[activeQuestionIndex];
+            questionText.textContent = qData.q;
 
-            const allAnswers = [qData.correctAnswer, ...qData.incorrectAnswers].sort(() => Math.random() - 0.5);
+            const allAnswers = [...qData.options].sort(() => Math.random() - 0.5);
 
             answerOptions.innerHTML = '';
             allAnswers.forEach(ans => {
@@ -605,68 +922,13 @@
                 btn.className = 'option-btn';
                 btn.textContent = ans;
                 btn.addEventListener('click', () => {
-                    window.checkAnswer(btn, ans, qData.correctAnswer);
+                    window.checkAnswer(btn, ans, qData.a);
                 });
                 li.appendChild(btn);
                 answerOptions.appendChild(li);
             });
         }
 
-        // Milestone Logic
-        function triggerMilestone() {
-            tierBadge.className = 'tier-badge tier-scaling';
-            tierBadge.textContent = '⚡ Milestone Choice';
-            questionText.textContent = "⚠️ You have reached a strategic Milestone! Choose your path carefully.";
-            answerOptions.innerHTML = '';
-
-            const isTwentieth = (questionCount === 20);
-            document.getElementById('milestone-title').textContent = isTwentieth
-                ? '⚡ 20TH QUESTION MILESTONE ⚡'
-                : `⚡ ${questionCount}TH QUESTION MILESTONE ⚡`;
-
-            if (!isTwentieth) {
-                document.getElementById('milestone-desc').innerHTML =
-                    "Option A: Take <b>+30 points</b> immediately and proceed.<br><br>" +
-                    "Option B: Play a <b>5-question Hard API gauntlet</b>. Complete it without losing a life to earn <b>+1 Extra Life</b>!";
-                document.getElementById('milestone-safe-btn').textContent = "Take +30 Points Safely";
-                document.getElementById('milestone-challenge-btn').textContent = "Play 5-Question Hard Gauntlet (+1 Life)";
-            } else {
-                document.getElementById('milestone-desc').innerHTML =
-                    "Option A: Take <b>+30 points</b> immediately and proceed.<br><br>" +
-                    "Option B: Complete <b>5 Hard questions</b> to replace the standard Q1-Q5 cycle and earn <b>+1 Extra Life</b>!";
-                document.getElementById('milestone-safe-btn').textContent = "Take +30 Points Safely";
-                document.getElementById('milestone-challenge-btn').textContent = "Accept 5-Question Hard Gauntlet (+1 Life)";
-            }
-
-            nextBtn.disabled = true;
-            milestoneModal.classList.remove('hidden');
-        }
-
-        function resolveMilestone(choice) {
-            milestoneModal.classList.add('hidden');
-            if (choice === 'safe') {
-                score += 30;
-                scoreDisplay.textContent = score;
-                scoreHistory.push([`M${questionCount}`, score, '#f59e0b']);
-                feedbackText.style.color = "var(--accent-green)";
-                feedbackText.textContent = "✓ +30 points added! Continuing journey...";
-                setTimeout(advanceToNextQuestion, 1500);
-            } else {
-                inGauntlet = true;
-                gauntletTargetCount = 5;
-                gauntletCurrentCount = 0;
-                currentTriviaQuestions = [];
-                cachedDifficulty = null;
-                feedbackText.style.color = "var(--accent-gold)";
-                feedbackText.textContent = "⚔️ HARD GAUNTLET INITIATED! Answer 5 Hard questions correctly!";
-                setTimeout(advanceToNextQuestion, 1000);
-            }
-        }
-
-        document.getElementById('milestone-safe-btn').addEventListener('click', () => resolveMilestone('safe'));
-        document.getElementById('milestone-challenge-btn').addEventListener('click', () => resolveMilestone('challenge'));
-
-        // Check Answer Logic
         window.checkAnswer = function(buttonElement, selectedAnswer, correctAnswer) {
             if (!awaitingAnswer) return;
             awaitingAnswer = false;
@@ -681,25 +943,13 @@
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
                 let pointsEarned = 10;
-                if (currentQuestionDifficulty === 'medium') pointsEarned = 15;
-                if (currentQuestionDifficulty === 'hard') pointsEarned = 20;
+                if (currentDifficulty === 'medium') pointsEarned = 15;
+                if (currentDifficulty === 'hard') pointsEarned = 20;
 
                 score += pointsEarned;
                 scoreDisplay.textContent = score;
                 feedbackText.style.color = "var(--accent-green)";
                 feedbackText.textContent = `✓ Correct! (+${pointsEarned} pts)`;
-
-                // Track Gauntlet Progress
-                if (inGauntlet) {
-                    gauntletCurrentCount++;
-                    feedbackText.textContent = `⚔️ Gauntlet Progress: ${gauntletCurrentCount}/${gauntletTargetCount} Hard Questions Correct!`;
-                    if (gauntletCurrentCount >= gauntletTargetCount) {
-                        lives++;
-                        livesDisplay.textContent = lives;
-                        inGauntlet = false;
-                        feedbackText.textContent = "🎉 GAUNTLET CLEARED! +1 Extra Life Awarded!";
-                    }
-                }
             } else {
                 buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
@@ -713,18 +963,8 @@
                     lives--;
                     livesDisplay.textContent = lives;
                 }
-
-                if (inGauntlet) {
-                    inGauntlet = false;
-                    feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = "❌ Gauntlet Failed! Returning to normal path.";
-                } else if (currentMode === 'arcade') {
-                    feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = "✗ Wrong Answer! Streak reset.";
-                } else {
-                    feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = "✗ Wrong Answer! You lost a life.";
-                }
+                feedbackText.style.color = "var(--accent-red)";
+                feedbackText.textContent = currentMode === 'arcade' ? "✗ Wrong Answer! Streak reset." : "✗ Wrong Answer! You lost a life.";
             }
 
             scoreHistory.push([`Q${questionCount}`, score, '#8b5cf6']);
@@ -741,17 +981,23 @@
             advanceToNextQuestion();
         });
 
-        // Game Over Handler
         function endGameSession() {
-            milestoneModal.classList.add('hidden');
             gameContainer.classList.add('hidden');
             resultsScreen.classList.remove('hidden');
 
             document.getElementById('final-score').textContent = score;
             document.getElementById('final-streak').textContent = maxStreak;
+            playerNameInput.value = window.getStoredUsername();
+
+            let categoryTitle = "";
+            if (categorySource === 'custom') categoryTitle = customQuestionBanks[currentCategory].title;
+            else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
+            else categoryTitle = API_CATEGORIES[currentCategory].title;
+
+            document.getElementById('leaderboard-title').textContent = `🌍 Hall of Fame: ${categoryTitle}`;
 
             if (typeof window.loadLeaderboard === 'function') {
-                window.loadLeaderboard();
+                window.loadLeaderboard(currentMode, currentCategory);
             }
 
             google.charts.load('current', {'packages':['corechart']});
@@ -759,13 +1005,18 @@
         }
 
         function drawChart() {
+            let categoryTitle = "";
+            if (categorySource === 'custom') categoryTitle = customQuestionBanks[currentCategory].title;
+            else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
+            else categoryTitle = API_CATEGORIES[currentCategory].title;
+
             const chartData = scoreHistory.length > 1
                 ? scoreHistory
                 : [['Question', 'Score', { role: 'style' }], ['Q1', 0, '#8b5cf6']];
 
             const data = google.visualization.arrayToDataTable(chartData);
             const options = {
-                title: 'Score Progression Run',
+                title: `${categoryTitle} Run Progression`,
                 curveType: 'function',
                 legend: { position: 'none' },
                 backgroundColor: 'transparent',
