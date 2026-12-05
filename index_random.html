@@ -401,84 +401,9 @@
 
     <!-- SCRIPT LOGIC -->
     <script>
-        const customQuestionBanks = {
-            culinary: {
-                title: "Culinary Master",
-                difficulties: {
-                    easy: [
-                        { q: "Which appliance is used to bake bread?", options: ["Microwave", "Oven", "Toaster", "Air Fryer"], a: "Oven" },
-                        { q: "What is the primary ingredient in guacamole?", options: ["Tomato", "Avocado", "Bean", "Cheese"], a: "Avocado" },
-                        { q: "Which of these is a citrus fruit?", options: ["Apple", "Banana", "Lemon", "Grape"], a: "Lemon" },
-                        { q: "What cooking method uses hot fat?", options: ["Boiling", "Steaming", "Frying", "Baking"], a: "Frying" },
-                        { q: "Which herb is essential for traditional pesto?", options: ["Basil", "Mint", "Rosemary", "Thyme"], a: "Basil" },
-                        { q: "What temperature does water boil at (Celsius)?", options: ["50°C", "90°C", "100°C", "120°C"], a: "100°C" },
-                        { q: "Which cut is known as the most tender beef steak?", options: ["Flank", "Filet Mignon", "Chuck", "Rump"], a: "Filet Mignon" },
-                        { q: "What is the main ingredient in traditional hummus?", options: ["Black beans", "Chickpeas", "Lentils", "Peas"], a: "Chickpeas" },
-                        { q: "Which herb pairs traditionally with roasted lamb?", options: ["Dill", "Rosemary", "Cilantro", "Tarragon"], a: "Rosemary" },
-                        { q: "What gives red wine its characteristic color?", options: ["Grape skins", "Oak barrels", "Yeast", "Sulfites"], a: "Grape skins" },
-                        { q: "Which tool is used to measure liquid volume?", options: ["Measuring spoon", "Measuring cup", "Scale", "Tongs"], a: "Measuring cup" },
-                        { q: "What sweet substance is made by bees?", options: ["Maple syrup", "Molasses", "Honey", "Agave"], a: "Honey" },
-                        { q: "Which dairy product is churned cream?", options: ["Cheese", "Yogurt", "Butter", "Sour cream"], a: "Butter" },
-                        { q: "What type of food is sushi traditionally wrapped in?", options: ["Rice paper", "Nori", "Lettuce", "Tortilla"], a: "Nori" },
-                        { q: "Which nut is used to make marzipan?", options: ["Walnut", "Almond", "Pecan", "Cashew"], a: "Almond" },
-                        { q: "What is frozen sweetened fruit juice called?", options: ["Sorbet", "Gelato", "Ice cream", "Sherbet"], a: "Sorbet" },
-                        { q: "Which vegetable is used to make pickles?", options: ["Carrot", "Cucumber", "Zucchini", "Radish"], a: "Cucumber" },
-                        { q: "What spice comes from the bark of a tree?", options: ["Cinnamon", "Nutmeg", "Ginger", "Clove"], a: "Cinnamon" },
-                        { q: "Which citrus fruit is known for being extremely sour?", options: ["Orange", "Lemon", "Tangerine", "Clementine"], a: "Lemon" },
-                        { q: "What is the common term for unpolished rice?", options: ["White rice", "Brown rice", "Basmati", "Jasmine"], a: "Brown rice" }
-                    ],
-                    medium: [
-                        { q: "What is the common term for putting everything in its place before cooking?", options: ["Mise en place", "Prep work", "Stage", "Garnish"], a: "Mise en place" },
-                        { q: "What does 'julienne' mean in cooking?", options: ["Dice", "Grate", "Thin matchstick strips", "Caramelize"], a: "Thin matchstick strips" },
-                        { q: "Which thickener is made from equal parts fat and flour?", options: ["Roux", "Slurry", "Cornstarch", "Arrowroot"], a: "Roux" },
-                        { q: "Which chemical compound makes chili peppers spicy?", options: ["Capsaicin", "Piperine", "Allicin", "Curcumin"], a: "Capsaicin" },
-                        { q: "What cut of meat comes from the rib section?", options: ["Ribeye", "Sirloin", "Tenderloin", "Brisket"], a: "Ribeye" },
-                        { q: "What does 'al dente' mean for pasta?", options: ["Mushy", "Firm to the bite", "Overcooked", "Raw in the center"], a: "Firm to the bite" },
-                        { q: "Which citrus fruit is a hybrid of a pomelo and a sweet orange?", options: ["Lime", "Grapefruit", "Lemon", "Tangerine"], a: "Grapefruit" },
-                        { q: "What is a culinary emulsion of oil and vinegar stabilized with egg yolk?", options: ["Vinaigrette", "Mayonnaise", "Aioli", "Hollandaise"], a: "Mayonnaise" },
-                        { q: "Which vegetable is known as the 'crown jewel' of the onion family?", options: ["Garlic", "Leek", "Shallot", "Scallion"], a: "Shallot" },
-                        { q: "Which type of rice is ideal for making creamy risotto?", options: ["Basmati", "Arborio", "Jasmine", "Wild rice"], a: "Arborio" }
-                    ],
-                    hard: [
-                        { q: "What is the process of browning meat sugars for flavor?", options: ["Caramelization", "Maillard reaction", "Emulsification", "Poaching"], a: "Maillard reaction" },
-                        { q: "Which French mother sauce is made with emulsified egg yolk and butter?", options: ["Béchamel", "Hollandaise", "Velouté", "Espagnole"], a: "Hollandaise" },
-                        { q: "What is the highest quality grade of beef in the US?", options: ["Select", "Choice", "Prime", "Standard"], a: "Prime" },
-                        { q: "What tool is used to strain stocks and purees?", options: ["Chinois", "Whisk", "Mandoline", "Spatula"], a: "Chinois" },
-                        { q: "Which dough is laminated to create flaky layers?", options: ["Brioche", "Puff pastry", "Shortcrust", "Choux"], a: "Puff pastry" }
-                    ]
-                }
-            },
-            medical: {
-                title: "Medical Pro",
-                difficulties: {
-                    easy: [
-                        { q: "What is the basic structural unit of all living organisms?", options: ["Tissue", "Organ", "Cell", "Atom"], a: "Cell" },
-                        { q: "Which organ is primarily responsible for pumping blood?", options: ["Lungs", "Liver", "Heart", "Kidney"], a: "Heart" },
-                        { q: "Which bone protects the brain?", options: ["Femur", "Ribcage", "Cranium", "Pelvis"], a: "Cranium" },
-                        { q: "Which organ produces insulin?", options: ["Pancreas", "Kidney", "Spleen", "Gallbladder"], a: "Pancreas" },
-                        { q: "What is the largest organ of the human body?", options: ["Lungs", "Liver", "Skin", "Brain"], a: "Skin" },
-                        { q: "Which vitamin is synthesized when skin is exposed to sunlight?", options: ["Vitamin C", "Vitamin D", "Vitamin A", "Vitamin B12"], a: "Vitamin D" },
-                        { q: "What vessel carries oxygenated blood away from the heart?", options: ["Vein", "Artery", "Capillary", "Vena cava"], a: "Artery" },
-                        { q: "What is the main function of red blood cells?", options: ["Clotting", "Immunity", "Oxygen transport", "Hormone production"], a: "Oxygen transport" },
-                        { q: "What is the medical term for the kneecap?", options: ["Clavicle", "Patella", "Scapula", "Sternum"], a: "Patella" },
-                        { q: "Which gas do humans exhale as a waste product?", options: ["Oxygen", "Carbon monoxide", "Carbon dioxide", "Nitrogen"], a: "Carbon dioxide" }
-                    ],
-                    medium: [
-                        { q: "Which blood cells fight infections?", options: ["Red blood cells", "Platelets", "White blood cells", "Plasma"], a: "White blood cells" },
-                        { q: "What is the medical term for high blood pressure?", options: ["Hypoglycemia", "Hypertension", "Hypotension", "Arrhythmia"], a: "Hypertension" },
-                        { q: "Which part of the brain controls balance and coordination?", options: ["Cerebrum", "Cerebellum", "Brainstem", "Thalamus"], a: "Cerebellum" },
-                        { q: "Which condition is characterized by high blood sugar?", options: ["Diabetes", "Anemia", "Leukemia", "Epilepsy"], a: "Diabetes" },
-                        { q: "Which cells are responsible for blood clotting?", options: ["Leukocytes", "Erythrocytes", "Platelets", "Plasma cells"], a: "Platelets" }
-                    ],
-                    hard: [
-                        { q: "Which organ filters waste from the blood?", options: ["Liver", "Kidneys", "Stomach", "Lungs"], a: "Kidneys" },
-                        { q: "What is the medical term for inflammation of the joints?", options: ["Arthritis", "Tendonitis", "Bursitis", "Osteoporosis"], a: "Arthritis" },
-                        { q: "What is the normal resting heart rate for adults?", options: ["40-50 bpm", "60-100 bpm", "110-140 bpm", "150-180 bpm"], a: "60-100 bpm" },
-                        { q: "Which condition affects the lungs' airways, causing breathing difficulty?", options: ["Asthma", "Cirrhosis", "Gastritis", "Dermatitis"], a: "Asthma" },
-                        { q: "What are the chemical messengers of the endocrine system called?", options: ["Neurotransmitters", "Enzymes", "Hormones", "Antibodies"], a: "Hormones" }
-                    ]
-                }
-            }
+        const CUSTOM_CATEGORIES = {
+            culinary: { title: "Culinary Master", url: "./culinary_questions.json" },
+            medical: { title: "Medical Pro", url: "./medical_questions.json" }
         };
 
         const OTDB_CATEGORIES = {
@@ -628,7 +553,7 @@
             currentCategory = document.getElementById('category-select').value;
             currentDifficulty = currentMode === 'survival' ? 'easy' : difficultySelect.value;
 
-            if (customQuestionBanks.hasOwnProperty(currentCategory)) {
+            if (CUSTOM_CATEGORIES.hasOwnProperty(currentCategory)) {
                 categorySource = 'custom';
             } else if (OTDB_CATEGORIES.hasOwnProperty(currentCategory)) {
                 categorySource = 'otdb';
@@ -665,7 +590,7 @@
             document.getElementById('final-streak').textContent = maxStreak;
 
             let categoryTitle = "";
-            if (categorySource === 'custom') categoryTitle = customQuestionBanks[currentCategory].title;
+            if (categorySource === 'custom') categoryTitle = CUSTOM_CATEGORIES[currentCategory].title;
             else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
             else categoryTitle = API_CATEGORIES[currentCategory].title;
 
@@ -716,25 +641,42 @@
             endRunBtn.classList.remove('hidden');
 
             if (categorySource === 'custom') {
-                const bank = customQuestionBanks[currentCategory].difficulties;
+                tierBadge.className = 'tier-badge tier-scaling';
+                tierBadge.textContent = 'Loading...';
+                questionText.textContent = "Loading questions from JSON...";
+                answerOptions.innerHTML = '';
+                gameContainer.classList.remove('hidden');
+
+                const bank = await fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[currentCategory].url);
+                if (!bank || (!bank.easy.length && !bank.medium.length && !bank.hard.length)) {
+                    alert(`Failed to load questions from ${CUSTOM_CATEGORIES[currentCategory].url}. Check the file path and JSON format.`);
+                    resetToDashboard();
+                    return;
+                }
+
                 customPools = {
-                    easy: window.shuffleArray([...(bank.easy || [])]),
-                    medium: window.shuffleArray([...(bank.medium || [])]),
-                    hard: window.shuffleArray([...(bank.hard || [])])
+                    easy: window.shuffleArray([...bank.easy]),
+                    medium: window.shuffleArray([...bank.medium]),
+                    hard: window.shuffleArray([...bank.hard])
                 };
                 customPoolIndices = { easy: 0, medium: 0, hard: 0 };
 
                 if (currentMode === 'arcade') {
                     activeQuestionPool = customPools[currentDifficulty];
+                    if (!activeQuestionPool.length) {
+                        alert(`No ${currentDifficulty} questions found in this file.`);
+                        resetToDashboard();
+                        return;
+                    }
                 }
 
-                gameContainer.classList.remove('hidden');
                 advanceToNextQuestion();
             } else {
                 tierBadge.className = 'tier-badge tier-scaling';
                 tierBadge.textContent = 'API Live';
                 questionText.textContent = "Fetching questions from external API...";
                 answerOptions.innerHTML = '';
+                gameContainer.classList.remove('hidden');
 
                 let fetched = [];
                 if (categorySource === 'otdb') {
@@ -745,12 +687,43 @@
 
                 if (fetched.length > 0) {
                     activeQuestionPool = fetched;
-                    gameContainer.classList.remove('hidden');
                     advanceToNextQuestion();
                 } else {
                     alert("Failed to fetch questions. Returning to dashboard.");
                     resetToDashboard();
                 }
+            }
+        }
+
+        async function fetchCustomCategoryQuestions(url) {
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+
+                // Supports { easy, medium, hard } or { difficulties: { easy, medium, hard } }
+                const source = data.difficulties || data;
+                if (source.easy || source.medium || source.hard) {
+                    return {
+                        easy: source.easy || [],
+                        medium: source.medium || [],
+                        hard: source.hard || []
+                    };
+                }
+
+                // Fallback if JSON is a flat array of questions
+                if (Array.isArray(data)) {
+                    return {
+                        easy: data.filter(q => !q.difficulty || q.difficulty === 'easy'),
+                        medium: data.filter(q => q.difficulty === 'medium'),
+                        hard: data.filter(q => q.difficulty === 'hard')
+                    };
+                }
+
+                return null;
+            } catch (e) {
+                console.error(`Failed to load ${url}:`, e);
+                return null;
             }
         }
 
@@ -845,7 +818,10 @@
             evaluateDifficultyTier();
 
             if (categorySource === 'custom' && currentMode === 'survival') {
-                const diff = getSurvivalDifficultyForCurrentQuestion();
+                let diff = getSurvivalDifficultyForCurrentQuestion();
+                if (!customPools[diff].length) {
+                    diff = ['hard', 'medium', 'easy'].find(d => customPools[d].length > 0);
+                }
                 if (customPoolIndices[diff] >= customPools[diff].length) {
                     customPools[diff] = window.shuffleArray([...customPools[diff]]);
                     customPoolIndices[diff] = 0;
@@ -1047,7 +1023,7 @@
             playerNameInput.value = window.getStoredUsername();
 
             let categoryTitle = "";
-            if (categorySource === 'custom') categoryTitle = customQuestionBanks[currentCategory].title;
+            if (categorySource === 'custom') categoryTitle = CUSTOM_CATEGORIES[currentCategory].title;
             else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
             else categoryTitle = API_CATEGORIES[currentCategory].title;
 
