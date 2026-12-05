@@ -1,0 +1,109 @@
+// medical_questions.json
+{
+  "easy": [
+    {
+      "q": "What is the basic structural unit of all living organisms?",
+      "options": ["Tissue", "Organ", "Cell", "Atom"],
+      "a": "Cell"
+    },
+    {
+      "q": "Which organ is primarily responsible for pumping blood?",
+      "options": ["Lungs", "Liver", "Heart", "Kidney"],
+      "a": "Heart"
+    },
+    {
+      "q": "Which bone protects the brain?",
+      "options": ["Femur", "Ribcage", "Cranium", "Pelvis"],
+      "a": "Cranium"
+    },
+    {
+      "q": "What is the largest organ of the human body?",
+      "options": ["Heart", "Liver", "Skin", "Lungs"],
+      "a": "Skin"
+    },
+    {
+      "q": "Which blood vessels carry blood away from the heart?",
+      "options": ["Veins", "Arteries", "Capillaries", "Venules"],
+      "a": "Arteries"
+    },
+    {
+      "q": "What type of blood cells fight infection?",
+      "options": ["Red", "White", "Platelets", "Plasma"],
+      "a": "White"
+    },
+    {
+      "q": "Which organ produces insulin?",
+      "options": ["Liver", "Pancreas", "Kidney", "Gallbladder"],
+      "a": "Pancreas"
+    },
+    {
+      "q": "What is the main skeletal support structure?",
+      "options": ["Skull", "Spine", "Ribcage", "Pelvis"],
+      "a": "Spine"
+    }
+  ],
+  "medium": [
+    {
+      "q": "Which blood cells fight infections?",
+      "options": ["Red blood cells", "Platelets", "White blood cells", "Plasma"],
+      "a": "White blood cells"
+    },
+    {
+      "q": "What is the medical term for high blood pressure?",
+      "options": ["Hypoglycemia", "Hypertension", "Hypotension", "Arrhythmia"],
+      "a": "Hypertension"
+    },
+    {
+      "q": "Which part of the brain controls balance?",
+      "options": ["Cerebrum", "Cerebellum", "Brainstem", "Thalamus"],
+      "a": "Cerebellum"
+    },
+    {
+      "q": "What is the main function of red blood cells?",
+      "options": ["Clotting", "Oxygen transport", "Immunity", "Hormone production"],
+      "a": "Oxygen transport"
+    },
+    {
+      "q": "What is the medical term for a heart attack?",
+      "options": ["Stroke", "Myocardial infarction", "Cardiac arrest", "Angina"],
+      "a": "Myocardial infarction"
+    },
+    {
+      "q": "Which hormone regulates blood sugar levels?",
+      "options": ["Adrenaline", "Thyroxine", "Insulin", "Estrogen"],
+      "a": "Insulin"
+    }
+  ],
+  "hard": [
+    {
+      "q": "Which organ filters waste from the blood?",
+      "options": ["Liver", "Kidneys", "Stomach", "Lungs"],
+      "a": "Kidneys"
+    },
+    {
+      "q": "What is the medical term for inflammation of the joints?",
+      "options": ["Arthritis", "Tendonitis", "Bursitis", "Osteoporosis"],
+      "a": "Arthritis"
+    },
+    {
+      "q": "What is the powerhouse of the cell?",
+      "options": ["Nucleus", "Ribosome", "Mitochondria", "Endoplasmic reticulum"],
+      "a": "Mitochondria"
+    },
+    {
+      "q": "Which cranial nerve controls facial movement?",
+      "options": ["Vagus", "Optic", "Facial", "Trigeminal"],
+      "a": "Facial"
+    },
+    {
+      "q": "What is the longest bone in the human body?",
+      "options": ["Humerus", "Tibia", "Femur", "Fibula"],
+      "a": "Femur"
+    },
+    {
+      "q": "Which part of the eye is responsible for color vision?",
+      "options": ["Rods", "Cones", "Cornea", "Iris"],
+      "a": "Cones"
+    }
+  ]
+}
