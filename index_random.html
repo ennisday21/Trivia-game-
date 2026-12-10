@@ -6,7 +6,10 @@
     <title>DJ's Trivia Party - Global Ultimate Platform</title>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import {
+            getFirestore, collection, doc, setDoc, getDoc, updateDoc, addDoc,
+            getDocs, query, where, orderBy, limit, onSnapshot, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyB9bFcgwo49IVijAtAtqRhqW95eqEBPad8",
@@ -53,7 +56,7 @@
                 });
                 return true;
             } catch (e) {
-                console.error("Error adding score to flat collection:", e);
+                console.error("Error adding score:", e);
                 return false;
             }
         }
@@ -64,8 +67,6 @@
             scoresList.innerHTML = '<li>Loading Hall of Fame...</li>';
 
             try {
-                // Query by category only to avoid Firestore composite index errors,
-                // then filter by mode and sort top 10 in JavaScript.
                 const q = query(
                     collection(db, "global_scores"),
                     where("category", "==", category)
@@ -73,8 +74,8 @@
                 const querySnapshot = await getDocs(q);
 
                 const scores = [];
-                querySnapshot.forEach((doc) => {
-                    const data = doc.data();
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
                     if (data.mode === mode) {
                         const hasQuestionStats = typeof data.questionsAttempted === 'number' && typeof data.correctAnswers === 'number';
                         scores.push({
@@ -104,20 +105,23 @@
                     const nameSpan = document.createElement('span');
                     nameSpan.textContent = `#${index + 1} ${entry.name}`;
 
+                    const isVersus = mode.startsWith('versus_');
                     const accuracyText = (entry.questionsAttempted !== null && entry.correctAnswers !== null)
                         ? `${entry.correctAnswers}/${entry.questionsAttempted} Correct`
                         : 'N/A';
 
                     const detailsSpan = document.createElement('span');
                     detailsSpan.className = 'global-score-badge';
-                    detailsSpan.innerHTML = `${entry.score} pts <small>(Streak: ${entry.maxStreak} | ${accuracyText})</small>`;
+                    detailsSpan.innerHTML = isVersus
+                        ? `${entry.score} pts <small>(Win | Streak: ${entry.maxStreak} | ${accuracyText})</small>`
+                        : `${entry.score} pts <small>(Streak: ${entry.maxStreak} | ${accuracyText})</small>`;
 
                     li.appendChild(nameSpan);
                     li.appendChild(detailsSpan);
                     scoresList.appendChild(li);
                 });
             } catch (e) {
-                console.error("Error fetching scores from flat collection:", e);
+                console.error("Error fetching scores:", e);
                 scoresList.innerHTML = `<li>Failed to load leaderboard (${e.code || e.message}).</li>`;
             }
         }
@@ -143,8 +147,8 @@
 
             onSnapshot(q, (snapshot) => {
                 chatMessagesContainer.innerHTML = '';
-                snapshot.forEach((doc) => {
-                    const data = doc.data();
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
                     const msgDiv = document.createElement('div');
                     msgDiv.className = 'chat-message';
 
@@ -166,6 +170,41 @@
             });
         }
 
+        // Online Versus Firestore Room Helpers
+        async function createOnlineVersusRoom(roomCode, initialState) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            await setDoc(roomRef, {
+                ...initialState,
+                updatedAt: serverTimestamp()
+            });
+            return roomRef;
+        }
+
+        async function getOnlineVersusRoom(roomCode) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            const snap = await getDoc(roomRef);
+            return snap.exists() ? snap.data() : null;
+        }
+
+        async function updateOnlineVersusRoom(roomCode, partialState) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            await updateDoc(roomRef, {
+                ...partialState,
+                updatedAt: serverTimestamp()
+            });
+        }
+
+        function listenToOnlineVersusRoom(roomCode, callback) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            return onSnapshot(roomRef, (snap) => {
+                if (snap.exists()) {
+                    callback(snap.data());
+                }
+            }, (err) => {
+                console.error("Versus room sync error:", err);
+            });
+        }
+
         window.submitScore = submitGlobalScore;
         window.loadLeaderboard = displayGlobalLeaderboard;
         window.shuffleArray = shuffleArray;
@@ -173,8 +212,11 @@
         window.setStoredUsername = setStoredUsername;
         window.sendChatMessage = sendChatMessage;
         window.initChatListener = initChatListener;
+        window.createOnlineVersusRoom = createOnlineVersusRoom;
+        window.getOnlineVersusRoom = getOnlineVersusRoom;
+        window.updateOnlineVersusRoom = updateOnlineVersusRoom;
+        window.listenToOnlineVersusRoom = listenToOnlineVersusRoom;
 
-        // Initialize chat as soon as the module is ready
         initChatListener();
     </script>
     <style>
@@ -200,22 +242,42 @@
         button:active:not(:disabled) { transform: translateY(0); }
         button:disabled { background-color: #64748b; cursor: not-allowed; }
         .btn-secondary { background-color: #475569; }
+        .btn-gold { background-color: var(--accent-gold); color: #0f172a; }
 
         main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; }
-        .card { background-color: var(--bg-card); border-radius: 16px; padding: 2rem; max-width: 800px; width: 100%; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); border: 1px solid #334155; }
+        .card { background-color: var(--bg-card); border-radius: 16px; padding: 2rem; max-width: 850px; width: 100%; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); border: 1px solid #334155; }
 
         .hidden { display: none !important; }
 
-        .mode-select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .mode-select-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
         @media (max-width: 768px) { .mode-select-grid { grid-template-columns: 1fr; } }
         .mode-card { background-color: #334155; padding: 1.5rem; border-radius: 12px; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
         .mode-card:hover { border-color: var(--accent-blue); transform: translateY(-3px); }
         .mode-card.active { border-color: var(--accent-purple); }
-        .mode-card h3 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--accent-blue); }
+        .mode-card.versus-card { border-color: rgba(245, 158, 11, 0.45); }
+        .mode-card.versus-card:hover, .mode-card.versus-card.active { border-color: var(--accent-gold); }
+        .mode-card h3 { font-size: 1.6rem; margin-bottom: 0.75rem; color: var(--accent-blue); }
+        .mode-card.versus-card h3 { color: var(--accent-gold); }
         .mode-card p { font-size: 0.95rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 1.5rem; }
 
-        #game-container { display: flex; flex-direction: column; gap: 1.5rem; }
-        #game-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-weight: bold; font-size: 1.1rem; color: #94a3b8; padding-bottom: 0.5rem; border-bottom: 1px solid #334155; }
+        /* Form Inputs */
+        .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+        .form-group label { font-weight: bold; color: #e2e8f0; }
+        .form-control { width: 100%; padding: 0.8rem; border-radius: 8px; background: #334155; color: white; border: 1px solid #475569; font-size: 1rem; }
+        .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .toggle-btn { background: #334155; border: 2px solid #475569; color: #cbd5e1; padding: 0.85rem; }
+        .toggle-btn.selected { border-color: var(--accent-gold); background: rgba(245, 158, 11, 0.18); color: white; }
+
+        /* Versus Scoreboard Banner */
+        #versus-scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 0.5rem; }
+        .player-panel { background: #0f172a; padding: 1rem; border-radius: 12px; border: 2px solid #334155; transition: all 0.2s; }
+        .player-panel.active-turn { border-color: var(--accent-gold); box-shadow: 0 0 15px rgba(245, 158, 11, 0.25); }
+        .player-panel-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .turn-pill { font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: var(--accent-gold); color: #0f172a; font-weight: 800; text-transform: uppercase; }
+        .player-stats-line { display: flex; justify-content: space-between; color: #cbd5e1; font-size: 0.95rem; font-weight: 600; }
+
+        #game-container { display: flex; flex-direction: column; gap: 1.25rem; }
+        #game-info { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-weight: bold; font-size: 1.05rem; color: #94a3b8; padding-bottom: 0.5rem; border-bottom: 1px solid #334155; }
         #question-area { display: flex; flex-direction: column; gap: 1rem; }
         #question-text { font-size: 1.35rem; line-height: 1.5; min-height: 3em; display: flex; align-items: center; }
         #answer-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none; }
@@ -225,7 +287,7 @@
         .option-btn.correct { background-color: var(--accent-green) !important; border-color: var(--accent-green); color: white; }
         .option-btn.wrong { background-color: var(--accent-red) !important; border-color: var(--accent-red); color: white; }
 
-        #difficulty-indicator { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; }
+        #difficulty-indicator { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
         .tier-badge { padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: bold; text-transform: uppercase; font-size: 0.8rem; }
         .tier-easy { background-color: var(--accent-green); color: white; }
         .tier-medium { background-color: var(--accent-gold); color: black; }
@@ -237,8 +299,12 @@
         .stat-box { background: #334155; padding: 1rem 1.5rem; border-radius: 12px; min-width: 130px; }
         .stat-value { font-size: 2.2rem; font-weight: bold; color: var(--accent-purple); display: block; }
 
-        .leaderboard-container { width: 100%; max-width: 600px; background: #334155; border-radius: 12px; padding: 1.5rem; margin-top: 0.5rem; text-align: left; }
+        .leaderboard-container { width: 100%; max-width: 650px; background: #334155; border-radius: 12px; padding: 1.5rem; margin-top: 0.5rem; text-align: left; }
         .leaderboard-container h3 { color: var(--accent-gold); text-align: center; margin-bottom: 1rem; }
+        .lb-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .lb-tab-btn { flex: 1; background: #1e293b; border: 1px solid #475569; padding: 0.7rem; font-size: 0.95rem; }
+        .lb-tab-btn.active { background: var(--accent-purple); border-color: var(--accent-purple); }
+        .lb-tab-btn.versus-tab.active { background: var(--accent-gold); border-color: var(--accent-gold); color: #0f172a; }
         .leaderboard-filters { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
         .leaderboard-filters select { flex: 1; min-width: 160px; padding: 0.65rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #475569; font-size: 0.95rem; font-weight: 600; }
         #global-scores-list { list-style: none; }
@@ -248,19 +314,18 @@
         .global-score-badge small { color: #cbd5e1; font-weight: normal; }
 
         /* Milestone Choice Screen Styles */
-        #milestone-screen { display: none; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; padding: 2rem; background: #334155; border-radius: 16px; border: 2px solid var(--accent-gold); max-width: 800px; width: 100%; }
-        .milestone-options { display: flex; gap: 1rem; width: 100%; margin-top: 1rem; flex-wrap: wrap; }
-        .milestone-btn { flex: 1; padding: 1.5rem; border-radius: 12px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; min-width: 250px; }
+        #milestone-screen { display: none; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center; padding: 2rem; background: #334155; border-radius: 16px; border: 2px solid var(--accent-gold); max-width: 850px; width: 100%; }
+        .milestone-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; width: 100%; margin-top: 0.5rem; }
+        .milestone-btn { padding: 1.25rem; border-radius: 12px; font-weight: bold; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; }
         .milestone-btn.safe { background-color: var(--accent-green); color: white; }
-        .milestone-btn.safe:hover { filter: brightness(1.1); transform: translateY(-3px); }
         .milestone-btn.gauntlet { background-color: var(--accent-red); color: white; }
-        .milestone-btn.gauntlet:hover { filter: brightness(1.1); transform: translateY(-3px); }
+        .milestone-btn.sabotage { background-color: var(--accent-gold); color: #0f172a; }
 
-        /* Profile Modal & Chat Styles */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
-        .modal-content { background: var(--bg-card); padding: 2rem; border-radius: 16px; max-width: 450px; width: 100%; border: 1px solid #475569; }
+        /* Modals */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.88); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+        .modal-content { background: var(--bg-card); padding: 2rem; border-radius: 16px; max-width: 480px; width: 100%; border: 1px solid #475569; text-align: center; }
 
-        #chat-main { display: flex; flex-direction: column; height: 500px; }
+        #chat-main { display: flex; flex-direction: column; height: 480px; text-align: left; }
         #chat-messages-container { flex: 1; overflow-y: auto; background: #0f172a; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid #334155; margin-bottom: 1rem; }
         .chat-message { display: flex; gap: 0.5rem; font-size: 0.95rem; }
         .chat-sender { font-weight: bold; color: var(--accent-purple); }
@@ -285,28 +350,33 @@
         <!-- DASHBOARD -->
         <section id="dashboard" class="card">
             <h1>Select Game Mode</h1>
-            <p style="margin-top: 0.5rem; color: #cbd5e1;">Choose your trivia experience.</p>
+            <p style="margin-top: 0.5rem; color: #cbd5e1;">Choose solo play or go head-to-head in Versus Mode.</p>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
                     <h3>Endless Arcade</h3>
-                    <p>No life limit—play as you want.</p>
+                    <p>No life limit—play solo at your chosen difficulty tier.</p>
                     <button id="select-arcade-btn">Select Arcade</button>
                 </div>
                 <div class="mode-card active" id="mode-survival-card">
                     <h3>Specialty Survival</h3>
-                    <p>Classic survival with 3 lives. Features automated difficulty scaling and Milestone Choices.</p>
+                    <p>Solo survival with 3 lives, difficulty scaling, and Milestone Choices.</p>
                     <button id="select-survival-btn">Select Survival</button>
+                </div>
+                <div class="mode-card versus-card" id="mode-versus-card">
+                    <h3>⚔️ Versus Mode</h3>
+                    <p>2-Player Local Pass-and-Play or Online Firestore rooms. Play Arcade target score or Special Survival with Sabotage!</p>
+                    <button id="select-versus-btn" class="btn-gold">Select Versus</button>
                 </div>
             </div>
         </section>
 
-        <!-- CONFIG SCREEN -->
+        <!-- SOLO CONFIG SCREEN -->
         <section id="config-screen" class="card hidden">
             <h2 id="config-title">Configure Run</h2>
             <div style="margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1rem;">
-                <div>
-                    <label for="category-select" style="display:block; margin-bottom:0.5rem; font-weight:bold;">Select Category:</label>
-                    <select id="category-select" style="width:100%; padding:0.8rem; border-radius:8px; background:#334155; color:white; border:1px solid #475569; font-size:1rem;">
+                <div class="form-group">
+                    <label for="category-select">Select Category:</label>
+                    <select id="category-select" class="form-control">
                         <optgroup label="Custom Categories">
                             <option value="culinary">Culinary Master</option>
                             <option value="medical">Medical Pro</option>
@@ -326,9 +396,9 @@
                         </optgroup>
                     </select>
                 </div>
-                <div id="tier-selection-wrapper">
-                    <label for="difficulty-select" style="display:block; margin-bottom:0.5rem; font-weight:bold;">Select Difficulty Tier:</label>
-                    <select id="difficulty-select" style="width:100%; padding:0.8rem; border-radius:8px; background:#334155; color:white; border:1px solid #475569; font-size:1rem;">
+                <div id="tier-selection-wrapper" class="form-group">
+                    <label for="difficulty-select">Select Difficulty Tier:</label>
+                    <select id="difficulty-select" class="form-control">
                         <option value="easy">Easy Only</option>
                         <option value="medium">Medium Only</option>
                         <option value="hard">Hard Only</option>
@@ -338,19 +408,181 @@
             <button id="start-run-btn" style="width:100%; padding:1rem; font-size:1.1rem; background-color:var(--accent-green);">Initialize Run</button>
         </section>
 
+        <!-- VERSUS CONFIG SCREEN -->
+        <section id="versus-config-screen" class="card hidden">
+            <h2 style="color: var(--accent-gold);">⚔️ Versus Match Setup</h2>
+            <p style="color: #cbd5e1; margin-top: 0.35rem;">Keep answering until you miss! Extra lives earned at milestones save your streak.</p>
+
+            <div style="margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1.15rem;">
+                <!-- Connection Type -->
+                <div class="form-group">
+                    <label>1. Connection Type:</label>
+                    <div class="toggle-row">
+                        <button type="button" id="vs-conn-local" class="toggle-btn selected">📱 Local Pass & Play</button>
+                        <button type="button" id="vs-conn-online" class="toggle-btn">🌐 Online (Firestore)</button>
+                    </div>
+                </div>
+
+                <!-- Versus Sub-Mode -->
+                <div class="form-group">
+                    <label>2. Versus Rule Set:</label>
+                    <div class="toggle-row">
+                        <button type="button" id="vs-type-survival" class="toggle-btn selected">🔥 Special Survival (5 Lives)</button>
+                        <button type="button" id="vs-type-arcade" class="toggle-btn">🏆 Versus Arcade (Point Race)</button>
+                    </div>
+                </div>
+
+                <!-- Local Player Names -->
+                <div id="vs-local-names-box" class="toggle-row">
+                    <div class="form-group">
+                        <label for="vs-p1-name">Player 1 Name:</label>
+                        <input type="text" id="vs-p1-name" class="form-control" placeholder="Player 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="vs-p2-name">Player 2 Name:</label>
+                        <input type="text" id="vs-p2-name" class="form-control" placeholder="Player 2">
+                    </div>
+                </div>
+
+                <!-- Online Room Setup -->
+                <div id="vs-online-box" class="hidden" style="background: #0f172a; padding: 1rem; border-radius: 10px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 0.85rem;">
+                    <div class="form-group">
+                        <label for="vs-online-my-name">Your Display Name:</label>
+                        <input type="text" id="vs-online-my-name" class="form-control" placeholder="Enter your name">
+                    </div>
+                    <div class="toggle-row">
+                        <button type="button" id="vs-online-role-host" class="toggle-btn selected">Create Room (Host)</button>
+                        <button type="button" id="vs-online-role-join" class="toggle-btn">Join Room Code</button>
+                    </div>
+                    <div id="vs-join-code-wrapper" class="form-group hidden">
+                        <label for="vs-room-code-input">Enter 4-Letter Room Code:</label>
+                        <input type="text" id="vs-room-code-input" class="form-control" maxlength="6" placeholder="e.g. ABCD" style="text-transform: uppercase;">
+                    </div>
+                </div>
+
+                <!-- Category & Difficulty -->
+                <div id="vs-match-settings-wrapper" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="vs-category-select">Category:</label>
+                        <select id="vs-category-select" class="form-control">
+                            <optgroup label="Custom Categories">
+                                <option value="culinary">Culinary Master</option>
+                                <option value="medical">Medical Pro</option>
+                            </optgroup>
+                            <optgroup label="Open Trivia Database">
+                                <option value="videogames">Entertainment: Video Games</option>
+                            </optgroup>
+                            <optgroup label="The Trivia API v2">
+                                <option value="science">Science & Technology</option>
+                                <option value="history">History & Geography</option>
+                                <option value="society">Society & Culture</option>
+                                <option value="arts">Arts & Literature</option>
+                                <option value="film">Film & TV</option>
+                                <option value="food">Food & Drink</option>
+                                <option value="general">General Knowledge</option>
+                                <option value="sports">Sports</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vs-difficulty-select">Base Difficulty:</label>
+                        <select id="vs-difficulty-select" class="form-control">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div id="vs-target-score-wrapper" class="form-group hidden">
+                        <label for="vs-target-score-select">Target Score to Win:</label>
+                        <select id="vs-target-score-select" class="form-control">
+                            <option value="100">100 Points</option>
+                            <option value="200">200 Points</option>
+                            <option value="300">300 Points</option>
+                            <option value="500">500 Points</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-versus-btn" class="btn-gold" style="width:100%; padding:1rem; font-size:1.1rem;">Start Versus Match</button>
+        </section>
+
+        <!-- ONLINE LOBBY WAITING SCREEN -->
+        <section id="online-lobby-screen" class="card hidden" style="text-align: center;">
+            <h2 style="color: var(--accent-gold);">🌐 Waiting for Opponent...</h2>
+            <p style="margin: 1rem 0; color: #cbd5e1;">Share this Room Code with your opponent so they can join:</p>
+            <div id="lobby-room-code-display" style="font-size: 2.8rem; font-weight: 900; letter-spacing: 0.25rem; color: var(--accent-purple); background: #0f172a; padding: 1rem; border-radius: 12px; border: 2px dashed var(--accent-gold); margin-bottom: 1.5rem;">----</div>
+            <button id="cancel-lobby-btn" class="btn-secondary">Cancel Room</button>
+        </section>
+
         <!-- MILESTONE CHOICE SCREEN -->
         <section id="milestone-screen">
             <h2 style="color: var(--accent-gold); font-size: 2rem;">⚡ MILESTONE REACHED! ⚡</h2>
-            <p style="font-size: 1.2rem; color: #e2e8f0; line-height: 1.5;">You've hit a major milestone. Choose your path wisely to maximize your score or survive!</p>
-            <div id="milestone-info-box" style="background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: 8px; width: 100%; font-size: 1.1rem; font-weight: bold;"></div>
-            <div class="milestone-options">
-                <button id="milestone-safe-btn" class="milestone-btn safe">SAFE ROUTE<br><small style="font-size: 0.9rem; font-weight: normal;">+30 Bonus Points & Continue Scaling</small></button>
-                <button id="milestone-gauntlet-btn" class="milestone-btn gauntlet">HIGH STAKES GAUNTLET<br><small style="font-size: 0.9rem; font-weight: normal;">5 Hard Questions | +1 Extra Life If Perfect</small></button>
+            <p id="milestone-subtitle" style="font-size: 1.15rem; color: #e2e8f0; line-height: 1.5;">Choose your path wisely!</p>
+            <div id="milestone-info-box" style="background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: 8px; width: 100%; font-size: 1.05rem; font-weight: bold;"></div>
+
+            <!-- Solo Milestone Buttons -->
+            <div id="solo-milestone-options" class="milestone-options">
+                <button id="milestone-safe-btn" class="milestone-btn safe">SAFE ROUTE<br><small style="font-size: 0.85rem; font-weight: normal;">+30 Bonus Points & Continue Scaling</small></button>
+                <button id="milestone-gauntlet-btn" class="milestone-btn gauntlet">HIGH STAKES GAUNTLET<br><small style="font-size: 0.85rem; font-weight: normal;">5 Hard Questions | +1 Extra Life If Perfect</small></button>
+            </div>
+
+            <!-- Versus Special Survival Milestone Buttons -->
+            <div id="versus-milestone-options" class="milestone-options hidden">
+                <button id="vs-milestone-safe-btn" class="milestone-btn safe">🛡️ SAFE ROUTE<br><small style="font-size: 0.85rem; font-weight: normal;">No risk, no penalty, continue turn</small></button>
+                <button id="vs-milestone-gauntlet-btn" class="milestone-btn gauntlet">🔥 GAUNTLET<br><small style="font-size: 0.85rem; font-weight: normal;">Risk 1 Life: 2 Hard Qs in a row = +1 Bonus Life</small></button>
+                <button id="vs-milestone-sabotage-btn" class="milestone-btn sabotage">💣 SABOTAGE<br><small style="font-size: 0.85rem; font-weight: normal;">Risk 1 Life: Answer 1 Hard Q to force 2 Hard Qs on opponent!</small></button>
+            </div>
+
+            <!-- Sabotage Category Selector (appears when Sabotage is clicked) -->
+            <div id="sabotage-category-picker" class="hidden" style="width: 100%; background: #0f172a; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--accent-gold); margin-top: 0.5rem;">
+                <p style="font-weight: bold; color: var(--accent-gold); margin-bottom: 0.75rem;">💣 Pick the Category to force on your opponent if you pass:</p>
+                <select id="sabotage-category-select" class="form-control" style="margin-bottom: 0.85rem;">
+                    <option value="culinary">Culinary Master</option>
+                    <option value="medical">Medical Pro</option>
+                    <option value="videogames">Entertainment: Video Games</option>
+                    <option value="science">Science & Technology</option>
+                    <option value="history">History & Geography</option>
+                    <option value="society">Society & Culture</option>
+                    <option value="arts">Arts & Literature</option>
+                    <option value="film">Film & TV</option>
+                    <option value="food">Food & Drink</option>
+                    <option value="general">General Knowledge</option>
+                    <option value="sports">Sports</option>
+                </select>
+                <button id="confirm-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage Challenge</button>
             </div>
         </section>
 
         <!-- GAME SCREEN -->
         <section id="game-container" class="card hidden">
+            <!-- Versus Dual Player Scoreboard -->
+            <div id="versus-scoreboard" class="hidden">
+                <div id="p1-panel" class="player-panel active-turn">
+                    <div class="player-panel-header">
+                        <span id="p1-name-display">Player 1</span>
+                        <span id="p1-turn-badge" class="turn-pill">Active Turn</span>
+                    </div>
+                    <div class="player-stats-line">
+                        <span>Score: <span id="p1-score-display">0</span></span>
+                        <span id="p1-lives-wrapper">Lives: <span id="p1-lives-display">5</span></span>
+                    </div>
+                </div>
+                <div id="p2-panel" class="player-panel">
+                    <div class="player-panel-header">
+                        <span id="p2-name-display">Player 2</span>
+                        <span id="p2-turn-badge" class="turn-pill hidden">Active Turn</span>
+                    </div>
+                    <div class="player-stats-line">
+                        <span>Score: <span id="p2-score-display">0</span></span>
+                        <span id="p2-lives-wrapper">Lives: <span id="p2-lives-display">5</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solo Game Info Bar -->
             <div id="game-info">
                 <span>Score: <span id="score-display">0</span></span>
                 <span>Lives: <span id="lives-display">3</span></span>
@@ -359,6 +591,7 @@
 
             <div id="difficulty-indicator">
                 Difficulty: <span id="tier-badge" class="tier-badge">Loading...</span>
+                <span id="active-category-badge" style="color: #94a3b8; font-weight: 600;"></span>
             </div>
 
             <div id="question-area">
@@ -369,18 +602,18 @@
 
             <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
                 <button id="next-question-btn" disabled style="flex:1;">Next Question</button>
-                <button id="end-run-btn" class="hidden" style="background-color: var(--accent-gold); color: #0f172a;">End Run & Save Score</button>
+                <button id="end-run-btn" class="hidden btn-gold">End Run & Save Score</button>
             </div>
         </section>
 
         <!-- RESULTS / LEADERBOARD SCREEN -->
         <section id="results-screen" class="card hidden">
             <div id="run-summary-section" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.25rem;">
-                <h2>Run Complete!</h2>
+                <h2 id="results-headline">Run Complete!</h2>
                 <div id="score-summary">
                     <div class="stat-box">
                         <span class="stat-value" id="final-score">0</span>
-                        <span class="stat-label">Final Score</span>
+                        <span class="stat-label" id="final-score-label">Final Score</span>
                     </div>
                     <div class="stat-box">
                         <span class="stat-value" id="final-streak">0</span>
@@ -392,7 +625,7 @@
                     </div>
                 </div>
 
-                <div style="width: 100%; max-width: 400px;">
+                <div style="width: 100%; max-width: 420px;">
                     <input type="text" id="player-name-input" placeholder="Enter Name for Global Leaderboard" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 0.5rem; text-align: center; font-size: 1rem;">
                     <button id="submit-score-btn" style="width: 100%; background-color: var(--accent-blue);">Submit Score Globally</button>
                 </div>
@@ -400,11 +633,26 @@
 
             <div class="leaderboard-container">
                 <h3 id="leaderboard-title">🌍 Global Hall of Fame</h3>
+
+                <!-- Top-Level Leaderboard Switcher: Solo vs Versus -->
+                <div class="lb-tabs">
+                    <button type="button" id="lb-group-solo" class="lb-tab-btn active">👤 Solo Hall of Fame</button>
+                    <button type="button" id="lb-group-versus" class="lb-tab-btn versus-tab">⚔️ Versus Hall of Fame</button>
+                </div>
+
                 <div class="leaderboard-filters">
-                    <select id="lb-mode-filter" aria-label="Filter Leaderboard by Mode">
+                    <!-- Solo Mode Filter -->
+                    <select id="lb-solo-mode-filter" aria-label="Filter Solo Leaderboard">
                         <option value="survival">Specialty Survival</option>
                         <option value="arcade">Endless Arcade</option>
                     </select>
+
+                    <!-- Dedicated Versus Mode Filter -->
+                    <select id="lb-versus-mode-filter" class="hidden" aria-label="Filter Versus Leaderboard">
+                        <option value="versus_survival">Versus Special Survival</option>
+                        <option value="versus_arcade">Versus Arcade</option>
+                    </select>
+
                     <select id="lb-category-filter" aria-label="Filter Leaderboard by Category">
                         <optgroup label="Custom Categories">
                             <option value="culinary">Culinary Master</option>
@@ -434,7 +682,16 @@
         </section>
     </main>
 
-    <!-- MODALS: Profile & Chat -->
+    <!-- PASS DEVICE OVERLAY (Local Versus) -->
+    <div id="pass-device-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="border: 2px solid var(--accent-gold);">
+            <h2 style="color: var(--accent-gold); margin-bottom: 0.75rem;">🔄 Pass the Device!</h2>
+            <p id="pass-device-message" style="font-size: 1.1rem; color: #e2e8f0; line-height: 1.5; margin-bottom: 1.5rem;"></p>
+            <button id="confirm-pass-device-btn" class="btn-gold" style="width: 100%; font-size: 1.1rem;">I'm Ready!</button>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
     <div id="profile-modal" class="modal-overlay hidden">
         <div class="modal-content">
             <h2>Your Profile</h2>
@@ -447,6 +704,7 @@
         </div>
     </div>
 
+    <!-- CHAT MODAL -->
     <div id="chat-modal" class="modal-overlay hidden">
         <div class="modal-content" style="max-width: 600px;">
             <h2>💬 Global Chatroom</h2>
@@ -484,11 +742,20 @@
             sports: { title: "Sports", slug: "sport_and_leisure" }
         };
 
-        let currentMode = 'survival';
+        // Shared State
+        let currentMode = 'survival'; // 'arcade' | 'survival' | 'versus_survival' | 'versus_arcade'
         let currentCategory = 'culinary';
         let currentDifficulty = 'easy';
         let categorySource = 'custom';
+        let awaitingAnswer = true;
 
+        // Question Pools
+        let activeQuestionPool = [];
+        let activeQuestionIndex = 0;
+        let customPools = { easy: [], medium: [], hard: [] };
+        let customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+
+        // Solo State
         let score = 0;
         let lives = 3;
         let questionCount = 0;
@@ -496,27 +763,47 @@
         let correctAnswers = 0;
         let currentStreak = 0;
         let maxStreak = 0;
-        let activeQuestionPool = [];
-        let activeQuestionIndex = 0;
-        let customPools = { easy: [], medium: [], hard: [] };
-        let customPoolIndices = { easy: 0, medium: 0, hard: 0 };
-        let awaitingAnswer = true;
-
         let milestoneClaimedInPhase = false;
         let gauntletTargetCount = 0;
         let gauntletCorrectCount = 0;
 
+        // Versus State
+        let isVersus = false;
+        let vsConnection = 'local'; // 'local' | 'online'
+        let vsSubMode = 'versus_survival'; // 'versus_survival' | 'versus_arcade'
+        let vsTargetScore = 100;
+        let vsRoomCode = '';
+        let vsMyPlayerIndex = 0; // 0 for P1/Host, 1 for P2/Guest
+        let vsUnsubscribe = null;
+
+        let vsPlayers = [
+            { name: 'Player 1', score: 0, lives: 5, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
+            { name: 'Player 2', score: 0, lives: 5, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null }
+        ];
+        let vsCurrentTurn = 0;
+        let vsWinnerIndex = null;
+        let pendingSabotageCategory = 'culinary';
+        let currentQuestionObj = null;
+
+        // DOM References
         const dashboard = document.getElementById('dashboard');
         const configScreen = document.getElementById('config-screen');
+        const versusConfigScreen = document.getElementById('versus-config-screen');
+        const onlineLobbyScreen = document.getElementById('online-lobby-screen');
         const configTitle = document.getElementById('config-title');
         const difficultySelect = document.getElementById('difficulty-select');
         const tierSelectionWrapper = document.getElementById('tier-selection-wrapper');
         const gameContainer = document.getElementById('game-container');
+        const gameInfoBar = document.getElementById('game-info');
+        const versusScoreboard = document.getElementById('versus-scoreboard');
         const milestoneScreen = document.getElementById('milestone-screen');
         const resultsScreen = document.getElementById('results-screen');
         const runSummarySection = document.getElementById('run-summary-section');
 
-        const lbModeFilter = document.getElementById('lb-mode-filter');
+        const lbGroupSoloBtn = document.getElementById('lb-group-solo');
+        const lbGroupVersusBtn = document.getElementById('lb-group-versus');
+        const lbSoloModeFilter = document.getElementById('lb-solo-mode-filter');
+        const lbVersusModeFilter = document.getElementById('lb-versus-mode-filter');
         const lbCategoryFilter = document.getElementById('lb-category-filter');
 
         const scoreDisplay = document.getElementById('score-display');
@@ -524,6 +811,7 @@
         const questionCountDisplay = document.getElementById('question-count-display');
         const streakCounter = document.getElementById('streak-counter');
         const tierBadge = document.getElementById('tier-badge');
+        const activeCategoryBadge = document.getElementById('active-category-badge');
         const questionText = document.getElementById('question-text');
         const answerOptions = document.getElementById('answer-options');
         const feedbackText = document.getElementById('feedback-text');
@@ -533,6 +821,11 @@
         const leaderboardBtn = document.getElementById('leaderboard-btn');
         const submitScoreBtn = document.getElementById('submit-score-btn');
         const playerNameInput = document.getElementById('player-name-input');
+
+        const passDeviceModal = document.getElementById('pass-device-modal');
+        const passDeviceMessage = document.getElementById('pass-device-message');
+        const confirmPassDeviceBtn = document.getElementById('confirm-pass-device-btn');
+
         const profileBtn = document.getElementById('profile-btn');
         const profileModal = document.getElementById('profile-modal');
         const profileNameInput = document.getElementById('profile-name-input');
@@ -545,9 +838,6 @@
         const sendChatBtn = document.getElementById('send-chat-btn');
         const closeChatBtn = document.getElementById('close-chat-btn');
 
-        const milestoneSafeBtn = document.getElementById('milestone-safe-btn');
-        const milestoneGauntletBtn = document.getElementById('milestone-gauntlet-btn');
-
         function getCategoryTitle(catKey) {
             if (CUSTOM_CATEGORIES[catKey]) return CUSTOM_CATEGORIES[catKey].title;
             if (OTDB_CATEGORIES[catKey]) return OTDB_CATEGORIES[catKey].title;
@@ -555,16 +845,45 @@
             return catKey;
         }
 
+        function getCategorySource(catKey) {
+            if (CUSTOM_CATEGORIES.hasOwnProperty(catKey)) return 'custom';
+            if (OTDB_CATEGORIES.hasOwnProperty(catKey)) return 'otdb';
+            return 'triviapiv2';
+        }
+
+        // Leaderboard Filtering Logic
+        let activeLbGroup = 'solo'; // 'solo' | 'versus'
+
+        function setLeaderboardGroup(group) {
+            activeLbGroup = group;
+            if (group === 'solo') {
+                lbGroupSoloBtn.classList.add('active');
+                lbGroupVersusBtn.classList.remove('active');
+                lbSoloModeFilter.classList.remove('hidden');
+                lbVersusModeFilter.classList.add('hidden');
+            } else {
+                lbGroupSoloBtn.classList.remove('active');
+                lbGroupVersusBtn.classList.add('active');
+                lbSoloModeFilter.classList.add('hidden');
+                lbVersusModeFilter.classList.remove('hidden');
+            }
+            refreshFilteredLeaderboard();
+        }
+
         function refreshFilteredLeaderboard() {
-            const selectedMode = lbModeFilter.value;
+            const selectedMode = activeLbGroup === 'solo' ? lbSoloModeFilter.value : lbVersusModeFilter.value;
             const selectedCat = lbCategoryFilter.value;
-            document.getElementById('leaderboard-title').textContent = `🌍 Hall of Fame: ${getCategoryTitle(selectedCat)}`;
+            const prefix = activeLbGroup === 'versus' ? '⚔️ Versus Hall of Fame' : '🌍 Solo Hall of Fame';
+            document.getElementById('leaderboard-title').textContent = `${prefix}: ${getCategoryTitle(selectedCat)}`;
             if (typeof window.loadLeaderboard === 'function') {
                 window.loadLeaderboard(selectedMode, selectedCat);
             }
         }
 
-        lbModeFilter.addEventListener('change', refreshFilteredLeaderboard);
+        lbGroupSoloBtn.addEventListener('click', () => setLeaderboardGroup('solo'));
+        lbGroupVersusBtn.addEventListener('click', () => setLeaderboardGroup('versus'));
+        lbSoloModeFilter.addEventListener('change', refreshFilteredLeaderboard);
+        lbVersusModeFilter.addEventListener('change', refreshFilteredLeaderboard);
         lbCategoryFilter.addEventListener('change', refreshFilteredLeaderboard);
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -573,6 +892,8 @@
                 if (storedUser) {
                     profileNameInput.value = storedUser;
                     playerNameInput.value = storedUser;
+                    document.getElementById('vs-p1-name').value = storedUser;
+                    document.getElementById('vs-online-my-name').value = storedUser;
                 }
             }
         });
@@ -581,13 +902,13 @@
             profileNameInput.value = window.getStoredUsername();
             profileModal.classList.remove('hidden');
         });
-
         closeProfileBtn.addEventListener('click', () => profileModal.classList.add('hidden'));
-
         saveProfileBtn.addEventListener('click', () => {
             const newName = profileNameInput.value;
             window.setStoredUsername(newName);
             playerNameInput.value = newName;
+            document.getElementById('vs-p1-name').value = newName;
+            document.getElementById('vs-online-my-name').value = newName;
             profileModal.classList.add('hidden');
         });
 
@@ -605,26 +926,34 @@
                 chatTextInput.focus();
             }
         }
-
         sendChatBtn.addEventListener('click', handleSendChat);
-        chatTextInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') handleSendChat();
-        });
+        chatTextInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSendChat(); });
 
+        // Dashboard Mode Selection
         function selectMode(selectedMode) {
-            currentMode = selectedMode;
             document.querySelectorAll('.mode-card').forEach(card => card.classList.remove('active'));
-            document.getElementById(selectedMode === 'arcade' ? 'mode-arcade-card' : 'mode-survival-card').classList.add('active');
-
             dashboard.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
             milestoneScreen.style.display = 'none';
-            configScreen.classList.remove('hidden');
+            onlineLobbyScreen.classList.add('hidden');
             homeBtn.classList.remove('hidden');
 
-            configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
+            if (selectedMode === 'versus') {
+                isVersus = true;
+                document.getElementById('mode-versus-card').classList.add('active');
+                configScreen.classList.add('hidden');
+                versusConfigScreen.classList.remove('hidden');
+                return;
+            }
 
+            isVersus = false;
+            currentMode = selectedMode;
+            document.getElementById(selectedMode === 'arcade' ? 'mode-arcade-card' : 'mode-survival-card').classList.add('active');
+            versusConfigScreen.classList.add('hidden');
+            configScreen.classList.remove('hidden');
+
+            configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
             if (selectedMode === 'survival') {
                 tierSelectionWrapper.classList.add('hidden');
             } else {
@@ -636,49 +965,193 @@
         document.getElementById('mode-arcade-card').addEventListener('click', () => selectMode('arcade'));
         document.getElementById('select-survival-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('survival'); });
         document.getElementById('mode-survival-card').addEventListener('click', () => selectMode('survival'));
+        document.getElementById('select-versus-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('versus'); });
+        document.getElementById('mode-versus-card').addEventListener('click', () => selectMode('versus'));
 
-        document.getElementById('start-run-btn').addEventListener('click', () => {
-            currentCategory = document.getElementById('category-select').value;
-            currentDifficulty = currentMode === 'survival' ? 'easy' : difficultySelect.value;
+        // Versus Config Toggles
+        const vsConnLocalBtn = document.getElementById('vs-conn-local');
+        const vsConnOnlineBtn = document.getElementById('vs-conn-online');
+        const vsTypeSurvivalBtn = document.getElementById('vs-type-survival');
+        const vsTypeArcadeBtn = document.getElementById('vs-type-arcade');
+        const vsRoleHostBtn = document.getElementById('vs-online-role-host');
+        const vsRoleJoinBtn = document.getElementById('vs-online-role-join');
+        let vsOnlineRole = 'host';
 
-            if (CUSTOM_CATEGORIES.hasOwnProperty(currentCategory)) {
-                categorySource = 'custom';
-            } else if (OTDB_CATEGORIES.hasOwnProperty(currentCategory)) {
-                categorySource = 'otdb';
-            } else {
-                categorySource = 'triviapiv2';
-            }
-
-            configScreen.classList.add('hidden');
-            initGameSession();
+        vsConnLocalBtn.addEventListener('click', () => {
+            vsConnection = 'local';
+            vsConnLocalBtn.classList.add('selected');
+            vsConnOnlineBtn.classList.remove('selected');
+            document.getElementById('vs-local-names-box').classList.remove('hidden');
+            document.getElementById('vs-online-box').classList.add('hidden');
+            document.getElementById('vs-match-settings-wrapper').classList.remove('hidden');
         });
 
+        vsConnOnlineBtn.addEventListener('click', () => {
+            vsConnection = 'online';
+            vsConnOnlineBtn.classList.add('selected');
+            vsConnLocalBtn.classList.remove('selected');
+            document.getElementById('vs-local-names-box').classList.add('hidden');
+            document.getElementById('vs-online-box').classList.remove('hidden');
+            if (vsOnlineRole === 'join') {
+                document.getElementById('vs-match-settings-wrapper').classList.add('hidden');
+            }
+        });
+
+        vsTypeSurvivalBtn.addEventListener('click', () => {
+            vsSubMode = 'versus_survival';
+            vsTypeSurvivalBtn.classList.add('selected');
+            vsTypeArcadeBtn.classList.remove('selected');
+            document.getElementById('vs-target-score-wrapper').classList.add('hidden');
+        });
+
+        vsTypeArcadeBtn.addEventListener('click', () => {
+            vsSubMode = 'versus_arcade';
+            vsTypeArcadeBtn.classList.add('selected');
+            vsTypeSurvivalBtn.classList.remove('selected');
+            document.getElementById('vs-target-score-wrapper').classList.remove('hidden');
+        });
+
+        vsRoleHostBtn.addEventListener('click', () => {
+            vsOnlineRole = 'host';
+            vsRoleHostBtn.classList.add('selected');
+            vsRoleJoinBtn.classList.remove('selected');
+            document.getElementById('vs-join-code-wrapper').classList.add('hidden');
+            document.getElementById('vs-match-settings-wrapper').classList.remove('hidden');
+        });
+
+        vsRoleJoinBtn.addEventListener('click', () => {
+            vsOnlineRole = 'join';
+            vsRoleJoinBtn.classList.add('selected');
+            vsRoleHostBtn.classList.remove('selected');
+            document.getElementById('vs-join-code-wrapper').classList.remove('hidden');
+            document.getElementById('vs-match-settings-wrapper').classList.add('hidden');
+        });
+
+        document.getElementById('start-run-btn').addEventListener('click', () => {
+            isVersus = false;
+            currentCategory = document.getElementById('category-select').value;
+            currentDifficulty = currentMode === 'survival' ? 'easy' : difficultySelect.value;
+            categorySource = getCategorySource(currentCategory);
+            configScreen.classList.add('hidden');
+            initSoloGameSession();
+        });
+
+        document.getElementById('start-versus-btn').addEventListener('click', async () => {
+            isVersus = true;
+            currentMode = vsSubMode;
+            currentCategory = document.getElementById('vs-category-select').value;
+            currentDifficulty = document.getElementById('vs-difficulty-select').value;
+            vsTargetScore = Number(document.getElementById('vs-target-score-select').value) || 100;
+            categorySource = getCategorySource(currentCategory);
+
+            if (vsConnection === 'local') {
+                const p1Name = document.getElementById('vs-p1-name').value.trim() || 'Player 1';
+                const p2Name = document.getElementById('vs-p2-name').value.trim() || 'Player 2';
+                vsMyPlayerIndex = 0;
+                versusConfigScreen.classList.add('hidden');
+                await initVersusMatch(p1Name, p2Name, false);
+            } else {
+                const myName = document.getElementById('vs-online-my-name').value.trim() || window.getStoredUsername() || 'Player';
+                if (vsOnlineRole === 'host') {
+                    vsRoomCode = Math.random().toString(36).substring(2, 6).toUpperCase();
+                    vsMyPlayerIndex = 0;
+                    versusConfigScreen.classList.add('hidden');
+                    document.getElementById('lobby-room-code-display').textContent = vsRoomCode;
+                    onlineLobbyScreen.classList.remove('hidden');
+
+                    await window.createOnlineVersusRoom(vsRoomCode, {
+                        status: 'waiting',
+                        subMode: vsSubMode,
+                        category: currentCategory,
+                        difficulty: currentDifficulty,
+                        targetScore: vsTargetScore,
+                        p1Name: myName,
+                        p2Name: ''
+                    });
+
+                    vsUnsubscribe = window.listenToOnlineVersusRoom(vsRoomCode, async (roomData) => {
+                        if (roomData.status === 'active' && onlineLobbyScreen && !onlineLobbyScreen.classList.contains('hidden')) {
+                            onlineLobbyScreen.classList.add('hidden');
+                            await initVersusMatch(roomData.p1Name, roomData.p2Name, true);
+                        } else if (roomData.status === 'active' || roomData.status === 'finished') {
+                            applyOnlineRoomState(roomData);
+                        }
+                    });
+                } else {
+                    const code = document.getElementById('vs-room-code-input').value.trim().toUpperCase();
+                    if (!code) {
+                        alert("Please enter a 4-letter Room Code.");
+                        return;
+                    }
+                    const roomData = await window.getOnlineVersusRoom(code);
+                    if (!roomData) {
+                        alert("Room not found. Check the code and try again.");
+                        return;
+                    }
+                    vsRoomCode = code;
+                    vsMyPlayerIndex = 1;
+                    currentMode = roomData.subMode;
+                    vsSubMode = roomData.subMode;
+                    currentCategory = roomData.category;
+                    currentDifficulty = roomData.difficulty;
+                    vsTargetScore = roomData.targetScore;
+                    categorySource = getCategorySource(currentCategory);
+
+                    versusConfigScreen.classList.add('hidden');
+                    await window.updateOnlineVersusRoom(vsRoomCode, {
+                        p2Name: myName,
+                        status: 'active'
+                    });
+
+                    vsUnsubscribe = window.listenToOnlineVersusRoom(vsRoomCode, (updatedData) => {
+                        applyOnlineRoomState(updatedData);
+                    });
+                }
+            }
+        });
+
+        document.getElementById('cancel-lobby-btn').addEventListener('click', resetToDashboard);
+
         function resetToDashboard() {
+            if (vsUnsubscribe) {
+                vsUnsubscribe();
+                vsUnsubscribe = null;
+            }
+            passDeviceModal.classList.add('hidden');
+            onlineLobbyScreen.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
             milestoneScreen.style.display = 'none';
             configScreen.classList.add('hidden');
+            versusConfigScreen.classList.add('hidden');
             dashboard.classList.remove('hidden');
             homeBtn.classList.add('hidden');
         }
 
         homeBtn.addEventListener('click', resetToDashboard);
         document.getElementById('dashboard-return-btn').addEventListener('click', resetToDashboard);
-        endRunBtn.addEventListener('click', endGameSession);
+        endRunBtn.addEventListener('click', () => isVersus ? endVersusMatch() : endGameSession());
 
-        // Header Leaderboard button: opens Hall of Fame browser directly without run summary
         leaderboardBtn.addEventListener('click', () => {
             dashboard.classList.add('hidden');
             configScreen.classList.add('hidden');
+            versusConfigScreen.classList.add('hidden');
+            onlineLobbyScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
             milestoneScreen.style.display = 'none';
             runSummarySection.classList.add('hidden');
             resultsScreen.classList.remove('hidden');
             homeBtn.classList.remove('hidden');
 
-            lbModeFilter.value = currentMode;
-            lbCategoryFilter.value = currentCategory;
-            refreshFilteredLeaderboard();
+            if (currentMode.startsWith('versus_')) {
+                lbVersusModeFilter.value = currentMode;
+                lbCategoryFilter.value = currentCategory;
+                setLeaderboardGroup('versus');
+            } else {
+                lbSoloModeFilter.value = currentMode;
+                lbCategoryFilter.value = currentCategory;
+                setLeaderboardGroup('solo');
+            }
         });
 
         submitScoreBtn.addEventListener('click', async () => {
@@ -686,20 +1159,40 @@
             if (typeof window.submitScore === 'function') {
                 submitScoreBtn.disabled = true;
                 submitScoreBtn.textContent = "Submitting...";
+
+                let subScore = score;
+                let subStreak = maxStreak;
+                let subAttempted = questionsAttempted;
+                let subCorrect = correctAnswers;
+
+                if (isVersus && vsWinnerIndex !== null) {
+                    const winner = vsPlayers[vsWinnerIndex];
+                    subScore = winner.score;
+                    subStreak = winner.maxStreak;
+                    subAttempted = winner.questionsAnswered;
+                    subCorrect = winner.correctAnswers;
+                }
+
                 const ok = await window.submitScore(
                     name,
-                    score,
-                    maxStreak,
+                    subScore,
+                    subStreak,
                     currentMode,
                     currentCategory,
-                    questionsAttempted,
-                    correctAnswers
+                    subAttempted,
+                    subCorrect
                 );
                 if (ok) {
                     submitScoreBtn.textContent = "✓ Submitted!";
-                    lbModeFilter.value = currentMode;
-                    lbCategoryFilter.value = currentCategory;
-                    refreshFilteredLeaderboard();
+                    if (currentMode.startsWith('versus_')) {
+                        lbVersusModeFilter.value = currentMode;
+                        lbCategoryFilter.value = currentCategory;
+                        setLeaderboardGroup('versus');
+                    } else {
+                        lbSoloModeFilter.value = currentMode;
+                        lbCategoryFilter.value = currentCategory;
+                        setLeaderboardGroup('solo');
+                    }
                 } else {
                     submitScoreBtn.disabled = false;
                     submitScoreBtn.textContent = "Retry Submit";
@@ -707,81 +1200,26 @@
             }
         });
 
-        async function initGameSession() {
-            score = 0;
-            lives = currentMode === 'arcade' ? Infinity : 3;
-            questionCount = 0;
-            questionsAttempted = 0;
-            correctAnswers = 0;
-            currentStreak = 0;
-            maxStreak = 0;
-            activeQuestionIndex = 0;
-            milestoneClaimedInPhase = false;
-            gauntletTargetCount = 0;
-            gauntletCorrectCount = 0;
-
-            submitScoreBtn.disabled = false;
-            submitScoreBtn.textContent = "Submit Score Globally";
-            playerNameInput.value = window.getStoredUsername();
-
-            scoreDisplay.textContent = score;
-            livesDisplay.textContent = currentMode === 'arcade' ? '∞' : lives;
-            streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
-
-            endRunBtn.classList.remove('hidden');
-
-            if (categorySource === 'custom') {
-                tierBadge.className = 'tier-badge tier-scaling';
-                tierBadge.textContent = 'Loading...';
-                questionText.textContent = "Loading questions from JSON...";
-                answerOptions.innerHTML = '';
-                gameContainer.classList.remove('hidden');
-
-                const bank = await fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[currentCategory].url);
-                if (!bank || (!bank.easy.length && !bank.medium.length && !bank.hard.length)) {
-                    alert(`Failed to load questions from ${CUSTOM_CATEGORIES[currentCategory].url}. Check the file path and JSON format.`);
-                    resetToDashboard();
-                    return;
-                }
-
-                customPools = {
+        // ==========================================
+        // QUESTION FETCHING HELPERS
+        // ==========================================
+        async function loadCategoryBank(catKey) {
+            const src = getCategorySource(catKey);
+            if (src === 'custom') {
+                const bank = await fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[catKey].url);
+                if (!bank || (!bank.easy.length && !bank.medium.length && !bank.hard.length)) return null;
+                return {
+                    type: 'custom',
                     easy: window.shuffleArray([...bank.easy]),
                     medium: window.shuffleArray([...bank.medium]),
                     hard: window.shuffleArray([...bank.hard])
                 };
-                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
-
-                if (currentMode === 'arcade') {
-                    activeQuestionPool = customPools[currentDifficulty];
-                    if (!activeQuestionPool.length) {
-                        alert(`No ${currentDifficulty} questions found in this file.`);
-                        resetToDashboard();
-                        return;
-                    }
-                }
-
-                advanceToNextQuestion();
+            } else if (src === 'otdb') {
+                const list = await fetchOTDBQuestions(OTDB_CATEGORIES[catKey].id);
+                return list.length ? { type: 'flat', list } : null;
             } else {
-                tierBadge.className = 'tier-badge tier-scaling';
-                tierBadge.textContent = 'API Live';
-                questionText.textContent = "Fetching questions from external API...";
-                answerOptions.innerHTML = '';
-                gameContainer.classList.remove('hidden');
-
-                let fetched = [];
-                if (categorySource === 'otdb') {
-                    fetched = await fetchOTDBQuestions(OTDB_CATEGORIES[currentCategory].id);
-                } else {
-                    fetched = await fetchAPICategoryQuestions(API_CATEGORIES[currentCategory].slug);
-                }
-
-                if (fetched.length > 0) {
-                    activeQuestionPool = fetched;
-                    advanceToNextQuestion();
-                } else {
-                    alert("Failed to fetch questions. Returning to dashboard.");
-                    resetToDashboard();
-                }
+                const list = await fetchAPICategoryQuestions(API_CATEGORIES[catKey].slug);
+                return list.length ? { type: 'flat', list } : null;
             }
         }
 
@@ -790,8 +1228,6 @@
                 const res = await fetch(url);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
-
-                // Supports { easy, medium, hard } or { difficulties: { easy, medium, hard } }
                 const source = data.difficulties || data;
                 if (source.easy || source.medium || source.hard) {
                     return {
@@ -800,8 +1236,6 @@
                         hard: source.hard || []
                     };
                 }
-
-                // Fallback if JSON is a flat array of questions
                 if (Array.isArray(data)) {
                     return {
                         easy: data.filter(q => !q.difficulty || q.difficulty === 'easy'),
@@ -809,7 +1243,6 @@
                         hard: data.filter(q => q.difficulty === 'hard')
                     };
                 }
-
                 return null;
             } catch (e) {
                 console.error(`Failed to load ${url}:`, e);
@@ -823,18 +1256,12 @@
                 const res = await fetch(url);
                 const data = await res.json();
                 if (data.response_code !== 0) return [];
-
                 const parser = new DOMParser();
                 return data.results.map(item => {
                     const cleanQ = parser.parseFromString(item.question, 'text/html').body.textContent;
                     const cleanCorrect = parser.parseFromString(item.correct_answer, 'text/html').body.textContent;
                     const cleanIncorrect = item.incorrect_answers.map(inc => parser.parseFromString(inc, 'text/html').body.textContent);
-
-                    return {
-                        q: cleanQ,
-                        options: [...cleanIncorrect, cleanCorrect],
-                        a: cleanCorrect
-                    };
+                    return { q: cleanQ, options: [...cleanIncorrect, cleanCorrect], a: cleanCorrect };
                 });
             } catch (e) {
                 console.error("OTDB Error:", e);
@@ -843,8 +1270,7 @@
         }
 
         async function fetchAPICategoryQuestions(categorySlug) {
-            const limit = 50;
-            const url = `https://the-trivia-api.com/v2/questions?categories=${categorySlug}&limit=${limit}`;
+            const url = `https://the-trivia-api.com/v2/questions?categories=${categorySlug}&limit=50`;
             try {
                 const res = await fetch(url);
                 if (!res.ok) return [];
@@ -860,41 +1286,89 @@
             }
         }
 
+        // ==========================================
+        // SOLO GAME LOGIC (UNCHANGED CORE)
+        // ==========================================
+        async function initSoloGameSession() {
+            score = 0;
+            lives = currentMode === 'arcade' ? Infinity : 3;
+            questionCount = 0;
+            questionsAttempted = 0;
+            correctAnswers = 0;
+            currentStreak = 0;
+            maxStreak = 0;
+            activeQuestionIndex = 0;
+            milestoneClaimedInPhase = false;
+            gauntletTargetCount = 0;
+            gauntletCorrectCount = 0;
+
+            versusScoreboard.classList.add('hidden');
+            gameInfoBar.classList.remove('hidden');
+            activeCategoryBadge.textContent = `• ${getCategoryTitle(currentCategory)}`;
+
+            submitScoreBtn.disabled = false;
+            submitScoreBtn.textContent = "Submit Score Globally";
+            playerNameInput.value = window.getStoredUsername();
+
+            scoreDisplay.textContent = score;
+            livesDisplay.textContent = currentMode === 'arcade' ? '∞' : lives;
+            streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
+            endRunBtn.classList.remove('hidden');
+
+            tierBadge.className = 'tier-badge tier-scaling';
+            tierBadge.textContent = 'Loading...';
+            questionText.textContent = "Loading questions...";
+            answerOptions.innerHTML = '';
+            gameContainer.classList.remove('hidden');
+
+            const loaded = await loadCategoryBank(currentCategory);
+            if (!loaded) {
+                alert("Failed to load questions. Returning to dashboard.");
+                resetToDashboard();
+                return;
+            }
+
+            if (loaded.type === 'custom') {
+                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard };
+                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+                if (currentMode === 'arcade') {
+                    activeQuestionPool = customPools[currentDifficulty];
+                    if (!activeQuestionPool.length) {
+                        alert(`No ${currentDifficulty} questions found in this file.`);
+                        resetToDashboard();
+                        return;
+                    }
+                }
+            } else {
+                activeQuestionPool = loaded.list;
+            }
+
+            advanceToNextQuestion();
+        }
+
         function getSurvivalDifficultyForCurrentQuestion() {
             if (gauntletTargetCount > 0) return 'hard';
             const cyclePos = (questionCount - 1) % 10;
             return cyclePos <= 4 ? 'easy' : 'medium';
         }
 
-        function evaluateDifficultyTier() {
-            if (currentMode === 'arcade') {
-                updateTierBadgeUI(currentDifficulty);
-                return;
-            }
-
-            if (gauntletTargetCount > 0) {
-                tierBadge.className = 'tier-badge tier-hard';
-                tierBadge.textContent = `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`;
-                return;
-            }
-
-            const diff = getSurvivalDifficultyForCurrentQuestion();
-            updateTierBadgeUI(diff);
-        }
-
-        function updateTierBadgeUI(diff) {
+        function updateTierBadgeUI(diff, customLabel = null) {
             tierBadge.className = 'tier-badge';
-            if (diff === 'easy') { tierBadge.textContent = '● Easy'; tierBadge.classList.add('tier-easy'); }
-            else if (diff === 'medium') { tierBadge.textContent = '▲ Medium'; tierBadge.classList.add('tier-medium'); }
-            else if (diff === 'hard') { tierBadge.textContent = '★ Hard'; tierBadge.classList.add('tier-hard'); }
+            if (diff === 'easy') { tierBadge.textContent = customLabel || '● Easy'; tierBadge.classList.add('tier-easy'); }
+            else if (diff === 'medium') { tierBadge.textContent = customLabel || '▲ Medium'; tierBadge.classList.add('tier-medium'); }
+            else if (diff === 'hard') { tierBadge.textContent = customLabel || '★ Hard'; tierBadge.classList.add('tier-hard'); }
         }
 
         function advanceToNextQuestion() {
+            if (isVersus) {
+                advanceVersusQuestion();
+                return;
+            }
+
             milestoneScreen.style.display = 'none';
 
-            // Trigger Milestone Choice after every 10th question (only once per milestone)
             if (currentMode === 'survival' && gauntletTargetCount === 0 && questionCount > 0 && questionCount % 10 === 0 && !milestoneClaimedInPhase) {
-                triggerMilestoneChoice();
+                triggerSoloMilestoneChoice();
                 return;
             }
 
@@ -905,7 +1379,13 @@
             feedbackText.textContent = '';
             nextBtn.disabled = true;
 
-            evaluateDifficultyTier();
+            if (currentMode === 'arcade') {
+                updateTierBadgeUI(currentDifficulty);
+            } else if (gauntletTargetCount > 0) {
+                updateTierBadgeUI('hard', `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
+            } else {
+                updateTierBadgeUI(getSurvivalDifficultyForCurrentQuestion());
+            }
 
             if (categorySource === 'custom' && currentMode === 'survival') {
                 let diff = getSurvivalDifficultyForCurrentQuestion();
@@ -924,13 +1404,9 @@
 
             if (activeQuestionIndex >= activeQuestionPool.length) {
                 if (categorySource === 'custom') {
-                    feedbackText.style.color = "var(--accent-blue)";
-                    feedbackText.textContent = "🔄 Question pool exhausted! Looping and reshuffling.";
                     activeQuestionPool = window.shuffleArray([...activeQuestionPool]);
                     activeQuestionIndex = 0;
                 } else {
-                    feedbackText.style.color = "var(--accent-blue)";
-                    feedbackText.textContent = "Fetching more questions...";
                     loadMoreAPIQuestions();
                     return;
                 }
@@ -942,15 +1418,9 @@
         }
 
         async function loadMoreAPIQuestions() {
-            let fetched = [];
-            if (categorySource === 'otdb') {
-                fetched = await fetchOTDBQuestions(OTDB_CATEGORIES[currentCategory].id);
-            } else {
-                fetched = await fetchAPICategoryQuestions(API_CATEGORIES[currentCategory].slug);
-            }
-
-            if (fetched.length > 0) {
-                activeQuestionPool.push(...fetched);
+            const loaded = await loadCategoryBank(currentCategory);
+            if (loaded && loaded.list && loaded.list.length > 0) {
+                activeQuestionPool.push(...loaded.list);
                 const qData = activeQuestionPool[activeQuestionIndex];
                 activeQuestionIndex++;
                 renderQuestion(qData);
@@ -962,8 +1432,8 @@
         }
 
         function renderQuestion(qData) {
+            currentQuestionObj = qData;
             questionText.textContent = qData.q;
-
             const allAnswers = window.shuffleArray([...qData.options]);
 
             answerOptions.innerHTML = '';
@@ -973,53 +1443,49 @@
                 btn.className = 'option-btn';
                 btn.textContent = ans;
                 btn.addEventListener('click', () => {
-                    window.checkAnswer(btn, ans, qData.a);
+                    if (isVersus) {
+                        handleVersusAnswer(btn, ans, qData.a);
+                    } else {
+                        window.checkAnswer(btn, ans, qData.a);
+                    }
                 });
                 li.appendChild(btn);
                 answerOptions.appendChild(li);
             });
         }
 
-        function triggerMilestoneChoice() {
+        function triggerSoloMilestoneChoice() {
             milestoneClaimedInPhase = false;
             gameContainer.classList.add('hidden');
+            document.getElementById('solo-milestone-options').classList.remove('hidden');
+            document.getElementById('versus-milestone-options').classList.add('hidden');
+            document.getElementById('sabotage-category-picker').classList.add('hidden');
 
-            milestoneSafeBtn.disabled = false;
-            milestoneGauntletBtn.disabled = false;
+            document.getElementById('milestone-safe-btn').disabled = false;
+            document.getElementById('milestone-gauntlet-btn').disabled = false;
 
-            const infoBox = document.getElementById('milestone-info-box');
-            infoBox.innerHTML = `Current Score: ${score} pts | Current Streak: ${currentStreak}<br><span style="color: var(--accent-gold); font-size: 1rem;">Choose your path for the next phase of the run.</span>`;
-
+            document.getElementById('milestone-subtitle').textContent = "You've hit a major milestone. Choose your path wisely to maximize your score or survive!";
+            document.getElementById('milestone-info-box').innerHTML = `Current Score: ${score} pts | Current Streak: ${currentStreak}`;
             milestoneScreen.style.display = 'flex';
         }
 
-        milestoneSafeBtn.addEventListener('click', () => {
+        document.getElementById('milestone-safe-btn').addEventListener('click', () => {
             if (milestoneClaimedInPhase) return;
             milestoneClaimedInPhase = true;
-            milestoneSafeBtn.disabled = true;
-            milestoneGauntletBtn.disabled = true;
-
             score += 30;
             scoreDisplay.textContent = score;
-
             milestoneScreen.style.display = 'none';
             gameContainer.classList.remove('hidden');
-
             advanceToNextQuestion();
         });
 
-        milestoneGauntletBtn.addEventListener('click', () => {
+        document.getElementById('milestone-gauntlet-btn').addEventListener('click', () => {
             if (milestoneClaimedInPhase) return;
             milestoneClaimedInPhase = true;
-            milestoneSafeBtn.disabled = true;
-            milestoneGauntletBtn.disabled = true;
-
             gauntletTargetCount = 5;
             gauntletCorrectCount = 0;
-
             milestoneScreen.style.display = 'none';
             gameContainer.classList.remove('hidden');
-
             advanceToNextQuestion();
         });
 
@@ -1061,18 +1527,11 @@
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
                 if (currentMode === 'survival') {
-                    if (gauntletTargetCount > 0) {
-                        gauntletTargetCount = 0;
-                        lives--;
-                        livesDisplay.textContent = lives;
-                        feedbackText.style.color = "var(--accent-red)";
-                        feedbackText.textContent = "✗ Gauntlet Failed! You lost a life.";
-                    } else {
-                        lives--;
-                        livesDisplay.textContent = lives;
-                        feedbackText.style.color = "var(--accent-red)";
-                        feedbackText.textContent = "✗ Wrong Answer! You lost a life.";
-                    }
+                    if (gauntletTargetCount > 0) gauntletTargetCount = 0;
+                    lives--;
+                    livesDisplay.textContent = lives;
+                    feedbackText.style.color = "var(--accent-red)";
+                    feedbackText.textContent = "✗ Wrong Answer! You lost a life.";
                 } else {
                     feedbackText.style.color = "var(--accent-red)";
                     feedbackText.textContent = "✗ Wrong Answer! Streak reset.";
@@ -1086,24 +1545,22 @@
                     gauntletTargetCount = 0;
                     feedbackText.style.color = "var(--accent-green)";
                     feedbackText.textContent = "🎉 GAUNTLET CLEARED! +1 Extra Life Awarded!";
-                    setTimeout(() => { nextBtn.disabled = false; }, 1500);
+                    setTimeout(() => { nextBtn.disabled = false; }, 1200);
                     return;
                 } else if (lives <= 0) {
-                    setTimeout(endGameSession, 1800);
+                    setTimeout(endGameSession, 1500);
                     return;
                 }
             }
 
             if (currentMode === 'survival' && lives <= 0) {
-                setTimeout(endGameSession, 1800);
+                setTimeout(endGameSession, 1500);
             } else {
                 nextBtn.disabled = false;
             }
         };
 
-        nextBtn.addEventListener('click', () => {
-            advanceToNextQuestion();
-        });
+        nextBtn.addEventListener('click', () => advanceToNextQuestion());
 
         function endGameSession() {
             gameContainer.classList.add('hidden');
@@ -1112,14 +1569,468 @@
             resultsScreen.classList.remove('hidden');
             homeBtn.classList.remove('hidden');
 
+            document.getElementById('results-headline').textContent = "Run Complete!";
+            document.getElementById('final-score-label').textContent = "Final Score";
             document.getElementById('final-score').textContent = score;
             document.getElementById('final-streak').textContent = maxStreak;
             document.getElementById('final-accuracy').textContent = `${correctAnswers}/${questionsAttempted}`;
             playerNameInput.value = window.getStoredUsername();
 
-            lbModeFilter.value = currentMode;
+            lbSoloModeFilter.value = currentMode;
             lbCategoryFilter.value = currentCategory;
-            refreshFilteredLeaderboard();
+            setLeaderboardGroup('solo');
+        }
+
+        // ==========================================
+        // VERSUS MODE ENGINE (LOCAL & ONLINE)
+        // ==========================================
+        async function initVersusMatch(p1Name, p2Name, isOnline) {
+            const startLives = vsSubMode === 'versus_survival' ? 5 : Infinity;
+            vsPlayers = [
+                { name: p1Name, score: 0, lives: startLives, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
+                { name: p2Name, score: 0, lives: startLives, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null }
+            ];
+            vsCurrentTurn = 0;
+            vsWinnerIndex = null;
+
+            gameInfoBar.classList.add('hidden');
+            versusScoreboard.classList.remove('hidden');
+            endRunBtn.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+
+            questionText.textContent = "Loading Versus question bank...";
+            answerOptions.innerHTML = '';
+
+            const loaded = await loadCategoryBank(currentCategory);
+            if (!loaded) {
+                alert("Failed to load questions for Versus Mode.");
+                resetToDashboard();
+                return;
+            }
+
+            if (loaded.type === 'custom') {
+                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard };
+                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+            } else {
+                activeQuestionPool = loaded.list;
+                activeQuestionIndex = 0;
+            }
+
+            updateVersusScoreboardUI();
+
+            if (isOnline && vsMyPlayerIndex === 0) {
+                await syncVersusStateToFirestore('active');
+            }
+
+            advanceVersusQuestion();
+        }
+
+        function updateVersusScoreboardUI() {
+            const p0 = vsPlayers[0];
+            const p1 = vsPlayers[1];
+
+            document.getElementById('p1-name-display').textContent = p0.name;
+            document.getElementById('p2-name-display').textContent = p1.name;
+            document.getElementById('p1-score-display').textContent = vsSubMode === 'versus_arcade' ? `${p0.score}/${vsTargetScore}` : p0.score;
+            document.getElementById('p2-score-display').textContent = vsSubMode === 'versus_arcade' ? `${p1.score}/${vsTargetScore}` : p1.score;
+
+            if (vsSubMode === 'versus_survival') {
+                document.getElementById('p1-lives-wrapper').classList.remove('hidden');
+                document.getElementById('p2-lives-wrapper').classList.remove('hidden');
+                document.getElementById('p1-lives-display').textContent = `${p0.lives}${p0.bonusShields > 0 ? ` (+${p0.bonusShields}🛡️)` : ''}`;
+                document.getElementById('p2-lives-display').textContent = `${p1.lives}${p1.bonusShields > 0 ? ` (+${p1.bonusShields}🛡️)` : ''}`;
+            } else {
+                document.getElementById('p1-lives-wrapper').classList.add('hidden');
+                document.getElementById('p2-lives-wrapper').classList.add('hidden');
+            }
+
+            const p1Panel = document.getElementById('p1-panel');
+            const p2Panel = document.getElementById('p2-panel');
+            const p1Badge = document.getElementById('p1-turn-badge');
+            const p2Badge = document.getElementById('p2-turn-badge');
+
+            if (vsCurrentTurn === 0) {
+                p1Panel.classList.add('active-turn');
+                p2Panel.classList.remove('active-turn');
+                p1Badge.classList.remove('hidden');
+                p2Badge.classList.add('hidden');
+            } else {
+                p2Panel.classList.add('active-turn');
+                p1Panel.classList.remove('active-turn');
+                p2Badge.classList.remove('hidden');
+                p1Badge.classList.add('hidden');
+            }
+
+            const activePlayer = vsPlayers[vsCurrentTurn];
+            streakCounter.textContent = `🔥 ${activePlayer.name} Streak: ${activePlayer.streak}`;
+        }
+
+        function pullQuestionForCategoryAndDiff(catKey, diff) {
+            const src = getCategorySource(catKey);
+            if (src === 'custom' && catKey === currentCategory) {
+                let targetDiff = diff;
+                if (!customPools[targetDiff] || !customPools[targetDiff].length) {
+                    targetDiff = ['hard', 'medium', 'easy'].find(d => customPools[d] && customPools[d].length > 0);
+                }
+                if (customPoolIndices[targetDiff] >= customPools[targetDiff].length) {
+                    customPools[targetDiff] = window.shuffleArray([...customPools[targetDiff]]);
+                    customPoolIndices[targetDiff] = 0;
+                }
+                const q = customPools[targetDiff][customPoolIndices[targetDiff]];
+                customPoolIndices[targetDiff]++;
+                return q;
+            }
+
+            if (activeQuestionIndex >= activeQuestionPool.length) {
+                activeQuestionPool = window.shuffleArray([...activeQuestionPool]);
+                activeQuestionIndex = 0;
+            }
+            const q = activeQuestionPool[activeQuestionIndex];
+            activeQuestionIndex++;
+            return q;
+        }
+
+        async function advanceVersusQuestion() {
+            milestoneScreen.style.display = 'none';
+            updateVersusScoreboardUI();
+
+            // Online check: if it's not my turn, wait for opponent via Firestore listener
+            if (vsConnection === 'online' && vsCurrentTurn !== vsMyPlayerIndex) {
+                awaitingAnswer = false;
+                nextBtn.disabled = true;
+                tierBadge.className = 'tier-badge tier-scaling';
+                tierBadge.textContent = 'Opponent Turn';
+                activeCategoryBadge.textContent = `• ${vsPlayers[vsCurrentTurn].name} is playing...`;
+                questionText.textContent = `Waiting for ${vsPlayers[vsCurrentTurn].name} to answer...`;
+                answerOptions.innerHTML = '';
+                feedbackText.textContent = '';
+                return;
+            }
+
+            const activePlayer = vsPlayers[vsCurrentTurn];
+
+            // Milestone check every 5 questions in Special Survival (when not currently inside a Gauntlet/Sabotage challenge)
+            if (
+                vsSubMode === 'versus_survival' &&
+                !activePlayer.challengeState &&
+                activePlayer.milestoneTurnCount > 0 &&
+                activePlayer.milestoneTurnCount % 5 === 0
+            ) {
+                activePlayer.milestoneTurnCount = 0; // Reset counter so it triggers again after 5 more
+                triggerVersusMilestoneChoice();
+                return;
+            }
+
+            awaitingAnswer = true;
+            feedbackText.textContent = '';
+            nextBtn.disabled = true;
+
+            let qDiff = currentDifficulty;
+            let qCat = currentCategory;
+            let badgeLabel = null;
+
+            if (activePlayer.challengeState) {
+                qDiff = 'hard';
+                if (activePlayer.challengeState.type === 'gauntlet') {
+                    badgeLabel = `🔥 GAUNTLET (${activePlayer.challengeState.progress + 1}/2)`;
+                } else if (activePlayer.challengeState.type === 'sabotage_attack') {
+                    badgeLabel = `💣 SABOTAGE STRIKE (1/1 Hard)`;
+                } else if (activePlayer.challengeState.type === 'sabotage_victim') {
+                    qCat = activePlayer.challengeState.forcedCategory || currentCategory;
+                    badgeLabel = `⚠️ SABOTAGED (${activePlayer.challengeState.progress + 1}/2 Hard)`;
+                }
+            }
+
+            updateTierBadgeUI(qDiff, badgeLabel);
+            activeCategoryBadge.textContent = `• ${getCategoryTitle(qCat)}`;
+
+            let qData;
+            if (qCat !== currentCategory) {
+                const tempBank = await loadCategoryBank(qCat);
+                if (tempBank && tempBank.type === 'custom' && tempBank.hard.length) {
+                    qData = tempBank.hard[0];
+                } else if (tempBank && tempBank.list && tempBank.list.length) {
+                    qData = tempBank.list[0];
+                } else {
+                    qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
+                }
+            } else {
+                qData = pullQuestionForCategoryAndDiff(qCat, qDiff);
+            }
+
+            renderQuestion(qData);
+
+            if (vsConnection === 'online') {
+                await syncVersusStateToFirestore('active', qData, qDiff, badgeLabel, qCat);
+            }
+        }
+
+        function triggerVersusMilestoneChoice() {
+            const activePlayer = vsPlayers[vsCurrentTurn];
+            gameContainer.classList.add('hidden');
+            document.getElementById('solo-milestone-options').classList.add('hidden');
+            document.getElementById('versus-milestone-options').classList.remove('hidden');
+            document.getElementById('sabotage-category-picker').classList.add('hidden');
+
+            document.getElementById('milestone-subtitle').textContent = `${activePlayer.name} reached a 5-question milestone!`;
+            document.getElementById('milestone-info-box').innerHTML = `Lives: ${activePlayer.lives} | Score: ${activePlayer.score} pts`;
+            milestoneScreen.style.display = 'flex';
+        }
+
+        // Versus Milestone: Safe Route
+        document.getElementById('vs-milestone-safe-btn').addEventListener('click', () => {
+            milestoneScreen.style.display = 'none';
+            gameContainer.classList.remove('hidden');
+            advanceVersusQuestion();
+        });
+
+        // Versus Milestone: Gauntlet (Risk 1 life; 2 hard Qs in a row = +1 bonus life; fail = lose 1 life & end turn)
+        document.getElementById('vs-milestone-gauntlet-btn').addEventListener('click', () => {
+            const activePlayer = vsPlayers[vsCurrentTurn];
+            activePlayer.challengeState = { type: 'gauntlet', progress: 0, total: 2 };
+            milestoneScreen.style.display = 'none';
+            gameContainer.classList.remove('hidden');
+            advanceVersusQuestion();
+        });
+
+        // Versus Milestone: Sabotage (Show category picker)
+        document.getElementById('vs-milestone-sabotage-btn').addEventListener('click', () => {
+            document.getElementById('sabotage-category-picker').classList.remove('hidden');
+        });
+
+        document.getElementById('confirm-sabotage-btn').addEventListener('click', () => {
+            pendingSabotageCategory = document.getElementById('sabotage-category-select').value;
+            const activePlayer = vsPlayers[vsCurrentTurn];
+            activePlayer.challengeState = {
+                type: 'sabotage_attack',
+                progress: 0,
+                total: 1,
+                forcedCategory: pendingSabotageCategory
+            };
+            milestoneScreen.style.display = 'none';
+            gameContainer.classList.remove('hidden');
+            advanceVersusQuestion();
+        });
+
+        async function handleVersusAnswer(buttonElement, selectedAnswer, correctAnswer) {
+            if (!awaitingAnswer) return;
+            awaitingAnswer = false;
+
+            const activePlayer = vsPlayers[vsCurrentTurn];
+            const opponentIndex = vsCurrentTurn === 0 ? 1 : 0;
+            const opponent = vsPlayers[opponentIndex];
+
+            activePlayer.questionsAnswered++;
+            const buttons = answerOptions.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const isCorrect = selectedAnswer === correctAnswer;
+            let turnMustSwitch = false;
+            let passMessage = '';
+
+            if (isCorrect) {
+                buttonElement.classList.add('correct');
+                activePlayer.correctAnswers++;
+                activePlayer.streak++;
+                if (activePlayer.streak > activePlayer.maxStreak) activePlayer.maxStreak = activePlayer.streak;
+
+                let pts = currentDifficulty === 'hard' ? 20 : (currentDifficulty === 'medium' ? 15 : 10);
+                if (activePlayer.challengeState) pts = 20;
+                activePlayer.score += pts;
+
+                if (activePlayer.challengeState) {
+                    const ch = activePlayer.challengeState;
+                    ch.progress++;
+
+                    if (ch.type === 'gauntlet') {
+                        if (ch.progress >= ch.total) {
+                            activePlayer.lives++;
+                            activePlayer.bonusShields++;
+                            activePlayer.challengeState = null;
+                            feedbackText.style.color = "var(--accent-green)";
+                            feedbackText.textContent = `🎉 GAUNTLET WON! +1 Life & Turn Shield earned! (+${pts} pts)`;
+                        } else {
+                            feedbackText.style.color = "var(--accent-green)";
+                            feedbackText.textContent = `✓ Gauntlet 1/2 cleared! One more Hard question! (+${pts} pts)`;
+                        }
+                    } else if (ch.type === 'sabotage_attack') {
+                        const forcedCat = ch.forcedCategory;
+                        activePlayer.challengeState = null;
+                        opponent.challengeState = {
+                            type: 'sabotage_victim',
+                            progress: 0,
+                            total: 2,
+                            forcedCategory: forcedCat
+                        };
+                        feedbackText.style.color = "var(--accent-gold)";
+                        feedbackText.textContent = `💣 SABOTAGE LANDED! ${opponent.name} must face 2 Hard ${getCategoryTitle(forcedCat)} questions next!`;
+                    } else if (ch.type === 'sabotage_victim') {
+                        if (ch.progress >= ch.total) {
+                            activePlayer.challengeState = null;
+                            feedbackText.style.color = "var(--accent-green)";
+                            feedbackText.textContent = `🛡️ SABOTAGE SURVIVED! You cleared both Hard questions! (+${pts} pts)`;
+                        } else {
+                            feedbackText.style.color = "var(--accent-green)";
+                            feedbackText.textContent = `✓ Sabotage 1/2 survived! One more forced Hard question! (+${pts} pts)`;
+                        }
+                    }
+                } else {
+                    activePlayer.milestoneTurnCount++;
+                    feedbackText.style.color = "var(--accent-green)";
+                    feedbackText.textContent = `✓ Correct! (+${pts} pts) — Keep going!`;
+                }
+            } else {
+                // WRONG ANSWER
+                buttonElement.classList.add('wrong');
+                buttons.forEach(btn => {
+                    if (btn.textContent === correctAnswer) btn.classList.add('correct');
+                });
+
+                activePlayer.streak = 0;
+
+                if (vsSubMode === 'versus_survival') {
+                    if (activePlayer.challengeState) {
+                        const failedType = activePlayer.challengeState.type;
+                        activePlayer.challengeState = null;
+                        activePlayer.lives--;
+                        turnMustSwitch = true;
+                        feedbackText.style.color = "var(--accent-red)";
+                        feedbackText.textContent = failedType === 'gauntlet'
+                            ? `✗ Gauntlet Failed! ${activePlayer.name} lost 1 life and ends turn.`
+                            : `✗ Sabotage Failed! ${activePlayer.name} lost 1 life and ends turn.`;
+                        passMessage = `${activePlayer.name} missed and lost a life! It is now ${opponent.name}'s turn.`;
+                    } else if (activePlayer.bonusShields > 0) {
+                        // Extra life earned from milestone absorbs the miss without ending turn!
+                        activePlayer.bonusShields--;
+                        activePlayer.lives--;
+                        turnMustSwitch = false;
+                        feedbackText.style.color = "var(--accent-gold)";
+                        feedbackText.textContent = `🛡️ BONUS LIFE USED! ${activePlayer.name} absorbed the miss and keeps their turn!`;
+                    } else {
+                        activePlayer.lives--;
+                        turnMustSwitch = true;
+                        feedbackText.style.color = "var(--accent-red)";
+                        feedbackText.textContent = `✗ Wrong! ${activePlayer.name} lost 1 life. Turn passes to ${opponent.name}!`;
+                        passMessage = `${activePlayer.name} missed! Hand the device to ${opponent.name}.`;
+                    }
+                } else {
+                    // Versus Arcade: miss passes the turn immediately
+                    turnMustSwitch = true;
+                    feedbackText.style.color = "var(--accent-red)";
+                    feedbackText.textContent = `✗ Wrong! Turn passes to ${opponent.name}!`;
+                    passMessage = `${activePlayer.name} missed! Hand the device to ${opponent.name}.`;
+                }
+            }
+
+            updateVersusScoreboardUI();
+
+            // Check Win/Loss Conditions
+            if (vsSubMode === 'versus_survival' && activePlayer.lives <= 0) {
+                vsWinnerIndex = opponentIndex;
+                if (vsConnection === 'online') await syncVersusStateToFirestore('finished');
+                setTimeout(endVersusMatch, 1600);
+                return;
+            }
+
+            if (vsSubMode === 'versus_arcade' && activePlayer.score >= vsTargetScore) {
+                vsWinnerIndex = vsCurrentTurn;
+                if (vsConnection === 'online') await syncVersusStateToFirestore('finished');
+                setTimeout(endVersusMatch, 1600);
+                return;
+            }
+
+            if (turnMustSwitch) {
+                vsCurrentTurn = opponentIndex;
+                if (vsConnection === 'online') {
+                    await syncVersusStateToFirestore('active');
+                    setTimeout(advanceVersusQuestion, 1400);
+                } else {
+                    // Local Pass-and-Play prompt
+                    setTimeout(() => {
+                        passDeviceMessage.textContent = passMessage;
+                        passDeviceModal.classList.remove('hidden');
+                    }, 1200);
+                }
+            } else {
+                if (vsConnection === 'online') {
+                    await syncVersusStateToFirestore('active');
+                }
+                nextBtn.disabled = false;
+            }
+        }
+
+        confirmPassDeviceBtn.addEventListener('click', () => {
+            passDeviceModal.classList.add('hidden');
+            advanceVersusQuestion();
+        });
+
+        async function syncVersusStateToFirestore(status, qData = null, qDiff = null, badgeLabel = null, qCat = null) {
+            if (vsConnection !== 'online' || !vsRoomCode) return;
+            const payload = {
+                status,
+                players: vsPlayers,
+                currentTurn: vsCurrentTurn,
+                winnerIndex: vsWinnerIndex
+            };
+            if (qData) {
+                payload.currentQuestion = qData;
+                payload.currentQuestionDiff = qDiff;
+                payload.currentBadgeLabel = badgeLabel;
+                payload.currentQuestionCat = qCat;
+            }
+            await window.updateOnlineVersusRoom(vsRoomCode, payload);
+        }
+
+        function applyOnlineRoomState(roomData) {
+            if (!roomData) return;
+            if (roomData.players) vsPlayers = roomData.players;
+            if (typeof roomData.currentTurn === 'number') vsCurrentTurn = roomData.currentTurn;
+            if (typeof roomData.winnerIndex === 'number') vsWinnerIndex = roomData.winnerIndex;
+
+            updateVersusScoreboardUI();
+
+            if (roomData.status === 'finished') {
+                endVersusMatch();
+                return;
+            }
+
+            if (vsCurrentTurn === vsMyPlayerIndex && !awaitingAnswer) {
+                advanceVersusQuestion();
+            } else if (vsCurrentTurn !== vsMyPlayerIndex) {
+                awaitingAnswer = false;
+                nextBtn.disabled = true;
+                tierBadge.className = 'tier-badge tier-scaling';
+                tierBadge.textContent = 'Opponent Turn';
+                activeCategoryBadge.textContent = `• ${vsPlayers[vsCurrentTurn].name} is playing...`;
+                if (roomData.currentQuestion) {
+                    questionText.textContent = `[Live View] ${roomData.currentQuestion.q}`;
+                    answerOptions.innerHTML = '';
+                }
+            }
+        }
+
+        function endVersusMatch() {
+            if (vsUnsubscribe) {
+                vsUnsubscribe();
+                vsUnsubscribe = null;
+            }
+            gameContainer.classList.add('hidden');
+            milestoneScreen.style.display = 'none';
+            runSummarySection.classList.remove('hidden');
+            resultsScreen.classList.remove('hidden');
+            homeBtn.classList.remove('hidden');
+
+            const winner = vsWinnerIndex !== null ? vsPlayers[vsWinnerIndex] : vsPlayers[0];
+            document.getElementById('results-headline').textContent = `🏆 ${winner.name} Wins the Match!`;
+            document.getElementById('final-score-label').textContent = `${winner.name}'s Score`;
+            document.getElementById('final-score').textContent = winner.score;
+            document.getElementById('final-streak').textContent = winner.maxStreak;
+            document.getElementById('final-accuracy').textContent = `${winner.correctAnswers}/${winner.questionsAnswered}`;
+            playerNameInput.value = winner.name;
+
+            lbVersusModeFilter.value = currentMode;
+            lbCategoryFilter.value = currentCategory;
+            setLeaderboardGroup('versus');
         }
     </script>
 </body>
