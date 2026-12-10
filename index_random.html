@@ -39,12 +39,14 @@
             return array;
         }
 
-        async function submitGlobalScore(playerName, score, maxStreak, mode, category) {
+        async function submitGlobalScore(playerName, score, maxStreak, mode, category, questionsAttempted, correctAnswers) {
             try {
                 await addDoc(collection(db, "global_scores"), {
                     name: playerName,
                     score: Number(score) || 0,
                     maxStreak: Number(maxStreak) || 0,
+                    questionsAttempted: Number(questionsAttempted) || 0,
+                    correctAnswers: Number(correctAnswers) || 0,
                     mode: mode,
                     category: category,
                     timestamp: serverTimestamp()
@@ -74,10 +76,13 @@
                 querySnapshot.forEach((doc) => {
                     const data = doc.data();
                     if (data.mode === mode) {
+                        const hasQuestionStats = typeof data.questionsAttempted === 'number' && typeof data.correctAnswers === 'number';
                         scores.push({
                             name: data.name || data.playerName || 'Anonymous',
                             score: Number(data.score) || 0,
-                            maxStreak: Number(data.maxStreak) || 0
+                            maxStreak: Number(data.maxStreak) || 0,
+                            questionsAttempted: hasQuestionStats ? data.questionsAttempted : null,
+                            correctAnswers: hasQuestionStats ? data.correctAnswers : null
                         });
                     }
                 });
@@ -92,16 +97,20 @@
                     return;
                 }
 
-                topScores.forEach((entry) => {
+                topScores.forEach((entry, index) => {
                     const li = document.createElement('li');
                     li.className = 'leaderboard-item';
 
                     const nameSpan = document.createElement('span');
-                    nameSpan.textContent = entry.name;
+                    nameSpan.textContent = `#${index + 1} ${entry.name}`;
+
+                    const accuracyText = (entry.questionsAttempted !== null && entry.correctAnswers !== null)
+                        ? `${entry.correctAnswers}/${entry.questionsAttempted} Correct`
+                        : 'N/A';
 
                     const detailsSpan = document.createElement('span');
                     detailsSpan.className = 'global-score-badge';
-                    detailsSpan.innerHTML = `${entry.score} pts <small>(Max Streak: ${entry.maxStreak})</small>`;
+                    detailsSpan.innerHTML = `${entry.score} pts <small>(Streak: ${entry.maxStreak} | ${accuracyText})</small>`;
 
                     li.appendChild(nameSpan);
                     li.appendChild(detailsSpan);
@@ -224,16 +233,19 @@
         .tier-scaling { background-color: var(--accent-purple); color: white; }
 
         #results-screen { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; width: 100%; }
-        #score-summary { font-size: 1.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
-        .stat-box { background: #334155; padding: 1rem 2rem; border-radius: 12px; min-width: 140px; }
-        .stat-value { font-size: 2.5rem; font-weight: bold; color: var(--accent-purple); display: block; }
+        #score-summary { font-size: 1.2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .stat-box { background: #334155; padding: 1rem 1.5rem; border-radius: 12px; min-width: 130px; }
+        .stat-value { font-size: 2.2rem; font-weight: bold; color: var(--accent-purple); display: block; }
 
-        .leaderboard-container { width: 100%; max-width: 500px; background: #334155; border-radius: 12px; padding: 1.5rem; margin-top: 1rem; text-align: left; }
+        .leaderboard-container { width: 100%; max-width: 600px; background: #334155; border-radius: 12px; padding: 1.5rem; margin-top: 0.5rem; text-align: left; }
         .leaderboard-container h3 { color: var(--accent-gold); text-align: center; margin-bottom: 1rem; }
+        .leaderboard-filters { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .leaderboard-filters select { flex: 1; min-width: 160px; padding: 0.65rem; border-radius: 8px; background: #1e293b; color: white; border: 1px solid #475569; font-size: 0.95rem; font-weight: 600; }
         #global-scores-list { list-style: none; }
-        .leaderboard-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #475569; font-weight: bold; gap: 1rem; }
+        .leaderboard-item { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid #475569; font-weight: bold; gap: 1rem; flex-wrap: wrap; }
         .leaderboard-item:last-child { border-bottom: none; }
-        .global-score-badge { color: var(--accent-purple); white-space: nowrap; }
+        .global-score-badge { color: var(--accent-purple); }
+        .global-score-badge small { color: #cbd5e1; font-weight: normal; }
 
         /* Milestone Choice Screen Styles */
         #milestone-screen { display: none; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; padding: 2rem; background: #334155; border-radius: 16px; border: 2px solid var(--accent-gold); max-width: 800px; width: 100%; }
@@ -363,31 +375,62 @@
 
         <!-- RESULTS / LEADERBOARD SCREEN -->
         <section id="results-screen" class="card hidden">
-            <h2>Run Complete!</h2>
-            <div id="score-summary">
-                <div class="stat-box">
-                    <span class="stat-value" id="final-score">0</span>
-                    <span class="stat-label">Final Score</span>
+            <div id="run-summary-section" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.25rem;">
+                <h2>Run Complete!</h2>
+                <div id="score-summary">
+                    <div class="stat-box">
+                        <span class="stat-value" id="final-score">0</span>
+                        <span class="stat-label">Final Score</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="final-streak">0</span>
+                        <span class="stat-label">Best Streak</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="final-accuracy">0/0</span>
+                        <span class="stat-label">Correct / Asked</span>
+                    </div>
                 </div>
-                <div class="stat-box">
-                    <span class="stat-value" id="final-streak">0</span>
-                    <span class="stat-label">Best Streak</span>
-                </div>
-            </div>
 
-            <div style="margin-top: 1rem; width: 100%; max-width: 400px;">
-                <input type="text" id="player-name-input" placeholder="Enter Name for Global Leaderboard" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 0.5rem; text-align: center; font-size: 1rem;">
-                <button id="submit-score-btn" style="width: 100%; background-color: var(--accent-blue);">Submit Score Globally</button>
+                <div style="width: 100%; max-width: 400px;">
+                    <input type="text" id="player-name-input" placeholder="Enter Name for Global Leaderboard" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 0.5rem; text-align: center; font-size: 1rem;">
+                    <button id="submit-score-btn" style="width: 100%; background-color: var(--accent-blue);">Submit Score Globally</button>
+                </div>
             </div>
 
             <div class="leaderboard-container">
                 <h3 id="leaderboard-title">🌍 Global Hall of Fame</h3>
+                <div class="leaderboard-filters">
+                    <select id="lb-mode-filter" aria-label="Filter Leaderboard by Mode">
+                        <option value="survival">Specialty Survival</option>
+                        <option value="arcade">Endless Arcade</option>
+                    </select>
+                    <select id="lb-category-filter" aria-label="Filter Leaderboard by Category">
+                        <optgroup label="Custom Categories">
+                            <option value="culinary">Culinary Master</option>
+                            <option value="medical">Medical Pro</option>
+                        </optgroup>
+                        <optgroup label="Open Trivia Database">
+                            <option value="videogames">Entertainment: Video Games</option>
+                        </optgroup>
+                        <optgroup label="The Trivia API v2">
+                            <option value="science">Science & Technology</option>
+                            <option value="history">History & Geography</option>
+                            <option value="society">Society & Culture</option>
+                            <option value="arts">Arts & Literature</option>
+                            <option value="film">Film & TV</option>
+                            <option value="food">Food & Drink</option>
+                            <option value="general">General Knowledge</option>
+                            <option value="sports">Sports</option>
+                        </optgroup>
+                    </select>
+                </div>
                 <ul id="global-scores-list">
                     <li>Loading scores...</li>
                 </ul>
             </div>
 
-            <button id="dashboard-return-btn" style="width: 100%; max-width: 300px; margin-top: 1rem;">Back to Dashboard</button>
+            <button id="dashboard-return-btn" style="width: 100%; max-width: 300px; margin-top: 0.5rem;">Back to Dashboard</button>
         </section>
     </main>
 
@@ -449,6 +492,8 @@
         let score = 0;
         let lives = 3;
         let questionCount = 0;
+        let questionsAttempted = 0;
+        let correctAnswers = 0;
         let currentStreak = 0;
         let maxStreak = 0;
         let activeQuestionPool = [];
@@ -469,6 +514,10 @@
         const gameContainer = document.getElementById('game-container');
         const milestoneScreen = document.getElementById('milestone-screen');
         const resultsScreen = document.getElementById('results-screen');
+        const runSummarySection = document.getElementById('run-summary-section');
+
+        const lbModeFilter = document.getElementById('lb-mode-filter');
+        const lbCategoryFilter = document.getElementById('lb-category-filter');
 
         const scoreDisplay = document.getElementById('score-display');
         const livesDisplay = document.getElementById('lives-display');
@@ -498,6 +547,25 @@
 
         const milestoneSafeBtn = document.getElementById('milestone-safe-btn');
         const milestoneGauntletBtn = document.getElementById('milestone-gauntlet-btn');
+
+        function getCategoryTitle(catKey) {
+            if (CUSTOM_CATEGORIES[catKey]) return CUSTOM_CATEGORIES[catKey].title;
+            if (OTDB_CATEGORIES[catKey]) return OTDB_CATEGORIES[catKey].title;
+            if (API_CATEGORIES[catKey]) return API_CATEGORIES[catKey].title;
+            return catKey;
+        }
+
+        function refreshFilteredLeaderboard() {
+            const selectedMode = lbModeFilter.value;
+            const selectedCat = lbCategoryFilter.value;
+            document.getElementById('leaderboard-title').textContent = `🌍 Hall of Fame: ${getCategoryTitle(selectedCat)}`;
+            if (typeof window.loadLeaderboard === 'function') {
+                window.loadLeaderboard(selectedMode, selectedCat);
+            }
+        }
+
+        lbModeFilter.addEventListener('change', refreshFilteredLeaderboard);
+        lbCategoryFilter.addEventListener('change', refreshFilteredLeaderboard);
 
         window.addEventListener('DOMContentLoaded', () => {
             if (typeof window.getStoredUsername === 'function') {
@@ -598,27 +666,19 @@
         document.getElementById('dashboard-return-btn').addEventListener('click', resetToDashboard);
         endRunBtn.addEventListener('click', endGameSession);
 
+        // Header Leaderboard button: opens Hall of Fame browser directly without run summary
         leaderboardBtn.addEventListener('click', () => {
             dashboard.classList.add('hidden');
             configScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
             milestoneScreen.style.display = 'none';
+            runSummarySection.classList.add('hidden');
             resultsScreen.classList.remove('hidden');
             homeBtn.classList.remove('hidden');
 
-            document.getElementById('final-score').textContent = score;
-            document.getElementById('final-streak').textContent = maxStreak;
-
-            let categoryTitle = "";
-            if (categorySource === 'custom') categoryTitle = CUSTOM_CATEGORIES[currentCategory].title;
-            else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
-            else categoryTitle = API_CATEGORIES[currentCategory].title;
-
-            document.getElementById('leaderboard-title').textContent = `🌍 Hall of Fame: ${categoryTitle}`;
-
-            if (typeof window.loadLeaderboard === 'function') {
-                window.loadLeaderboard(currentMode, currentCategory);
-            }
+            lbModeFilter.value = currentMode;
+            lbCategoryFilter.value = currentCategory;
+            refreshFilteredLeaderboard();
         });
 
         submitScoreBtn.addEventListener('click', async () => {
@@ -626,12 +686,20 @@
             if (typeof window.submitScore === 'function') {
                 submitScoreBtn.disabled = true;
                 submitScoreBtn.textContent = "Submitting...";
-                const ok = await window.submitScore(name, score, maxStreak, currentMode, currentCategory);
+                const ok = await window.submitScore(
+                    name,
+                    score,
+                    maxStreak,
+                    currentMode,
+                    currentCategory,
+                    questionsAttempted,
+                    correctAnswers
+                );
                 if (ok) {
                     submitScoreBtn.textContent = "✓ Submitted!";
-                    if (typeof window.loadLeaderboard === 'function') {
-                        window.loadLeaderboard(currentMode, currentCategory);
-                    }
+                    lbModeFilter.value = currentMode;
+                    lbCategoryFilter.value = currentCategory;
+                    refreshFilteredLeaderboard();
                 } else {
                     submitScoreBtn.disabled = false;
                     submitScoreBtn.textContent = "Retry Submit";
@@ -643,6 +711,8 @@
             score = 0;
             lives = currentMode === 'arcade' ? Infinity : 3;
             questionCount = 0;
+            questionsAttempted = 0;
+            correctAnswers = 0;
             currentStreak = 0;
             maxStreak = 0;
             activeQuestionIndex = 0;
@@ -956,12 +1026,14 @@
         window.checkAnswer = function(buttonElement, selectedAnswer, correctAnswer) {
             if (!awaitingAnswer) return;
             awaitingAnswer = false;
+            questionsAttempted++;
 
             const buttons = answerOptions.querySelectorAll('.option-btn');
             buttons.forEach(btn => btn.disabled = true);
 
             if (selectedAnswer === correctAnswer) {
                 buttonElement.classList.add('correct');
+                correctAnswers++;
                 currentStreak++;
                 if (currentStreak > maxStreak) maxStreak = currentStreak;
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
@@ -1036,22 +1108,18 @@
         function endGameSession() {
             gameContainer.classList.add('hidden');
             milestoneScreen.style.display = 'none';
+            runSummarySection.classList.remove('hidden');
             resultsScreen.classList.remove('hidden');
+            homeBtn.classList.remove('hidden');
 
             document.getElementById('final-score').textContent = score;
             document.getElementById('final-streak').textContent = maxStreak;
+            document.getElementById('final-accuracy').textContent = `${correctAnswers}/${questionsAttempted}`;
             playerNameInput.value = window.getStoredUsername();
 
-            let categoryTitle = "";
-            if (categorySource === 'custom') categoryTitle = CUSTOM_CATEGORIES[currentCategory].title;
-            else if (categorySource === 'otdb') categoryTitle = OTDB_CATEGORIES[currentCategory].title;
-            else categoryTitle = API_CATEGORIES[currentCategory].title;
-
-            document.getElementById('leaderboard-title').textContent = `🌍 Hall of Fame: ${categoryTitle}`;
-
-            if (typeof window.loadLeaderboard === 'function') {
-                window.loadLeaderboard(currentMode, currentCategory);
-            }
+            lbModeFilter.value = currentMode;
+            lbCategoryFilter.value = currentCategory;
+            refreshFilteredLeaderboard();
         }
     </script>
 </body>
