@@ -39,6 +39,111 @@
       "q": "What is the main skeletal support structure?",
       "options": ["Skull", "Spine", "Ribcage", "Pelvis"],
       "a": "Spine"
+    },
+    {
+      "q": "What is the powerhouse of the cell?",
+      "options": ["Nucleus", "Ribosome", "Mitochondria", "Endoplasmic reticulum"],
+      "a": "Mitochondria"
+    },
+    {
+      "q": "Which organs are primarily responsible for breathing and gas exchange?",
+      "options": ["Kidneys", "Lungs", "Stomach", "Spleen"],
+      "a": "Lungs"
+    },
+    {
+      "q": "How many chambers are in a human heart?",
+      "options": ["Two", "Three", "Four", "Six"],
+      "a": "Four"
+    },
+    {
+      "q": "Which blood vessels carry blood back toward the heart?",
+      "options": ["Arteries", "Veins", "Bronchi", "Tendons"],
+      "a": "Veins"
+    },
+    {
+      "q": "What is the average normal human body temperature in Fahrenheit?",
+      "options": ["96.4°F", "98.6°F", "100.4°F", "102.0°F"],
+      "a": "98.6°F"
+    },
+    {
+      "q": "Which part of the blood is responsible for clotting to stop bleeding?",
+      "options": ["Red blood cells", "White blood cells", "Platelets", "Saliva"],
+      "a": "Platelets"
+    },
+    {
+      "q": "Which organ produces bile to help digest fats?",
+      "options": ["Liver", "Pancreas", "Lungs", "Appendix"],
+      "a": "Liver"
+    },
+    {
+      "q": "How many bones are in a typical adult human skeleton?",
+      "options": ["156", "206", "256", "306"],
+      "a": "206"
+    },
+    {
+      "q": "Which tissue connects muscles to bones?",
+      "options": ["Ligaments", "Tendons", "Cartilage", "Marrow"],
+      "a": "Tendons"
+    },
+    {
+      "q": "Which tissue connects bones to other bones at a joint?",
+      "options": ["Tendons", "Ligaments", "Nerves", "Alveoli"],
+      "a": "Ligaments"
+    },
+    {
+      "q": "What is the name of the windpipe that carries air to the lungs?",
+      "options": ["Esophagus", "Trachea", "Aorta", "Ureter"],
+      "a": "Trachea"
+    },
+    {
+      "q": "Which muscular tube carries food from the throat to the stomach?",
+      "options": ["Trachea", "Esophagus", "Bronchus", "Colon"],
+      "a": "Esophagus"
+    },
+    {
+      "q": "Which vitamin is produced by the skin when exposed to sunlight?",
+      "options": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"],
+      "a": "Vitamin D"
+    },
+    {
+      "q": "Which mineral is essential for building strong bones and teeth?",
+      "options": ["Iron", "Calcium", "Sodium", "Potassium"],
+      "a": "Calcium"
+    },
+    {
+      "q": "What is the common medical name for the kneecap?",
+      "options": ["Clavicle", "Patella", "Scapula", "Sternum"],
+      "a": "Patella"
+    },
+    {
+      "q": "What is the common medical name for the collarbone?",
+      "options": ["Sternum", "Clavicle", "Radius", "Ulna"],
+      "a": "Clavicle"
+    },
+    {
+      "q": "Which blood type is known as the universal red cell donor?",
+      "options": ["AB positive", "O negative", "A positive", "B negative"],
+      "a": "O negative"
+    },
+    {
+      "q": "Which organ stores urine before it leaves the body?",
+      "options": ["Gallbladder", "Bladder", "Spleen", "Pancreas"],
+      "a": "Bladder"
+    },
+    {
+      "q": "What is the clear front part of the eye that covers the iris and pupil?",
+      "options": ["Retina", "Cornea", "Optic nerve", "Sclera"],
+      "a": "Cornea"
+    },
+    {
+      "q": "Which large dome-shaped muscle sits below the lungs and drives breathing?",
+      "options": ["Bicep", "Diaphragm", "Deltoid", "Quadricep"],
+      "a": "Diaphragm"
+    },
+    {
+      "q": "What is the medical term for the voice box?",
+      "options": ["Pharynx", "Larynx", "Sinus", "Tonsil"],
+      "a": "Larynx"
     }
   ],
   "medium": [
@@ -71,6 +176,106 @@
       "q": "Which hormone regulates blood sugar levels?",
       "options": ["Adrenaline", "Thyroxine", "Insulin", "Estrogen"],
       "a": "Insulin"
+    },
+    {
+      "q": "Which heart valve separates the left atrium from the left ventricle?",
+      "options": ["Tricuspid valve", "Mitral valve", "Pulmonary valve", "Aortic valve"],
+      "a": "Mitral valve"
+    },
+    {
+      "q": "What is the medical term for difficulty swallowing?",
+      "options": ["Dysphasia", "Dysphagia", "Dyspnea", "Dyspepsia"],
+      "a": "Dysphagia"
+    },
+    {
+      "q": "Which gland is often referred to as the master gland of the endocrine system?",
+      "options": ["Thyroid gland", "Adrenal gland", "Pituitary gland", "Pineal gland"],
+      "a": "Pituitary gland"
+    },
+    {
+      "q": "What is the medical term for a nosebleed?",
+      "options": ["Hemoptysis", "Epistaxis", "Hematemesis", "Rhinorrhea"],
+      "a": "Epistaxis"
+    },
+    {
+      "q": "Which electrolyte is the primary intracellular cation in the human body?",
+      "options": ["Sodium", "Potassium", "Calcium", "Chloride"],
+      "a": "Potassium"
+    },
+    {
+      "q": "In which part of the digestive tract does the majority of nutrient absorption occur?",
+      "options": ["Stomach", "Small intestine", "Large intestine", "Esophagus"],
+      "a": "Small intestine"
+    },
+    {
+      "q": "What is the medical term for abnormally low blood potassium levels?",
+      "options": ["Hyperkalemia", "Hypokalemia", "Hyponatremia", "Hypocalcemia"],
+      "a": "Hypokalemia"
+    },
+    {
+      "q": "Which nerve innervates the diaphragm to stimulate breathing?",
+      "options": ["Vagus nerve", "Phrenic nerve", "Sciatic nerve", "Radial nerve"],
+      "a": "Phrenic nerve"
+    },
+    {
+      "q": "What is the medical term for an abnormally slow resting heart rate?",
+      "options": ["Tachycardia", "Bradycardia", "Fibrillation", "Pericarditis"],
+      "a": "Bradycardia"
+    },
+    {
+      "q": "Which part of the eye contains photoreceptor cells and converts light into neural signals?",
+      "options": ["Cornea", "Lens", "Retina", "Sclera"],
+      "a": "Retina"
+    },
+    {
+      "q": "What is the medical term for shortness of breath?",
+      "options": ["Apnea", "Dyspnea", "Bradypnea", "Orthopnea"],
+      "a": "Dyspnea"
+    },
+    {
+      "q": "Which lipoprotein is commonly known as good cholesterol?",
+      "options": ["LDL", "HDL", "VLDL", "Triglycerides"],
+      "a": "HDL"
+    },
+    {
+      "q": "Which blood vessel supplies oxygenated blood directly to the heart muscle?",
+      "options": ["Pulmonary artery", "Coronary artery", "Carotid artery", "Subclavian artery"],
+      "a": "Coronary artery"
+    },
+    {
+      "q": "What is the medical term for inflammation of the liver?",
+      "options": ["Nephritis", "Hepatitis", "Gastritis", "Pancreatitis"],
+      "a": "Hepatitis"
+    },
+    {
+      "q": "Which hormone stimulates red blood cell production in the bone marrow?",
+      "options": ["Erythropoietin", "Aldosterone", "Cortisol", "Calcitonin"],
+      "a": "Erythropoietin"
+    },
+    {
+      "q": "What is the tiny gap between two neurons where neurotransmitters are released?",
+      "options": ["Axon", "Dendrite", "Synapse", "Myelin sheath"],
+      "a": "Synapse"
+    },
+    {
+      "q": "Which bone is located on the thumb side of the human forearm?",
+      "options": ["Ulna", "Radius", "Humerus", "Fibula"],
+      "a": "Radius"
+    },
+    {
+      "q": "What is the medical term for a blood clot that forms inside a blood vessel?",
+      "options": ["Embolus", "Thrombus", "Aneurysm", "Hematoma"],
+      "a": "Thrombus"
+    },
+    {
+      "q": "Which vitamin is essential for synthesizing clotting factors in the liver?",
+      "options": ["Vitamin B12", "Vitamin E", "Vitamin K", "Vitamin A"],
+      "a": "Vitamin K"
+    },
+    {
+      "q": "What is the medical term for temporary cessation of breathing, especially during sleep?",
+      "options": ["Dyspnea", "Apnea", "Tachypnea", "Stridor"],
+      "a": "Apnea"
     }
   ],
   "hard": [
@@ -83,11 +288,6 @@
       "q": "What is the medical term for inflammation of the joints?",
       "options": ["Arthritis", "Tendonitis", "Bursitis", "Osteoporosis"],
       "a": "Arthritis"
-    },
-    {
-      "q": "What is the powerhouse of the cell?",
-      "options": ["Nucleus", "Ribosome", "Mitochondria", "Endoplasmic reticulum"],
-      "a": "Mitochondria"
     },
     {
       "q": "Which cranial nerve controls facial movement?",
@@ -103,6 +303,106 @@
       "q": "Which part of the eye is responsible for color vision?",
       "options": ["Rods", "Cones", "Cornea", "Iris"],
       "a": "Cones"
+    },
+    {
+      "q": "Which cranial nerve is responsible for the sense of smell?",
+      "options": ["Optic nerve", "Olfactory nerve", "Oculomotor nerve", "Trochlear nerve"],
+      "a": "Olfactory nerve"
+    },
+    {
+      "q": "What is the functional filtration unit of the kidney?",
+      "options": ["Alveolus", "Nephron", "Hepatocyte", "Glomerulus"],
+      "a": "Nephron"
+    },
+    {
+      "q": "Which enzyme converts fibrinogen into fibrin during the coagulation cascade?",
+      "options": ["Plasmin", "Thrombin", "Renin", "Amylase"],
+      "a": "Thrombin"
+    },
+    {
+      "q": "What is the medical term for a collection of air in the pleural space causing lung collapse?",
+      "options": ["Hemothorax", "Pneumothorax", "Atelectasis", "Pleural effusion"],
+      "a": "Pneumothorax"
+    },
+    {
+      "q": "Which area of the frontal lobe is primarily responsible for speech production?",
+      "options": ["Wernicke's area", "Broca's area", "Hippocampus", "Amygdala"],
+      "a": "Broca's area"
+    },
+    {
+      "q": "Which autoantibody is most specifically associated with Systemic Lupus Erythematosus?",
+      "options": ["Anti-CCP", "Anti-dsDNA", "Anti-Jo-1", "Anti-mitochondrial"],
+      "a": "Anti-dsDNA"
+    },
+    {
+      "q": "What is the triad of symptoms seen in Wernicke encephalopathy?",
+      "options": ["Fever, neck stiffness, photophobia", "Confusion, ataxia, ophthalmoplegia", "Hypertension, bradycardia, irregular respiration", "Jaundice, fever, right upper quadrant pain"],
+      "a": "Confusion, ataxia, ophthalmoplegia"
+    },
+    {
+      "q": "Which cranial nerve passes through the cribriform plate of the ethmoid bone?",
+      "options": ["Cranial Nerve I", "Cranial Nerve II", "Cranial Nerve V", "Cranial Nerve VII"],
+      "a": "Cranial Nerve I"
+    },
+    {
+      "q": "What is the normal arterial blood pH range in a healthy human adult?",
+      "options": ["7.15 - 7.25", "7.35 - 7.45", "7.50 - 7.60", "7.25 - 7.35"],
+      "a": "7.35 - 7.45"
+    },
+    {
+      "q": "Which class of medications works by inhibiting HMG-CoA reductase?",
+      "options": ["Beta-blockers", "Statins", "ACE inhibitors", "Loop diuretics"],
+      "a": "Statins"
+    },
+    {
+      "q": "What is the medical term for bluish discoloration of the skin due to low blood oxygen?",
+      "options": ["Jaundice", "Cyanosis", "Erythema", "Pallor"],
+      "a": "Cyanosis"
+    },
+    {
+      "q": "Which cells in the pancreas secrete glucagon?",
+      "options": ["Beta cells", "Alpha cells", "Delta cells", "Acinar cells"],
+      "a": "Alpha cells"
+    },
+    {
+      "q": "Which ligament prevents anterior displacement of the tibia relative to the femur?",
+      "options": ["Posterior cruciate ligament", "Anterior cruciate ligament", "Medial collateral ligament", "Lateral collateral ligament"],
+      "a": "Anterior cruciate ligament"
+    },
+    {
+      "q": "What is the clinical term for involuntary rhythmic eye movements?",
+      "options": ["Strabismus", "Nystagmus", "Diplopia", "Ptosis"],
+      "a": "Nystagmus"
+    },
+    {
+      "q": "Which artery is most commonly ruptured in an epidural hematoma?",
+      "options": ["Middle cerebral artery", "Middle meningeal artery", "Anterior communicating artery", "Basilar artery"],
+      "a": "Middle meningeal artery"
+    },
+    {
+      "q": "What is the antidote for acetaminophen overdose?",
+      "options": ["Naloxone", "N-acetylcysteine", "Flumazenil", "Atropine"],
+      "a": "N-acetylcysteine"
+    },
+    {
+      "q": "Which condition is characterized by demyelination of central nervous system axons?",
+      "options": ["Guillain-Barré syndrome", "Multiple sclerosis", "Myasthenia gravis", "Amyotrophic lateral sclerosis"],
+      "a": "Multiple sclerosis"
+    },
+    {
+      "q": "What is the medical term for the surgical creation of an opening into the trachea?",
+      "options": ["Tracheotomy", "Tracheostomy", "Thoracentesis", "Intubation"],
+      "a": "Tracheostomy"
+    },
+    {
+      "q": "Which cranial nerve innervates the lateral rectus muscle of the eye?",
+      "options": ["Oculomotor nerve", "Trochlear nerve", "Abducens nerve", "Optic nerve"],
+      "a": "Abducens nerve"
+    },
+    {
+      "q": "What is the name of the ring of arteries at the base of the brain that provides collateral blood flow?",
+      "options": ["Circle of Willis", "Loop of Henle", "Foramen of Monro", "Aqueduct of Sylvius"],
+      "a": "Circle of Willis"
     }
   ]
 }
