@@ -403,7 +403,6 @@
       "options": ["Dyspnea", "Apnea", "Tachypnea", "Stridor"],
       "a": "Apnea"
     },
-    [
   {
     "q": "Which structure in the lungs is the primary site of gas exchange between air and blood?",
     "options": ["Bronchi", "Bronchioles", "Alveoli", "Trachea"],
