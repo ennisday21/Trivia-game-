@@ -34,6 +34,27 @@
             }
         }
 
+        function saveVersusSession(roomCode, playerIndex) {
+            if (roomCode) {
+                localStorage.setItem('dj_trivia_vs_room', roomCode.toUpperCase());
+                localStorage.setItem('dj_trivia_vs_player_idx', String(playerIndex));
+            }
+        }
+
+        function getSavedVersusSession() {
+            const roomCode = localStorage.getItem('dj_trivia_vs_room');
+            const idxStr = localStorage.getItem('dj_trivia_vs_player_idx');
+            if (roomCode && idxStr !== null) {
+                return { roomCode, playerIndex: Number(idxStr) };
+            }
+            return null;
+        }
+
+        function clearVersusSession() {
+            localStorage.removeItem('dj_trivia_vs_room');
+            localStorage.removeItem('dj_trivia_vs_player_idx');
+        }
+
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -210,6 +231,9 @@
         window.shuffleArray = shuffleArray;
         window.getStoredUsername = getStoredUsername;
         window.setStoredUsername = setStoredUsername;
+        window.saveVersusSession = saveVersusSession;
+        window.getSavedVersusSession = getSavedVersusSession;
+        window.clearVersusSession = clearVersusSession;
         window.sendChatMessage = sendChatMessage;
         window.initChatListener = initChatListener;
         window.createOnlineVersusRoom = createOnlineVersusRoom;
@@ -218,6 +242,9 @@
         window.listenToOnlineVersusRoom = listenToOnlineVersusRoom;
 
         initChatListener();
+        if (typeof window.autoRestoreVersusSession === 'function') {
+            window.autoRestoreVersusSession();
+        }
     </script>
     <style>
         :root {
@@ -282,10 +309,11 @@
         #question-text { font-size: 1.35rem; line-height: 1.5; min-height: 3em; display: flex; align-items: center; }
         #answer-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none; }
         @media (max-width: 600px) { #answer-options { grid-template-columns: 1fr; } }
-        .option-btn { background-color: #334155; padding: 1.2rem; border-radius: 8px; text-align: center; cursor: pointer; font-weight: 600; font-size: 1.05rem; border: 1px solid #475569; transition: all 0.2s; width: 100%; }
+        .option-btn { background-color: #334155; padding: 1.2rem; border-radius: 8px; text-align: center; cursor: pointer; font-weight: 600; font-size: 1.05rem; border: 1px solid #475569; transition: all 0.2s; width: 100%; color: #f8fafc; }
         .option-btn:hover:not(:disabled) { background-color: #475569; border-color: var(--accent-blue); }
-        .option-btn.correct { background-color: var(--accent-green) !important; border-color: var(--accent-green); color: white; }
-        .option-btn.wrong { background-color: var(--accent-red) !important; border-color: var(--accent-red); color: white; }
+        .option-btn.spectator-btn:disabled { background-color: #273549; color: #e2e8f0; border-color: #475569; opacity: 0.95; cursor: default; }
+        .option-btn.correct { background-color: var(--accent-green) !important; border-color: var(--accent-green); color: white; opacity: 1 !important; }
+        .option-btn.wrong { background-color: var(--accent-red) !important; border-color: var(--accent-red); color: white; opacity: 1 !important; }
 
         #difficulty-indicator { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
         .tier-badge { padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: bold; text-transform: uppercase; font-size: 0.8rem; }
@@ -339,6 +367,7 @@
         <div class="nav-brand">DJ's Trivia Party</div>
         <div class="nav-controls">
             <span id="streak-counter">🔥 Streak: 0</span>
+            <button id="sync-room-btn" class="btn-gold hidden">🔄 Sync Room</button>
             <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
             <button id="chat-btn">💬 Global Chat</button>
             <button id="leaderboard-btn">Leaderboard</button>
@@ -743,7 +772,7 @@
         };
 
         // Shared State
-        let currentMode = 'survival'; // 'arcade' | 'survival' | 'versus_survival' | 'versus_arcade'
+        let currentMode = 'survival';
         let currentCategory = 'culinary';
         let currentDifficulty = 'easy';
         let categorySource = 'custom';
@@ -754,6 +783,7 @@
         let activeQuestionIndex = 0;
         let customPools = { easy: [], medium: [], hard: [] };
         let customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+        let bankLoadedForCategory = null;
 
         // Solo State
         let score = 0;
@@ -773,8 +803,10 @@
         let vsSubMode = 'versus_survival'; // 'versus_survival' | 'versus_arcade'
         let vsTargetScore = 100;
         let vsRoomCode = '';
-        let vsMyPlayerIndex = 0; // 0 for P1/Host, 1 for P2/Guest
+        let vsMyPlayerIndex = 0;
         let vsUnsubscribe = null;
+        let lastRenderedOnlineTurn = null;
+        let lastRenderedOnlineQuestionId = null;
 
         let vsPlayers = [
             { name: 'Player 1', score: 0, lives: 5, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
@@ -818,6 +850,7 @@
         const nextBtn = document.getElementById('next-question-btn');
         const endRunBtn = document.getElementById('end-run-btn');
         const homeBtn = document.getElementById('home-btn');
+        const syncRoomBtn = document.getElementById('sync-room-btn');
         const leaderboardBtn = document.getElementById('leaderboard-btn');
         const submitScoreBtn = document.getElementById('submit-score-btn');
         const playerNameInput = document.getElementById('player-name-input');
@@ -851,8 +884,64 @@
             return 'triviapiv2';
         }
 
+        // Auto-Restore Online Versus Session on Page Load / Browser Refresh
+        async function autoRestoreVersusSession() {
+            if (typeof window.getSavedVersusSession !== 'function') return;
+            const saved = window.getSavedVersusSession();
+            if (!saved || !saved.roomCode) return;
+
+            const roomData = await window.getOnlineVersusRoom(saved.roomCode);
+            if (!roomData || roomData.status === 'finished') {
+                window.clearVersusSession();
+                return;
+            }
+
+            isVersus = true;
+            vsConnection = 'online';
+            vsRoomCode = saved.roomCode;
+            vsMyPlayerIndex = saved.playerIndex;
+            currentMode = roomData.subMode || 'versus_survival';
+            vsSubMode = currentMode;
+            currentCategory = roomData.category || 'culinary';
+            currentDifficulty = roomData.difficulty || 'easy';
+            vsTargetScore = roomData.targetScore || 100;
+            categorySource = getCategorySource(currentCategory);
+
+            dashboard.classList.add('hidden');
+            homeBtn.classList.remove('hidden');
+            syncRoomBtn.classList.remove('hidden');
+
+            await ensureCategoryBankLoaded(currentCategory);
+
+            if (roomData.status === 'waiting' && vsMyPlayerIndex === 0) {
+                document.getElementById('lobby-room-code-display').textContent = vsRoomCode;
+                onlineLobbyScreen.classList.remove('hidden');
+            } else {
+                onlineLobbyScreen.classList.add('hidden');
+                setupVersusGameContainerUI();
+                applyOnlineRoomState(roomData, true);
+            }
+
+            attachOnlineRoomListener(vsRoomCode);
+        }
+
+        window.autoRestoreVersusSession = autoRestoreVersusSession;
+
+        syncRoomBtn.addEventListener('click', async () => {
+            if (!vsRoomCode) return;
+            syncRoomBtn.disabled = true;
+            syncRoomBtn.textContent = "Syncing...";
+            const freshData = await window.getOnlineVersusRoom(vsRoomCode);
+            if (freshData) {
+                await ensureCategoryBankLoaded(currentCategory);
+                applyOnlineRoomState(freshData, true);
+            }
+            syncRoomBtn.textContent = "🔄 Sync Room";
+            syncRoomBtn.disabled = false;
+        });
+
         // Leaderboard Filtering Logic
-        let activeLbGroup = 'solo'; // 'solo' | 'versus'
+        let activeLbGroup = 'solo';
 
         function setLeaderboardGroup(group) {
             activeLbGroup = group;
@@ -895,6 +984,9 @@
                     document.getElementById('vs-p1-name').value = storedUser;
                     document.getElementById('vs-online-my-name').value = storedUser;
                 }
+            }
+            if (typeof window.autoRestoreVersusSession === 'function') {
+                window.autoRestoreVersusSession();
             }
         });
 
@@ -1036,6 +1128,22 @@
             initSoloGameSession();
         });
 
+        function attachOnlineRoomListener(code) {
+            if (vsUnsubscribe) {
+                vsUnsubscribe();
+                vsUnsubscribe = null;
+            }
+            vsUnsubscribe = window.listenToOnlineVersusRoom(code, async (roomData) => {
+                if (roomData.status === 'active' && !onlineLobbyScreen.classList.contains('hidden')) {
+                    onlineLobbyScreen.classList.add('hidden');
+                    await initVersusMatch(roomData.p1Name, roomData.p2Name, true);
+                } else if (roomData.status === 'active' || roomData.status === 'finished') {
+                    await ensureCategoryBankLoaded(currentCategory);
+                    applyOnlineRoomState(roomData, false);
+                }
+            });
+        }
+
         document.getElementById('start-versus-btn').addEventListener('click', async () => {
             isVersus = true;
             currentMode = vsSubMode;
@@ -1055,6 +1163,9 @@
                 if (vsOnlineRole === 'host') {
                     vsRoomCode = Math.random().toString(36).substring(2, 6).toUpperCase();
                     vsMyPlayerIndex = 0;
+                    window.saveVersusSession(vsRoomCode, vsMyPlayerIndex);
+                    syncRoomBtn.classList.remove('hidden');
+
                     versusConfigScreen.classList.add('hidden');
                     document.getElementById('lobby-room-code-display').textContent = vsRoomCode;
                     onlineLobbyScreen.classList.remove('hidden');
@@ -1069,14 +1180,7 @@
                         p2Name: ''
                     });
 
-                    vsUnsubscribe = window.listenToOnlineVersusRoom(vsRoomCode, async (roomData) => {
-                        if (roomData.status === 'active' && onlineLobbyScreen && !onlineLobbyScreen.classList.contains('hidden')) {
-                            onlineLobbyScreen.classList.add('hidden');
-                            await initVersusMatch(roomData.p1Name, roomData.p2Name, true);
-                        } else if (roomData.status === 'active' || roomData.status === 'finished') {
-                            applyOnlineRoomState(roomData);
-                        }
-                    });
+                    attachOnlineRoomListener(vsRoomCode);
                 } else {
                     const code = document.getElementById('vs-room-code-input').value.trim().toUpperCase();
                     if (!code) {
@@ -1090,6 +1194,9 @@
                     }
                     vsRoomCode = code;
                     vsMyPlayerIndex = 1;
+                    window.saveVersusSession(vsRoomCode, vsMyPlayerIndex);
+                    syncRoomBtn.classList.remove('hidden');
+
                     currentMode = roomData.subMode;
                     vsSubMode = roomData.subMode;
                     currentCategory = roomData.category;
@@ -1098,14 +1205,23 @@
                     categorySource = getCategorySource(currentCategory);
 
                     versusConfigScreen.classList.add('hidden');
+                    setupVersusGameContainerUI();
+                    questionText.textContent = "Joining match & syncing question bank...";
+                    answerOptions.innerHTML = '';
+
+                    await ensureCategoryBankLoaded(currentCategory);
+
                     await window.updateOnlineVersusRoom(vsRoomCode, {
                         p2Name: myName,
                         status: 'active'
                     });
 
-                    vsUnsubscribe = window.listenToOnlineVersusRoom(vsRoomCode, (updatedData) => {
-                        applyOnlineRoomState(updatedData);
-                    });
+                    // Fetch immediately in case host already wrote first turn, and listen for live updates
+                    const latestData = await window.getOnlineVersusRoom(vsRoomCode);
+                    if (latestData) {
+                        applyOnlineRoomState(latestData, true);
+                    }
+                    attachOnlineRoomListener(vsRoomCode);
                 }
             }
         });
@@ -1117,6 +1233,12 @@
                 vsUnsubscribe();
                 vsUnsubscribe = null;
             }
+            window.clearVersusSession();
+            vsRoomCode = '';
+            lastRenderedOnlineTurn = null;
+            lastRenderedOnlineQuestionId = null;
+
+            syncRoomBtn.classList.add('hidden');
             passDeviceModal.classList.add('hidden');
             onlineLobbyScreen.classList.add('hidden');
             resultsScreen.classList.add('hidden');
@@ -1203,6 +1325,23 @@
         // ==========================================
         // QUESTION FETCHING HELPERS
         // ==========================================
+        async function ensureCategoryBankLoaded(catKey) {
+            if (bankLoadedForCategory === catKey && (activeQuestionPool.length > 0 || customPools.easy.length > 0 || customPools.medium.length > 0 || customPools.hard.length > 0)) {
+                return true;
+            }
+            const loaded = await loadCategoryBank(catKey);
+            if (!loaded) return false;
+            bankLoadedForCategory = catKey;
+            if (loaded.type === 'custom') {
+                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard };
+                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+            } else {
+                activeQuestionPool = loaded.list;
+                activeQuestionIndex = 0;
+            }
+            return true;
+        }
+
         async function loadCategoryBank(catKey) {
             const src = getCategorySource(catKey);
             if (src === 'custom') {
@@ -1287,7 +1426,7 @@
         }
 
         // ==========================================
-        // SOLO GAME LOGIC (UNCHANGED CORE)
+        // SOLO GAME LOGIC
         // ==========================================
         async function initSoloGameSession() {
             score = 0;
@@ -1321,26 +1460,21 @@
             answerOptions.innerHTML = '';
             gameContainer.classList.remove('hidden');
 
-            const loaded = await loadCategoryBank(currentCategory);
-            if (!loaded) {
+            bankLoadedForCategory = null;
+            const ok = await ensureCategoryBankLoaded(currentCategory);
+            if (!ok) {
                 alert("Failed to load questions. Returning to dashboard.");
                 resetToDashboard();
                 return;
             }
 
-            if (loaded.type === 'custom') {
-                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard };
-                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
-                if (currentMode === 'arcade') {
-                    activeQuestionPool = customPools[currentDifficulty];
-                    if (!activeQuestionPool.length) {
-                        alert(`No ${currentDifficulty} questions found in this file.`);
-                        resetToDashboard();
-                        return;
-                    }
+            if (categorySource === 'custom' && currentMode === 'arcade') {
+                activeQuestionPool = customPools[currentDifficulty];
+                if (!activeQuestionPool.length) {
+                    alert(`No ${currentDifficulty} questions found in this file.`);
+                    resetToDashboard();
+                    return;
                 }
-            } else {
-                activeQuestionPool = loaded.list;
             }
 
             advanceToNextQuestion();
@@ -1398,7 +1532,7 @@
                 }
                 const qData = customPools[diff][customPoolIndices[diff]];
                 customPoolIndices[diff]++;
-                renderQuestion(qData);
+                renderQuestion(qData, true, false);
                 return;
             }
 
@@ -1414,7 +1548,7 @@
 
             const qData = activeQuestionPool[activeQuestionIndex];
             activeQuestionIndex++;
-            renderQuestion(qData);
+            renderQuestion(qData, true, false);
         }
 
         async function loadMoreAPIQuestions() {
@@ -1423,7 +1557,7 @@
                 activeQuestionPool.push(...loaded.list);
                 const qData = activeQuestionPool[activeQuestionIndex];
                 activeQuestionIndex++;
-                renderQuestion(qData);
+                renderQuestion(qData, true, false);
             } else {
                 feedbackText.style.color = "var(--accent-red)";
                 feedbackText.textContent = "Failed to fetch more questions. Run ending.";
@@ -1431,27 +1565,32 @@
             }
         }
 
-        function renderQuestion(qData) {
+        function renderQuestion(qData, interactive = true, preserveOrder = false) {
             currentQuestionObj = qData;
             questionText.textContent = qData.q;
-            const allAnswers = window.shuffleArray([...qData.options]);
+            const displayOptions = preserveOrder ? [...qData.options] : window.shuffleArray([...qData.options]);
 
             answerOptions.innerHTML = '';
-            allAnswers.forEach(ans => {
+            displayOptions.forEach(ans => {
                 const li = document.createElement('li');
                 const btn = document.createElement('button');
-                btn.className = 'option-btn';
+                btn.className = interactive ? 'option-btn' : 'option-btn spectator-btn';
                 btn.textContent = ans;
-                btn.addEventListener('click', () => {
-                    if (isVersus) {
-                        handleVersusAnswer(btn, ans, qData.a);
-                    } else {
-                        window.checkAnswer(btn, ans, qData.a);
-                    }
-                });
+                if (!interactive) {
+                    btn.disabled = true;
+                } else {
+                    btn.addEventListener('click', () => {
+                        if (isVersus) {
+                            handleVersusAnswer(btn, ans, qData.a);
+                        } else {
+                            window.checkAnswer(btn, ans, qData.a);
+                        }
+                    });
+                }
                 li.appendChild(btn);
                 answerOptions.appendChild(li);
             });
+            return displayOptions;
         }
 
         function triggerSoloMilestoneChoice() {
@@ -1584,6 +1723,14 @@
         // ==========================================
         // VERSUS MODE ENGINE (LOCAL & ONLINE)
         // ==========================================
+        function setupVersusGameContainerUI() {
+            gameInfoBar.classList.add('hidden');
+            versusScoreboard.classList.remove('hidden');
+            endRunBtn.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            milestoneScreen.style.display = 'none';
+        }
+
         async function initVersusMatch(p1Name, p2Name, isOnline) {
             const startLives = vsSubMode === 'versus_survival' ? 5 : Infinity;
             vsPlayers = [
@@ -1592,28 +1739,18 @@
             ];
             vsCurrentTurn = 0;
             vsWinnerIndex = null;
+            lastRenderedOnlineTurn = null;
+            lastRenderedOnlineQuestionId = null;
 
-            gameInfoBar.classList.add('hidden');
-            versusScoreboard.classList.remove('hidden');
-            endRunBtn.classList.add('hidden');
-            gameContainer.classList.remove('hidden');
-
+            setupVersusGameContainerUI();
             questionText.textContent = "Loading Versus question bank...";
             answerOptions.innerHTML = '';
 
-            const loaded = await loadCategoryBank(currentCategory);
-            if (!loaded) {
+            const ok = await ensureCategoryBankLoaded(currentCategory);
+            if (!ok) {
                 alert("Failed to load questions for Versus Mode.");
                 resetToDashboard();
                 return;
-            }
-
-            if (loaded.type === 'custom') {
-                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard };
-                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
-            } else {
-                activeQuestionPool = loaded.list;
-                activeQuestionIndex = 0;
             }
 
             updateVersusScoreboardUI();
@@ -1691,32 +1828,29 @@
         }
 
         async function advanceVersusQuestion() {
-            milestoneScreen.style.display = 'none';
+            setupVersusGameContainerUI();
             updateVersusScoreboardUI();
 
-            // Online check: if it's not my turn, wait for opponent via Firestore listener
+            // Online check: if it's not my turn, show live spectator view
             if (vsConnection === 'online' && vsCurrentTurn !== vsMyPlayerIndex) {
                 awaitingAnswer = false;
                 nextBtn.disabled = true;
                 tierBadge.className = 'tier-badge tier-scaling';
-                tierBadge.textContent = 'Opponent Turn';
-                activeCategoryBadge.textContent = `• ${vsPlayers[vsCurrentTurn].name} is playing...`;
-                questionText.textContent = `Waiting for ${vsPlayers[vsCurrentTurn].name} to answer...`;
-                answerOptions.innerHTML = '';
-                feedbackText.textContent = '';
+                tierBadge.textContent = `👀 Watching ${vsPlayers[vsCurrentTurn].name}`;
+                activeCategoryBadge.textContent = `• ${getCategoryTitle(currentCategory)}`;
                 return;
             }
 
             const activePlayer = vsPlayers[vsCurrentTurn];
 
-            // Milestone check every 5 questions in Special Survival (when not currently inside a Gauntlet/Sabotage challenge)
+            // Milestone check every 5 questions in Special Survival
             if (
                 vsSubMode === 'versus_survival' &&
                 !activePlayer.challengeState &&
                 activePlayer.milestoneTurnCount > 0 &&
                 activePlayer.milestoneTurnCount % 5 === 0
             ) {
-                activePlayer.milestoneTurnCount = 0; // Reset counter so it triggers again after 5 more
+                activePlayer.milestoneTurnCount = 0;
                 triggerVersusMilestoneChoice();
                 return;
             }
@@ -1758,10 +1892,22 @@
                 qData = pullQuestionForCategoryAndDiff(qCat, qDiff);
             }
 
-            renderQuestion(qData);
+            const shuffledOpts = renderQuestion(qData, true, false);
+            const syncedQuestion = {
+                q: qData.q,
+                options: shuffledOpts,
+                a: qData.a,
+                qId: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                selectedAnswer: null,
+                isCorrect: null,
+                feedbackMsg: ''
+            };
+
+            lastRenderedOnlineTurn = vsCurrentTurn;
+            lastRenderedOnlineQuestionId = syncedQuestion.qId;
 
             if (vsConnection === 'online') {
-                await syncVersusStateToFirestore('active', qData, qDiff, badgeLabel, qCat);
+                await syncVersusStateToFirestore('active', syncedQuestion, qDiff, badgeLabel, qCat);
             }
         }
 
@@ -1777,14 +1923,12 @@
             milestoneScreen.style.display = 'flex';
         }
 
-        // Versus Milestone: Safe Route
         document.getElementById('vs-milestone-safe-btn').addEventListener('click', () => {
             milestoneScreen.style.display = 'none';
             gameContainer.classList.remove('hidden');
             advanceVersusQuestion();
         });
 
-        // Versus Milestone: Gauntlet (Risk 1 life; 2 hard Qs in a row = +1 bonus life; fail = lose 1 life & end turn)
         document.getElementById('vs-milestone-gauntlet-btn').addEventListener('click', () => {
             const activePlayer = vsPlayers[vsCurrentTurn];
             activePlayer.challengeState = { type: 'gauntlet', progress: 0, total: 2 };
@@ -1793,7 +1937,6 @@
             advanceVersusQuestion();
         });
 
-        // Versus Milestone: Sabotage (Show category picker)
         document.getElementById('vs-milestone-sabotage-btn').addEventListener('click', () => {
             document.getElementById('sabotage-category-picker').classList.remove('hidden');
         });
@@ -1880,7 +2023,6 @@
                     feedbackText.textContent = `✓ Correct! (+${pts} pts) — Keep going!`;
                 }
             } else {
-                // WRONG ANSWER
                 buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
@@ -1900,7 +2042,6 @@
                             : `✗ Sabotage Failed! ${activePlayer.name} lost 1 life and ends turn.`;
                         passMessage = `${activePlayer.name} missed and lost a life! It is now ${opponent.name}'s turn.`;
                     } else if (activePlayer.bonusShields > 0) {
-                        // Extra life earned from milestone absorbs the miss without ending turn!
                         activePlayer.bonusShields--;
                         activePlayer.lives--;
                         turnMustSwitch = false;
@@ -1914,7 +2055,6 @@
                         passMessage = `${activePlayer.name} missed! Hand the device to ${opponent.name}.`;
                     }
                 } else {
-                    // Versus Arcade: miss passes the turn immediately
                     turnMustSwitch = true;
                     feedbackText.style.color = "var(--accent-red)";
                     feedbackText.textContent = `✗ Wrong! Turn passes to ${opponent.name}!`;
@@ -1924,28 +2064,41 @@
 
             updateVersusScoreboardUI();
 
+            // Build answered question snapshot so the spectating player sees which choice was picked
+            const answeredSnapshot = currentQuestionObj ? {
+                ...currentQuestionObj,
+                options: Array.from(buttons).map(b => b.textContent),
+                selectedAnswer,
+                isCorrect,
+                feedbackMsg: feedbackText.textContent
+            } : null;
+
             // Check Win/Loss Conditions
             if (vsSubMode === 'versus_survival' && activePlayer.lives <= 0) {
                 vsWinnerIndex = opponentIndex;
-                if (vsConnection === 'online') await syncVersusStateToFirestore('finished');
+                if (vsConnection === 'online') await syncVersusStateToFirestore('finished', answeredSnapshot);
                 setTimeout(endVersusMatch, 1600);
                 return;
             }
 
             if (vsSubMode === 'versus_arcade' && activePlayer.score >= vsTargetScore) {
                 vsWinnerIndex = vsCurrentTurn;
-                if (vsConnection === 'online') await syncVersusStateToFirestore('finished');
+                if (vsConnection === 'online') await syncVersusStateToFirestore('finished', answeredSnapshot);
                 setTimeout(endVersusMatch, 1600);
                 return;
             }
 
             if (turnMustSwitch) {
-                vsCurrentTurn = opponentIndex;
                 if (vsConnection === 'online') {
-                    await syncVersusStateToFirestore('active');
-                    setTimeout(advanceVersusQuestion, 1400);
+                    // First broadcast the wrong answer highlight so the opponent sees what happened
+                    await syncVersusStateToFirestore('active', answeredSnapshot);
+                    setTimeout(async () => {
+                        vsCurrentTurn = opponentIndex;
+                        lastRenderedOnlineTurn = null;
+                        await syncVersusStateToFirestore('active');
+                    }, 1500);
                 } else {
-                    // Local Pass-and-Play prompt
+                    vsCurrentTurn = opponentIndex;
                     setTimeout(() => {
                         passDeviceMessage.textContent = passMessage;
                         passDeviceModal.classList.remove('hidden');
@@ -1953,7 +2106,7 @@
                 }
             } else {
                 if (vsConnection === 'online') {
-                    await syncVersusStateToFirestore('active');
+                    await syncVersusStateToFirestore('active', answeredSnapshot);
                 }
                 nextBtn.disabled = false;
             }
@@ -1974,19 +2127,21 @@
             };
             if (qData) {
                 payload.currentQuestion = qData;
-                payload.currentQuestionDiff = qDiff;
-                payload.currentBadgeLabel = badgeLabel;
-                payload.currentQuestionCat = qCat;
+                if (qDiff) payload.currentQuestionDiff = qDiff;
+                if (badgeLabel !== undefined) payload.currentBadgeLabel = badgeLabel;
+                if (qCat) payload.currentQuestionCat = qCat;
             }
             await window.updateOnlineVersusRoom(vsRoomCode, payload);
         }
 
-        function applyOnlineRoomState(roomData) {
+        function applyOnlineRoomState(roomData, forceReload = false) {
             if (!roomData) return;
+
             if (roomData.players) vsPlayers = roomData.players;
             if (typeof roomData.currentTurn === 'number') vsCurrentTurn = roomData.currentTurn;
             if (typeof roomData.winnerIndex === 'number') vsWinnerIndex = roomData.winnerIndex;
 
+            setupVersusGameContainerUI();
             updateVersusScoreboardUI();
 
             if (roomData.status === 'finished') {
@@ -1994,18 +2149,52 @@
                 return;
             }
 
-            if (vsCurrentTurn === vsMyPlayerIndex && !awaitingAnswer) {
-                advanceVersusQuestion();
-            } else if (vsCurrentTurn !== vsMyPlayerIndex) {
-                awaitingAnswer = false;
-                nextBtn.disabled = true;
-                tierBadge.className = 'tier-badge tier-scaling';
-                tierBadge.textContent = 'Opponent Turn';
-                activeCategoryBadge.textContent = `• ${vsPlayers[vsCurrentTurn].name} is playing...`;
-                if (roomData.currentQuestion) {
-                    questionText.textContent = `[Live View] ${roomData.currentQuestion.q}`;
-                    answerOptions.innerHTML = '';
+            // Case 1: It is MY turn
+            if (vsCurrentTurn === vsMyPlayerIndex) {
+                const isNewTurn = forceReload || lastRenderedOnlineTurn !== vsCurrentTurn;
+                if (isNewTurn && !awaitingAnswer) {
+                    lastRenderedOnlineTurn = vsCurrentTurn;
+                    advanceVersusQuestion();
                 }
+                return;
+            }
+
+            // Case 2: It is OPPONENT'S turn — render live read-only question & answer choices
+            lastRenderedOnlineTurn = vsCurrentTurn;
+            awaitingAnswer = false;
+            nextBtn.disabled = true;
+
+            const activeOpponent = vsPlayers[vsCurrentTurn];
+            tierBadge.className = 'tier-badge tier-scaling';
+            tierBadge.textContent = `👀 ${activeOpponent.name}'s Turn`;
+            const qCat = roomData.currentQuestionCat || currentCategory;
+            activeCategoryBadge.textContent = `• ${getCategoryTitle(qCat)}`;
+
+            if (roomData.currentQuestion && roomData.currentQuestion.q) {
+                const rq = roomData.currentQuestion;
+                renderQuestion(rq, false, true);
+
+                // If the opponent just answered this question, highlight their choice and feedback live!
+                if (rq.selectedAnswer) {
+                    const buttons = answerOptions.querySelectorAll('.option-btn');
+                    buttons.forEach(btn => {
+                        if (btn.textContent === rq.selectedAnswer) {
+                            btn.classList.add(rq.isCorrect ? 'correct' : 'wrong');
+                        }
+                        if (!rq.isCorrect && btn.textContent === rq.a) {
+                            btn.classList.add('correct');
+                        }
+                    });
+                    feedbackText.style.color = rq.isCorrect ? "var(--accent-green)" : "var(--accent-red)";
+                    feedbackText.textContent = rq.feedbackMsg || '';
+                } else {
+                    feedbackText.style.color = "#94a3b8";
+                    feedbackText.textContent = `Waiting for ${activeOpponent.name} to lock in an answer...`;
+                }
+            } else {
+                questionText.textContent = `Waiting for ${activeOpponent.name} to load next question...`;
+                answerOptions.innerHTML = '';
+                feedbackText.textContent = '';
             }
         }
 
@@ -2014,6 +2203,9 @@
                 vsUnsubscribe();
                 vsUnsubscribe = null;
             }
+            window.clearVersusSession();
+            syncRoomBtn.classList.add('hidden');
+
             gameContainer.classList.add('hidden');
             milestoneScreen.style.display = 'none';
             runSummarySection.classList.remove('hidden');
