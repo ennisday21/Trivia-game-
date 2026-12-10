@@ -752,8 +752,7 @@
       "options": ["Amylase", "Protease", "Lipase", "Lactase"],
       "a": "Lipase"
     },
-    [
-  {
+    {
     "q": "Which protein hormone secreted by the pancreas raises blood glucose levels by stimulating glycogen breakdown in the liver?",
     "options": ["Insulin", "Glucagon", "Somatostatin", "Gastrin"],
     "a": "Glucagon"
