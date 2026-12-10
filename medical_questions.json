@@ -144,6 +144,106 @@
       "q": "What is the medical term for the voice box?",
       "options": ["Pharynx", "Larynx", "Sinus", "Tonsil"],
       "a": "Larynx"
+    },
+        {
+      "q": "Which blood vessel brings oxygenated blood from the lungs back to the heart?",
+      "options": ["Pulmonary artery", "Pulmonary vein", "Aorta", "Vena cava"],
+      "a": "Pulmonary vein"
+    },
+    {
+      "q": "What is the primary function of platelets?",
+      "options": ["Oxygen transport", "Fighting infection", "Blood clotting", "Hormone production"],
+      "a": "Blood clotting"
+    },
+    {
+      "q": "Which gland sits just above the kidneys?",
+      "options": ["Thyroid gland", "Adrenal gland", "Pituitary gland", "Pineal gland"],
+      "a": "Adrenal gland"
+    },
+    {
+      "q": "What is the largest artery in the human body?",
+      "options": ["Carotid artery", "Femoral artery", "Aorta", "Pulmonary artery"],
+      "a": "Aorta"
+    },
+    {
+      "q": "Which part of the eye gives it its color and controls the size of the pupil?",
+      "options": ["Cornea", "Iris", "Retina", "Lens"],
+      "a": "Iris"
+    },
+    {
+      "q": "What is the longest and strongest bone in the human body?",
+      "options": ["Humerus", "Tibia", "Femur", "Fibula"],
+      "a": "Femur"
+    },
+    {
+      "q": "Which organ stores and concentrates bile produced by the liver?",
+      "options": ["Pancreas", "Gallbladder", "Spleen", "Stomach"],
+      "a": "Gallbladder"
+    },
+    {
+      "q": "What is the medical term for the breastbone?",
+      "options": ["Clavicle", "Scapula", "Sternum", "Patella"],
+      "a": "Sternum"
+    },
+    {
+      "q": "Which tiny air sacs in the lungs are responsible for gas exchange?",
+      "options": ["Bronchi", "Alveoli", "Villi", "Nephrons"],
+      "a": "Alveoli"
+    },
+    {
+      "q": "What is the outer, visible layer of human skin called?",
+      "options": ["Dermis", "Epidermis", "Subcutis", "Endothelium"],
+      "a": "Epidermis"
+    },
+    {
+      "q": "Which bone is commonly known as the shoulder blade?",
+      "options": ["Clavicle", "Sternum", "Scapula", "Humerus"],
+      "a": "Scapula"
+    },
+    {
+      "q": "What is the fluid portion of blood called?",
+      "options": ["Platelets", "Plasma", "Hemoglobin", "Lymph"],
+      "a": "Plasma"
+    },
+    {
+      "q": "Which system of the body includes the skin, hair, and nails?",
+      "options": ["Endocrine system", "Integumentary system", "Lymphatic system", "Skeletal system"],
+      "a": "Integumentary system"
+    },
+    {
+      "q": "What is the protein in red blood cells that carries oxygen?",
+      "options": ["Insulin", "Keratin", "Hemoglobin", "Collagen"],
+      "a": "Hemoglobin"
+    },
+    {
+      "q": "Which small, finger-like pouch attaches to the beginning of the large intestine?",
+      "options": ["Gallbladder", "Appendix", "Duodenum", "Spleen"],
+      "a": "Appendix"
+    },
+    {
+      "q": "What is the medical term for the eardrum?",
+      "options": ["Cochlea", "Tympanic membrane", "Ossicle", "Pinna"],
+      "a": "Tympanic membrane"
+    },
+    {
+      "q": "Which bone protects the heart and lungs?",
+      "options": ["Pelvis", "Ribcage", "Cranium", "Femur"],
+      "a": "Ribcage"
+    },
+    {
+      "q": "What is the muscle located on the front of the upper arm?",
+      "options": ["Tricep", "Bicep", "Deltoid", "Quadricep"],
+      "a": "Bicep"
+    },
+    {
+      "q": "Which organ filters old red blood cells and helps fight certain bacteria?",
+      "options": ["Pancreas", "Spleen", "Thyroid", "Bladder"],
+      "a": "Spleen"
+    },
+    {
+      "q": "What is the medical term for the thigh bone?",
+      "options": ["Tibia", "Fibula", "Femur", "Radius"],
+      "a": "Femur"
     }
   ],
   "medium": [
