@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XJV8DSZ"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XJV8DSZ"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DJ's Trivia Party - Global Ultimate Platform</title>
-    </head>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import {
@@ -408,6 +407,9 @@
                 <div class="form-group">
                     <label for="category-select">Select Category:</label>
                     <select id="category-select" class="form-control">
+                        <optgroup label="Mixed">
+                            <option value="all">🌐 All Categories (Everything Combined)</option>
+                        </optgroup>
                         <optgroup label="Custom Categories">
                             <option value="culinary">Culinary Master</option>
                             <option value="medical">Medical Pro</option>
@@ -496,6 +498,9 @@
                     <div class="form-group">
                         <label for="vs-category-select">Category:</label>
                         <select id="vs-category-select" class="form-control">
+                            <optgroup label="Mixed">
+                                <option value="all">🌐 All Categories (Everything Combined)</option>
+                            </optgroup>
                             <optgroup label="Custom Categories">
                                 <option value="culinary">Culinary Master</option>
                                 <option value="medical">Medical Pro</option>
@@ -874,6 +879,7 @@
         const closeChatBtn = document.getElementById('close-chat-btn');
 
         function getCategoryTitle(catKey) {
+            if (catKey === 'all') return 'All Categories';
             if (CUSTOM_CATEGORIES[catKey]) return CUSTOM_CATEGORIES[catKey].title;
             if (OTDB_CATEGORIES[catKey]) return OTDB_CATEGORIES[catKey].title;
             if (API_CATEGORIES[catKey]) return API_CATEGORIES[catKey].title;
@@ -881,6 +887,7 @@
         }
 
         function getCategorySource(catKey) {
+            if (catKey === 'all') return 'all';
             if (CUSTOM_CATEGORIES.hasOwnProperty(catKey)) return 'custom';
             if (OTDB_CATEGORIES.hasOwnProperty(catKey)) return 'otdb';
             return 'triviapiv2';
@@ -1269,11 +1276,11 @@
 
             if (currentMode.startsWith('versus_')) {
                 lbVersusModeFilter.value = currentMode;
-                lbCategoryFilter.value = currentCategory;
+                lbCategoryFilter.value = currentCategory === 'all' ? 'culinary' : currentCategory;
                 setLeaderboardGroup('versus');
             } else {
                 lbSoloModeFilter.value = currentMode;
-                lbCategoryFilter.value = currentCategory;
+                lbCategoryFilter.value = currentCategory === 'all' ? 'culinary' : currentCategory;
                 setLeaderboardGroup('solo');
             }
         });
@@ -1310,11 +1317,11 @@
                     submitScoreBtn.textContent = "✓ Submitted!";
                     if (currentMode.startsWith('versus_')) {
                         lbVersusModeFilter.value = currentMode;
-                        lbCategoryFilter.value = currentCategory;
+                        if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
                         setLeaderboardGroup('versus');
                     } else {
                         lbSoloModeFilter.value = currentMode;
-                        lbCategoryFilter.value = currentCategory;
+                        if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
                         setLeaderboardGroup('solo');
                     }
                 } else {
@@ -1344,9 +1351,45 @@
             return true;
         }
 
+        async function loadAllCategoriesBank() {
+            const customPromises = Object.keys(CUSTOM_CATEGORIES).map(k => fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[k].url));
+            const otdbPromises = Object.keys(OTDB_CATEGORIES).map(k => fetchOTDBQuestions(OTDB_CATEGORIES[k].id));
+            const apiPromises = Object.keys(API_CATEGORIES).map(k => fetchAPICategoryQuestions(API_CATEGORIES[k].slug));
+
+            const [customResults, otdbResults, apiResults] = await Promise.all([
+                Promise.all(customPromises),
+                Promise.all(otdbPromises),
+                Promise.all(apiPromises)
+            ]);
+
+            let combined = [];
+
+            customResults.forEach(bank => {
+                if (bank) {
+                    combined.push(
+                        ...(bank.easy || []),
+                        ...(bank.medium || []),
+                        ...(bank.hard || [])
+                    );
+                }
+            });
+
+            otdbResults.forEach(list => {
+                if (Array.isArray(list)) combined.push(...list);
+            });
+
+            apiResults.forEach(list => {
+                if (Array.isArray(list)) combined.push(...list);
+            });
+
+            return combined.length ? { type: 'flat', list: window.shuffleArray(combined) } : null;
+        }
+
         async function loadCategoryBank(catKey) {
             const src = getCategorySource(catKey);
-            if (src === 'custom') {
+            if (src === 'all') {
+                return await loadAllCategoriesBank();
+            } else if (src === 'custom') {
                 const bank = await fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[catKey].url);
                 if (!bank || (!bank.easy.length && !bank.medium.length && !bank.hard.length)) return null;
                 return {
@@ -1718,7 +1761,7 @@
             playerNameInput.value = window.getStoredUsername();
 
             lbSoloModeFilter.value = currentMode;
-            lbCategoryFilter.value = currentCategory;
+            if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
             setLeaderboardGroup('solo');
         }
 
@@ -1884,9 +1927,11 @@
             if (qCat !== currentCategory) {
                 const tempBank = await loadCategoryBank(qCat);
                 if (tempBank && tempBank.type === 'custom' && tempBank.hard.length) {
-                    qData = tempBank.hard[0];
+                    const randIdx = Math.floor(Math.random() * tempBank.hard.length);
+                    qData = tempBank.hard[randIdx];
                 } else if (tempBank && tempBank.list && tempBank.list.length) {
-                    qData = tempBank.list[0];
+                    const randIdx = Math.floor(Math.random() * tempBank.list.length);
+                    qData = tempBank.list[randIdx];
                 } else {
                     qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
                 }
@@ -2223,7 +2268,7 @@
             playerNameInput.value = winner.name;
 
             lbVersusModeFilter.value = currentMode;
-            lbCategoryFilter.value = currentCategory;
+            if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
             setLeaderboardGroup('versus');
         }
     </script>
