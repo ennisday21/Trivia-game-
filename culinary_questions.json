@@ -6,49 +6,49 @@
       "a": "Colander"
     },
     {
-      "q": "What is the main ingredient in traditional guacamole?",
-      "options": ["Tomato", "Avocado", "Bean", "Cheese"],
-      "a": "Avocado"
+      "q": "What is the main ingredient in traditional meringue?",
+      "options": ["Egg yolks", "Egg whites", "Heavy cream", "Butter"],
+      "a": "Egg whites"
     },
     {
-      "q": "Which of these is a citrus fruit?",
-      "options": ["Apple", "Banana", "Lemon", "Grape"],
-      "a": "Lemon"
+      "q": "Which fruit is traditionally used to make applesauce and cider?",
+      "options": ["Pear", "Apple", "Peach", "Plum"],
+      "a": "Apple"
     },
     {
-      "q": "What cooking method uses hot fat?",
-      "options": ["Boiling", "Steaming", "Frying", "Baking"],
-      "a": "Frying"
+      "q": "What cooking method involves submerging food gently in liquid just below the boiling point?",
+      "options": ["Poaching", "Broiling", "Roasting", "Grilling"],
+      "a": "Poaching"
     },
     {
-      "q": "Which herb is essential for traditional pesto?",
-      "options": ["Basil", "Mint", "Rosemary", "Thyme"],
-      "a": "Basil"
+      "q": "Which spice gives traditional yellow curry its bright color?",
+      "options": ["Paprika", "Turmeric", "Cumin", "Coriander"],
+      "a": "Turmeric"
     },
     {
-      "q": "What is the main ingredient in traditional hummus?",
-      "options": ["Lentils", "Black beans", "Peas", "Chickpeas"],
-      "a": "Chickpeas"
+      "q": "What is the main ingredient in traditional tofu?",
+      "options": ["Rice", "Soybeans", "Almonds", "Oats"],
+      "a": "Soybeans"
     },
     {
-      "q": "Which sweetener is produced by bees?",
-      "options": ["Molasses", "Maple syrup", "Honey", "Agave"],
-      "a": "Honey"
+      "q": "Which cut of pork does traditional bacon come from?",
+      "options": ["Pork belly", "Pork tenderloin", "Pork shoulder", "Pork chop"],
+      "a": "Pork belly"
     },
     {
-      "q": "What type of food is penne?",
-      "options": ["Cheese", "Bread", "Pasta", "Meat"],
-      "a": "Pasta"
+      "q": "What is a dried plum commonly called?",
+      "options": ["Raisin", "Prune", "Date", "Fig"],
+      "a": "Prune"
     },
     {
-      "q": "Which dairy product is churned cream?",
-      "options": ["Yogurt", "Butter", "Cheese", "Milk"],
-      "a": "Butter"
+      "q": "What is the liquid leftover after churning cream into butter?",
+      "options": ["Whey", "Buttermilk", "Heavy cream", "Evaporated milk"],
+      "a": "Buttermilk"
     },
     {
-      "q": "Which of these is a root vegetable?",
-      "options": ["Carrot", "Celery", "Lettuce", "Cucumber"],
-      "a": "Carrot"
+      "q": "Which vegetable is fermented to make traditional sauerkraut?",
+      "options": ["Cucumber", "Cabbage", "Radish", "Turnip"],
+      "a": "Cabbage"
     },
     {
       "q": "What is the primary cooking liquid used in a standard risotto?",
@@ -66,9 +66,9 @@
       "a": "Zesting"
     },
     {
-      "q": "Which cut involves slicing food into thin matchsticks?",
-      "options": ["Dice", "Julienne", "Mince", "Chop"],
-      "a": "Julienne"
+      "q": "Which grain is used to make traditional Japanese sake?",
+      "options": ["Barley", "Wheat", "Rice", "Corn"],
+      "a": "Rice"
     },
     {
       "q": "What is the process of removing the core and seeds from an apple?",
@@ -76,7 +76,7 @@
       "a": "Coring"
     },
     {
-      "q": "Which cooking method uses submerged, circulating hot water?",
+      "q": "Which cooking method uses submerged, circulating hot water in vacuum-sealed bags?",
       "options": ["Poaching", "Sous vide", "Braising", "Roasting"],
       "a": "Sous vide"
     },
@@ -91,7 +91,7 @@
       "a": "Air fryer"
     },
     {
-      "q": "What is the primary grain used to make traditional tortillas in Mexico?",
+      "q": "What is the primary grain used to make traditional corn tortillas in Mexico?",
       "options": ["Wheat", "Corn", "Rice", "Barley"],
       "a": "Corn"
     },
@@ -108,24 +108,24 @@
       "a": "Mirepoix"
     },
     {
-      "q": "Which chemical compound is responsible for the heat in chili peppers?",
-      "options": ["Capsaicin", "Curcumin", "Piperine", "Allicin"],
-      "a": "Capsaicin"
+      "q": "Which gas produced by yeast makes bread dough rise?",
+      "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+      "a": "Carbon dioxide"
     },
     {
-      "q": "What is the process of browning meat at high heat to seal in flavor?",
-      "options": ["Poaching", "Searing", "Braising", "Steaming"],
-      "a": "Searing"
+      "q": "What is the main ingredient in traditional baba ganoush?",
+      "options": ["Zucchini", "Eggplant", "Artichoke", "Cauliflower"],
+      "a": "Eggplant"
     },
     {
-      "q": "Which Italian rice variety is most commonly used to make risotto?",
-      "options": ["Basmati", "Jasmine", "Arborio", "Carnaroli"],
-      "a": "Arborio"
+      "q": "What type of nut is used to make traditional marzipan?",
+      "options": ["Walnut", "Almond", "Hazelnut", "Pistachio"],
+      "a": "Almond"
     },
     {
-      "q": "What is the primary emulsifier found in egg yolks?",
-      "options": ["Lecithin", "Casein", "Gluten", "Albumin"],
-      "a": "Lecithin"
+      "q": "Which cut of beef is used to make traditional filet mignon?",
+      "options": ["Chuck", "Tenderloin", "Ribeye", "Brisket"],
+      "a": "Tenderloin"
     },
     {
       "q": "Which of the following is considered one of the five French 'Mother Sauces'?",
@@ -226,7 +226,7 @@
     },
     {
       "q": "What is the process of adding cold butter to a warm sauce at the end of cooking to add gloss and richness called?",
-      "options": ["Monter au beurre", "Dépouiller", "Déglaçage", "Passer",],
+      "options": ["Monter au beurre", "Dépouiller", "Déglaçage", "Passer"],
       "a": "Monter au beurre"
     },
     {
@@ -300,9 +300,9 @@
       "a": "Folding"
     },
     {
-      "q": "Which thickener is made by mixing equal parts flour and fat, cooked to varying degrees of darkness?",
-      "options": ["Slurry", "Roux", "Beurre Manié", "Farina"],
-      "a": "Roux"
+      "q": "What is the culinary term for a mixture of raw butter and flour kneaded together to thicken sauces at the end of cooking?",
+      "options": ["Slurry", "Roux", "Beurre manié", "Liaison"],
+      "a": "Beurre manié"
     }
   ]
 }
