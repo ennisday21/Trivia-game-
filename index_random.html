@@ -192,7 +192,6 @@
             });
         }
 
-        // Online Versus Firestore Room Helpers
         async function createOnlineVersusRoom(roomCode, initialState) {
             const roomRef = doc(db, "versus_rooms", roomCode);
             await setDoc(roomRef, {
@@ -347,6 +346,7 @@
         .milestone-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; width: 100%; margin-top: 0.5rem; }
         .milestone-btn { padding: 1.25rem; border-radius: 12px; font-weight: bold; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; }
         .milestone-btn.safe { background-color: var(--accent-green); color: white; }
+        .milestone-btn.medium { background-color: var(--accent-blue); color: white; }
         .milestone-btn.gauntlet { background-color: var(--accent-red); color: white; }
         .milestone-btn.sabotage { background-color: var(--accent-gold); color: #0f172a; }
 
@@ -555,10 +555,11 @@
             <p id="milestone-subtitle" style="font-size: 1.15rem; color: #e2e8f0; line-height: 1.5;">Choose your path wisely!</p>
             <div id="milestone-info-box" style="background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: 8px; width: 100%; font-size: 1.05rem; font-weight: bold;"></div>
 
-            <!-- Solo Milestone Buttons -->
+            <!-- Solo Milestone Buttons (3 Paths) -->
             <div id="solo-milestone-options" class="milestone-options">
-                <button id="milestone-safe-btn" class="milestone-btn safe">SAFE ROUTE<br><small style="font-size: 0.85rem; font-weight: normal;">+30 Bonus Points & Continue Scaling</small></button>
-                <button id="milestone-gauntlet-btn" class="milestone-btn gauntlet">HIGH STAKES GAUNTLET<br><small style="font-size: 0.85rem; font-weight: normal;">5 Hard Questions | +1 Extra Life If Perfect</small></button>
+                <button id="milestone-safe-btn" class="milestone-btn safe">SAFE ROUTE<br><small style="font-size: 0.85rem; font-weight: normal;">Continue as is | No Risk, No Reward</small></button>
+                <button id="milestone-medium-btn" class="milestone-btn medium">MEDIUM GAUNTLET<br><small style="font-size: 0.85rem; font-weight: normal;">5 Medium Questions | Reward: +50 Points</small></button>
+                <button id="milestone-gauntlet-btn" class="milestone-btn gauntlet">HARD GAUNTLET<br><small style="font-size: 0.85rem; font-weight: normal;">5 Hard Questions | Reward: +1 Extra Life</small></button>
             </div>
 
             <!-- Versus Special Survival Milestone Buttons -->
@@ -799,11 +800,12 @@
         let milestoneClaimedInPhase = false;
         let gauntletTargetCount = 0;
         let gauntletCorrectCount = 0;
+        let gauntletRewardPoints = 0;
 
         // Versus State
         let isVersus = false;
-        let vsConnection = 'local'; // 'local' | 'online'
-        let vsSubMode = 'versus_survival'; // 'versus_survival' | 'versus_arcade'
+        let vsConnection = 'local';
+        let vsSubMode = 'versus_survival';
         let vsTargetScore = 100;
         let vsRoomCode = '';
         let vsMyPlayerIndex = 0;
@@ -887,7 +889,6 @@
             return 'triviapiv2';
         }
 
-        // Auto-Restore Online Versus Session on Page Load / Browser Refresh
         async function autoRestoreVersusSession() {
             if (typeof window.getSavedVersusSession !== 'function') return;
             const saved = window.getSavedVersusSession();
@@ -943,7 +944,6 @@
             syncRoomBtn.disabled = false;
         });
 
-        // Leaderboard Filtering Logic
         let activeLbGroup = 'solo';
 
         function setLeaderboardGroup(group) {
@@ -1024,7 +1024,6 @@
         sendChatBtn.addEventListener('click', handleSendChat);
         chatTextInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSendChat(); });
 
-        // Dashboard Mode Selection
         function selectMode(selectedMode) {
             document.querySelectorAll('.mode-card').forEach(card => card.classList.remove('active'));
             dashboard.classList.add('hidden');
@@ -1064,7 +1063,6 @@
         document.getElementById('select-versus-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('versus'); });
         document.getElementById('mode-versus-card').addEventListener('click', () => selectMode('versus'));
 
-        // Versus Config Toggles
         const vsConnLocalBtn = document.getElementById('vs-conn-local');
         const vsConnOnlineBtn = document.getElementById('vs-conn-online');
         const vsTypeSurvivalBtn = document.getElementById('vs-type-survival');
@@ -1449,6 +1447,7 @@
             milestoneClaimedInPhase = false;
             gauntletTargetCount = 0;
             gauntletCorrectCount = 0;
+            gauntletRewardPoints = 0;
 
             versusScoreboard.classList.add('hidden');
             gameInfoBar.classList.remove('hidden');
@@ -1495,7 +1494,7 @@
         }
 
         function getSurvivalDifficultyForCurrentQuestion() {
-            if (gauntletTargetCount > 0) return 'hard';
+            if (gauntletTargetCount > 0) return gauntletRewardPoints > 0 ? 'medium' : 'hard';
             const cyclePos = (questionCount - 1) % 10;
             return cyclePos <= 4 ? 'easy' : 'medium';
         }
@@ -1540,7 +1539,9 @@
                 const qData = customPools[diff][customPoolIndices[diff]];
                 customPoolIndices[diff]++;
                 if (gauntletTargetCount > 0) {
-                    updateTierBadgeUI('hard', `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
+                    const isMed = gauntletRewardPoints > 0;
+                    const badgeType = isMed ? 'MEDIUM GAUNTLET' : 'HARD GAUNTLET';
+                    updateTierBadgeUI(isMed ? 'medium' : 'hard', `${badgeType} (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
                 } else {
                     updateTierBadgeUI(qData.difficulty || diff);
                 }
@@ -1564,7 +1565,9 @@
             if (currentMode === 'arcade') {
                 updateTierBadgeUI(currentDifficulty === 'all' ? (qData.difficulty || 'all') : currentDifficulty);
             } else if (gauntletTargetCount > 0) {
-                updateTierBadgeUI('hard', `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
+                const isMed = gauntletRewardPoints > 0;
+                const badgeType = isMed ? 'MEDIUM GAUNTLET' : 'HARD GAUNTLET';
+                updateTierBadgeUI(isMed ? 'medium' : 'hard', `${badgeType} (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
             } else {
                 updateTierBadgeUI(qData.difficulty || getSurvivalDifficultyForCurrentQuestion());
             }
@@ -1627,6 +1630,7 @@
             document.getElementById('sabotage-category-picker').classList.add('hidden');
 
             document.getElementById('milestone-safe-btn').disabled = false;
+            document.getElementById('milestone-medium-btn').disabled = false;
             document.getElementById('milestone-gauntlet-btn').disabled = false;
 
             document.getElementById('milestone-subtitle').textContent = "You've hit a major milestone. Choose your path wisely to maximize your score or survive!";
@@ -1637,8 +1641,17 @@
         document.getElementById('milestone-safe-btn').addEventListener('click', () => {
             if (milestoneClaimedInPhase) return;
             milestoneClaimedInPhase = true;
-            score += 30;
-            scoreDisplay.textContent = score;
+            milestoneScreen.style.display = 'none';
+            gameContainer.classList.remove('hidden');
+            advanceToNextQuestion();
+        });
+
+        document.getElementById('milestone-medium-btn').addEventListener('click', () => {
+            if (milestoneClaimedInPhase) return;
+            milestoneClaimedInPhase = true;
+            gauntletTargetCount = 5;
+            gauntletCorrectCount = 0;
+            gauntletRewardPoints = 50;
             milestoneScreen.style.display = 'none';
             gameContainer.classList.remove('hidden');
             advanceToNextQuestion();
@@ -1649,6 +1662,7 @@
             milestoneClaimedInPhase = true;
             gauntletTargetCount = 5;
             gauntletCorrectCount = 0;
+            gauntletRewardPoints = 0;
             milestoneScreen.style.display = 'none';
             gameContainer.classList.remove('hidden');
             advanceToNextQuestion();
@@ -1671,9 +1685,11 @@
 
                 const activeDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : getSurvivalDifficultyForCurrentQuestion();
                 let pointsEarned = 10;
-                if (gauntletTargetCount > 0 || activeDiff === 'hard') {
+                if (gauntletTargetCount > 0) {
+                    pointsEarned = gauntletRewardPoints > 0 ? 15 : 20;
+                    gauntletCorrectCount++;
+                } else if (activeDiff === 'hard') {
                     pointsEarned = 20;
-                    if (gauntletTargetCount > 0) gauntletCorrectCount++;
                 } else if (activeDiff === 'medium') {
                     pointsEarned = 15;
                 }
@@ -1692,7 +1708,10 @@
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
                 if (currentMode === 'survival') {
-                    if (gauntletTargetCount > 0) gauntletTargetCount = 0;
+                    if (gauntletTargetCount > 0) {
+                        gauntletTargetCount = 0;
+                        gauntletRewardPoints = 0;
+                    }
                     lives--;
                     livesDisplay.textContent = lives;
                     feedbackText.style.color = "var(--accent-red)";
@@ -1705,11 +1724,19 @@
 
             if (gauntletTargetCount > 0) {
                 if (gauntletCorrectCount === gauntletTargetCount) {
-                    lives++;
-                    livesDisplay.textContent = lives;
+                    if (gauntletRewardPoints > 0) {
+                        score += gauntletRewardPoints;
+                        scoreDisplay.textContent = score;
+                        feedbackText.style.color = "var(--accent-green)";
+                        feedbackText.textContent = `🎉 MEDIUM GAUNTLET CLEARED! +${gauntletRewardPoints} Points!`;
+                    } else {
+                        lives++;
+                        livesDisplay.textContent = lives;
+                        feedbackText.style.color = "var(--accent-green)";
+                        feedbackText.textContent = "🎉 HARD GAUNTLET CLEARED! +1 Extra Life Awarded!";
+                    }
                     gauntletTargetCount = 0;
-                    feedbackText.style.color = "var(--accent-green)";
-                    feedbackText.textContent = "🎉 GAUNTLET CLEARED! +1 Extra Life Awarded!";
+                    gauntletRewardPoints = 0;
                     setTimeout(() => { nextBtn.disabled = false; }, 1200);
                     return;
                 } else if (lives <= 0) {
@@ -1758,7 +1785,7 @@
         }
 
         async function initVersusMatch(p1Name, p2Name, isOnline) {
-            const startLives = vsSubMode === 'versus_survival' ? 3 : Infinity;
+            const startLives = 3;
             vsPlayers = [
                 { name: p1Name, score: 0, lives: startLives, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
                 { name: p2Name, score: 0, lives: startLives, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null }
@@ -1862,7 +1889,6 @@
             setupVersusGameContainerUI();
             updateVersusScoreboardUI();
 
-            // Online check: if it's not my turn, show live spectator view
             if (vsConnection === 'online' && vsCurrentTurn !== vsMyPlayerIndex) {
                 awaitingAnswer = false;
                 nextBtn.disabled = true;
@@ -1874,7 +1900,6 @@
 
             const activePlayer = vsPlayers[vsCurrentTurn];
 
-            // Milestone check every 5 questions in Special Survival
             if (
                 vsSubMode === 'versus_survival' &&
                 !activePlayer.challengeState &&
@@ -2108,7 +2133,6 @@
                 feedbackMsg: feedbackText.textContent
             } : null;
 
-            // Check Win/Loss Conditions
             if (vsSubMode === 'versus_survival' && activePlayer.lives <= 0) {
                 vsWinnerIndex = opponentIndex;
                 if (vsConnection === 'online') await syncVersusStateToFirestore('finished', answeredSnapshot);
