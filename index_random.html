@@ -432,6 +432,7 @@
                 <div id="tier-selection-wrapper" class="form-group">
                     <label for="difficulty-select">Select Difficulty Tier:</label>
                     <select id="difficulty-select" class="form-control">
+                        <option value="all">All Difficulties (Randomized Mix)</option>
                         <option value="easy">Easy Only</option>
                         <option value="medium">Medium Only</option>
                         <option value="hard">Hard Only</option>
@@ -524,6 +525,7 @@
                     <div class="form-group">
                         <label for="vs-difficulty-select">Base Difficulty:</label>
                         <select id="vs-difficulty-select" class="form-control">
+                            <option value="all">All Difficulties (Randomized Mix)</option>
                             <option value="easy">Easy</option>
                             <option value="medium">Medium</option>
                             <option value="hard">Hard</option>
@@ -759,7 +761,7 @@
     <!-- SCRIPT LOGIC -->
     <script>
         const CUSTOM_CATEGORIES = {
-            culinary: { title: "Culinary Master", url: "https://ennisday21.github.io/Trivia-game-/culinary_questions.json" },
+            culinary: { title: "Culinary Master", url: "https://raw.githubusercontent.com/ennisday21/Trivia-game-/refs/heads/main/culinary_questions.json" },
             medical: { title: "Medical Pro", url: "https://raw.githubusercontent.com/ennisday21/Trivia-game-/refs/heads/main/medical_questions.json" }
         };
 
@@ -788,8 +790,8 @@
         // Question Pools
         let activeQuestionPool = [];
         let activeQuestionIndex = 0;
-        let customPools = { easy: [], medium: [], hard: [] };
-        let customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+        let customPools = { easy: [], medium: [], hard: [], all: [] };
+        let customPoolIndices = { easy: 0, medium: 0, hard: 0, all: 0 };
         let bankLoadedForCategory = null;
 
         // Solo State
@@ -912,7 +914,7 @@
             currentMode = roomData.subMode || 'versus_survival';
             vsSubMode = currentMode;
             currentCategory = roomData.category || 'culinary';
-            currentDifficulty = roomData.difficulty || 'easy';
+            currentDifficulty = roomData.difficulty || 'all';
             vsTargetScore = roomData.targetScore || 100;
             categorySource = getCategorySource(currentCategory);
 
@@ -1055,10 +1057,11 @@
             configScreen.classList.remove('hidden');
 
             configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
+            tierSelectionWrapper.classList.remove('hidden');
             if (selectedMode === 'survival') {
-                tierSelectionWrapper.classList.add('hidden');
+                difficultySelect.options[0].text = 'Scaling Progression (Easy → Medium → Hard)';
             } else {
-                tierSelectionWrapper.classList.remove('hidden');
+                difficultySelect.options[0].text = 'All Difficulties (Randomized Mix)';
             }
         }
 
@@ -1131,7 +1134,7 @@
         document.getElementById('start-run-btn').addEventListener('click', () => {
             isVersus = false;
             currentCategory = document.getElementById('category-select').value;
-            currentDifficulty = currentMode === 'survival' ? 'easy' : difficultySelect.value;
+            currentDifficulty = difficultySelect.value;
             categorySource = getCategorySource(currentCategory);
             configScreen.classList.add('hidden');
             initSoloGameSession();
@@ -1225,7 +1228,6 @@
                         status: 'active'
                     });
 
-                    // Fetch immediately in case host already wrote first turn, and listen for live updates
                     const latestData = await window.getOnlineVersusRoom(vsRoomCode);
                     if (latestData) {
                         applyOnlineRoomState(latestData, true);
@@ -1342,8 +1344,13 @@
             if (!loaded) return false;
             bankLoadedForCategory = catKey;
             if (loaded.type === 'custom') {
-                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard };
-                customPoolIndices = { easy: 0, medium: 0, hard: 0 };
+                const combinedAll = window.shuffleArray([
+                    ...loaded.easy.map(q => ({ ...q, difficulty: 'easy' })),
+                    ...loaded.medium.map(q => ({ ...q, difficulty: 'medium' })),
+                    ...loaded.hard.map(q => ({ ...q, difficulty: 'hard' }))
+                ]);
+                customPools = { easy: loaded.easy, medium: loaded.medium, hard: loaded.hard, all: combinedAll };
+                customPoolIndices = { easy: 0, medium: 0, hard: 0, all: 0 };
             } else {
                 activeQuestionPool = loaded.list;
                 activeQuestionIndex = 0;
@@ -1367,9 +1374,9 @@
             customResults.forEach(bank => {
                 if (bank) {
                     combined.push(
-                        ...(bank.easy || []),
-                        ...(bank.medium || []),
-                        ...(bank.hard || [])
+                        ...(bank.easy || []).map(q => ({ ...q, difficulty: 'easy' })),
+                        ...(bank.medium || []).map(q => ({ ...q, difficulty: 'medium' })),
+                        ...(bank.hard || []).map(q => ({ ...q, difficulty: 'hard' }))
                     );
                 }
             });
@@ -1394,9 +1401,9 @@
                 if (!bank || (!bank.easy.length && !bank.medium.length && !bank.hard.length)) return null;
                 return {
                     type: 'custom',
-                    easy: window.shuffleArray([...bank.easy]),
-                    medium: window.shuffleArray([...bank.medium]),
-                    hard: window.shuffleArray([...bank.hard])
+                    easy: window.shuffleArray([...bank.easy.map(q => ({ ...q, difficulty: 'easy' }))]),
+                    medium: window.shuffleArray([...bank.medium.map(q => ({ ...q, difficulty: 'medium' }))]),
+                    hard: window.shuffleArray([...bank.hard.map(q => ({ ...q, difficulty: 'hard' }))])
                 };
             } else if (src === 'otdb') {
                 const list = await fetchOTDBQuestions(OTDB_CATEGORIES[catKey].id);
@@ -1409,7 +1416,7 @@
 
         async function fetchCustomCategoryQuestions(url) {
             try {
-                const res = await fetch(url);
+                const res = await fetch(url, { cache: "no-store" });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
                 const source = data.difficulties || data;
@@ -1445,7 +1452,7 @@
                     const cleanQ = parser.parseFromString(item.question, 'text/html').body.textContent;
                     const cleanCorrect = parser.parseFromString(item.correct_answer, 'text/html').body.textContent;
                     const cleanIncorrect = item.incorrect_answers.map(inc => parser.parseFromString(inc, 'text/html').body.textContent);
-                    return { q: cleanQ, options: [...cleanIncorrect, cleanCorrect], a: cleanCorrect };
+                    return { q: cleanQ, options: [...cleanIncorrect, cleanCorrect], a: cleanCorrect, difficulty: item.difficulty || 'medium' };
                 });
             } catch (e) {
                 console.error("OTDB Error:", e);
@@ -1462,7 +1469,8 @@
                 return data.map(item => ({
                     q: item.question.text,
                     options: [...item.incorrectAnswers, item.correctAnswer],
-                    a: item.correctAnswer
+                    a: item.correctAnswer,
+                    difficulty: item.difficulty || 'medium'
                 }));
             } catch (e) {
                 console.error("API Error:", e);
@@ -1520,6 +1528,9 @@
                     resetToDashboard();
                     return;
                 }
+            } else if (categorySource !== 'custom' && currentDifficulty !== 'all') {
+                const filtered = activeQuestionPool.filter(q => q.difficulty === currentDifficulty);
+                if (filtered.length) activeQuestionPool = window.shuffleArray(filtered);
             }
 
             advanceToNextQuestion();
@@ -1527,6 +1538,7 @@
 
         function getSurvivalDifficultyForCurrentQuestion() {
             if (gauntletTargetCount > 0) return 'hard';
+            if (currentDifficulty !== 'all') return currentDifficulty;
             const cyclePos = (questionCount - 1) % 10;
             return cyclePos <= 4 ? 'easy' : 'medium';
         }
@@ -1536,6 +1548,7 @@
             if (diff === 'easy') { tierBadge.textContent = customLabel || '● Easy'; tierBadge.classList.add('tier-easy'); }
             else if (diff === 'medium') { tierBadge.textContent = customLabel || '▲ Medium'; tierBadge.classList.add('tier-medium'); }
             else if (diff === 'hard') { tierBadge.textContent = customLabel || '★ Hard'; tierBadge.classList.add('tier-hard'); }
+            else { tierBadge.textContent = customLabel || '🎲 Mixed'; tierBadge.classList.add('tier-scaling'); }
         }
 
         function advanceToNextQuestion() {
@@ -1558,14 +1571,6 @@
             feedbackText.textContent = '';
             nextBtn.disabled = true;
 
-            if (currentMode === 'arcade') {
-                updateTierBadgeUI(currentDifficulty);
-            } else if (gauntletTargetCount > 0) {
-                updateTierBadgeUI('hard', `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
-            } else {
-                updateTierBadgeUI(getSurvivalDifficultyForCurrentQuestion());
-            }
-
             if (categorySource === 'custom' && currentMode === 'survival') {
                 let diff = getSurvivalDifficultyForCurrentQuestion();
                 if (!customPools[diff].length) {
@@ -1577,6 +1582,11 @@
                 }
                 const qData = customPools[diff][customPoolIndices[diff]];
                 customPoolIndices[diff]++;
+                if (gauntletTargetCount > 0) {
+                    updateTierBadgeUI('hard', `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
+                } else {
+                    updateTierBadgeUI(qData.difficulty || diff);
+                }
                 renderQuestion(qData, true, false);
                 return;
             }
@@ -1593,13 +1603,27 @@
 
             const qData = activeQuestionPool[activeQuestionIndex];
             activeQuestionIndex++;
+
+            if (currentMode === 'arcade') {
+                updateTierBadgeUI(currentDifficulty === 'all' ? (qData.difficulty || 'all') : currentDifficulty);
+            } else if (gauntletTargetCount > 0) {
+                updateTierBadgeUI('hard', `★ GAUNTLET (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
+            } else {
+                updateTierBadgeUI(qData.difficulty || getSurvivalDifficultyForCurrentQuestion());
+            }
+
             renderQuestion(qData, true, false);
         }
 
         async function loadMoreAPIQuestions() {
             const loaded = await loadCategoryBank(currentCategory);
             if (loaded && loaded.list && loaded.list.length > 0) {
-                activeQuestionPool.push(...loaded.list);
+                let newItems = loaded.list;
+                if (currentDifficulty !== 'all') {
+                    const filtered = newItems.filter(q => q.difficulty === currentDifficulty);
+                    if (filtered.length) newItems = filtered;
+                }
+                activeQuestionPool.push(...window.shuffleArray(newItems));
                 const qData = activeQuestionPool[activeQuestionIndex];
                 activeQuestionIndex++;
                 renderQuestion(qData, true, false);
@@ -1688,13 +1712,13 @@
                 if (currentStreak > maxStreak) maxStreak = currentStreak;
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
+                const activeDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : getSurvivalDifficultyForCurrentQuestion();
                 let pointsEarned = 10;
-                if (gauntletTargetCount > 0) {
+                if (gauntletTargetCount > 0 || activeDiff === 'hard') {
                     pointsEarned = 20;
-                    gauntletCorrectCount++;
-                } else if (currentMode === 'survival') {
-                    const diff = getSurvivalDifficultyForCurrentQuestion();
-                    if (diff === 'medium') pointsEarned = 15;
+                    if (gauntletTargetCount > 0) gauntletCorrectCount++;
+                } else if (activeDiff === 'medium') {
+                    pointsEarned = 15;
                 }
 
                 score += pointsEarned;
@@ -1798,6 +1822,11 @@
                 return;
             }
 
+            if (categorySource !== 'custom' && currentDifficulty !== 'all') {
+                const filtered = activeQuestionPool.filter(q => q.difficulty === currentDifficulty);
+                if (filtered.length) activeQuestionPool = window.shuffleArray(filtered);
+            }
+
             updateVersusScoreboardUI();
 
             if (isOnline && vsMyPlayerIndex === 0) {
@@ -1852,7 +1881,7 @@
             if (src === 'custom' && catKey === currentCategory) {
                 let targetDiff = diff;
                 if (!customPools[targetDiff] || !customPools[targetDiff].length) {
-                    targetDiff = ['hard', 'medium', 'easy'].find(d => customPools[d] && customPools[d].length > 0);
+                    targetDiff = ['all', 'hard', 'medium', 'easy'].find(d => customPools[d] && customPools[d].length > 0);
                 }
                 if (customPoolIndices[targetDiff] >= customPools[targetDiff].length) {
                     customPools[targetDiff] = window.shuffleArray([...customPools[targetDiff]]);
@@ -1920,9 +1949,6 @@
                 }
             }
 
-            updateTierBadgeUI(qDiff, badgeLabel);
-            activeCategoryBadge.textContent = `• ${getCategoryTitle(qCat)}`;
-
             let qData;
             if (qCat !== currentCategory) {
                 const tempBank = await loadCategoryBank(qCat);
@@ -1939,11 +1965,16 @@
                 qData = pullQuestionForCategoryAndDiff(qCat, qDiff);
             }
 
+            const displayDiff = qDiff === 'all' ? (qData.difficulty || 'all') : qDiff;
+            updateTierBadgeUI(displayDiff, badgeLabel);
+            activeCategoryBadge.textContent = `• ${getCategoryTitle(qCat)}`;
+
             const shuffledOpts = renderQuestion(qData, true, false);
             const syncedQuestion = {
                 q: qData.q,
                 options: shuffledOpts,
                 a: qData.a,
+                difficulty: qData.difficulty || displayDiff,
                 qId: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                 selectedAnswer: null,
                 isCorrect: null,
@@ -1954,7 +1985,7 @@
             lastRenderedOnlineQuestionId = syncedQuestion.qId;
 
             if (vsConnection === 'online') {
-                await syncVersusStateToFirestore('active', syncedQuestion, qDiff, badgeLabel, qCat);
+                await syncVersusStateToFirestore('active', syncedQuestion, displayDiff, badgeLabel, qCat);
             }
         }
 
@@ -2024,7 +2055,8 @@
                 activePlayer.streak++;
                 if (activePlayer.streak > activePlayer.maxStreak) activePlayer.maxStreak = activePlayer.streak;
 
-                let pts = currentDifficulty === 'hard' ? 20 : (currentDifficulty === 'medium' ? 15 : 10);
+                const qDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : currentDifficulty;
+                let pts = qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10);
                 if (activePlayer.challengeState) pts = 20;
                 activePlayer.score += pts;
 
@@ -2111,7 +2143,6 @@
 
             updateVersusScoreboardUI();
 
-            // Build answered question snapshot so the spectating player sees which choice was picked
             const answeredSnapshot = currentQuestionObj ? {
                 ...currentQuestionObj,
                 options: Array.from(buttons).map(b => b.textContent),
@@ -2137,7 +2168,6 @@
 
             if (turnMustSwitch) {
                 if (vsConnection === 'online') {
-                    // First broadcast the wrong answer highlight so the opponent sees what happened
                     await syncVersusStateToFirestore('active', answeredSnapshot);
                     setTimeout(async () => {
                         vsCurrentTurn = opponentIndex;
@@ -2196,7 +2226,6 @@
                 return;
             }
 
-            // Case 1: It is MY turn
             if (vsCurrentTurn === vsMyPlayerIndex) {
                 const isNewTurn = forceReload || lastRenderedOnlineTurn !== vsCurrentTurn;
                 if (isNewTurn && !awaitingAnswer) {
@@ -2206,7 +2235,6 @@
                 return;
             }
 
-            // Case 2: It is OPPONENT'S turn — render live read-only question & answer choices
             lastRenderedOnlineTurn = vsCurrentTurn;
             awaitingAnswer = false;
             nextBtn.disabled = true;
@@ -2221,7 +2249,6 @@
                 const rq = roomData.currentQuestion;
                 renderQuestion(rq, false, true);
 
-                // If the opponent just answered this question, highlight their choice and feedback live!
                 if (rq.selectedAnswer) {
                     const buttons = answerOptions.querySelectorAll('.option-btn');
                     buttons.forEach(btn => {
