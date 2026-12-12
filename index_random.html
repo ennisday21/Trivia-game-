@@ -388,13 +388,13 @@
                     <button id="select-arcade-btn">Select Arcade</button>
                 </div>
                 <div class="mode-card active" id="mode-survival-card">
-                    <h3>Specialty Survival</h3>
+                    <h3>Survival Mode</h3>
                     <p>Solo survival with 3 lives, difficulty scaling, and Milestone Choices.</p>
                     <button id="select-survival-btn">Select Survival</button>
                 </div>
                 <div class="mode-card versus-card" id="mode-versus-card">
                     <h3>⚔️ Versus Mode</h3>
-                    <p>2-Player Local Pass-and-Play or Online Firestore rooms. Play Arcade target score or Special Survival with Sabotage!</p>
+                    <p>2-Player Local Pass-and-Play or Online. Play Arcade target score or Special Survival with Sabotage!</p>
                     <button id="select-versus-btn" class="btn-gold">Select Versus</button>
                 </div>
             </div>
@@ -407,9 +407,6 @@
                 <div class="form-group">
                     <label for="category-select">Select Category:</label>
                     <select id="category-select" class="form-control">
-                        <optgroup label="Mixed">
-                            <option value="all">🌐 All Categories (Everything Combined)</option>
-                        </optgroup>
                         <optgroup label="Custom Categories">
                             <option value="culinary">Culinary Master</option>
                             <option value="medical">Medical Pro</option>
@@ -453,7 +450,7 @@
                     <label>1. Connection Type:</label>
                     <div class="toggle-row">
                         <button type="button" id="vs-conn-local" class="toggle-btn selected">📱 Local Pass & Play</button>
-                        <button type="button" id="vs-conn-online" class="toggle-btn">🌐 Online (Firestore)</button>
+                        <button type="button" id="vs-conn-online" class="toggle-btn">🌐 Online</button>
                     </div>
                 </div>
 
@@ -461,7 +458,7 @@
                 <div class="form-group">
                     <label>2. Versus Rule Set:</label>
                     <div class="toggle-row">
-                        <button type="button" id="vs-type-survival" class="toggle-btn selected">🔥 Special Survival (5 Lives)</button>
+                        <button type="button" id="vs-type-survival" class="toggle-btn selected">🔥 Special Survival (3 Lives)</button>
                         <button type="button" id="vs-type-arcade" class="toggle-btn">🏆 Versus Arcade (Point Race)</button>
                     </div>
                 </div>
@@ -499,9 +496,6 @@
                     <div class="form-group">
                         <label for="vs-category-select">Category:</label>
                         <select id="vs-category-select" class="form-control">
-                            <optgroup label="Mixed">
-                                <option value="all">🌐 All Categories (Everything Combined)</option>
-                            </optgroup>
                             <optgroup label="Custom Categories">
                                 <option value="culinary">Culinary Master</option>
                                 <option value="medical">Medical Pro</option>
@@ -605,7 +599,7 @@
                     </div>
                     <div class="player-stats-line">
                         <span>Score: <span id="p1-score-display">0</span></span>
-                        <span id="p1-lives-wrapper">Lives: <span id="p1-lives-display">5</span></span>
+                        <span id="p1-lives-wrapper">Lives: <span id="p1-lives-display">3</span></span>
                     </div>
                 </div>
                 <div id="p2-panel" class="player-panel">
@@ -615,7 +609,7 @@
                     </div>
                     <div class="player-stats-line">
                         <span>Score: <span id="p2-score-display">0</span></span>
-                        <span id="p2-lives-wrapper">Lives: <span id="p2-lives-display">5</span></span>
+                        <span id="p2-lives-wrapper">Lives: <span id="p2-lives-display">3</span></span>
                     </div>
                 </div>
             </div>
@@ -681,7 +675,7 @@
                 <div class="leaderboard-filters">
                     <!-- Solo Mode Filter -->
                     <select id="lb-solo-mode-filter" aria-label="Filter Solo Leaderboard">
-                        <option value="survival">Specialty Survival</option>
+                        <option value="survival">Survival Mode</option>
                         <option value="arcade">Endless Arcade</option>
                     </select>
 
@@ -818,8 +812,8 @@
         let lastRenderedOnlineQuestionId = null;
 
         let vsPlayers = [
-            { name: 'Player 1', score: 0, lives: 5, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
-            { name: 'Player 2', score: 0, lives: 5, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null }
+            { name: 'Player 1', score: 0, lives: 3, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
+            { name: 'Player 2', score: 0, lives: 3, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null }
         ];
         let vsCurrentTurn = 0;
         let vsWinnerIndex = null;
@@ -881,7 +875,6 @@
         const closeChatBtn = document.getElementById('close-chat-btn');
 
         function getCategoryTitle(catKey) {
-            if (catKey === 'all') return 'All Categories';
             if (CUSTOM_CATEGORIES[catKey]) return CUSTOM_CATEGORIES[catKey].title;
             if (OTDB_CATEGORIES[catKey]) return OTDB_CATEGORIES[catKey].title;
             if (API_CATEGORIES[catKey]) return API_CATEGORIES[catKey].title;
@@ -889,7 +882,6 @@
         }
 
         function getCategorySource(catKey) {
-            if (catKey === 'all') return 'all';
             if (CUSTOM_CATEGORIES.hasOwnProperty(catKey)) return 'custom';
             if (OTDB_CATEGORIES.hasOwnProperty(catKey)) return 'otdb';
             return 'triviapiv2';
@@ -1056,12 +1048,12 @@
             versusConfigScreen.classList.add('hidden');
             configScreen.classList.remove('hidden');
 
-            configTitle.textContent = selectedMode === 'arcade' ? 'Configure Endless Arcade' : 'Configure Specialty Survival';
-            tierSelectionWrapper.classList.remove('hidden');
-            if (selectedMode === 'survival') {
-                difficultySelect.options[0].text = 'Scaling Progression (Easy → Medium → Hard)';
+            if (selectedMode === 'arcade') {
+                configTitle.textContent = 'Configure Endless Arcade';
+                tierSelectionWrapper.classList.remove('hidden');
             } else {
-                difficultySelect.options[0].text = 'All Difficulties (Randomized Mix)';
+                configTitle.textContent = 'Configure Survival Mode';
+                tierSelectionWrapper.classList.add('hidden');
             }
         }
 
@@ -1134,7 +1126,7 @@
         document.getElementById('start-run-btn').addEventListener('click', () => {
             isVersus = false;
             currentCategory = document.getElementById('category-select').value;
-            currentDifficulty = difficultySelect.value;
+            currentDifficulty = currentMode === 'survival' ? 'scaling' : difficultySelect.value;
             categorySource = getCategorySource(currentCategory);
             configScreen.classList.add('hidden');
             initSoloGameSession();
@@ -1278,11 +1270,11 @@
 
             if (currentMode.startsWith('versus_')) {
                 lbVersusModeFilter.value = currentMode;
-                lbCategoryFilter.value = currentCategory === 'all' ? 'culinary' : currentCategory;
+                lbCategoryFilter.value = currentCategory;
                 setLeaderboardGroup('versus');
             } else {
                 lbSoloModeFilter.value = currentMode;
-                lbCategoryFilter.value = currentCategory === 'all' ? 'culinary' : currentCategory;
+                lbCategoryFilter.value = currentCategory;
                 setLeaderboardGroup('solo');
             }
         });
@@ -1319,11 +1311,11 @@
                     submitScoreBtn.textContent = "✓ Submitted!";
                     if (currentMode.startsWith('versus_')) {
                         lbVersusModeFilter.value = currentMode;
-                        if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
+                        lbCategoryFilter.value = currentCategory;
                         setLeaderboardGroup('versus');
                     } else {
                         lbSoloModeFilter.value = currentMode;
-                        if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
+                        lbCategoryFilter.value = currentCategory;
                         setLeaderboardGroup('solo');
                     }
                 } else {
@@ -1358,45 +1350,9 @@
             return true;
         }
 
-        async function loadAllCategoriesBank() {
-            const customPromises = Object.keys(CUSTOM_CATEGORIES).map(k => fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[k].url));
-            const otdbPromises = Object.keys(OTDB_CATEGORIES).map(k => fetchOTDBQuestions(OTDB_CATEGORIES[k].id));
-            const apiPromises = Object.keys(API_CATEGORIES).map(k => fetchAPICategoryQuestions(API_CATEGORIES[k].slug));
-
-            const [customResults, otdbResults, apiResults] = await Promise.all([
-                Promise.all(customPromises),
-                Promise.all(otdbPromises),
-                Promise.all(apiPromises)
-            ]);
-
-            let combined = [];
-
-            customResults.forEach(bank => {
-                if (bank) {
-                    combined.push(
-                        ...(bank.easy || []).map(q => ({ ...q, difficulty: 'easy' })),
-                        ...(bank.medium || []).map(q => ({ ...q, difficulty: 'medium' })),
-                        ...(bank.hard || []).map(q => ({ ...q, difficulty: 'hard' }))
-                    );
-                }
-            });
-
-            otdbResults.forEach(list => {
-                if (Array.isArray(list)) combined.push(...list);
-            });
-
-            apiResults.forEach(list => {
-                if (Array.isArray(list)) combined.push(...list);
-            });
-
-            return combined.length ? { type: 'flat', list: window.shuffleArray(combined) } : null;
-        }
-
         async function loadCategoryBank(catKey) {
             const src = getCategorySource(catKey);
-            if (src === 'all') {
-                return await loadAllCategoriesBank();
-            } else if (src === 'custom') {
+            if (src === 'custom') {
                 const bank = await fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[catKey].url);
                 if (!bank || (!bank.easy.length && !bank.medium.length && !bank.hard.length)) return null;
                 return {
@@ -1528,9 +1484,11 @@
                     resetToDashboard();
                     return;
                 }
-            } else if (categorySource !== 'custom' && currentDifficulty !== 'all') {
+            } else if (categorySource !== 'custom' && currentMode === 'arcade' && currentDifficulty !== 'all') {
                 const filtered = activeQuestionPool.filter(q => q.difficulty === currentDifficulty);
                 if (filtered.length) activeQuestionPool = window.shuffleArray(filtered);
+            } else if (categorySource !== 'custom' && currentMode === 'survival') {
+                activeQuestionPool = window.shuffleArray([...activeQuestionPool]);
             }
 
             advanceToNextQuestion();
@@ -1538,7 +1496,6 @@
 
         function getSurvivalDifficultyForCurrentQuestion() {
             if (gauntletTargetCount > 0) return 'hard';
-            if (currentDifficulty !== 'all') return currentDifficulty;
             const cyclePos = (questionCount - 1) % 10;
             return cyclePos <= 4 ? 'easy' : 'medium';
         }
@@ -1619,7 +1576,7 @@
             const loaded = await loadCategoryBank(currentCategory);
             if (loaded && loaded.list && loaded.list.length > 0) {
                 let newItems = loaded.list;
-                if (currentDifficulty !== 'all') {
+                if (currentMode === 'arcade' && currentDifficulty !== 'all') {
                     const filtered = newItems.filter(q => q.difficulty === currentDifficulty);
                     if (filtered.length) newItems = filtered;
                 }
@@ -1785,7 +1742,7 @@
             playerNameInput.value = window.getStoredUsername();
 
             lbSoloModeFilter.value = currentMode;
-            if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
+            lbCategoryFilter.value = currentCategory;
             setLeaderboardGroup('solo');
         }
 
@@ -1801,7 +1758,7 @@
         }
 
         async function initVersusMatch(p1Name, p2Name, isOnline) {
-            const startLives = vsSubMode === 'versus_survival' ? 5 : Infinity;
+            const startLives = vsSubMode === 'versus_survival' ? 3 : Infinity;
             vsPlayers = [
                 { name: p1Name, score: 0, lives: startLives, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null },
                 { name: p2Name, score: 0, lives: startLives, bonusShields: 0, questionsAnswered: 0, correctAnswers: 0, streak: 0, maxStreak: 0, milestoneTurnCount: 0, challengeState: null }
@@ -2295,7 +2252,7 @@
             playerNameInput.value = winner.name;
 
             lbVersusModeFilter.value = currentMode;
-            if (currentCategory !== 'all') lbCategoryFilter.value = currentCategory;
+            lbCategoryFilter.value = currentCategory;
             setLeaderboardGroup('versus');
         }
     </script>
