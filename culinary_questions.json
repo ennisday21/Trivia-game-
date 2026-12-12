@@ -1,12 +1,12 @@
 {
   "easy": [
     {
-      "q": "Which appliance is used to bake bread?",
-      "options": ["Microwave", "Oven", "Toaster", "Air Fryer"],
-      "a": "Oven"
+      "q": "Which tool is commonly used to strain liquids or sift dry ingredients?",
+      "options": ["Spatula", "Colander", "Whisk", "Ladle"],
+      "a": "Colander"
     },
     {
-      "q": "What is the primary ingredient in guacamole?",
+      "q": "What is the main ingredient in traditional guacamole?",
       "options": ["Tomato", "Avocado", "Bean", "Cheese"],
       "a": "Avocado"
     },
@@ -49,80 +49,260 @@
       "q": "Which of these is a root vegetable?",
       "options": ["Carrot", "Celery", "Lettuce", "Cucumber"],
       "a": "Carrot"
+    },
+    {
+      "q": "What is the primary cooking liquid used in a standard risotto?",
+      "options": ["Water", "Wine", "Stock", "Milk"],
+      "a": "Stock"
+    },
+    {
+      "q": "Which poultry product comes from chickens and is commonly fried or scrambled?",
+      "options": ["Egg", "Duck", "Quail", "Goose"],
+      "a": "Egg"
+    },
+    {
+      "q": "What is the common term for grating citrus peel?",
+      "options": ["Peeling", "Zesting", "Mincing", "Coring"],
+      "a": "Zesting"
+    },
+    {
+      "q": "Which cut involves slicing food into thin matchsticks?",
+      "options": ["Dice", "Julienne", "Mince", "Chop"],
+      "a": "Julienne"
+    },
+    {
+      "q": "What is the process of removing the core and seeds from an apple?",
+      "options": ["Peeling", "Coring", "Pitting", "Trimming"],
+      "a": "Coring"
+    },
+    {
+      "q": "Which cooking method uses submerged, circulating hot water?",
+      "options": ["Poaching", "Sous vide", "Braising", "Roasting"],
+      "a": "Sous vide"
+    },
+    {
+      "q": "What is the French term for a mixture of chopped herbs tied in a bundle?",
+      "options": ["Mirepoix", "Bouquet garni", "Soffritto", "Pesto"],
+      "a": "Bouquet garni"
+    },
+    {
+      "q": "Which common kitchen appliance uses circulating hot air to cook food?",
+      "options": ["Toaster", "Air fryer", "Blender", "Microwave"],
+      "a": "Air fryer"
+    },
+    {
+      "q": "What is the primary grain used to make traditional tortillas in Mexico?",
+      "options": ["Wheat", "Corn", "Rice", "Barley"],
+      "a": "Corn"
+    },
+    {
+      "q": "Which condiment made from oil, vinegar, and seasonings is used for salads?",
+      "options": ["Mayonnaise", "Vinaigrette", "Ketchup", "Mustard"],
+      "a": "Vinaigrette"
     }
   ],
   "medium": [
     {
-      "q": "What does 'mise en place' mean?",
-      "options": ["Cook slowly", "Put everything in its place", "Taste test", "Boil water"],
-      "a": "Put everything in its place"
+      "q": "What is the French term for a mixture of diced onions, carrots, and celery?",
+      "options": ["Sofrito", "Mirepoix", "Duxelles", "Roux"],
+      "a": "Mirepoix"
     },
     {
-      "q": "What does 'julienne' mean?",
-      "options": ["Cube", "Grate", "Thin matchstick strips", "Caramelize"],
-      "a": "Thin matchstick strips"
-    },
-    {
-      "q": "Which thickener is made from equal parts fat and flour?",
-      "options": ["Roux", "Slurry", "Cornstarch", "Arrowroot"],
-      "a": "Roux"
-    },
-    {
-      "q": "Which chemical compound makes chili peppers spicy?",
-      "options": ["Capsaicin", "Piperine", "Allicin", "Curcumin"],
+      "q": "Which chemical compound is responsible for the heat in chili peppers?",
+      "options": ["Capsaicin", "Curcumin", "Piperine", "Allicin"],
       "a": "Capsaicin"
     },
     {
-      "q": "What is the process of browning meat called?",
-      "options": ["Poaching", "Braising", "Searing", "Stewing"],
+      "q": "What is the process of browning meat at high heat to seal in flavor?",
+      "options": ["Poaching", "Searing", "Braising", "Steaming"],
       "a": "Searing"
     },
     {
-      "q": "Which cut involves cutting into irregular chunks?",
-      "options": ["Chop", "Mince", "Dice", "Brunoise"],
-      "a": "Chop"
-    },
-    {
-      "q": "What is the emulsion of oil and egg yolk called?",
-      "options": ["Vinaigrette", "Hollandaise", "Mayonnaise", "Bechamel"],
-      "a": "Mayonnaise"
-    },
-    {
-      "q": "Which rice is traditionally used for risotto?",
-      "options": ["Basmati", "Jasmine", "Arborio", "Wild"],
+      "q": "Which Italian rice variety is most commonly used to make risotto?",
+      "options": ["Basmati", "Jasmine", "Arborio", "Carnaroli"],
       "a": "Arborio"
-    }
-  ],
-  "hard": [
-    {
-      "q": "What is the highest quality grade of beef in the US?",
-      "options": ["Select", "Choice", "Prime", "Standard"],
-      "a": "Prime"
     },
     {
-      "q": "What tool is used to strain stocks and purees?",
-      "options": ["Chinois", "Whisk", "Mandoline", "Spatula"],
-      "a": "Chinois"
-    },
-    {
-      "q": "Which dough is laminated to create flaky layers?",
-      "options": ["Brioche", "Puff pastry", "Shortcrust", "Choux"],
-      "a": "Puff pastry"
-    },
-    {
-      "q": "What is the correct term for cooking food in a water bath?",
-      "options": ["Sous vide", "Bain-marie", "Flambé", "Deglaze"],
-      "a": "Bain-marie"
-    },
-    {
-      "q": "Which emulsifying agent is found in egg yolks?",
+      "q": "What is the primary emulsifier found in egg yolks?",
       "options": ["Lecithin", "Casein", "Gluten", "Albumin"],
       "a": "Lecithin"
     },
     {
-      "q": "What is the French term for cooking 'to the tooth'?",
-      "options": ["Al dente", "Au gratin", "En croute", "Sous vide"],
-      "a": "Al dente"
+      "q": "Which of the following is considered one of the five French 'Mother Sauces'?",
+      "options": ["Hollandaise", "Pesto", "Bolognese", "Teriyaki"],
+      "a": "Hollandaise"
+    },
+    {
+      "q": "What is the culinary term for cooking food slowly in a covered pot with a small amount of liquid?",
+      "options": ["Braising", "Roasting", "Grilling", "Blanching"],
+      "a": "Braising"
+    },
+    {
+      "q": "Which type of mushroom preparation involves finely chopping them and cooking them down to a paste?",
+      "options": ["Compote", "Duxelles", "Tapenade", "Confit"],
+      "a": "Duxelles"
+    },
+    {
+      "q": "What is the protein found in wheat that gives bread its elasticity?",
+      "options": ["Casein", "Gluten", "Collagen", "Whey"],
+      "a": "Gluten"
+    },
+    {
+      "q": "Which baking method involves wrapping food in pastry before baking?",
+      "options": ["Au gratin", "En croûte", "Bain-marie", "Sous vide"],
+      "a": "En croûte"
+    },
+    {
+      "q": "What is the process of briefly boiling vegetables and then plunging them into ice water?",
+      "options": ["Steaming", "Sweating", "Blanching", "Poaching"],
+      "a": "Blanching"
+    },
+    {
+      "q": "Which culinary term describes cooking an ingredient in fat over low heat until it softens without browning?",
+      "options": ["Sweating", "Sautéing", "Caramelizing", "Deglazing"],
+      "a": "Sweating"
+    },
+    {
+      "q": "What is the term for the brown bits left at the bottom of a pan after cooking meat, used to make sauce?",
+      "options": ["Roux", "Fond", "Slurry", "Emulsion"],
+      "a": "Fond"
+    },
+    {
+      "q": "Which spice is derived from the stigma of the Crocus sativus flower and is the most expensive by weight?",
+      "options": ["Cardamom", "Saffron", "Turmeric", "Vanilla"],
+      "a": "Saffron"
+    },
+    {
+      "q": "What is the traditional Japanese seasoning paste made from fermented soybeans, salt, and koji?",
+      "options": ["Miso", "Tahini", "Gochujang", "Doubanjiang"],
+      "a": "Miso"
+    },
+    {
+      "q": "Which culinary technique uses a blowtorch to melt or brown the top of a dish, such as crème brûlée?",
+      "options": ["Flambé", "Gratiner", "Glazing", "Caramelizing"],
+      "a": "Gratiner"
+    },
+    {
+      "q": "What is the process of clarifying butter by separating the milk solids from the fat?",
+      "options": ["Rendering", "Emulsifying", "Clarifying", "Tempering"],
+      "a": "Clarifying"
+    },
+    {
+      "q": "Which cut of beef is also known as a New York Strip in the United States?",
+      "options": ["Ribeye", "Tenderloin", "Top Loin", "Chuck"],
+      "a": "Top Loin"
+    },
+    {
+      "q": "What is the French term for cooking meat in its own fat, often preserved in a jar?",
+      "options": ["Confit", "Ragoût", "Fricassée", "Blanquette"],
+      "a": "Confit"
+    },
+    {
+      "q": "Which starch is commonly used in Asian cuisine to thicken sauces, derived from cassava root?",
+      "options": ["Cornstarch", "Arrowroot", "Tapioca starch", "Potato starch"],
+      "a": "Tapioca starch"
+    }
+  ],
+  "hard": [
+    {
+      "q": "What is the specific culinary term for cutting vegetables into a precise cube measuring 1/8 inch by 1/8 inch by 1/8 inch?",
+      "options": ["Brunoise", "Macédoine", "Jardinière", "Paysanne"],
+      "a": "Brunoise"
+    },
+    {
+      "q": "Which French culinary term refers to the process of rolling pastry dough with alternating layers of butter to create flaky layers?",
+      "options": ["Lamination", "Turning", "Pleating", "Folding"],
+      "a": "Lamination"
+    },
+    {
+      "q": "What is the role of cream of tartar when whipping egg whites for meringue?",
+      "options": ["It adds flavor", "It stabilizes the foam", "It speeds up whipping", "It prevents browning"],
+      "a": "It stabilizes the foam"
+    },
+    {
+      "q": "Which specific cut of meat in a pig is used to make traditional Guanciale?",
+      "options": ["Belly", "Pork cheek/jowl", "Loin", "Shoulder"],
+      "a": "Pork cheek/jowl"
+    },
+    {
+      "q": "What is the process of adding cold butter to a warm sauce at the end of cooking to add gloss and richness called?",
+      "options": ["Monter au beurre", "Dépouiller", "Déglaçage", "Passer",],
+      "a": "Monter au beurre"
+    },
+    {
+      "q": "Which traditional Spanish dish is cooked in a wide, shallow pan and uses short-grain rice flavored with saffron?",
+      "options": ["Paella", "Fideuà", "Arroz con pollo", "Risotto"],
+      "a": "Paella"
+    },
+    {
+      "q": "What is the term for a conical sieve used to strain stocks and sauces to a very smooth consistency?",
+      "options": ["Chinois", "Tamis", "Passoire", "Etamine"],
+      "a": "Chinois"
+    },
+    {
+      "q": "Which chemical reaction between amino acids and reducing sugars gives browned food its distinctive flavor?",
+      "options": ["Maillard reaction", "Caramelization", "Oxidation", "Fermentation"],
+      "a": "Maillard reaction"
+    },
+    {
+      "q": "What is the French term for a clear soup made from a richly flavored stock that has been clarified?",
+      "options": ["Bouillon", "Consommé", "Velouté", "Bisque"],
+      "a": "Consommé"
+    },
+    {
+      "q": "Which specific bacteria is commonly associated with improperly canned foods, producing a deadly neurotoxin?",
+      "options": ["Salmonella", "Listeria", "Clostridium botulinum", "E. coli"],
+      "a": "Clostridium botulinum"
+    },
+    {
+      "q": "What is the purpose of 'resting' a large piece of meat after roasting?",
+      "options": ["To cool down", "To redistribute juices", "To allow the crust to crisp", "To finish cooking the center"],
+      "a": "To redistribute juices"
+    },
+    {
+      "q": "Which traditional French sauce is made by reducing white wine and shallots, then mounting with cold butter?",
+      "options": ["Béarnaise", "Beurre Blanc", "Hollandaise", "Velouté"],
+      "a": "Beurre Blanc"
+    },
+    {
+      "q": "What is the culinary term for tying a roast with butcher's twine to ensure even cooking?",
+      "options": ["Trussing", "Barding", "Larding", "Rolling"],
+      "a": "Trussing"
+    },
+    {
+      "q": "Which type of flour has the highest protein content, making it ideal for bread making?",
+      "options": ["Cake flour", "Pastry flour", "Bread flour", "All-purpose flour"],
+      "a": "Bread flour"
+    },
+    {
+      "q": "What is the main difference between a Velouté sauce and a Béchamel sauce?",
+      "options": ["The thickening agent", "The liquid used", "The type of fat", "The cooking time"],
+      "a": "The liquid used"
+    },
+    {
+      "q": "Which specific pepper is smoked and dried to make the Mexican spice known as Chipotle?",
+      "options": ["Poblano", "Jalapeño", "Serrano", "Habanero"],
+      "a": "Jalapeño"
+    },
+    {
+      "q": "What is the term for a Japanese dashi made from shaved bonito flakes and kombu?",
+      "options": ["Ichiban dashi", "Niban dashi", "Shio dashi", "Shoyu dashi"],
+      "a": "Ichiban dashi"
+    },
+    {
+      "q": "Which culinary technique involves cooking food submerged in fat at a low temperature for a long period, primarily for preservation?",
+      "options": ["Frying", "Confit", "Poaching", "Braising"],
+      "a": "Confit"
+    },
+    {
+      "q": "What is the process of gently mixing a light, airy ingredient into a heavier mixture using a gentle up-and-over motion?",
+      "options": ["Whisking", "Folding", "Beating", "Whipping"],
+      "a": "Folding"
+    },
+    {
+      "q": "Which thickener is made by mixing equal parts flour and fat, cooked to varying degrees of darkness?",
+      "options": ["Slurry", "Roux", "Beurre Manié", "Farina"],
+      "a": "Roux"
     }
   ]
 }
