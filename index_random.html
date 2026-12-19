@@ -541,16 +541,38 @@
         }
 
 
+        async function leaveOnlineVersusLobby(roomCode, playerId) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            return await runTransaction(db, async (transaction) => {
+                const snap = await transaction.get(roomRef);
+                if (!snap.exists()) return false;
+                const room = snap.data();
+                if (room.status !== 'waiting') return false;
+                if (room.hostId === playerId) return false;
+                const playersMap = { ...(room.playersMap || {}) };
+                if (!playersMap[playerId]) return false;
+                delete playersMap[playerId];
+                const playerOrder = (room.playerOrder || Object.keys(room.playersMap || {})).filter(id => id !== playerId);
+                transaction.update(roomRef, {
+                    playersMap,
+                    playerOrder,
+                    updatedAt: serverTimestamp()
+                });
+                return true;
+            });
+        }
+
+
         async function forfeitOnlineVersusMatch(roomCode, playerId) {
             const roomRef = doc(db, "versus_rooms", roomCode);
             await runTransaction(db, async (transaction) => {
                 const snap = await transaction.get(roomRef);
                 if (!snap.exists()) return;
                 const room = snap.data();
-                const playersMap = { ...(room.playersMap || {}) };
+                const playersMap = JSON.parse(JSON.stringify(room.playersMap || {}));
                 if (!playersMap[playerId]) return;
 
-
+                // Preserve score, streak, and accuracy; mark forfeited & no longer playing
                 playersMap[playerId] = {
                     ...playersMap[playerId],
                     lives: 0,
@@ -558,14 +580,37 @@
                     finishedRound: true
                 };
 
-
                 const allPlayers = Object.values(playersMap);
-                const remaining = allPlayers.filter(p => !p.forfeited && (room.subMode !== 'versus_survival' || p.lives > 0));
+                const remaining = allPlayers.filter(p => !p.forfeited && (room.subMode !== 'versus_survival' || (p.lives || 0) > 0));
                 const updates = {
                     [`playersMap.${playerId}`]: playersMap[playerId],
                     updatedAt: serverTimestamp()
                 };
 
+                // Clean forfeited player out of any active RPS tiebreaker
+                const existingTiebreakers = Array.isArray(room.tiebreakerPlayers) ? room.tiebreakerPlayers : [];
+                const nextTiebreakers = existingTiebreakers.filter(id => id !== playerId && playersMap[id] && !playersMap[id].forfeited && (room.subMode !== 'versus_survival' || (playersMap[id].lives || 0) > 0));
+                const nextRpsChoices = { ...(room.rpsChoices || {}) };
+                if (nextRpsChoices.hasOwnProperty(playerId)) {
+                    delete nextRpsChoices[playerId];
+                }
+
+                const resetForNextRound = () => {
+                    Object.keys(playersMap).forEach(id => {
+                        playersMap[id].roundStreak = 0;
+                        playersMap[id].finishedRound = playersMap[id].forfeited
+                            ? true
+                            : (room.subMode === 'versus_survival' ? ((playersMap[id].lives || 0) <= 0) : false);
+                    });
+                    updates.playersMap = playersMap;
+                    updates.status = 'playing';
+                    updates.currentRound = (room.currentRound || 1) + 1;
+                    updates.roundWinnerId = null;
+                    updates.tiebreakerPlayers = [];
+                    updates.rpsChoices = {};
+                    updates.lastRpsSummary = '';
+                    updates.extraHeartChallenge = null;
+                };
 
                 if (room.subMode === 'versus_survival') {
                     if (remaining.length === 0) {
@@ -575,11 +620,53 @@
                         updates.winnerId = winners[0] ? winners[0].id : null;
                         updates.winnerIds = winners.map(p => p.id);
                         updates.isTie = winners.length > 1;
-                    } else if (room.extraHeartChallenge?.playerId === playerId) {
                         updates.extraHeartChallenge = null;
-                        updates.status = 'playing';
-                        updates.currentRound = (room.currentRound || 1) + 1;
-                        updates.roundWinnerId = null;
+                        updates.tiebreakerPlayers = [];
+                        updates.rpsChoices = {};
+                    } else if (room.status === 'extra_heart_challenge' && room.extraHeartChallenge?.playerId === playerId) {
+                        resetForNextRound();
+                    } else if (room.status === 'reward' && room.roundWinnerId === playerId) {
+                        resetForNextRound();
+                    } else if (room.status === 'tiebreaker' && existingTiebreakers.includes(playerId)) {
+                        if (nextTiebreakers.length === 1) {
+                            const rpsWinnerId = nextTiebreakers[0];
+                            Object.keys(playersMap).forEach(id => {
+                                const pl = playersMap[id];
+                                if (id !== rpsWinnerId && pl && !pl.forfeited && (pl.lives || 0) > 0) {
+                                    pl.lives = Math.max(0, (pl.lives || 0) - 1);
+                                }
+                            });
+                            updates.playersMap = playersMap;
+                            updates.status = 'reward';
+                            updates.roundWinnerId = rpsWinnerId;
+                            updates.tiebreakerPlayers = [];
+                            updates.rpsChoices = {};
+                            updates.lastRpsSummary = `${playersMap[rpsWinnerId]?.name || 'Winner'} advanced after forfeit!`;
+                        } else if (nextTiebreakers.length === 0) {
+                            resetForNextRound();
+                        } else {
+                            updates.tiebreakerPlayers = nextTiebreakers;
+                            updates.rpsChoices = nextRpsChoices;
+                            const allLocked = nextTiebreakers.every(id => Boolean(nextRpsChoices[id]));
+                            if (allLocked) {
+                                const winnerId = evaluateRpsWinners(nextTiebreakers, nextRpsChoices);
+                                if (winnerId) {
+                                    Object.keys(playersMap).forEach(id => {
+                                        const pl = playersMap[id];
+                                        if (id !== winnerId && pl && !pl.forfeited && (pl.lives || 0) > 0) {
+                                            pl.lives = Math.max(0, (pl.lives || 0) - 1);
+                                        }
+                                    });
+                                    updates.playersMap = playersMap;
+                                    updates.status = 'reward';
+                                    updates.roundWinnerId = winnerId;
+                                    updates.lastRpsSummary = `${playersMap[winnerId]?.name || 'Winner'} won the tiebreaker!`;
+                                } else {
+                                    updates.rpsChoices = {};
+                                    updates.lastRpsSummary = 'Stalemate! Throw again!';
+                                }
+                            }
+                        }
                     }
                 } else if (remaining.length <= 1) {
                     updates.status = 'gameover';
@@ -587,7 +674,6 @@
                     updates.winnerIds = remaining[0] ? [remaining[0].id] : [];
                     updates.isTie = false;
                 }
-
 
                 transaction.update(roomRef, updates);
             });
@@ -600,6 +686,105 @@
                 const snap = await transaction.get(roomRef);
                 if (!snap.exists()) return;
                 const room = snap.data();
+                if (room.status === 'reward') {
+                    const rw = room.playersMap?.[room.roundWinnerId];
+                    if (!rw || rw.forfeited) {
+                        const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
+                        Object.keys(updatedPlayers).forEach(id => {
+                            updatedPlayers[id].roundStreak = 0;
+                            updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited
+                                ? true
+                                : (room.subMode === 'versus_survival' ? ((updatedPlayers[id].lives || 0) <= 0) : false);
+                        });
+                        transaction.update(roomRef, {
+                            status: 'playing',
+                            currentRound: (room.currentRound || 1) + 1,
+                            roundWinnerId: null,
+                            tiebreakerPlayers: [],
+                            rpsChoices: {},
+                            lastRpsSummary: '',
+                            extraHeartChallenge: null,
+                            playersMap: updatedPlayers,
+                            updatedAt: serverTimestamp()
+                        });
+                    }
+                    return;
+                }
+                if (room.status === 'extra_heart_challenge') {
+                    const ehPlayer = room.playersMap?.[room.extraHeartChallenge?.playerId];
+                    if (!ehPlayer || ehPlayer.forfeited) {
+                        const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
+                        Object.keys(updatedPlayers).forEach(id => {
+                            updatedPlayers[id].roundStreak = 0;
+                            updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited
+                                ? true
+                                : (room.subMode === 'versus_survival' ? ((updatedPlayers[id].lives || 0) <= 0) : false);
+                        });
+                        transaction.update(roomRef, {
+                            status: 'playing',
+                            currentRound: (room.currentRound || 1) + 1,
+                            roundWinnerId: null,
+                            tiebreakerPlayers: [],
+                            rpsChoices: {},
+                            lastRpsSummary: '',
+                            extraHeartChallenge: null,
+                            playersMap: updatedPlayers,
+                            updatedAt: serverTimestamp()
+                        });
+                    }
+                    return;
+                }
+                if (room.status === 'tiebreaker') {
+                    const existingTb = Array.isArray(room.tiebreakerPlayers) ? room.tiebreakerPlayers : [];
+                    const validTb = existingTb.filter(id => room.playersMap?.[id] && !room.playersMap[id].forfeited && (room.subMode !== 'versus_survival' || (room.playersMap[id].lives || 0) > 0));
+                    if (validTb.length !== existingTb.length) {
+                        const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
+                        if (validTb.length === 1) {
+                            const rpsWinnerId = validTb[0];
+                            if (room.subMode === 'versus_survival') {
+                                Object.keys(updatedPlayers).forEach(id => {
+                                    const pl = updatedPlayers[id];
+                                    if (id !== rpsWinnerId && pl && !pl.forfeited && (pl.lives || 0) > 0) {
+                                        pl.lives = Math.max(0, (pl.lives || 0) - 1);
+                                    }
+                                });
+                            }
+                            transaction.update(roomRef, {
+                                status: 'reward',
+                                roundWinnerId: rpsWinnerId,
+                                tiebreakerPlayers: [],
+                                rpsChoices: {},
+                                lastRpsSummary: `${updatedPlayers[rpsWinnerId]?.name || 'Winner'} advanced after forfeit!`,
+                                playersMap: updatedPlayers,
+                                updatedAt: serverTimestamp()
+                            });
+                        } else if (validTb.length === 0) {
+                            Object.keys(updatedPlayers).forEach(id => {
+                                updatedPlayers[id].roundStreak = 0;
+                                updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited
+                                    ? true
+                                    : (room.subMode === 'versus_survival' ? ((updatedPlayers[id].lives || 0) <= 0) : false);
+                            });
+                            transaction.update(roomRef, {
+                                status: 'playing',
+                                currentRound: (room.currentRound || 1) + 1,
+                                roundWinnerId: null,
+                                tiebreakerPlayers: [],
+                                rpsChoices: {},
+                                lastRpsSummary: '',
+                                extraHeartChallenge: null,
+                                playersMap: updatedPlayers,
+                                updatedAt: serverTimestamp()
+                            });
+                        } else {
+                            transaction.update(roomRef, {
+                                tiebreakerPlayers: validTb,
+                                updatedAt: serverTimestamp()
+                            });
+                        }
+                    }
+                    return;
+                }
                 if (room.status !== 'playing') return;
 
 
@@ -892,7 +1077,7 @@
             return nudgeObj;
         }
 
-        async function resetOnlineVersusRoomForRematch(roomCode, newSubMode, newCategory, newDifficulty, newTargetScore) {
+        async function resetOnlineVersusRoomForRematch(roomCode, newSubMode, newCategory, newDifficulty, newTargetScore, newCategories = null) {
             const roomRef = doc(db, "versus_rooms", roomCode);
             return await runTransaction(db, async (transaction) => {
                 const snap = await transaction.get(roomRef);
@@ -927,6 +1112,7 @@
                     status: 'playing',
                     subMode: newSubMode || 'versus_survival',
                     category: newCategory || 'all',
+                    categories: Array.isArray(newCategories) && newCategories.length ? newCategories : [newCategory || 'all'],
                     difficulty: effectiveDiff,
                     targetScore: Number(newTargetScore) || room.targetScore || 100,
                     currentRound: 1,
@@ -975,6 +1161,7 @@
         window.updateOnlineVersusRoom = updateOnlineVersusRoom;
         window.joinOnlineVersusRoom = joinOnlineVersusRoom;
         window.submitOnlineTacticalAnswer = submitOnlineTacticalAnswer;
+        window.leaveOnlineVersusLobby = leaveOnlineVersusLobby;
         window.forfeitOnlineVersusMatch = forfeitOnlineVersusMatch;
         window.hostEvaluateRoundTransition = hostEvaluateRoundTransition;
         window.submitRpsChoice = submitRpsChoice;
@@ -1199,6 +1386,104 @@
         .rematch-panel { width: 100%; background: #0f172a; border: 1px solid var(--accent-gold); border-radius: 12px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.85rem; }
         .rematch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
         .active-room-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: rgba(15, 23, 42, 0.75); border: 1px solid #334155; border-radius: 8px; padding: 0.45rem 0.75rem; margin-bottom: 0.65rem; font-size: 0.85rem; flex-wrap: wrap; }
+        .category-checkbox-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 0.45rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.65rem;
+            max-height: 230px;
+            overflow-y: auto;
+        }
+        .category-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.45rem 0.6rem;
+            border-radius: 7px;
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid transparent;
+            color: #e2e8f0;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .category-checkbox-item:hover {
+            background: #334155;
+        }
+        .category-checkbox-item.checked {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: var(--accent-gold);
+            color: #fef3c7;
+        }
+        .category-checkbox-item input[type="checkbox"] {
+            accent-color: var(--accent-gold);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .category-checkbox-item.disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .category-checkbox-hint {
+            display: block;
+            color: var(--accent-gold);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 0.35rem;
+        }
+        .lobby-match-summary {
+            background: #0f172a;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        .lobby-match-summary-title {
+            color: var(--accent-gold);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .lobby-summary-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+        .lobby-summary-row {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .lobby-summary-label {
+            color: #94a3b8;
+            font-weight: 700;
+            min-width: 78px;
+        }
+        .forfeited-badge {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            color: #fca5a5;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.12rem 0.45rem;
+            border-radius: 999px;
+            margin-left: 0.35rem;
+            vertical-align: middle;
+        }
+
     </style>
 </head>
 <body>
@@ -1252,21 +1537,9 @@
             <h2 id="config-title">Configure Run</h2>
             <div style="margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1rem;">
                 <div class="form-group">
-                    <label for="category-select">Select Category:</label>
-                    <select id="category-select" class="form-control">
-                            <option value="all">🎲 All Categories (Randomized Mix)</option>
-                            <option value="culinary">Culinary Master</option>
-                            <option value="medical">Medical Pro</option>
-                            <option value="videogames">Entertainment: Video Games</option>
-                            <option value="science">Science & Technology</option>
-                            <option value="history">History & Geography</option>
-                            <option value="society">Society & Culture</option>
-                            <option value="arts">Arts & Literature</option>
-                            <option value="film">Film & TV</option>
-                            <option value="food">Food & Drink</option>
-                            <option value="general">General Knowledge</option>
-                            <option value="sports">Sports</option>
-                    </select>
+                    <label>Select Categories (Check 1 or more):</label>
+                    <div id="category-checkbox-list" class="category-checkbox-list" role="group" aria-label="Select Categories"></div>
+                    <small id="category-checkbox-hint" class="category-checkbox-hint hidden"></small>
                 </div>
                 <div id="tier-selection-wrapper" class="form-group">
                     <label for="difficulty-select">Select Difficulty Tier:</label>
@@ -1353,21 +1626,9 @@
                 <!-- Category & Difficulty -->
                 <div id="vs-match-settings-wrapper" style="display: flex; flex-direction: column; gap: 1rem;">
                     <div class="form-group">
-                        <label for="vs-category-select">Category:</label>
-                        <select id="vs-category-select" class="form-control">
-                                <option value="all">🎲 All Categories (Randomized Mix)</option>
-                                <option value="culinary">Culinary Master</option>
-                                <option value="medical">Medical Pro</option>
-                                <option value="videogames">Entertainment: Video Games</option>
-                                <option value="science">Science & Technology</option>
-                                <option value="history">History & Geography</option>
-                                <option value="society">Society & Culture</option>
-                                <option value="arts">Arts & Literature</option>
-                                <option value="film">Film & TV</option>
-                                <option value="food">Food & Drink</option>
-                                <option value="general">General Knowledge</option>
-                                <option value="sports">Sports</option>
-                        </select>
+                        <label>Categories (Check 1 or more):</label>
+                        <div id="vs-category-checkbox-list" class="category-checkbox-list" role="group" aria-label="Versus Categories"></div>
+                        <small id="vs-category-checkbox-hint" class="category-checkbox-hint hidden"></small>
                     </div>
 
 
@@ -1408,6 +1669,14 @@
                 <div id="lobby-room-code-display" style="font-size: 2.6rem; font-weight: 900; letter-spacing: 0.25rem; color: var(--accent-purple);">----</div>
                 <button type="button" id="copy-lobby-code-btn" class="room-code-copy-btn" aria-label="Copy room code">📋 Copy</button>
                 <button type="button" id="share-lobby-link-btn" class="room-code-share-btn" aria-label="Share invite link">🔗 Share Link</button>
+            </div>
+            <div id="lobby-match-summary" class="lobby-match-summary">
+                <div class="lobby-match-summary-title">Match Settings</div>
+                <div class="lobby-summary-grid">
+                    <div class="lobby-summary-row"><span class="lobby-summary-label">Mode:</span><span id="lobby-summary-mode">—</span></div>
+                    <div class="lobby-summary-row"><span class="lobby-summary-label">Category:</span><span id="lobby-summary-category">—</span></div>
+                    <div class="lobby-summary-row"><span class="lobby-summary-label">Difficulty:</span><span id="lobby-summary-difficulty">—</span></div>
+                </div>
             </div>
             <div id="lobby-players-list" style="background: #0f172a; padding: 1rem; border-radius: 10px; border: 1px solid #334155; margin-bottom: 1.25rem; text-align: left;">
                 <p style="color: #94a3b8; font-weight: bold; margin-bottom: 0.5rem;">Connected Players:</p>
@@ -1526,22 +1795,10 @@
                                 <option value="versus_arcade">Versus Arcade</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label for="rematch-category-select" style="font-size: 0.85rem;">Category:</label>
-                            <select id="rematch-category-select" class="form-control">
-                                <option value="all">🎲 All Categories (Randomized Mix)</option>
-                                <option value="culinary">Culinary Master</option>
-                                <option value="medical">Medical Pro</option>
-                                <option value="videogames">Entertainment: Video Games</option>
-                                <option value="science">Science & Technology</option>
-                                <option value="history">History & Geography</option>
-                                <option value="society">Society & Culture</option>
-                                <option value="arts">Arts & Literature</option>
-                                <option value="film">Film & TV</option>
-                                <option value="food">Food & Drink</option>
-                                <option value="general">General Knowledge</option>
-                                <option value="sports">Sports</option>
-                            </select>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label style="font-size: 0.85rem;">Categories (Check 1 or more):</label>
+                            <div id="rematch-category-checkbox-list" class="category-checkbox-list" role="group" aria-label="Rematch Categories"></div>
+                            <small id="rematch-category-checkbox-hint" class="category-checkbox-hint hidden"></small>
                         </div>
                         <div class="form-group">
                             <label for="rematch-difficulty-select" style="font-size: 0.85rem;">Difficulty:</label>
@@ -2065,9 +2322,26 @@
         };
 
 
+        // Flat 12-option category list (0 optgroups)
+        const ALL_CATEGORY_OPTIONS = [
+            { value: 'all', label: '🎲 All Categories (Randomized Mix)' },
+            { value: 'culinary', label: 'Culinary Master' },
+            { value: 'medical', label: 'Medical Pro' },
+            { value: 'videogames', label: 'Entertainment: Video Games' },
+            { value: 'science', label: 'Science & Technology' },
+            { value: 'history', label: 'History & Geography' },
+            { value: 'society', label: 'Society & Culture' },
+            { value: 'arts', label: 'Arts & Literature' },
+            { value: 'film', label: 'Film & TV' },
+            { value: 'food', label: 'Food & Drink' },
+            { value: 'general', label: 'General Knowledge' },
+            { value: 'sports', label: 'Sports' }
+        ];
+
         // Shared State
         let currentMode = 'survival';
         let currentCategory = 'all';
+        let currentCategories = ['all'];
         let currentDifficulty = 'easy';
         let categorySource = 'all';
         let awaitingAnswer = true;
@@ -2227,11 +2501,162 @@
 
 
         function getCategorySource(catKey) {
+            if (Array.isArray(catKey)) {
+                const norm = normalizeCategoriesArray(catKey);
+                if (norm.includes('all') || norm.length > 1) return 'all';
+                return getCategorySource(norm[0]);
+            }
             if (catKey === 'all') return 'all';
             if (CUSTOM_CATEGORIES.hasOwnProperty(catKey)) return 'custom';
             if (OTDB_CATEGORIES.hasOwnProperty(catKey)) return 'otdb';
             return 'triviapiv2';
         }
+
+        function normalizeCategoriesArray(cats, fallbackCat = 'all') {
+            if (Array.isArray(cats) && cats.length > 0) {
+                const cleaned = [...new Set(cats.filter(c => typeof c === 'string' && c.trim().length > 0))];
+                if (cleaned.includes('all') || cleaned.length === 0) return ['all'];
+                return cleaned;
+            }
+            if (typeof cats === 'string' && cats.trim().length > 0) {
+                return [cats.trim()];
+            }
+            if (typeof fallbackCat === 'string' && fallbackCat.trim().length > 0) {
+                return [fallbackCat.trim()];
+            }
+            return ['all'];
+        }
+
+        function getCategoriesCacheKey(catsOrKey) {
+            const norm = normalizeCategoriesArray(catsOrKey);
+            if (norm.includes('all')) return 'all';
+            return [...norm].sort().join(',');
+        }
+
+        function formatCategorySummary(catsOrKey, maxVisible = 3) {
+            const norm = normalizeCategoriesArray(catsOrKey);
+            if (norm.includes('all')) return 'All Categories (Randomized Mix)';
+            if (norm.length === 1) return getCategoryTitle(norm[0]);
+            const titles = norm.map(k => getCategoryTitle(k));
+            if (titles.length <= maxVisible) return titles.join(', ');
+            const extra = titles.length - maxVisible;
+            return `${titles.slice(0, maxVisible).join(', ')} (+${extra} more)`;
+        }
+
+        function formatDifficultyLabel(diff) {
+            if (diff === 'easy') return 'Easy';
+            if (diff === 'medium') return 'Medium';
+            if (diff === 'hard') return 'Hard';
+            return 'All Difficulties (Randomized Mix)';
+        }
+
+        function formatModeLabel(subMode) {
+            return subMode === 'versus_arcade'
+                ? 'Versus Arcade (Point Race)'
+                : 'Special Mode (3 Hearts)';
+        }
+
+        function syncCheckboxGroupStyles(container) {
+            container.querySelectorAll('.category-checkbox-item').forEach(lbl => {
+                const cb = lbl.querySelector('input[type="checkbox"]');
+                if (!cb) return;
+                lbl.classList.toggle('checked', cb.checked);
+                lbl.classList.toggle('disabled', cb.disabled);
+            });
+        }
+
+        function bindCategoryCheckboxGroup(containerId, hintId, initialCategories = ['all']) {
+            const container = document.getElementById(containerId);
+            const hintEl = hintId ? document.getElementById(hintId) : null;
+            if (!container) return;
+            const normInit = normalizeCategoriesArray(initialCategories);
+            container.innerHTML = '';
+
+            let hintTimer = null;
+            const showHint = (msg) => {
+                if (!hintEl) return;
+                hintEl.textContent = msg;
+                hintEl.classList.remove('hidden');
+                if (hintTimer) clearTimeout(hintTimer);
+                hintTimer = setTimeout(() => hintEl.classList.add('hidden'), 2600);
+            };
+
+            ALL_CATEGORY_OPTIONS.forEach(opt => {
+                const label = document.createElement('label');
+                label.className = 'category-checkbox-item';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.value = opt.value;
+                cb.checked = normInit.includes('all') ? opt.value === 'all' : normInit.includes(opt.value);
+                cb.addEventListener('change', () => {
+                    const allBoxes = Array.from(container.querySelectorAll('input[type="checkbox"]'));
+                    const allCatBox = allBoxes.find(b => b.value === 'all');
+                    const individualBoxes = allBoxes.filter(b => b.value !== 'all');
+
+                    if (cb.value === 'all') {
+                        if (cb.checked) {
+                            individualBoxes.forEach(b => { b.checked = false; });
+                        } else {
+                            // Do not allow zero checked categories
+                            const anyIndiv = individualBoxes.some(b => b.checked);
+                            if (!anyIndiv) {
+                                cb.checked = true;
+                                showHint('Keep at least 1 category selected (or check All Categories).');
+                            }
+                        }
+                    } else {
+                        if (cb.checked && allCatBox) {
+                            allCatBox.checked = false;
+                        } else if (!cb.checked) {
+                            const anyLeft = allBoxes.some(b => b.checked);
+                            if (!anyLeft) {
+                                cb.checked = true;
+                                showHint('Keep at least 1 category selected (or check All Categories).');
+                            }
+                        }
+                    }
+                    syncCheckboxGroupStyles(container);
+                });
+                const textSpan = document.createElement('span');
+                textSpan.textContent = opt.label;
+                label.appendChild(cb);
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            syncCheckboxGroupStyles(container);
+        }
+
+        function getSelectedCategoriesFromGroup(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return ['all'];
+            const checked = Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            if (!checked.length || checked.includes('all')) return ['all'];
+            return checked;
+        }
+
+        function setSelectedCategoriesForGroup(containerId, categories) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const norm = normalizeCategoriesArray(categories);
+            container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = norm.includes('all') ? cb.value === 'all' : norm.includes(cb.value);
+            });
+            syncCheckboxGroupStyles(container);
+        }
+
+        function setCategoryGroupDisabled(containerId, disabled) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.disabled = Boolean(disabled);
+            });
+            syncCheckboxGroupStyles(container);
+        }
+
+        // Initialize all 3 checkbox groups immediately
+        bindCategoryCheckboxGroup('category-checkbox-list', 'category-checkbox-hint', ['all']);
+        bindCategoryCheckboxGroup('vs-category-checkbox-list', 'vs-category-checkbox-hint', ['all']);
+        bindCategoryCheckboxGroup('rematch-category-checkbox-list', 'rematch-category-checkbox-hint', ['all']);
 
 
         async function autoRestoreVersusSession() {
@@ -2254,10 +2679,11 @@
             vsMyPlayerId = saved.playerId || window.getOrCreateClientId();
             currentMode = roomData.subMode || 'versus_survival';
             vsSubMode = currentMode;
-            currentCategory = roomData.category || 'all';
+            currentCategories = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
+            currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
             currentDifficulty = (vsSubMode === 'versus_survival') ? 'all' : (roomData.difficulty || 'all');
             vsTargetScore = roomData.targetScore || 100;
-            categorySource = getCategorySource(currentCategory);
+            categorySource = getCategorySource(currentCategories);
 
 
             dashboard.classList.add('hidden');
@@ -2265,7 +2691,7 @@
             syncRoomBtn.classList.remove('hidden');
 
 
-            await ensureCategoryBankLoaded(currentCategory);
+            await ensureCategoryBankLoaded(currentCategories);
 
 
             if (roomData.status === 'waiting') {
@@ -2292,7 +2718,10 @@
             syncRoomBtn.textContent = "Syncing...";
             const freshData = await window.getOnlineVersusRoom(vsRoomCode);
             if (freshData) {
-                await ensureCategoryBankLoaded(currentCategory);
+                currentCategories = normalizeCategoriesArray(freshData.categories, freshData.category || 'all');
+                currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
+                categorySource = getCategorySource(currentCategories);
+                await ensureCategoryBankLoaded(currentCategories);
                 applyOnlineRoomState(freshData, true);
             }
             syncRoomBtn.textContent = "🔄 Sync Room";
@@ -2741,7 +3170,10 @@
                 card.className = 'match-card';
                 const phase = getPrivacySafeRoomPhase(data, item.playerId || myId);
                 const playersText = data?.playersMap
-                    ? Object.values(data.playersMap).map(p => p.name || 'Player').join(', ')
+                    ? Object.values(data.playersMap).map(p => {
+                        const nm = p.name || 'Player';
+                        return p.forfeited ? `${nm} <span class="forfeited-badge">Forfeited • No longer playing</span>` : nm;
+                    }).join(', ')
                     : 'Room no longer available';
                 const isFinished = !data || data.status === 'gameover' || data.status === 'finished';
                 card.innerHTML = `
@@ -2791,10 +3223,11 @@
 
             currentMode = roomData.subMode || 'versus_survival';
             vsSubMode = currentMode;
-            currentCategory = roomData.category || 'all';
+            currentCategories = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
+            currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
             currentDifficulty = (vsSubMode === 'versus_survival') ? 'all' : (roomData.difficulty || 'all');
             vsTargetScore = roomData.targetScore || 100;
-            categorySource = getCategorySource(currentCategory);
+            categorySource = getCategorySource(currentCategories);
             lastOnlineRoundRendered = null;
             lastRematchCountSeen = roomData.rematchCount || 0;
 
@@ -2805,7 +3238,7 @@
             homeBtn.classList.remove('hidden');
             syncRoomBtn.classList.remove('hidden');
 
-            await ensureCategoryBankLoaded(currentCategory);
+            await ensureCategoryBankLoaded(currentCategories);
             if (roomData.status === 'waiting') {
                 document.getElementById('lobby-room-code-display').textContent = vsRoomCode;
                 onlineLobbyScreen.classList.remove('hidden');
@@ -2856,9 +3289,10 @@
                 const tr = document.createElement('tr');
                 if (winnerSet && winnerSet.has(r.id)) tr.className = 'winner-row';
                 const accStr = `${r.correct || 0}/${r.asked || 0}`;
+                const forfeitedHtml = r.forfeited ? ' <span class="forfeited-badge">Forfeited • No longer playing</span>' : '';
                 tr.innerHTML = `
                     <td><strong>#${currentRank}</strong></td>
-                    <td>${r.name || 'Player'}${winnerSet && winnerSet.has(r.id) ? ' 🏆' : ''}</td>
+                    <td>${r.name || 'Player'}${winnerSet && winnerSet.has(r.id) ? ' 🏆' : ''}${forfeitedHtml}</td>
                     <td><strong>${r.score || 0}</strong></td>
                     <td>${r.maxStreak || 0}</td>
                     <td>${accStr}</td>
@@ -2869,7 +3303,6 @@
         }
 
         const rematchModeSelect = document.getElementById('rematch-mode-select');
-        const rematchCategorySelect = document.getElementById('rematch-category-select');
         const rematchDiffSelect = document.getElementById('rematch-difficulty-select');
         const rematchDiffLockNote = document.getElementById('rematch-diff-lock-note');
         const startRematchBtn = document.getElementById('start-rematch-btn');
@@ -2891,20 +3324,20 @@
             const panel = document.getElementById('rematch-controls-panel');
             if (!panel) return;
             rematchModeSelect.value = currentMode.startsWith('versus_') ? currentMode : 'versus_survival';
-            rematchCategorySelect.value = currentCategory || 'all';
+            setSelectedCategoriesForGroup('rematch-category-checkbox-list', currentCategories);
             rematchDiffSelect.value = (rematchModeSelect.value === 'versus_survival') ? 'all' : (currentDifficulty || 'all');
             syncRematchDiffLock();
             document.getElementById('rematch-room-badge').textContent = isOnline ? `Room: ${roomCodeLabel}` : 'Local Pass & Play';
             if (isOnline && !isHost) {
                 startRematchBtn.classList.add('hidden');
                 rematchModeSelect.disabled = true;
-                rematchCategorySelect.disabled = true;
+                setCategoryGroupDisabled('rematch-category-checkbox-list', true);
                 rematchDiffSelect.disabled = true;
                 rematchNonHostNote.classList.remove('hidden');
             } else {
                 startRematchBtn.classList.remove('hidden');
                 rematchModeSelect.disabled = false;
-                rematchCategorySelect.disabled = false;
+                setCategoryGroupDisabled('rematch-category-checkbox-list', false);
                 syncRematchDiffLock();
                 rematchNonHostNote.classList.add('hidden');
             }
@@ -2913,13 +3346,15 @@
 
         startRematchBtn.addEventListener('click', async () => {
             const newMode = rematchModeSelect.value;
-            const newCat = rematchCategorySelect.value;
+            const newCats = getSelectedCategoriesFromGroup('rematch-category-checkbox-list');
+            const newCat = newCats.length === 1 ? newCats[0] : 'all';
             const newDiff = (newMode === 'versus_survival') ? 'all' : rematchDiffSelect.value;
             currentMode = newMode;
             vsSubMode = newMode;
+            currentCategories = newCats;
             currentCategory = newCat;
             currentDifficulty = newDiff;
-            categorySource = getCategorySource(currentCategory);
+            categorySource = getCategorySource(currentCategories);
 
             if (vsConnection === 'local') {
                 const names = vsPlayers.map(p => p.name);
@@ -2929,8 +3364,8 @@
                 startRematchBtn.disabled = true;
                 startRematchBtn.textContent = 'Starting Rematch...';
                 try {
-                    await ensureCategoryBankLoaded(newCat);
-                    await window.resetOnlineVersusRoomForRematch(vsRoomCode, newMode, newCat, newDiff, vsTargetScore);
+                    await ensureCategoryBankLoaded(newCats);
+                    await window.resetOnlineVersusRoomForRematch(vsRoomCode, newMode, newCat, newDiff, vsTargetScore, newCats);
                     resultsScreen.classList.add('hidden');
                     lastOnlineRoundRendered = null;
                     setupVersusGameContainerUI();
@@ -3133,15 +3568,30 @@
 
         document.getElementById('start-run-btn').addEventListener('click', () => {
             isVersus = false;
-            currentCategory = document.getElementById('category-select').value;
+            currentCategories = getSelectedCategoriesFromGroup('category-checkbox-list');
+            currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
             currentDifficulty = currentMode === 'survival' ? 'scaling' : difficultySelect.value;
-            categorySource = getCategorySource(currentCategory);
+            categorySource = getCategorySource(currentCategories);
             configScreen.classList.add('hidden');
             initSoloGameSession();
         });
 
 
+        function renderOnlineLobbyMatchSummary(roomData) {
+            const modeEl = document.getElementById('lobby-summary-mode');
+            const catEl = document.getElementById('lobby-summary-category');
+            const diffEl = document.getElementById('lobby-summary-difficulty');
+            if (!modeEl || !catEl || !diffEl || !roomData) return;
+            const subMode = roomData.subMode || 'versus_survival';
+            const cats = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
+            const effDiff = subMode === 'versus_survival' ? 'all' : (roomData.difficulty || 'all');
+            modeEl.textContent = formatModeLabel(subMode);
+            catEl.textContent = formatCategorySummary(cats, 3);
+            diffEl.textContent = formatDifficultyLabel(effDiff);
+        }
+
         function renderOnlineLobbyPlayers(roomData) {
+            renderOnlineLobbyMatchSummary(roomData);
             const listEl = document.getElementById('lobby-player-items');
             const launchBtn = document.getElementById('host-launch-match-btn');
             if (!listEl) return;
@@ -3197,7 +3647,10 @@
                 }
 
 
-                await ensureCategoryBankLoaded(currentCategory);
+                currentCategories = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
+                currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
+                categorySource = getCategorySource(currentCategories);
+                await ensureCategoryBankLoaded(currentCategories);
                 applyOnlineRoomState(roomData, false);
             });
         }
@@ -3206,12 +3659,13 @@
         document.getElementById('start-versus-btn').addEventListener('click', async () => {
             isVersus = true;
             currentMode = vsSubMode;
-            currentCategory = document.getElementById('vs-category-select').value;
+            currentCategories = getSelectedCategoriesFromGroup('vs-category-checkbox-list');
+            currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
             currentDifficulty = (vsSubMode === 'versus_survival')
                 ? 'all'
                 : document.getElementById('vs-difficulty-select').value;
             vsTargetScore = Number(document.getElementById('vs-target-score-select').value) || 100;
-            categorySource = getCategorySource(currentCategory);
+            categorySource = getCategorySource(currentCategories);
 
 
             if (vsConnection === 'local') {
@@ -3249,6 +3703,7 @@
                         status: 'waiting',
                         subMode: vsSubMode,
                         category: currentCategory,
+                        categories: currentCategories,
                         difficulty: currentDifficulty,
                         targetScore: vsTargetScore,
                         currentRound: 1,
@@ -3349,14 +3804,15 @@
 
                     currentMode = joinedRoom.subMode;
                     vsSubMode = joinedRoom.subMode;
-                    currentCategory = joinedRoom.category;
+                    currentCategories = normalizeCategoriesArray(joinedRoom.categories, joinedRoom.category || 'all');
+                    currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
                     currentDifficulty = (vsSubMode === 'versus_survival') ? 'all' : joinedRoom.difficulty;
                     vsTargetScore = joinedRoom.targetScore;
-                    categorySource = getCategorySource(currentCategory);
+                    categorySource = getCategorySource(currentCategories);
 
 
                     versusConfigScreen.classList.add('hidden');
-                    await ensureCategoryBankLoaded(currentCategory);
+                    await ensureCategoryBankLoaded(currentCategories);
 
 
                     if (joinedRoom.status === 'waiting') {
@@ -3373,7 +3829,25 @@
         });
 
 
-        document.getElementById('cancel-lobby-btn').addEventListener('click', resetToDashboard);
+        document.getElementById('cancel-lobby-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('cancel-lobby-btn');
+            if (vsConnection === 'online' && vsRoomCode && latestOnlineRoomData?.status === 'waiting') {
+                const isHost = latestOnlineRoomData.hostId === vsMyPlayerId;
+                if (!isHost) {
+                    btn.disabled = true;
+                    try {
+                        await window.leaveOnlineVersusLobby(vsRoomCode, vsMyPlayerId);
+                        if (window.removeSavedVersusRoom) window.removeSavedVersusRoom(vsRoomCode);
+                        updateMyMatchesBadge();
+                    } catch (e) {
+                        console.error('Failed to leave lobby cleanly:', e);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+            }
+            resetToDashboard();
+        });
 
 
         function resetToDashboard() {
@@ -3415,6 +3889,9 @@
             if (vsConnection === 'online') {
                 if (!confirm("Forfeit this online match?")) return;
                 await window.forfeitOnlineVersusMatch(vsRoomCode, vsMyPlayerId);
+                if (typeof window.hostEvaluateRoundTransition === 'function') {
+                    await window.hostEvaluateRoundTransition(vsRoomCode);
+                }
                 resetToDashboard();
             } else {
                 const activePlayer = vsPlayers[vsCurrentTurn];
@@ -3424,9 +3901,29 @@
                 activePlayer.finishedRound = true;
                 updateLocalVersusScoreboardUI();
 
-
                 if (vsSubMode === 'versus_survival') {
-                    await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} forfeited!`);
+                    if (localMatchStatus === 'extra_heart_challenge' && localExtraHeartChallenge?.playerIndex === vsCurrentTurn) {
+                        localExtraHeartChallenge = null;
+                        startNextLocalSurvivalRound(`${activePlayer.name} forfeited!`);
+                    } else if (localMatchStatus === 'reward' && localRoundWinnerIndex === vsCurrentTurn) {
+                        startNextLocalSurvivalRound(`${activePlayer.name} forfeited!`);
+                    } else if (localMatchStatus === 'tiebreaker') {
+                        localTiebreakerIndices = localTiebreakerIndices.filter(i => i !== vsCurrentTurn && !vsPlayers[i]?.forfeited && vsPlayers[i]?.lives > 0);
+                        if (localTiebreakerIndices.length === 1) {
+                            localRoundWinnerIndex = localTiebreakerIndices[0];
+                            applyLocalSurvivalRoundLosses(localRoundWinnerIndex);
+                            localMatchStatus = 'reward';
+                            localPendingPassAction = 'reward';
+                            passDeviceMessage.textContent = `${vsPlayers[localRoundWinnerIndex].name} advances after forfeit! Hand the device to pick your reward.`;
+                            passDeviceModal.classList.remove('hidden');
+                        } else if (localTiebreakerIndices.length === 0) {
+                            startNextLocalSurvivalRound(`${activePlayer.name} forfeited!`);
+                        } else {
+                            await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} forfeited!`);
+                        }
+                    } else {
+                        await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} forfeited!`);
+                    }
                 } else {
                     const activeContenders = vsPlayers.filter(p => !p.forfeited);
                     if (activeContenders.length <= 1) {
@@ -3577,13 +4074,14 @@
         }
 
 
-        async function ensureCategoryBankLoaded(catKey) {
-            if (bankLoadedForCategory === catKey && (activeQuestionPool.length > 0 || customPools.easy.length > 0 || customPools.medium.length > 0 || customPools.hard.length > 0)) {
+        async function ensureCategoryBankLoaded(catKeyOrArr) {
+            const cacheKey = getCategoriesCacheKey(catKeyOrArr);
+            if (bankLoadedForCategory === cacheKey && (activeQuestionPool.length > 0 || customPools.easy.length > 0 || customPools.medium.length > 0 || customPools.hard.length > 0)) {
                 return true;
             }
-            const loaded = await loadCategoryBank(catKey);
+            const loaded = await loadCategoryBank(catKeyOrArr);
             if (!loaded) return false;
-            bankLoadedForCategory = catKey;
+            bankLoadedForCategory = cacheKey;
             if (loaded.type === 'custom') {
                 const combinedAll = window.shuffleArray([
                     ...loaded.easy.map(q => ({ ...q, difficulty: 'easy' })),
@@ -3600,7 +4098,36 @@
         }
 
 
-        async function loadCategoryBank(catKey) {
+        async function loadCategoryBank(catKeyOrArr) {
+            const selectedArr = normalizeCategoriesArray(catKeyOrArr);
+            if (!selectedArr.includes('all') && selectedArr.length >= 2) {
+                const tasks = selectedArr.map(async (ck) => {
+                    const cSrc = getCategorySource(ck);
+                    if (cSrc === 'custom') {
+                        const bank = await fetchCustomCategoryQuestions(CUSTOM_CATEGORIES[ck].url);
+                        if (!bank) return [];
+                        const title = CUSTOM_CATEGORIES[ck].title;
+                        const bankQuestions = [
+                            ...(bank.easy || []).map(q => ({ ...q, difficulty: 'easy', categoryTitle: title })),
+                            ...(bank.medium || []).map(q => ({ ...q, difficulty: 'medium', categoryTitle: title })),
+                            ...(bank.hard || []).map(q => ({ ...q, difficulty: 'hard', categoryTitle: title }))
+                        ];
+                        return window.shuffleArray(bankQuestions).slice(0, 35);
+                    } else if (cSrc === 'otdb') {
+                        const list = await fetchOTDBQuestions(OTDB_CATEGORIES[ck].id);
+                        return list.map(q => ({ ...q, categoryTitle: OTDB_CATEGORIES[ck].title }));
+                    } else {
+                        const list = await fetchAPICategoryQuestions(API_CATEGORIES[ck].slug, 50);
+                        return list.map(q => ({ ...q, categoryTitle: q.categoryTitle || API_CATEGORIES[ck].title }));
+                    }
+                });
+                const results = await Promise.all(tasks);
+                const combined = results.flat();
+                return combined.length
+                    ? { type: 'flat', list: window.shuffleArray(combined) }
+                    : getEmergencyFallbackBank('all');
+            }
+            const catKey = selectedArr.includes('all') ? 'all' : selectedArr[0];
             const src = getCategorySource(catKey);
 
 
@@ -3757,7 +4284,7 @@
             roundNumberBadge.classList.add('hidden');
             forfeitVersusBtn.classList.add('hidden');
             gameInfoBar.classList.remove('hidden');
-            activeCategoryBadge.textContent = `• ${getCategoryTitle(currentCategory)}`;
+            activeCategoryBadge.textContent = `• ${formatCategorySummary(currentCategories, 2)}`;
 
 
             submitScoreBtn.disabled = false;
@@ -3779,7 +4306,7 @@
 
 
             bankLoadedForCategory = null;
-            const ok = await ensureCategoryBankLoaded(currentCategory);
+            const ok = await ensureCategoryBankLoaded(currentCategories);
             if (!ok) {
                 alert("Failed to load questions. Returning to dashboard.");
                 resetToDashboard();
@@ -3909,7 +4436,7 @@
 
 
         async function loadMoreAPIQuestions() {
-            const loaded = await loadCategoryBank(currentCategory);
+            const loaded = await loadCategoryBank(currentCategories);
             if (loaded && loaded.list && loaded.list.length > 0) {
                 let newItems = loaded.list;
                 if (currentMode === 'arcade' && currentDifficulty !== 'all') {
@@ -4178,7 +4705,7 @@
 
 
                 function getOnlinePlayerPhaseBadge(roomData, pid, p, isEliminated) {
-            if (p.forfeited) return { text: 'Forfeited', cls: 'turn-pill done', canNudge: false };
+            if (p.forfeited) return { text: 'Forfeited • No longer playing', cls: 'turn-pill done', canNudge: false };
             if (isEliminated) return { text: 'Out', cls: 'turn-pill done', canNudge: false };
             if (roomData.status === 'extra_heart_challenge' && roomData.extraHeartChallenge?.playerId === pid) {
                 return { text: 'Extra Heart challenge', cls: 'turn-pill live', canNudge: true };
@@ -4659,13 +5186,14 @@
                 lastRematchCountSeen = rematchCount;
                 currentMode = roomData.subMode || 'versus_survival';
                 vsSubMode = currentMode;
-                currentCategory = roomData.category || 'all';
+                currentCategories = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
+                currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
                 currentDifficulty = (vsSubMode === 'versus_survival') ? 'all' : (roomData.difficulty || 'all');
                 vsTargetScore = roomData.targetScore || 100;
-                categorySource = getCategorySource(currentCategory);
+                categorySource = getCategorySource(currentCategories);
                 resultsScreen.classList.add('hidden');
                 lastOnlineRoundRendered = null;
-                await ensureCategoryBankLoaded(currentCategory);
+                await ensureCategoryBankLoaded(currentCategories);
                 forceReload = true;
             } else if (lastRematchCountSeen === null) {
                 lastRematchCountSeen = rematchCount;
@@ -4807,7 +5335,8 @@
                 score: isArcade ? (p.arcadePoints || 0) : (p.totalScore || 0),
                 maxStreak: p.maxStreak || 0,
                 correct: p.correctAnswers || 0,
-                asked: p.questionsAnswered || 0
+                asked: p.questionsAnswered || 0,
+                forfeited: Boolean(p.forfeited)
             }));
             renderFinalStandingsTable(standingsRows, new Set(winnerIds));
 
@@ -4897,7 +5426,7 @@
             answerOptions.innerHTML = '';
 
 
-            const ok = await ensureCategoryBankLoaded(currentCategory);
+            const ok = await ensureCategoryBankLoaded(currentCategories);
             if (!ok) {
                 alert("Failed to load questions for Versus Mode.");
                 resetToDashboard();
@@ -4965,7 +5494,7 @@
                 let pillText = '';
                 let pillClass = 'turn-pill hidden';
                 if (p.forfeited) {
-                    pillText = 'Forfeited';
+                    pillText = 'Forfeited • No longer playing';
                     pillClass = 'turn-pill done';
                 } else if (isEliminated) {
                     pillText = 'Out';
@@ -5519,7 +6048,8 @@
                 score: p.score || 0,
                 maxStreak: p.maxStreak || 0,
                 correct: p.correctAnswers || 0,
-                asked: p.questionsAnswered || 0
+                asked: p.questionsAnswered || 0,
+                forfeited: Boolean(p.forfeited)
             }));
             renderFinalStandingsTable(standingsRows, new Set(vsWinnerIndices));
 
