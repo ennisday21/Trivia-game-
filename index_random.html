@@ -334,11 +334,13 @@
 
 
                 if (updatedPlayer.activePerks?.sabotageRemaining > 0) {
+                    const nextSabRem = Math.max(0, updatedPlayer.activePerks.sabotageRemaining - 1);
                     updatedPlayer.activePerks = {
                         ...updatedPlayer.activePerks,
-                        sabotageRemaining: Math.max(0, updatedPlayer.activePerks.sabotageRemaining - 1)
+                        sabotageRemaining: nextSabRem,
+                        sabotageCategory: nextSabRem > 0 ? (updatedPlayer.activePerks.sabotageCategory || null) : null
                     };
-                    outcome.sabotageRemaining = updatedPlayer.activePerks.sabotageRemaining;
+                    outcome.sabotageRemaining = nextSabRem;
                 }
 
 
@@ -410,16 +412,33 @@
                 };
 
 
-                const remaining = Object.values(playersMap).filter(p => !p.forfeited && (room.subMode !== 'versus_survival' || p.lives > 0));
+                const allPlayers = Object.values(playersMap);
+                const remaining = allPlayers.filter(p => !p.forfeited && (room.subMode !== 'versus_survival' || p.lives > 0));
                 const updates = {
                     [`playersMap.${playerId}`]: playersMap[playerId],
                     updatedAt: serverTimestamp()
                 };
 
 
-                if (remaining.length <= 1) {
+                if (room.subMode === 'versus_survival') {
+                    if (remaining.length === 0) {
+                        const maxScore = Math.max(...allPlayers.map(p => p.totalScore || 0));
+                        const winners = allPlayers.filter(p => (p.totalScore || 0) === maxScore);
+                        updates.status = 'gameover';
+                        updates.winnerId = winners[0] ? winners[0].id : null;
+                        updates.winnerIds = winners.map(p => p.id);
+                        updates.isTie = winners.length > 1;
+                    } else if (room.extraHeartChallenge?.playerId === playerId) {
+                        updates.extraHeartChallenge = null;
+                        updates.status = 'playing';
+                        updates.currentRound = (room.currentRound || 1) + 1;
+                        updates.roundWinnerId = null;
+                    }
+                } else if (remaining.length <= 1) {
                     updates.status = 'gameover';
                     updates.winnerId = remaining[0] ? remaining[0].id : null;
+                    updates.winnerIds = remaining[0] ? [remaining[0].id] : [];
+                    updates.isTie = false;
                 }
 
 
@@ -446,11 +465,27 @@
                     : allPlayers.filter(p => !p.forfeited);
 
 
-                if (alivePlayers.length <= 1) {
-                    const lastStanding = alivePlayers[0] || allPlayers.sort((a, b) => b.totalScore - a.totalScore)[0];
+                if (room.subMode === 'versus_survival') {
+                    if (alivePlayers.length === 0) {
+                        const maxScore = Math.max(...allPlayers.map(p => p.totalScore || 0));
+                        const winners = allPlayers.filter(p => (p.totalScore || 0) === maxScore);
+                        transaction.update(roomRef, {
+                            status: 'gameover',
+                            winnerId: winners[0] ? winners[0].id : null,
+                            winnerIds: winners.map(p => p.id),
+                            isTie: winners.length > 1,
+                            extraHeartChallenge: null,
+                            updatedAt: serverTimestamp()
+                        });
+                        return;
+                    }
+                } else if (alivePlayers.length <= 1) {
+                    const lastStanding = alivePlayers[0] || [...allPlayers].sort((a, b) => (b.arcadePoints || 0) - (a.arcadePoints || 0))[0];
                     transaction.update(roomRef, {
                         status: 'gameover',
                         winnerId: lastStanding ? lastStanding.id : null,
+                        winnerIds: lastStanding ? [lastStanding.id] : [],
+                        isTie: false,
                         updatedAt: serverTimestamp()
                     });
                     return;
@@ -459,6 +494,28 @@
 
                 const everyoneFinished = alivePlayers.every(p => p.finishedRound === true);
                 if (!everyoneFinished) return;
+
+
+                // In survival mode when only 1 player remains alive, continue their rounds automatically with no reward modal or RPS tiebreaker
+                if (room.subMode === 'versus_survival' && alivePlayers.length === 1) {
+                    const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
+                    Object.keys(updatedPlayers).forEach(id => {
+                        updatedPlayers[id].roundStreak = 0;
+                        updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited ? true : (updatedPlayers[id].lives <= 0);
+                    });
+                    transaction.update(roomRef, {
+                        status: 'playing',
+                        currentRound: (room.currentRound || 1) + 1,
+                        roundWinnerId: null,
+                        tiebreakerPlayers: [],
+                        rpsChoices: {},
+                        lastRpsSummary: '',
+                        extraHeartChallenge: null,
+                        playersMap: updatedPlayers,
+                        updatedAt: serverTimestamp()
+                    });
+                    return;
+                }
 
 
                 const highestRoundStreak = Math.max(...alivePlayers.map(p => p.roundStreak || 0));
@@ -549,7 +606,7 @@
         }
 
 
-        async function selectRewardAndStartNextRound(roomCode, winnerId, chosenReward, targetPlayerId = null) {
+        async function selectRewardAndStartNextRound(roomCode, winnerId, chosenReward, targetPlayerId = null, sabotageCategory = 'all') {
             const roomRef = doc(db, "versus_rooms", roomCode);
             await runTransaction(db, async (transaction) => {
                 const snap = await transaction.get(roomRef);
@@ -559,7 +616,18 @@
 
 
                 if (chosenReward === 'extra_life' && updatedPlayers[winnerId]) {
-                    updatedPlayers[winnerId].lives = (updatedPlayers[winnerId].lives || 0) + 1;
+                    transaction.update(roomRef, {
+                        status: 'extra_heart_challenge',
+                        roundWinnerId: winnerId,
+                        extraHeartChallenge: {
+                            playerId: winnerId
+                        },
+                        tiebreakerPlayers: [],
+                        rpsChoices: {},
+                        lastRpsSummary: '',
+                        updatedAt: serverTimestamp()
+                    });
+                    return;
                 } else if (chosenReward === 'streak_shield' && updatedPlayers[winnerId]) {
                     updatedPlayers[winnerId].activePerks = {
                         ...(updatedPlayers[winnerId].activePerks || {}),
@@ -570,7 +638,8 @@
                     if (victimId && updatedPlayers[victimId]) {
                         updatedPlayers[victimId].activePerks = {
                             ...(updatedPlayers[victimId].activePerks || {}),
-                            sabotageRemaining: 2
+                            sabotageRemaining: 2,
+                            sabotageCategory: sabotageCategory || 'all'
                         };
                     }
                 }
@@ -591,6 +660,45 @@
                     tiebreakerPlayers: [],
                     rpsChoices: {},
                     lastRpsSummary: '',
+                    extraHeartChallenge: null,
+                    playersMap: updatedPlayers,
+                    updatedAt: serverTimestamp()
+                });
+            });
+        }
+
+
+        async function submitExtraHeartChallengeAnswer(roomCode, winnerId, isCorrect) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            await runTransaction(db, async (transaction) => {
+                const snap = await transaction.get(roomRef);
+                if (!snap.exists()) return;
+                const room = snap.data();
+                if (room.status !== 'extra_heart_challenge' || room.extraHeartChallenge?.playerId !== winnerId) return;
+
+
+                const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
+                if (isCorrect && updatedPlayers[winnerId]) {
+                    updatedPlayers[winnerId].lives = (updatedPlayers[winnerId].lives || 0) + 1;
+                }
+
+
+                Object.keys(updatedPlayers).forEach(id => {
+                    updatedPlayers[id].roundStreak = 0;
+                    updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited
+                        ? true
+                        : (room.subMode === 'versus_survival' ? (updatedPlayers[id].lives <= 0) : false);
+                });
+
+
+                transaction.update(roomRef, {
+                    status: 'playing',
+                    currentRound: (room.currentRound || 1) + 1,
+                    roundWinnerId: null,
+                    tiebreakerPlayers: [],
+                    rpsChoices: {},
+                    lastRpsSummary: '',
+                    extraHeartChallenge: null,
                     playersMap: updatedPlayers,
                     updatedAt: serverTimestamp()
                 });
@@ -630,6 +738,8 @@
         window.hostEvaluateRoundTransition = hostEvaluateRoundTransition;
         window.submitRpsChoice = submitRpsChoice;
         window.selectRewardAndStartNextRound = selectRewardAndStartNextRound;
+        window.submitExtraHeartChallengeAnswer = submitExtraHeartChallengeAnswer;
+        window.evaluateRpsWinners = evaluateRpsWinners;
         window.listenToOnlineVersusRoom = listenToOnlineVersusRoom;
 
 
@@ -848,17 +958,10 @@
                 <div class="form-group">
                     <label for="category-select">Select Category:</label>
                     <select id="category-select" class="form-control">
-                        <optgroup label="Mixed">
                             <option value="all">🎲 All Categories (Randomized Mix)</option>
-                        </optgroup>
-                        <optgroup label="Custom Categories">
                             <option value="culinary">Culinary Master</option>
                             <option value="medical">Medical Pro</option>
-                        </optgroup>
-                        <optgroup label="Open Trivia Database">
                             <option value="videogames">Entertainment: Video Games</option>
-                        </optgroup>
-                        <optgroup label="The Trivia API v2">
                             <option value="science">Science & Technology</option>
                             <option value="history">History & Geography</option>
                             <option value="society">Society & Culture</option>
@@ -867,7 +970,6 @@
                             <option value="food">Food & Drink</option>
                             <option value="general">General Knowledge</option>
                             <option value="sports">Sports</option>
-                        </optgroup>
                     </select>
                 </div>
                 <div id="tier-selection-wrapper" class="form-group">
@@ -950,17 +1052,10 @@
                     <div class="form-group">
                         <label for="vs-category-select">Category:</label>
                         <select id="vs-category-select" class="form-control">
-                            <optgroup label="Mixed">
                                 <option value="all">🎲 All Categories (Randomized Mix)</option>
-                            </optgroup>
-                            <optgroup label="Custom Categories">
                                 <option value="culinary">Culinary Master</option>
                                 <option value="medical">Medical Pro</option>
-                            </optgroup>
-                            <optgroup label="Open Trivia Database">
                                 <option value="videogames">Entertainment: Video Games</option>
-                            </optgroup>
-                            <optgroup label="The Trivia API v2">
                                 <option value="science">Science & Technology</option>
                                 <option value="history">History & Geography</option>
                                 <option value="society">Society & Culture</option>
@@ -969,7 +1064,6 @@
                                 <option value="food">Food & Drink</option>
                                 <option value="general">General Knowledge</option>
                                 <option value="sports">Sports</option>
-                            </optgroup>
                         </select>
                     </div>
 
@@ -982,7 +1076,7 @@
                             <option value="medium">Medium</option>
                             <option value="hard">Hard</option>
                         </select>
-                        <small id="vs-difficulty-lock-note" class="hidden" style="color: var(--accent-gold); font-weight: 600;">🔒 Locked to All Difficulties (Randomized Mix) in Online Special Mode so Sabotage stays balanced.</small>
+                        <small id="vs-difficulty-lock-note" class="hidden" style="color: var(--accent-gold); font-weight: 600;">🔒 Locked to All Difficulties (Randomized Mix) in Special Mode so Sabotage stays balanced.</small>
                     </div>
 
 
@@ -1124,10 +1218,11 @@
                 </div>
 
 
-                <div style="width: 100%; max-width: 420px;">
+                <div id="submit-score-wrapper" style="width: 100%; max-width: 420px;">
                     <input type="text" id="player-name-input" placeholder="Enter Name for Global Leaderboard" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 0.5rem; text-align: center; font-size: 1rem;">
                     <button id="submit-score-btn" style="width: 100%; background-color: var(--accent-blue);">Submit Score Globally</button>
                 </div>
+                <p id="non-winner-score-note" class="hidden" style="color: #94a3b8; font-style: italic; text-align: center; max-width: 420px; line-height: 1.4;">Only the match winner can submit this score to the Global Hall of Fame.</p>
             </div>
 
 
@@ -1158,17 +1253,10 @@
 
 
                     <select id="lb-category-filter" aria-label="Filter Leaderboard by Category">
-                        <optgroup label="Mixed">
                             <option value="all">🎲 All Categories</option>
-                        </optgroup>
-                        <optgroup label="Custom Categories">
                             <option value="culinary">Culinary Master</option>
                             <option value="medical">Medical Pro</option>
-                        </optgroup>
-                        <optgroup label="Open Trivia Database">
                             <option value="videogames">Entertainment: Video Games</option>
-                        </optgroup>
-                        <optgroup label="The Trivia API v2">
                             <option value="science">Science & Technology</option>
                             <option value="history">History & Geography</option>
                             <option value="society">Society & Culture</option>
@@ -1177,7 +1265,6 @@
                             <option value="food">Food & Drink</option>
                             <option value="general">General Knowledge</option>
                             <option value="sports">Sports</option>
-                        </optgroup>
                     </select>
                 </div>
                 <ul id="global-scores-list">
@@ -1309,14 +1396,31 @@
 
 
             <div id="online-reward-controls" class="hidden" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                <button type="button" id="reward-extra-heart-btn" class="milestone-btn safe">❤️ +1 Extra Heart<br><small style="font-weight: normal;">Gain +1 life immediately</small></button>
+                <button type="button" id="reward-extra-heart-btn" class="milestone-btn safe">❤️ +1 Extra Heart<br><small style="font-weight: normal;">Answer 1 Hard question to gain +1 life (wrong = no reward, no life lost)</small></button>
                 <button type="button" id="reward-streak-shield-btn" class="milestone-btn medium">🛡️ Streak Shield<br><small style="font-weight: normal;">Absorb your next wrong answer without losing a heart or ending your round</small></button>
-                <button type="button" id="reward-sabotage-btn" class="milestone-btn sabotage">💣 Sabotage Opponent<br><small style="font-weight: normal;">Force a target player's next 2 questions to be Hard</small></button>
+                <button type="button" id="reward-sabotage-btn" class="milestone-btn sabotage">💣 Sabotage Opponent<br><small style="font-weight: normal;">Force a target player's next 2 questions to be Hard in a chosen category</small></button>
 
 
                 <div id="online-sabotage-target-box" class="hidden" style="background: #0f172a; padding: 1rem; border-radius: 10px; border: 1px solid var(--accent-gold); margin-top: 0.35rem;">
-                    <label for="online-sabotage-target-select" style="display: block; font-weight: bold; color: var(--accent-gold); margin-bottom: 0.5rem;">Select Player to Sabotage:</label>
-                    <select id="online-sabotage-target-select" class="form-control" style="margin-bottom: 0.75rem;"></select>
+                    <div id="online-sabotage-target-wrapper" style="margin-bottom: 0.75rem;">
+                        <label for="online-sabotage-target-select" style="display: block; font-weight: bold; color: var(--accent-gold); margin-bottom: 0.4rem;">Select Player to Sabotage:</label>
+                        <select id="online-sabotage-target-select" class="form-control"></select>
+                    </div>
+                    <label for="online-sabotage-category-select" style="display: block; font-weight: bold; color: var(--accent-gold); margin-bottom: 0.4rem;">Select Category for Victim's 2 Hard Questions:</label>
+                    <select id="online-sabotage-category-select" class="form-control" style="margin-bottom: 0.75rem;">
+                        <option value="all">🎲 All Categories (Randomized Mix)</option>
+                        <option value="culinary">Culinary Master</option>
+                        <option value="medical">Medical Pro</option>
+                        <option value="videogames">Entertainment: Video Games</option>
+                        <option value="science">Science & Technology</option>
+                        <option value="history">History & Geography</option>
+                        <option value="society">Society & Culture</option>
+                        <option value="arts">Arts & Literature</option>
+                        <option value="film">Film & TV</option>
+                        <option value="food">Food & Drink</option>
+                        <option value="general">General Knowledge</option>
+                        <option value="sports">Sports</option>
+                    </select>
                     <button type="button" id="confirm-online-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage &amp; Start Next Round</button>
                 </div>
             </div>
@@ -1472,8 +1576,19 @@
         let vsPlayers = [];
         let vsCurrentTurn = 0;
         let vsWinnerIndex = null;
+        let vsWinnerIndices = [];
+        let vsIsTie = false;
         let pendingSabotageCategory = 'all';
         let currentQuestionObj = null;
+        let localCurrentRound = 1;
+        let localMatchStatus = 'playing'; // 'playing' | 'reward' | 'tiebreaker' | 'extra_heart_challenge' | 'gameover'
+        let localRoundWinnerIndex = null;
+        let localTiebreakerIndices = [];
+        let localRpsChoices = {};
+        let localRpsTurnPos = 0;
+        let localLastRpsSummary = '';
+        let localPendingPassAction = null; // 'next_turn' | 'next_round' | 'rps_throw' | 'extra_heart' | 'reward'
+        let localExtraHeartChallenge = null; // { playerIndex }
 
 
         // DOM References
@@ -1521,6 +1636,8 @@
         const leaderboardBtn = document.getElementById('leaderboard-btn');
         const submitScoreBtn = document.getElementById('submit-score-btn');
         const playerNameInput = document.getElementById('player-name-input');
+        const submitScoreWrapper = document.getElementById('submit-score-wrapper');
+        const nonWinnerScoreNote = document.getElementById('non-winner-score-note');
 
 
         const passDeviceModal = document.getElementById('pass-device-modal');
@@ -1794,7 +1911,7 @@
 
 
         function syncVersusDifficultyLock() {
-            if (vsConnection === 'online' && vsSubMode === 'versus_survival') {
+            if (vsSubMode === 'versus_survival') {
                 vsDiffSelect.value = 'all';
                 vsDiffSelect.disabled = true;
                 vsDiffLockNote.classList.remove('hidden');
@@ -1962,7 +2079,7 @@
             isVersus = true;
             currentMode = vsSubMode;
             currentCategory = document.getElementById('vs-category-select').value;
-            currentDifficulty = (vsConnection === 'online' && vsSubMode === 'versus_survival')
+            currentDifficulty = (vsSubMode === 'versus_survival')
                 ? 'all'
                 : document.getElementById('vs-difficulty-select').value;
             vsTargetScore = Number(document.getElementById('vs-target-score-select').value) || 100;
@@ -2025,7 +2142,8 @@
                                 forfeited: false,
                                 activePerks: {
                                     streakShield: false,
-                                    sabotageRemaining: 0
+                                    sabotageRemaining: 0,
+                                    sabotageCategory: null
                                 }
                             }
                         }
@@ -2069,7 +2187,8 @@
                             forfeited: false,
                             activePerks: {
                                 streakShield: false,
-                                sabotageRemaining: 0
+                                sabotageRemaining: 0,
+                                sabotageCategory: null
                             }
                         });
                     } catch (err) {
@@ -2167,16 +2286,23 @@
                 if (!confirm(`${activePlayer.name}, forfeit the match?`)) return;
                 activePlayer.forfeited = true;
                 activePlayer.lives = 0;
+                activePlayer.finishedRound = true;
                 updateLocalVersusScoreboardUI();
 
 
-                const activeContenders = vsPlayers.filter(p => !p.forfeited && (vsSubMode !== 'versus_survival' || p.lives > 0));
-                if (activeContenders.length <= 1) {
-                    const winner = activeContenders[0] || vsPlayers[0];
-                    vsWinnerIndex = vsPlayers.indexOf(winner);
-                    endLocalVersusMatch();
+                if (vsSubMode === 'versus_survival') {
+                    await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} forfeited!`);
                 } else {
-                    advanceToNextLocalPlayerTurn(`${activePlayer.name} forfeited!`);
+                    const activeContenders = vsPlayers.filter(p => !p.forfeited);
+                    if (activeContenders.length <= 1) {
+                        const winner = activeContenders[0] || vsPlayers[0];
+                        vsWinnerIndex = vsPlayers.indexOf(winner);
+                        vsWinnerIndices = [vsWinnerIndex];
+                        vsIsTie = false;
+                        endLocalVersusMatch();
+                    } else {
+                        advanceToNextLocalPlayerTurn(`${activePlayer.name} forfeited!`);
+                    }
                 }
             }
         });
@@ -2862,6 +2988,10 @@
             document.getElementById('final-score').textContent = score;
             document.getElementById('final-streak').textContent = maxStreak;
             document.getElementById('final-accuracy').textContent = `${correctAnswers}/${questionsAttempted}`;
+            submitScoreWrapper.classList.remove('hidden');
+            nonWinnerScoreNote.classList.add('hidden');
+            submitScoreBtn.disabled = false;
+            submitScoreBtn.textContent = "Submit Score Globally";
             playerNameInput.value = window.getStoredUsername();
 
 
@@ -2881,7 +3011,7 @@
             forfeitVersusBtn.classList.remove('hidden');
             gameContainer.classList.remove('hidden');
             milestoneScreen.style.display = 'none';
-            if (vsConnection === 'online') {
+            if (vsConnection === 'online' || vsSubMode === 'versus_survival') {
                 roundNumberBadge.classList.remove('hidden');
             } else {
                 roundNumberBadge.classList.add('hidden');
@@ -2962,11 +3092,51 @@
         }
 
 
-        function loadNextOnlineTacticalQuestion() {
+        async function pullOnlineSabotageQuestion(forcedCat) {
+            if (!forcedCat || forcedCat === currentCategory) {
+                return pullQuestionForCategoryAndDiff(currentCategory, 'hard');
+            }
+            const tempBank = await loadCategoryBank(forcedCat);
+            if (tempBank && tempBank.type === 'custom' && tempBank.hard && tempBank.hard.length) {
+                return tempBank.hard[Math.floor(Math.random() * tempBank.hard.length)];
+            } else if (tempBank && tempBank.list && tempBank.list.length) {
+                const hardList = tempBank.list.filter(q => q.difficulty === 'hard');
+                const pool = hardList.length ? hardList : tempBank.list;
+                return pool[Math.floor(Math.random() * pool.length)];
+            }
+            return pullQuestionForCategoryAndDiff(currentCategory, 'hard');
+        }
+
+
+        async function loadNextOnlineTacticalQuestion() {
             const room = latestOnlineRoomData;
             if (!room) return;
             const me = room.playersMap?.[vsMyPlayerId];
             if (!me) return;
+
+
+            if (room.status === 'extra_heart_challenge') {
+                const challengerId = room.extraHeartChallenge?.playerId;
+                const challenger = room.playersMap?.[challengerId];
+                if (challengerId === vsMyPlayerId) {
+                    awaitingAnswer = true;
+                    feedbackText.textContent = '';
+                    nextBtn.disabled = true;
+                    const qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
+                    updateTierBadgeUI('hard', '❤️ EXTRA HEART CHALLENGE (1 Hard)');
+                    activeCategoryBadge.textContent = `• ${(currentCategory === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(currentCategory)}`;
+                    renderQuestion(qData, true, false);
+                } else {
+                    awaitingAnswer = false;
+                    nextBtn.disabled = true;
+                    tierBadge.className = 'tier-badge tier-scaling';
+                    tierBadge.textContent = '❤️ Extra Heart Challenge';
+                    questionText.textContent = `Waiting for ${challenger?.name || 'Round Winner'} to attempt the Extra Heart Challenge (1 Hard question)...`;
+                    answerOptions.innerHTML = '';
+                    feedbackText.textContent = '';
+                }
+                return;
+            }
 
 
             if (me.finishedRound || me.forfeited || (room.subMode === 'versus_survival' && me.lives <= 0)) {
@@ -2987,19 +3157,24 @@
 
 
             let qDiff = (vsSubMode === 'versus_survival') ? 'all' : currentDifficulty;
+            let qCat = currentCategory;
             let badgeLabel = null;
+            let qData;
 
 
             if (me.activePerks?.sabotageRemaining > 0) {
                 qDiff = 'hard';
+                qCat = me.activePerks.sabotageCategory || currentCategory;
                 badgeLabel = `💣 SABOTAGED (${3 - me.activePerks.sabotageRemaining}/2 Hard)`;
+                qData = await pullOnlineSabotageQuestion(qCat);
+            } else {
+                qData = pullQuestionForCategoryAndDiff(currentCategory, qDiff);
             }
 
 
-            const qData = pullQuestionForCategoryAndDiff(currentCategory, qDiff);
             const displayDiff = qDiff === 'all' ? (qData.difficulty || 'all') : qDiff;
             updateTierBadgeUI(displayDiff, badgeLabel);
-            activeCategoryBadge.textContent = `• ${(currentCategory === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(currentCategory)}`;
+            activeCategoryBadge.textContent = `• ${(qCat === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(qCat)}`;
 
 
             renderQuestion(qData, true, false);
@@ -3027,6 +3202,22 @@
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
                 });
+            }
+
+
+            if (latestOnlineRoomData?.status === 'extra_heart_challenge') {
+                if (isCorrect) {
+                    feedbackText.style.color = "var(--accent-green)";
+                    feedbackText.textContent = "❤️ EXTRA HEART EARNED! +1 Life! Starting next round...";
+                } else {
+                    feedbackText.style.color = "var(--accent-red)";
+                    feedbackText.textContent = "✗ Missed! No extra heart earned, no life lost. Starting next round...";
+                }
+                nextBtn.disabled = true;
+                setTimeout(async () => {
+                    await window.submitExtraHeartChallengeAnswer(vsRoomCode, vsMyPlayerId, isCorrect);
+                }, 1400);
+                return;
             }
 
 
@@ -3098,34 +3289,72 @@
 
 
         document.getElementById('reward-extra-heart-btn').addEventListener('click', async () => {
+            if (vsConnection === 'local') {
+                onlineRewardModal.classList.add('hidden');
+                const winner = vsPlayers[localRoundWinnerIndex];
+                localExtraHeartChallenge = { playerIndex: localRoundWinnerIndex };
+                localMatchStatus = 'extra_heart_challenge';
+                localPendingPassAction = 'extra_heart';
+                passDeviceMessage.textContent = `${winner.name}, your turn for the Extra Heart Challenge! Answer 1 Hard question correctly for +1 ❤️ (wrong = no reward, no life lost).`;
+                passDeviceModal.classList.remove('hidden');
+                return;
+            }
             if (!vsRoomCode) return;
             await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'extra_life');
         });
 
 
         document.getElementById('reward-streak-shield-btn').addEventListener('click', async () => {
+            if (vsConnection === 'local') {
+                onlineRewardModal.classList.add('hidden');
+                const winner = vsPlayers[localRoundWinnerIndex];
+                winner.activePerks.streakShield = true;
+                startNextLocalSurvivalRound(`${winner.name} claimed a 🛡️ Streak Shield!`);
+                return;
+            }
             if (!vsRoomCode) return;
             await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'streak_shield');
         });
 
 
         document.getElementById('reward-sabotage-btn').addEventListener('click', () => {
-            if (!latestOnlineRoomData) return;
+            const targetWrapper = document.getElementById('online-sabotage-target-wrapper');
             const targetSelect = document.getElementById('online-sabotage-target-select');
             targetSelect.innerHTML = '';
 
 
-            const candidates = Object.values(latestOnlineRoomData.playersMap || {}).filter(p =>
-                p.id !== vsMyPlayerId && !p.forfeited && (latestOnlineRoomData.subMode !== 'versus_survival' || p.lives > 0)
-            );
-
-
-            candidates.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p.id;
-                opt.textContent = `${p.name} (Total: ${p.totalScore || 0}${latestOnlineRoomData.subMode === 'versus_survival' ? ` | ❤️ ${p.lives}` : ''})`;
-                targetSelect.appendChild(opt);
-            });
+            if (vsConnection === 'local') {
+                const candidates = vsPlayers
+                    .map((p, idx) => ({ p, idx }))
+                    .filter(({ p, idx }) => idx !== localRoundWinnerIndex && !p.forfeited && p.lives > 0);
+                candidates.forEach(({ p, idx }) => {
+                    const opt = document.createElement('option');
+                    opt.value = String(idx);
+                    opt.textContent = `${p.name} (Total: ${p.score} | ❤️ ${p.lives})`;
+                    targetSelect.appendChild(opt);
+                });
+                if (candidates.length > 1) {
+                    targetWrapper.classList.remove('hidden');
+                } else {
+                    targetWrapper.classList.add('hidden');
+                }
+            } else {
+                if (!latestOnlineRoomData) return;
+                const candidates = Object.values(latestOnlineRoomData.playersMap || {}).filter(p =>
+                    p.id !== vsMyPlayerId && !p.forfeited && (latestOnlineRoomData.subMode !== 'versus_survival' || p.lives > 0)
+                );
+                candidates.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.id;
+                    opt.textContent = `${p.name} (Total: ${p.totalScore || 0}${latestOnlineRoomData.subMode === 'versus_survival' ? ` | ❤️ ${p.lives}` : ''})`;
+                    targetSelect.appendChild(opt);
+                });
+                if (candidates.length > 1) {
+                    targetWrapper.classList.remove('hidden');
+                } else {
+                    targetWrapper.classList.add('hidden');
+                }
+            }
 
 
             document.getElementById('online-sabotage-target-box').classList.remove('hidden');
@@ -3133,9 +3362,22 @@
 
 
         document.getElementById('confirm-online-sabotage-btn').addEventListener('click', async () => {
+            const targetVal = document.getElementById('online-sabotage-target-select').value;
+            const sabotageCat = document.getElementById('online-sabotage-category-select').value || 'all';
+            if (vsConnection === 'local') {
+                onlineRewardModal.classList.add('hidden');
+                const victimIdx = Number(targetVal);
+                const victim = vsPlayers[victimIdx];
+                if (victim) {
+                    victim.activePerks.sabotageRemaining = 2;
+                    victim.activePerks.sabotageCategory = sabotageCat;
+                }
+                const winner = vsPlayers[localRoundWinnerIndex];
+                startNextLocalSurvivalRound(`${winner.name} sabotaged ${victim ? victim.name : 'an opponent'} (2 Hard ${getCategoryTitle(sabotageCat)} Qs)!`);
+                return;
+            }
             if (!vsRoomCode) return;
-            const targetId = document.getElementById('online-sabotage-target-select').value;
-            await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'sabotage', targetId);
+            await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'sabotage', targetVal, sabotageCat);
         });
 
 
@@ -3185,8 +3427,12 @@
 
         document.querySelectorAll('#rps-buttons-grid .rps-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
-                if (!vsRoomCode || !vsMyPlayerId) return;
                 const choice = btn.getAttribute('data-choice');
+                if (vsConnection === 'local') {
+                    handleLocalRpsThrow(choice);
+                    return;
+                }
+                if (!vsRoomCode || !vsMyPlayerId) return;
                 btn.disabled = true;
                 await window.submitRpsChoice(vsRoomCode, vsMyPlayerId, choice);
             });
@@ -3225,6 +3471,17 @@
             if (roomData.status === 'reward') {
                 rpsTiebreakerModal.classList.add('hidden');
                 renderOnlineRewardModal(roomData);
+                return;
+            }
+
+
+            if (roomData.status === 'extra_heart_challenge') {
+                onlineRewardModal.classList.add('hidden');
+                rpsTiebreakerModal.classList.add('hidden');
+                if (lastOnlineRoundRendered !== `ehc_${roomData.currentRound || 1}_${roomData.extraHeartChallenge?.playerId || ''}`) {
+                    lastOnlineRoundRendered = `ehc_${roomData.currentRound || 1}_${roomData.extraHeartChallenge?.playerId || ''}`;
+                    loadNextOnlineTacticalQuestion();
+                }
                 return;
             }
 
@@ -3278,15 +3535,38 @@
             };
 
 
+            const winnerIds = Array.isArray(roomData.winnerIds) && roomData.winnerIds.length
+                ? roomData.winnerIds
+                : (roomData.winnerId ? [roomData.winnerId] : [winner.id]);
+            const isTie = Boolean(roomData.isTie && winnerIds.length > 1);
+            const tiedNames = winnerIds.map(id => roomData.playersMap?.[id]?.name || 'Player').join(' & ');
             const displayScore = roomData.subMode === 'versus_arcade' ? (winner.arcadePoints || 0) : (winner.totalScore || 0);
 
 
-            document.getElementById('results-headline').textContent = `🏆 ${winner.name} Wins the Match!`;
-            document.getElementById('final-score-label').textContent = `${winner.name}'s Score`;
+            document.getElementById('results-headline').textContent = isTie
+                ? `🤝 Match Tie: ${tiedNames}!`
+                : `🏆 ${winner.name} Wins the Match!`;
+            document.getElementById('final-score-label').textContent = isTie ? 'Tied Winning Score' : `${winner.name}'s Score`;
             document.getElementById('final-score').textContent = displayScore;
             document.getElementById('final-streak').textContent = winner.maxStreak || 0;
             document.getElementById('final-accuracy').textContent = `${winner.correctAnswers || 0}/${winner.questionsAnswered || 0}`;
             playerNameInput.value = winner.name;
+
+
+            const amIWinner = winnerIds.includes(vsMyPlayerId);
+            if (amIWinner) {
+                submitScoreWrapper.classList.remove('hidden');
+                nonWinnerScoreNote.classList.add('hidden');
+                submitScoreBtn.disabled = false;
+                submitScoreBtn.textContent = "Submit Score Globally";
+            } else {
+                submitScoreWrapper.classList.add('hidden');
+                nonWinnerScoreNote.classList.remove('hidden');
+                submitScoreBtn.disabled = true;
+                nonWinnerScoreNote.textContent = isTie
+                    ? `Only the winning players (${tiedNames}) can submit this score to the Global Hall of Fame.`
+                    : `Only the match winner (${winner.name}) can submit this score to the Global Hall of Fame.`;
+            }
 
 
             lbVersusModeFilter.value = currentMode;
@@ -3310,14 +3590,30 @@
                 bonusShields: 0,
                 questionsAnswered: 0,
                 correctAnswers: 0,
+                roundStreak: 0,
                 streak: 0,
                 maxStreak: 0,
-                milestoneTurnCount: 0,
-                challengeState: null,
-                forfeited: false
+                finishedRound: false,
+                forfeited: false,
+                activePerks: {
+                    streakShield: false,
+                    sabotageRemaining: 0,
+                    sabotageCategory: null
+                }
             }));
             vsCurrentTurn = 0;
             vsWinnerIndex = null;
+            vsWinnerIndices = [];
+            vsIsTie = false;
+            localCurrentRound = 1;
+            localMatchStatus = 'playing';
+            localRoundWinnerIndex = null;
+            localTiebreakerIndices = [];
+            localRpsChoices = {};
+            localRpsTurnPos = 0;
+            localLastRpsSummary = '';
+            localExtraHeartChallenge = null;
+            localPendingPassAction = 'next_turn';
 
 
             setupVersusGameContainerUI();
@@ -3333,14 +3629,14 @@
             }
 
 
-            if (categorySource !== 'custom' && currentDifficulty !== 'all') {
+            if (vsSubMode !== 'versus_survival' && categorySource !== 'custom' && currentDifficulty !== 'all') {
                 const filtered = activeQuestionPool.filter(q => q.difficulty === currentDifficulty);
                 if (filtered.length) activeQuestionPool = window.shuffleArray(filtered);
             }
 
 
             updateLocalVersusScoreboardUI();
-            passDeviceMessage.textContent = `Turn order randomized! ${vsPlayers[0].name} goes first. Hand the device to ${vsPlayers[0].name}!`;
+            passDeviceMessage.textContent = `Turn order randomized! ${vsPlayers[0].name} goes first${vsSubMode === 'versus_survival' ? ' in Round 1' : ''}. Hand the device to ${vsPlayers[0].name}!`;
             passDeviceModal.classList.remove('hidden');
         }
 
@@ -3357,9 +3653,23 @@
         }
 
 
+        function getNextUnfinishedLocalSurvivalPlayerIndex(fromIndex) {
+            const total = vsPlayers.length;
+            for (let step = 1; step <= total; step++) {
+                const candidateIdx = (fromIndex + step) % total;
+                const candidate = vsPlayers[candidateIdx];
+                if (!candidate.forfeited && candidate.lives > 0 && !candidate.finishedRound) {
+                    return candidateIdx;
+                }
+            }
+            return -1;
+        }
+
+
         function advanceToNextLocalPlayerTurn(reasonPrefix = '') {
             const nextIdx = getNextActiveLocalPlayerIndex(vsCurrentTurn);
             vsCurrentTurn = nextIdx;
+            localPendingPassAction = 'next_turn';
             const nextPlayer = vsPlayers[vsCurrentTurn];
             setTimeout(() => {
                 passDeviceMessage.textContent = `${reasonPrefix ? reasonPrefix + ' ' : ''}Hand the device to ${nextPlayer.name}!`;
@@ -3369,22 +3679,52 @@
 
 
         function updateLocalVersusScoreboardUI() {
+            const isSurvival = vsSubMode === 'versus_survival';
+            const hideOtherScores = isSurvival && localMatchStatus === 'playing';
+
+
             versusScoreboard.innerHTML = vsPlayers.map((p, idx) => {
-                const isEliminated = p.forfeited || (vsSubMode === 'versus_survival' && p.lives <= 0);
-                const isActive = vsCurrentTurn === idx && !isEliminated;
-                let pillText = isActive ? 'Active Turn' : (p.forfeited ? 'Forfeited' : (isEliminated ? 'Out' : ''));
-                let pillClass = isActive ? 'turn-pill' : (isEliminated ? 'turn-pill done' : 'turn-pill hidden');
+                const isEliminated = p.forfeited || (isSurvival && p.lives <= 0);
+                const isActive = vsCurrentTurn === idx && !isEliminated && (!isSurvival || !p.finishedRound);
+                let pillText = '';
+                let pillClass = 'turn-pill hidden';
+                if (p.forfeited) {
+                    pillText = 'Forfeited';
+                    pillClass = 'turn-pill done';
+                } else if (isEliminated) {
+                    pillText = 'Out';
+                    pillClass = 'turn-pill done';
+                } else if (isActive) {
+                    pillText = 'Active Turn';
+                    pillClass = 'turn-pill live';
+                } else if (isSurvival && p.finishedRound) {
+                    pillText = 'Done';
+                    pillClass = 'turn-pill done';
+                }
+
+
+                const perksTags = [];
+                if (isSurvival && p.activePerks?.streakShield) perksTags.push('🛡️');
+                if (isSurvival && p.activePerks?.sabotageRemaining > 0) perksTags.push(`💣×${p.activePerks.sabotageRemaining}`);
+                const perkStr = perksTags.length ? ` ${perksTags.join(' ')}` : '';
+
+
+                const scoreText = (hideOtherScores && idx !== vsCurrentTurn)
+                    ? 'Score: 🔒 Hidden'
+                    : (vsSubMode === 'versus_arcade'
+                        ? `Score: ${p.score}/${vsTargetScore}`
+                        : `Total: ${p.score} (Rnd: ${p.roundStreak})`);
 
 
                 return `
                     <div class="player-panel ${isActive ? 'active-turn' : ''} ${isEliminated ? 'eliminated' : ''}">
                         <div class="player-panel-header">
-                            <span>${p.name}</span>
+                            <span>${p.name}${perkStr}</span>
                             <span class="${pillClass}">${pillText}</span>
                         </div>
                         <div class="player-stats-line">
-                            <span>Score: ${vsSubMode === 'versus_arcade' ? `${p.score}/${vsTargetScore}` : p.score}</span>
-                            ${vsSubMode === 'versus_survival' ? `<span>❤️ ${p.lives}${p.bonusShields > 0 ? ` (+${p.bonusShields}🛡️)` : ''}</span>` : ''}
+                            <span>${scoreText}</span>
+                            ${isSurvival ? `<span>❤️ ${p.lives}</span>` : ''}
                         </div>
                     </div>
                 `;
@@ -3393,7 +3733,13 @@
 
             const activePlayer = vsPlayers[vsCurrentTurn];
             if (activePlayer) {
-                streakCounter.textContent = `🔥 ${activePlayer.name} Streak: ${activePlayer.streak}`;
+                streakCounter.textContent = isSurvival
+                    ? `🔥 ${activePlayer.name} Round Streak: ${activePlayer.roundStreak}`
+                    : `🔥 ${activePlayer.name} Streak: ${activePlayer.streak}`;
+            }
+            if (isSurvival) {
+                roundNumberBadge.textContent = `Round ${localCurrentRound}`;
+                roundNumberBadge.classList.remove('hidden');
             }
         }
 
@@ -3444,53 +3790,32 @@
             const activePlayer = vsPlayers[vsCurrentTurn];
 
 
-            if (
-                vsSubMode === 'versus_survival' &&
-                !activePlayer.challengeState &&
-                activePlayer.milestoneTurnCount > 0 &&
-                activePlayer.milestoneTurnCount % 5 === 0
-            ) {
-                activePlayer.milestoneTurnCount = 0;
-                triggerVersusMilestoneChoice();
-                return;
-            }
-
-
             awaitingAnswer = true;
             feedbackText.textContent = '';
             nextBtn.disabled = true;
 
 
-            let qDiff = currentDifficulty;
-            let qCat = currentCategory;
-            let badgeLabel = null;
-
-
-            if (activePlayer.challengeState) {
-                qDiff = 'hard';
-                if (activePlayer.challengeState.type === 'gauntlet') {
-                    badgeLabel = `🔥 GAUNTLET (${activePlayer.challengeState.progress + 1}/2)`;
-                } else if (activePlayer.challengeState.type === 'sabotage_attack') {
-                    badgeLabel = `💣 SABOTAGE STRIKE (1/1 Hard)`;
-                } else if (activePlayer.challengeState.type === 'sabotage_victim') {
-                    qCat = activePlayer.challengeState.forcedCategory || currentCategory;
-                    badgeLabel = `⚠️ SABOTAGED (${activePlayer.challengeState.progress + 1}/2 Hard)`;
-                }
+            // Local Special Mode: Extra Heart Challenge (1 Hard Question)
+            if (vsSubMode === 'versus_survival' && localMatchStatus === 'extra_heart_challenge' && localExtraHeartChallenge) {
+                const qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
+                updateTierBadgeUI('hard', '❤️ EXTRA HEART CHALLENGE (1 Hard)');
+                activeCategoryBadge.textContent = `• ${(currentCategory === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(currentCategory)}`;
+                renderQuestion(qData, true, false);
+                return;
             }
 
 
+            let qDiff = (vsSubMode === 'versus_survival') ? 'all' : currentDifficulty;
+            let qCat = currentCategory;
+            let badgeLabel = null;
             let qData;
-            if (qCat !== currentCategory) {
-                const tempBank = await loadCategoryBank(qCat);
-                if (tempBank && tempBank.type === 'custom' && tempBank.hard.length) {
-                    const randIdx = Math.floor(Math.random() * tempBank.hard.length);
-                    qData = tempBank.hard[randIdx];
-                } else if (tempBank && tempBank.list && tempBank.list.length) {
-                    const randIdx = Math.floor(Math.random() * tempBank.list.length);
-                    qData = tempBank.list[randIdx];
-                } else {
-                    qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
-                }
+
+
+            if (vsSubMode === 'versus_survival' && activePlayer.activePerks?.sabotageRemaining > 0) {
+                qDiff = 'hard';
+                qCat = activePlayer.activePerks.sabotageCategory || currentCategory;
+                badgeLabel = `💣 SABOTAGED (${3 - activePlayer.activePerks.sabotageRemaining}/2 Hard)`;
+                qData = await pullOnlineSabotageQuestion(qCat);
             } else {
                 qData = pullQuestionForCategoryAndDiff(qCat, qDiff);
             }
@@ -3505,84 +3830,211 @@
         }
 
 
-        function triggerVersusMilestoneChoice() {
-            const activePlayer = vsPlayers[vsCurrentTurn];
-            gameContainer.classList.add('hidden');
-            document.getElementById('solo-milestone-options').classList.add('hidden');
-            document.getElementById('versus-milestone-options').classList.remove('hidden');
-            document.getElementById('sabotage-category-picker').classList.add('hidden');
+        function renderLocalRewardModal() {
+            const winner = vsPlayers[localRoundWinnerIndex];
+            if (!winner) return;
 
 
-            document.getElementById('milestone-subtitle').textContent = `${activePlayer.name} reached a 5-question milestone!`;
-            document.getElementById('milestone-info-box').innerHTML = `Lives: ${activePlayer.lives} | Score: ${activePlayer.score} pts`;
-            milestoneScreen.style.display = 'flex';
+            onlineRewardModal.classList.remove('hidden');
+            const subtitle = document.getElementById('online-reward-subtitle');
+            const controls = document.getElementById('online-reward-controls');
+            const waitingBox = document.getElementById('online-reward-waiting-box');
+            const sabotageBox = document.getElementById('online-sabotage-target-box');
+            const extraHeartBtn = document.getElementById('reward-extra-heart-btn');
+
+
+            sabotageBox.classList.add('hidden');
+            controls.classList.remove('hidden');
+            waitingBox.classList.add('hidden');
+            extraHeartBtn.classList.remove('hidden');
+            subtitle.textContent = `${winner.name} won Round ${localCurrentRound} with a streak of ${winner.roundStreak}! Pick your reward to launch Round ${localCurrentRound + 1}:`;
         }
 
 
-        document.getElementById('vs-milestone-safe-btn').addEventListener('click', () => {
-            milestoneScreen.style.display = 'none';
-            gameContainer.classList.remove('hidden');
-            advanceLocalVersusQuestion();
-        });
+        function promptLocalRpsThrow() {
+            const currentThrowerIdx = localTiebreakerIndices[localRpsTurnPos];
+            const currentThrower = vsPlayers[currentThrowerIdx];
+            if (!currentThrower) return;
 
 
-        document.getElementById('vs-milestone-gauntlet-btn').addEventListener('click', () => {
-            const activePlayer = vsPlayers[vsCurrentTurn];
-            activePlayer.challengeState = { type: 'gauntlet', progress: 0, total: 2 };
-            milestoneScreen.style.display = 'none';
-            gameContainer.classList.remove('hidden');
-            advanceLocalVersusQuestion();
-        });
+            rpsTiebreakerModal.classList.remove('hidden');
+            const tiedNames = localTiebreakerIndices.map(idx => vsPlayers[idx].name).join(' vs ');
+            document.getElementById('rps-subtitle').textContent = `1st Place Tie (${tiedNames})! Blind throw — hand device to ${currentThrower.name}.`;
+            document.getElementById('rps-feedback').textContent = localLastRpsSummary || '';
 
 
-        document.getElementById('vs-milestone-sabotage-btn').addEventListener('click', () => {
-            const targetWrapper = document.getElementById('local-sabotage-target-wrapper');
-            const targetSelect = document.getElementById('local-sabotage-target-select');
-            targetSelect.innerHTML = '';
-
-
-            const candidates = vsPlayers
-                .map((p, idx) => ({ p, idx }))
-                .filter(({ p, idx }) => idx !== vsCurrentTurn && !p.forfeited && (vsSubMode !== 'versus_survival' || p.lives > 0));
-
-
-            candidates.forEach(({ p, idx }) => {
-                const opt = document.createElement('option');
-                opt.value = String(idx);
-                opt.textContent = `${p.name} (Score: ${p.score} | ❤️ ${p.lives})`;
-                targetSelect.appendChild(opt);
+            const buttonsGrid = document.getElementById('rps-buttons-grid');
+            buttonsGrid.classList.remove('hidden');
+            buttonsGrid.querySelectorAll('.rps-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.disabled = false;
             });
 
 
-            if (candidates.length > 1) {
-                targetWrapper.classList.remove('hidden');
-            } else {
-                targetWrapper.classList.add('hidden');
+            const statusList = document.getElementById('rps-status-list');
+            statusList.innerHTML = '';
+            localTiebreakerIndices.forEach(idx => {
+                const p = vsPlayers[idx];
+                const locked = Boolean(localRpsChoices[idx]);
+                const row = document.createElement('div');
+                row.className = 'rps-status-row';
+                row.innerHTML = `
+                    <span>${p.name}${idx === currentThrowerIdx ? ' (Throwing now)' : ''}</span>
+                    <span style="color: ${locked ? 'var(--accent-green)' : 'var(--accent-gold)'};">
+                        ${locked ? '✓ Locked In (Hidden)' : '⏳ Waiting...'}
+                    </span>
+                `;
+                statusList.appendChild(row);
+            });
+        }
+
+
+        function handleLocalRpsThrow(choice) {
+            const currentThrowerIdx = localTiebreakerIndices[localRpsTurnPos];
+            localRpsChoices[currentThrowerIdx] = choice;
+            localRpsTurnPos++;
+
+
+            if (localRpsTurnPos < localTiebreakerIndices.length) {
+                const nextThrower = vsPlayers[localTiebreakerIndices[localRpsTurnPos]];
+                rpsTiebreakerModal.classList.add('hidden');
+                localPendingPassAction = 'rps_throw';
+                passDeviceMessage.textContent = `Throw locked in (hidden)! Hand the device to ${nextThrower.name} for their blind Rock-Paper-Scissors throw.`;
+                passDeviceModal.classList.remove('hidden');
+                return;
             }
 
 
-            document.getElementById('sabotage-category-picker').classList.remove('hidden');
-        });
+            // All tied players locked in — evaluate
+            const winnerIdx = window.evaluateRpsWinners(localTiebreakerIndices, localRpsChoices);
+            if (winnerIdx !== null && winnerIdx !== undefined) {
+                rpsTiebreakerModal.classList.add('hidden');
+                localRoundWinnerIndex = winnerIdx;
+                localMatchStatus = 'reward';
+                localPendingPassAction = 'reward';
+                passDeviceMessage.textContent = `${vsPlayers[winnerIdx].name} won the Rock-Paper-Scissors tiebreaker! Hand the device to ${vsPlayers[winnerIdx].name} to pick their reward.`;
+                passDeviceModal.classList.remove('hidden');
+            } else {
+                localRpsChoices = {};
+                localRpsTurnPos = 0;
+                localLastRpsSummary = 'Stalemate! Throw again!';
+                const firstThrower = vsPlayers[localTiebreakerIndices[0]];
+                rpsTiebreakerModal.classList.add('hidden');
+                localPendingPassAction = 'rps_throw';
+                passDeviceMessage.textContent = `Stalemate! Throw again! Hand the device to ${firstThrower.name}.`;
+                passDeviceModal.classList.remove('hidden');
+            }
+        }
 
 
-        document.getElementById('confirm-sabotage-btn').addEventListener('click', () => {
-            pendingSabotageCategory = document.getElementById('sabotage-category-select').value;
-            const targetIdxStr = document.getElementById('local-sabotage-target-select').value;
-            const targetPlayerIndex = targetIdxStr !== '' ? Number(targetIdxStr) : getNextActiveLocalPlayerIndex(vsCurrentTurn);
+        function startNextLocalSurvivalRound(announcementPrefix = '') {
+            localCurrentRound++;
+            localMatchStatus = 'playing';
+            localExtraHeartChallenge = null;
+            localRoundWinnerIndex = null;
+            localTiebreakerIndices = [];
+            localRpsChoices = {};
+            localRpsTurnPos = 0;
+            localLastRpsSummary = '';
 
 
-            const activePlayer = vsPlayers[vsCurrentTurn];
-            activePlayer.challengeState = {
-                type: 'sabotage_attack',
-                progress: 0,
-                total: 1,
-                forcedCategory: pendingSabotageCategory,
-                targetPlayerIndex
-            };
-            milestoneScreen.style.display = 'none';
-            gameContainer.classList.remove('hidden');
-            advanceLocalVersusQuestion();
-        });
+            vsPlayers.forEach(p => {
+                p.roundStreak = 0;
+                p.finishedRound = p.forfeited ? true : (p.lives <= 0);
+            });
+
+
+            const firstAliveIdx = vsPlayers.findIndex(p => !p.forfeited && p.lives > 0);
+            if (firstAliveIdx === -1) {
+                endLocalVersusSurvivalWithTally();
+                return;
+            }
+
+
+            vsCurrentTurn = firstAliveIdx;
+            updateLocalVersusScoreboardUI();
+            localPendingPassAction = 'next_round';
+            const nextPlayer = vsPlayers[vsCurrentTurn];
+            passDeviceMessage.textContent = `${announcementPrefix ? announcementPrefix + ' ' : ''}Round ${localCurrentRound} begins! Hand the device to ${nextPlayer.name}!`;
+            passDeviceModal.classList.remove('hidden');
+        }
+
+
+        function endLocalVersusSurvivalWithTally() {
+            localMatchStatus = 'gameover';
+            const maxScore = Math.max(...vsPlayers.map(p => p.score || 0));
+            const winners = vsPlayers
+                .map((p, idx) => ({ p, idx }))
+                .filter(({ p }) => (p.score || 0) === maxScore);
+            vsWinnerIndices = winners.map(({ idx }) => idx);
+            vsWinnerIndex = vsWinnerIndices[0] ?? 0;
+            vsIsTie = vsWinnerIndices.length > 1;
+            endLocalVersusMatch();
+        }
+
+
+        async function evaluateLocalSurvivalRoundTransition(reasonPrefix = '') {
+            const alivePlayers = vsPlayers.filter(p => !p.forfeited && p.lives > 0);
+            if (alivePlayers.length === 0) {
+                setTimeout(endLocalVersusSurvivalWithTally, 1200);
+                return;
+            }
+
+
+            const nextUnfinishedIdx = getNextUnfinishedLocalSurvivalPlayerIndex(vsCurrentTurn);
+            if (nextUnfinishedIdx !== -1) {
+                vsCurrentTurn = nextUnfinishedIdx;
+                localPendingPassAction = 'next_turn';
+                const nextPlayer = vsPlayers[vsCurrentTurn];
+                setTimeout(() => {
+                    passDeviceMessage.textContent = `${reasonPrefix ? reasonPrefix + ' ' : ''}Hand the device to ${nextPlayer.name}!`;
+                    passDeviceModal.classList.remove('hidden');
+                }, 1200);
+                return;
+            }
+
+
+            // All alive players finished the round
+            if (alivePlayers.length === 1) {
+                // Only 1 player remains alive: auto-continue next round with no reward modal or RPS tiebreaker
+                setTimeout(() => {
+                    startNextLocalSurvivalRound(`${alivePlayers[0].name} is the last player standing — keep going!`);
+                }, 1200);
+                return;
+            }
+
+
+            const highestRoundStreak = Math.max(...alivePlayers.map(p => p.roundStreak || 0));
+            const leaderIndices = vsPlayers
+                .map((p, idx) => ({ p, idx }))
+                .filter(({ p }) => !p.forfeited && p.lives > 0 && (p.roundStreak || 0) === highestRoundStreak)
+                .map(({ idx }) => idx);
+
+
+            if (leaderIndices.length === 1) {
+                localRoundWinnerIndex = leaderIndices[0];
+                localMatchStatus = 'reward';
+                localPendingPassAction = 'reward';
+                const roundWinner = vsPlayers[localRoundWinnerIndex];
+                setTimeout(() => {
+                    passDeviceMessage.textContent = `Round ${localCurrentRound} complete! ${roundWinner.name} leads with a streak of ${roundWinner.roundStreak}! Hand the device to ${roundWinner.name} to pick their reward.`;
+                    passDeviceModal.classList.remove('hidden');
+                }, 1200);
+            } else {
+                localTiebreakerIndices = leaderIndices;
+                localRpsChoices = {};
+                localRpsTurnPos = 0;
+                localLastRpsSummary = '';
+                localMatchStatus = 'tiebreaker';
+                localPendingPassAction = 'rps_throw';
+                const firstThrower = vsPlayers[localTiebreakerIndices[0]];
+                const tiedNames = localTiebreakerIndices.map(idx => vsPlayers[idx].name).join(' vs ');
+                setTimeout(() => {
+                    passDeviceMessage.textContent = `Round ${localCurrentRound} ended in a tie (${tiedNames})! Hand the device to ${firstThrower.name} for the blind Rock-Paper-Scissors tiebreaker.`;
+                    passDeviceModal.classList.remove('hidden');
+                }, 1200);
+            }
+        }
 
 
         async function handleLocalVersusAnswer(buttonElement, selectedAnswer, correctAnswer) {
@@ -3591,134 +4043,116 @@
 
 
             const activePlayer = vsPlayers[vsCurrentTurn];
-            const nextAliveIdx = getNextActiveLocalPlayerIndex(vsCurrentTurn);
-            const defaultOpponent = vsPlayers[nextAliveIdx];
-
-
-            activePlayer.questionsAnswered++;
             const buttons = answerOptions.querySelectorAll('.option-btn');
             buttons.forEach(btn => btn.disabled = true);
 
 
             const isCorrect = selectedAnswer === correctAnswer;
-            let turnMustSwitch = false;
-            let passMessage = '';
 
 
             if (isCorrect) {
                 buttonElement.classList.add('correct');
-                activePlayer.correctAnswers++;
-                activePlayer.streak++;
-                if (activePlayer.streak > activePlayer.maxStreak) activePlayer.maxStreak = activePlayer.streak;
-
-
-                const qDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : currentDifficulty;
-                let pts = qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10);
-                if (activePlayer.challengeState) pts = 20;
-                activePlayer.score += pts;
-
-
-                if (activePlayer.challengeState) {
-                    const ch = activePlayer.challengeState;
-                    ch.progress++;
-
-
-                    if (ch.type === 'gauntlet') {
-                        if (ch.progress >= ch.total) {
-                            activePlayer.lives++;
-                            activePlayer.bonusShields++;
-                            activePlayer.challengeState = null;
-                            feedbackText.style.color = "var(--accent-green)";
-                            feedbackText.textContent = `🎉 GAUNTLET WON! +1 Life & Turn Shield earned! (+${pts} pts)`;
-                        } else {
-                            feedbackText.style.color = "var(--accent-green)";
-                            feedbackText.textContent = `✓ Gauntlet 1/2 cleared! One more Hard question! (+${pts} pts)`;
-                        }
-                    } else if (ch.type === 'sabotage_attack') {
-                        const forcedCat = ch.forcedCategory;
-                        const victim = vsPlayers[ch.targetPlayerIndex] || defaultOpponent;
-                        activePlayer.challengeState = null;
-                        victim.challengeState = {
-                            type: 'sabotage_victim',
-                            progress: 0,
-                            total: 2,
-                            forcedCategory: forcedCat
-                        };
-                        feedbackText.style.color = "var(--accent-gold)";
-                        feedbackText.textContent = `💣 SABOTAGE LANDED! ${victim.name} must face 2 Hard ${getCategoryTitle(forcedCat)} questions next!`;
-                    } else if (ch.type === 'sabotage_victim') {
-                        if (ch.progress >= ch.total) {
-                            activePlayer.challengeState = null;
-                            feedbackText.style.color = "var(--accent-green)";
-                            feedbackText.textContent = `🛡️ SABOTAGE SURVIVED! You cleared all 2 Hard questions! (+${pts} pts)`;
-                        } else {
-                            feedbackText.style.color = "var(--accent-green)";
-                            feedbackText.textContent = `✓ Sabotage ${ch.progress}/2 survived! (+${pts} pts)`;
-                        }
-                    }
-                } else {
-                    activePlayer.milestoneTurnCount++;
-                    feedbackText.style.color = "var(--accent-green)";
-                    feedbackText.textContent = `✓ Correct! (+${pts} pts) — Keep going!`;
-                }
             } else {
                 buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
                 });
+            }
 
 
-                if (vsSubMode === 'versus_survival') {
-                    if (activePlayer.challengeState) {
-                        activePlayer.streak = 0;
-                        const failedType = activePlayer.challengeState.type;
-                        activePlayer.challengeState = null;
-                        activePlayer.lives--;
-                        turnMustSwitch = true;
-                        feedbackText.style.color = "var(--accent-red)";
-                        feedbackText.textContent = failedType === 'gauntlet'
-                            ? `✗ Gauntlet Failed! ${activePlayer.name} lost 1 life and ends turn.`
-                            : `✗ Sabotage Failed! ${activePlayer.name} lost 1 life and ends turn.`;
-                        passMessage = `${activePlayer.name} missed and lost a life! It is now ${defaultOpponent.name}'s turn.`;
-                    } else if (activePlayer.bonusShields > 0) {
-                        activePlayer.bonusShields--;
-                        turnMustSwitch = false;
-                        feedbackText.style.color = "var(--accent-gold)";
-                        feedbackText.textContent = `🛡️ STREAK SHIELD USED! ${activePlayer.name} absorbed the miss and keeps their turn!`;
-                    } else {
-                        activePlayer.streak = 0;
-                        activePlayer.lives--;
-                        turnMustSwitch = true;
-                        feedbackText.style.color = "var(--accent-red)";
-                        feedbackText.textContent = `✗ Wrong! ${activePlayer.name} lost 1 life. Turn passes to ${defaultOpponent.name}!`;
-                        passMessage = `${activePlayer.name} missed! Hand the device to ${defaultOpponent.name}.`;
-                    }
+            // Handle Local Extra Heart Challenge (1 Hard Question)
+            if (vsSubMode === 'versus_survival' && localMatchStatus === 'extra_heart_challenge' && localExtraHeartChallenge) {
+                const winner = vsPlayers[localExtraHeartChallenge.playerIndex];
+                if (isCorrect) {
+                    winner.lives++;
+                    feedbackText.style.color = "var(--accent-green)";
+                    feedbackText.textContent = `❤️ EXTRA HEART EARNED! ${winner.name} gained +1 Life!`;
+                    updateLocalVersusScoreboardUI();
+                    setTimeout(() => startNextLocalSurvivalRound(`${winner.name} earned +1 ❤️!`), 1400);
                 } else {
-                    activePlayer.streak = 0;
-                    turnMustSwitch = true;
                     feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = `✗ Wrong! Turn passes to ${defaultOpponent.name}!`;
-                    passMessage = `${activePlayer.name} missed! Hand the device to ${defaultOpponent.name}.`;
+                    feedbackText.textContent = `✗ Missed! No extra heart earned, no life lost.`;
+                    updateLocalVersusScoreboardUI();
+                    setTimeout(() => startNextLocalSurvivalRound(`${winner.name} missed the Extra Heart Challenge (no life lost).`), 1400);
                 }
+                return;
+            }
+
+
+            activePlayer.questionsAnswered++;
+
+
+            // LOCAL SPECIAL MODE (ROUND-BASED PARITY WITH ONLINE)
+            if (vsSubMode === 'versus_survival') {
+                if (activePlayer.activePerks?.sabotageRemaining > 0) {
+                    activePlayer.activePerks.sabotageRemaining = Math.max(0, activePlayer.activePerks.sabotageRemaining - 1);
+                    if (activePlayer.activePerks.sabotageRemaining === 0) {
+                        activePlayer.activePerks.sabotageCategory = null;
+                    }
+                }
+
+
+                if (isCorrect) {
+                    activePlayer.correctAnswers++;
+                    activePlayer.roundStreak++;
+                    activePlayer.streak++;
+                    activePlayer.score += 1;
+                    if (activePlayer.roundStreak > activePlayer.maxStreak) activePlayer.maxStreak = activePlayer.roundStreak;
+                    feedbackText.style.color = "var(--accent-green)";
+                    feedbackText.textContent = `✓ Correct! Round Streak: ${activePlayer.roundStreak} | Total: ${activePlayer.score}`;
+                    updateLocalVersusScoreboardUI();
+                    nextBtn.disabled = false;
+                } else if (activePlayer.activePerks?.streakShield) {
+                    activePlayer.activePerks.streakShield = false;
+                    feedbackText.style.color = "var(--accent-gold)";
+                    feedbackText.textContent = "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
+                    updateLocalVersusScoreboardUI();
+                    nextBtn.disabled = false;
+                } else {
+                    activePlayer.lives = Math.max(0, activePlayer.lives - 1);
+                    activePlayer.streak = 0;
+                    activePlayer.finishedRound = true;
+                    feedbackText.style.color = "var(--accent-red)";
+                    feedbackText.textContent = `✗ Streak ended at ${activePlayer.roundStreak}! (-1 ❤️)`;
+                    updateLocalVersusScoreboardUI();
+                    await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} finished Round ${localCurrentRound} (Streak: ${activePlayer.roundStreak}).`);
+                }
+                return;
+            }
+
+
+            // LOCAL VERSUS ARCADE (POINT RACE)
+            const nextAliveIdx = getNextActiveLocalPlayerIndex(vsCurrentTurn);
+            const defaultOpponent = vsPlayers[nextAliveIdx];
+            let turnMustSwitch = false;
+            let passMessage = '';
+
+
+            if (isCorrect) {
+                activePlayer.correctAnswers++;
+                activePlayer.streak++;
+                if (activePlayer.streak > activePlayer.maxStreak) activePlayer.maxStreak = activePlayer.streak;
+                const qDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : currentDifficulty;
+                const pts = qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10);
+                activePlayer.score += pts;
+                feedbackText.style.color = "var(--accent-green)";
+                feedbackText.textContent = `✓ Correct! (+${pts} pts) — Keep going!`;
+            } else {
+                activePlayer.streak = 0;
+                turnMustSwitch = true;
+                feedbackText.style.color = "var(--accent-red)";
+                feedbackText.textContent = `✗ Wrong! Turn passes to ${defaultOpponent.name}!`;
+                passMessage = `${activePlayer.name} missed! Hand the device to ${defaultOpponent.name}.`;
             }
 
 
             updateLocalVersusScoreboardUI();
 
 
-            if (vsSubMode === 'versus_survival') {
-                const survivingPlayers = vsPlayers.filter(p => !p.forfeited && p.lives > 0);
-                if (survivingPlayers.length <= 1) {
-                    const winner = survivingPlayers[0] || activePlayer;
-                    vsWinnerIndex = vsPlayers.indexOf(winner);
-                    setTimeout(endLocalVersusMatch, 1600);
-                    return;
-                }
-            }
-
-
-            if (vsSubMode === 'versus_arcade' && activePlayer.score >= vsTargetScore) {
+            if (activePlayer.score >= vsTargetScore) {
                 vsWinnerIndex = vsCurrentTurn;
+                vsWinnerIndices = [vsCurrentTurn];
+                vsIsTie = false;
                 setTimeout(endLocalVersusMatch, 1600);
                 return;
             }
@@ -3726,6 +4160,7 @@
 
             if (turnMustSwitch) {
                 vsCurrentTurn = nextAliveIdx;
+                localPendingPassAction = 'next_turn';
                 setTimeout(() => {
                     passDeviceMessage.textContent = passMessage;
                     passDeviceModal.classList.remove('hidden');
@@ -3738,13 +4173,30 @@
 
         confirmPassDeviceBtn.addEventListener('click', () => {
             passDeviceModal.classList.add('hidden');
-            advanceLocalVersusQuestion();
+            const action = localPendingPassAction;
+            localPendingPassAction = null;
+
+
+            if (action === 'rps_throw') {
+                promptLocalRpsThrow();
+            } else if (action === 'reward') {
+                renderLocalRewardModal();
+            } else if (action === 'extra_heart' && localExtraHeartChallenge) {
+                vsCurrentTurn = localExtraHeartChallenge.playerIndex;
+                advanceLocalVersusQuestion();
+            } else {
+                advanceLocalVersusQuestion();
+            }
         });
 
 
         function endLocalVersusMatch() {
             gameContainer.classList.add('hidden');
             forfeitVersusBtn.classList.add('hidden');
+            roundNumberBadge.classList.add('hidden');
+            onlineRewardModal.classList.add('hidden');
+            rpsTiebreakerModal.classList.add('hidden');
+            passDeviceModal.classList.add('hidden');
             milestoneScreen.style.display = 'none';
             runSummarySection.classList.remove('hidden');
             resultsScreen.classList.remove('hidden');
@@ -3752,12 +4204,25 @@
 
 
             const winner = vsWinnerIndex !== null ? vsPlayers[vsWinnerIndex] : vsPlayers[0];
-            document.getElementById('results-headline').textContent = `🏆 ${winner.name} Wins the Match!`;
-            document.getElementById('final-score-label').textContent = `${winner.name}'s Score`;
+            const tiedNames = vsWinnerIndices.map(idx => vsPlayers[idx]?.name || 'Player').join(' & ');
+
+
+            document.getElementById('results-headline').textContent = (vsIsTie && vsWinnerIndices.length > 1)
+                ? `🤝 Match Tie: ${tiedNames}!`
+                : `🏆 ${winner.name} Wins the Match!`;
+            document.getElementById('final-score-label').textContent = (vsIsTie && vsWinnerIndices.length > 1)
+                ? 'Tied Winning Score'
+                : `${winner.name}'s Score`;
             document.getElementById('final-score').textContent = winner.score;
             document.getElementById('final-streak').textContent = winner.maxStreak;
             document.getElementById('final-accuracy').textContent = `${winner.correctAnswers}/${winner.questionsAnswered}`;
             playerNameInput.value = winner.name;
+
+
+            submitScoreWrapper.classList.remove('hidden');
+            nonWinnerScoreNote.classList.add('hidden');
+            submitScoreBtn.disabled = false;
+            submitScoreBtn.textContent = "Submit Score Globally";
 
 
             lbVersusModeFilter.value = currentMode;
