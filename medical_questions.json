@@ -1,1335 +1,3158 @@
 {
   "easy": [
     {
-      "q": "Which organs are primarily responsible for breathing and gas exchange?",
-      "options": ["Kidneys", "Lungs", "Stomach", "Spleen"],
-      "a": "Lungs"
+      "q": "What medical instrument is used to listen to heart and lung sounds?",
+      "options": [
+        "Ophthalmoscope",
+        "Spirometer",
+        "Stethoscope",
+        "Otoscope"
+      ],
+      "a": "Stethoscope"
     },
     {
-      "q": "How many chambers are in a human heart?",
-      "options": ["Two", "Three", "Four", "Six"],
-      "a": "Four"
+      "q": "Which device is used to measure blood pressure using an inflatable cuff?",
+      "options": [
+        "Pulse oximeter",
+        "Sphygmomanometer",
+        "Glucometer",
+        "Thermometer"
+      ],
+      "a": "Sphygmomanometer"
     },
     {
-      "q": "Which blood vessels carry blood back toward the heart?",
-      "options": ["Arteries", "Veins", "Bronchi", "Tendons"],
-      "a": "Veins"
+      "q": "What is the normal resting heart rate range for most healthy adults?",
+      "options": [
+        "60 to 100 beats per minute",
+        "150 to 180 beats per minute",
+        "30 to 50 beats per minute",
+        "110 to 140 beats per minute"
+      ],
+      "a": "60 to 100 beats per minute"
     },
     {
-      "q": "What is the average normal human body temperature in Fahrenheit?",
-      "options": ["96.4°F", "98.6°F", "100.4°F", "102.0°F"],
-      "a": "98.6°F"
+      "q": "What does the emergency medical acronym CPR stand for?",
+      "options": [
+        "Cardiopulmonary resuscitation",
+        "Cardiac pressure regulation",
+        "Central pulse recovery",
+        "Circulatory perfusion response"
+      ],
+      "a": "Cardiopulmonary resuscitation"
     },
     {
-      "q": "Which part of the blood is responsible for clotting to stop bleeding?",
-      "options": ["Red blood cells", "White blood cells", "Platelets", "Saliva"],
-      "a": "Platelets"
+      "q": "What portable device delivers an electric shock to restore a normal heart rhythm during cardiac arrest?",
+      "options": [
+        "Nebulizer",
+        "Automated external defibrillator",
+        "Ventilator",
+        "Dialysis machine"
+      ],
+      "a": "Automated external defibrillator"
     },
     {
-      "q": "Which organ produces bile to help digest fats?",
-      "options": ["Liver", "Pancreas", "Lungs", "Appendix"],
-      "a": "Liver"
+      "q": "Which first-aid maneuver uses abdominal thrusts to clear a blocked airway in a choking adult?",
+      "options": [
+        "Sellick maneuver",
+        "Heimlich maneuver",
+        "Epley maneuver",
+        "Valsalva maneuver"
+      ],
+      "a": "Heimlich maneuver"
     },
     {
-      "q": "How many bones are in a typical adult human skeleton?",
-      "options": ["156", "206", "256", "306"],
-      "a": "206"
+      "q": "What small clip-on sensor measures blood oxygen saturation through a fingertip?",
+      "options": [
+        "Tonometer",
+        "Peak flow meter",
+        "Pulse oximeter",
+        "Audiometer"
+      ],
+      "a": "Pulse oximeter"
     },
     {
-      "q": "Which tissue connects muscles to bones?",
-      "options": ["Ligaments", "Tendons", "Cartilage", "Marrow"],
-      "a": "Tendons"
+      "q": "In a blood pressure reading of 120/80 mmHg, what is the top number called?",
+      "options": [
+        "Venous pressure",
+        "Capillary pressure",
+        "Diastolic pressure",
+        "Systolic pressure"
+      ],
+      "a": "Systolic pressure"
     },
     {
-      "q": "Which tissue connects bones to other bones at a joint?",
-      "options": ["Tendons", "Ligaments", "Nerves", "Alveoli"],
-      "a": "Ligaments"
+      "q": "Which imaging test uses strong magnetic fields and radio waves instead of X-rays to view soft tissues?",
+      "options": [
+        "Fluoroscopy",
+        "MRI scan",
+        "CT scan",
+        "Mammogram"
+      ],
+      "a": "MRI scan"
     },
     {
-      "q": "What is the name of the windpipe that carries air to the lungs?",
-      "options": ["Esophagus", "Trachea", "Aorta", "Ureter"],
-      "a": "Trachea"
+      "q": "Which medical imaging method uses high-frequency sound waves to view a developing fetus?",
+      "options": [
+        "Ultrasound",
+        "X-ray",
+        "DEXA scan",
+        "PET scan"
+      ],
+      "a": "Ultrasound"
     },
     {
-      "q": "Which muscular tube carries food from the throat to the stomach?",
-      "options": ["Trachea", "Esophagus", "Bronchus", "Colon"],
-      "a": "Esophagus"
+      "q": "What test records the electrical activity of the heart using electrodes placed on the skin?",
+      "options": [
+        "Electroencephalogram",
+        "Electromyogram",
+        "Electrocardiogram",
+        "Endoscopy"
+      ],
+      "a": "Electrocardiogram"
     },
     {
-      "q": "Which vitamin is produced by the skin when exposed to sunlight?",
-      "options": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"],
-      "a": "Vitamin D"
+      "q": "What is the medical term for dangerously low core body temperature?",
+      "options": [
+        "Hypoglycemia",
+        "Hypothermia",
+        "Hyperthermia",
+        "Hypoxia"
+      ],
+      "a": "Hypothermia"
     },
     {
-      "q": "Which mineral is essential for building strong bones and teeth?",
-      "options": ["Iron", "Calcium", "Sodium", "Potassium"],
-      "a": "Calcium"
+      "q": "What is the medical term for the removal of a small tissue sample to examine it for disease?",
+      "options": [
+        "Autopsy",
+        "Dialysis",
+        "Transfusion",
+        "Biopsy"
+      ],
+      "a": "Biopsy"
     },
     {
-      "q": "What is the common medical name for the kneecap?",
-      "options": ["Clavicle", "Patella", "Scapula", "Sternum"],
-      "a": "Patella"
+      "q": "Which instrument is used by doctors to look inside the ear canal?",
+      "options": [
+        "Laryngoscope",
+        "Otoscope",
+        "Bronchoscope",
+        "Colonoscope"
+      ],
+      "a": "Otoscope"
     },
     {
-      "q": "What is the common medical name for the collarbone?",
-      "options": ["Sternum", "Clavicle", "Radius", "Ulna"],
-      "a": "Clavicle"
+      "q": "Which artery at the wrist is most commonly palpated to check a person's pulse?",
+      "options": [
+        "Radial artery",
+        "Femoral artery",
+        "Brachial artery",
+        "Popliteal artery"
+      ],
+      "a": "Radial artery"
     },
     {
-      "q": "Which blood type is known as the universal red cell donor?",
-      "options": ["AB positive", "O negative", "A positive", "B negative"],
-      "a": "O negative"
+      "q": "What is the normal resting breathing rate for a healthy adult?",
+      "options": [
+        "30 to 40 breaths per minute",
+        "45 to 55 breaths per minute",
+        "4 to 8 breaths per minute",
+        "12 to 20 breaths per minute"
+      ],
+      "a": "12 to 20 breaths per minute"
     },
     {
-      "q": "Which organ stores urine before it leaves the body?",
-      "options": ["Gallbladder", "Bladder", "Spleen", "Pancreas"],
-      "a": "Bladder"
+      "q": "What does the medical acronym IV stand for when giving fluids or medication?",
+      "options": [
+        "Intraventricular",
+        "Intravital",
+        "Intravascular",
+        "Intravenous"
+      ],
+      "a": "Intravenous"
     },
     {
-      "q": "What is the clear front part of the eye that covers the iris and pupil?",
-      "options": ["Retina", "Cornea", "Optic nerve", "Sclera"],
-      "a": "Cornea"
+      "q": "What does the acronym BMI stand for in health assessments?",
+      "options": [
+        "Blood Mineral Indicator",
+        "Body Mass Index",
+        "Basal Metabolic Index",
+        "Bone Maturity Index"
+      ],
+      "a": "Body Mass Index"
     },
     {
-      "q": "Which large dome-shaped muscle sits below the lungs and drives breathing?",
-      "options": ["Bicep", "Diaphragm", "Deltoid", "Quadricep"],
-      "a": "Diaphragm"
+      "q": "What emergency medication is delivered by an auto-injector to treat a severe allergic reaction?",
+      "options": [
+        "Insulin",
+        "Atropine",
+        "Epinephrine",
+        "Naloxone"
+      ],
+      "a": "Epinephrine"
     },
     {
-      "q": "What is the medical term for the voice box?",
-      "options": ["Pharynx", "Larynx", "Sinus", "Tonsil"],
-      "a": "Larynx"
-    },
-        {
-      "q": "Which blood vessel brings oxygenated blood from the lungs back to the heart?",
-      "options": ["Pulmonary artery", "Pulmonary vein", "Aorta", "Vena cava"],
-      "a": "Pulmonary vein"
-    },
-    {
-      "q": "What is the primary function of platelets?",
-      "options": ["Oxygen transport", "Fighting infection", "Blood clotting", "Hormone production"],
-      "a": "Blood clotting"
+      "q": "Which medical specialist focuses on diagnosing and treating heart conditions?",
+      "options": [
+        "Ophthalmologist",
+        "Dermatologist",
+        "Neurologist",
+        "Cardiologist"
+      ],
+      "a": "Cardiologist"
     },
     {
-      "q": "Which gland sits just above the kidneys?",
-      "options": ["Thyroid gland", "Adrenal gland", "Pituitary gland", "Pineal gland"],
-      "a": "Adrenal gland"
+      "q": "Which medical specialist treats disorders of the skin, hair, and nails?",
+      "options": [
+        "Rheumatologist",
+        "Hematologist",
+        "Endocrinologist",
+        "Dermatologist"
+      ],
+      "a": "Dermatologist"
     },
     {
-      "q": "What is the largest artery in the human body?",
-      "options": ["Carotid artery", "Femoral artery", "Aorta", "Pulmonary artery"],
-      "a": "Aorta"
+      "q": "Which type of doctor specializes in the medical care of infants, children, and adolescents?",
+      "options": [
+        "Pathologist",
+        "Geriatrician",
+        "Oncologist",
+        "Pediatrician"
+      ],
+      "a": "Pediatrician"
     },
     {
-      "q": "Which part of the eye gives it its color and controls the size of the pupil?",
-      "options": ["Cornea", "Iris", "Retina", "Lens"],
-      "a": "Iris"
+      "q": "Which medical specialist diagnoses and treats cancer?",
+      "options": [
+        "Urologist",
+        "Oncologist",
+        "Nephrologist",
+        "Pulmonologist"
+      ],
+      "a": "Oncologist"
     },
     {
-      "q": "What is the longest and strongest bone in the human body?",
-      "options": ["Humerus", "Tibia", "Femur", "Fibula"],
-      "a": "Femur"
+      "q": "Which medical doctor specializes in eye care and eye surgery?",
+      "options": [
+        "Podiatrist",
+        "Ophthalmologist",
+        "Audiologist",
+        "Otolaryngologist"
+      ],
+      "a": "Ophthalmologist"
     },
     {
-      "q": "Which organ stores and concentrates bile produced by the liver?",
-      "options": ["Pancreas", "Gallbladder", "Spleen", "Stomach"],
-      "a": "Gallbladder"
+      "q": "Which specialist focuses on disorders of the brain, spinal cord, and nervous system?",
+      "options": [
+        "Gastroenterologist",
+        "Radiologist",
+        "Neurologist",
+        "Immunologist"
+      ],
+      "a": "Neurologist"
     },
     {
-      "q": "What is the medical term for the breastbone?",
-      "options": ["Clavicle", "Scapula", "Sternum", "Patella"],
-      "a": "Sternum"
+      "q": "Which medical specialist treats diseases of the lungs and respiratory tract?",
+      "options": [
+        "Hepatologist",
+        "Pulmonologist",
+        "Cardiologist",
+        "Nephrologist"
+      ],
+      "a": "Pulmonologist"
     },
     {
-      "q": "Which tiny air sacs in the lungs are responsible for gas exchange?",
-      "options": ["Bronchi", "Alveoli", "Villi", "Nephrons"],
-      "a": "Alveoli"
+      "q": "Which doctor specializes in diagnosing and treating kidney diseases?",
+      "options": [
+        "Orthopedist",
+        "Endocrinologist",
+        "Neurologist",
+        "Nephrologist"
+      ],
+      "a": "Nephrologist"
     },
     {
-      "q": "What is the outer, visible layer of human skin called?",
-      "options": ["Dermis", "Epidermis", "Subcutis", "Endothelium"],
-      "a": "Epidermis"
+      "q": "Which specialist focuses on hormone-producing glands and metabolic disorders like diabetes?",
+      "options": [
+        "Dermatologist",
+        "Endocrinologist",
+        "Hematologist",
+        "Anesthesiologist"
+      ],
+      "a": "Endocrinologist"
     },
     {
-      "q": "Which bone is commonly known as the shoulder blade?",
-      "options": ["Clavicle", "Sternum", "Scapula", "Humerus"],
-      "a": "Scapula"
+      "q": "Which medical specialist treats disorders of the digestive system?",
+      "options": [
+        "Pulmonologist",
+        "Ophthalmologist",
+        "Gastroenterologist",
+        "Urologist"
+      ],
+      "a": "Gastroenterologist"
     },
     {
-      "q": "What is the fluid portion of blood called?",
-      "options": ["Platelets", "Plasma", "Hemoglobin", "Lymph"],
-      "a": "Plasma"
+      "q": "Which specialist focuses on blood disorders such as leukemia and clotting diseases?",
+      "options": [
+        "Hematologist",
+        "Rheumatologist",
+        "Pathologist",
+        "Podiatrist"
+      ],
+      "a": "Hematologist"
     },
     {
-      "q": "Which system of the body includes the skin, hair, and nails?",
-      "options": ["Endocrine system", "Integumentary system", "Lymphatic system", "Skeletal system"],
-      "a": "Integumentary system"
+      "q": "Which doctor specializes in bones, joints, muscles, and musculoskeletal injuries?",
+      "options": [
+        "Oncologist",
+        "Psychiatrist",
+        "Orthopedist",
+        "Allergist"
+      ],
+      "a": "Orthopedist"
     },
     {
-      "q": "What is the protein in red blood cells that carries oxygen?",
-      "options": ["Insulin", "Keratin", "Hemoglobin", "Collagen"],
-      "a": "Hemoglobin"
+      "q": "Which medical specialist administers drugs to prevent pain during surgery?",
+      "options": [
+        "Cardiologist",
+        "Anesthesiologist",
+        "Pathologist",
+        "Radiologist"
+      ],
+      "a": "Anesthesiologist"
     },
     {
-      "q": "Which small, finger-like pouch attaches to the beginning of the large intestine?",
-      "options": ["Gallbladder", "Appendix", "Duodenum", "Spleen"],
-      "a": "Appendix"
+      "q": "Which specialist focuses on pregnancy, childbirth, and postpartum care?",
+      "options": [
+        "Geriatrician",
+        "Pediatrician",
+        "Urologist",
+        "Obstetrician"
+      ],
+      "a": "Obstetrician"
     },
     {
-      "q": "What is the medical term for the eardrum?",
-      "options": ["Cochlea", "Tympanic membrane", "Ossicle", "Pinna"],
-      "a": "Tympanic membrane"
+      "q": "Which healthcare professional specializes in diagnosing and treating foot and ankle conditions?",
+      "options": [
+        "Chiropractor",
+        "Podiatrist",
+        "Audiologist",
+        "Optometrist"
+      ],
+      "a": "Podiatrist"
     },
     {
-      "q": "Which bone protects the heart and lungs?",
-      "options": ["Pelvis", "Ribcage", "Cranium", "Femur"],
-      "a": "Ribcage"
+      "q": "Which medical specialist interprets X-rays, CT scans, and MRIs?",
+      "options": [
+        "Cardiologist",
+        "Radiologist",
+        "Pathologist",
+        "Immunologist"
+      ],
+      "a": "Radiologist"
     },
     {
-      "q": "What is the muscle located on the front of the upper arm?",
-      "options": ["Tricep", "Bicep", "Deltoid", "Quadricep"],
-      "a": "Bicep"
+      "q": "Which medical doctor specializes in diagnosing and treating mental health disorders and can prescribe medication?",
+      "options": [
+        "Sociologist",
+        "Audiologist",
+        "Neurologist",
+        "Psychiatrist"
+      ],
+      "a": "Psychiatrist"
     },
     {
-      "q": "Which organ filters old red blood cells and helps fight certain bacteria?",
-      "options": ["Pancreas", "Spleen", "Thyroid", "Bladder"],
-      "a": "Spleen"
+      "q": "Which specialist focuses on autoimmune diseases and joint disorders like arthritis?",
+      "options": [
+        "Rheumatologist",
+        "Nephrologist",
+        "Dermatologist",
+        "Pulmonologist"
+      ],
+      "a": "Rheumatologist"
     },
     {
-      "q": "What is the medical term for the thigh bone?",
-      "options": ["Tibia", "Fibula", "Femur", "Radius"],
-      "a": "Femur"
-    },
-        {
-      "q": "Which part of the brain controls basic involuntary functions like breathing and heart rate?",
-      "options": ["Cerebrum", "Cerebellum", "Brainstem", "Frontal lobe"],
-      "a": "Brainstem"
-    },
-    {
-      "q": "What is the largest part of the human brain?",
-      "options": ["Cerebellum", "Brainstem", "Cerebrum", "Hypothalamus"],
-      "a": "Cerebrum"
+      "q": "What is the smallest bone in the human body, located inside the middle ear?",
+      "options": [
+        "Vomer",
+        "Pisiform",
+        "Stapes",
+        "Hyoid"
+      ],
+      "a": "Stapes"
     },
     {
-      "q": "Which liquid helps soften food in the mouth and begins breaking down starches?",
-      "options": ["Bile", "Saliva", "Gastric juice", "Lymph"],
-      "a": "Saliva"
+      "q": "What is the common name for the coccyx at the very base of the spine?",
+      "options": [
+        "Tailbone",
+        "Shinbone",
+        "Collarbone",
+        "Breastbone"
+      ],
+      "a": "Tailbone"
     },
     {
-      "q": "What is the flap of tissue that prevents food from entering the windpipe when swallowing?",
-      "options": ["Uvula", "Epiglottis", "Tonsil", "Septum"],
-      "a": "Epiglottis"
+      "q": "Which large muscle in the buttocks is the largest muscle in the human body by mass?",
+      "options": [
+        "Latissimus dorsi",
+        "Pectoralis major",
+        "Gluteus maximus",
+        "Rectus femoris"
+      ],
+      "a": "Gluteus maximus"
     },
     {
-      "q": "Which blood type is known as the universal plasma donor?",
-      "options": ["O negative", "O positive", "AB", "A negative"],
-      "a": "AB"
+      "q": "What is the name of the thick tendon at the back of the ankle that connects the calf muscles to the heel bone?",
+      "options": [
+        "Achilles tendon",
+        "Patellar tendon",
+        "Quadriceps tendon",
+        "Biceps tendon"
+      ],
+      "a": "Achilles tendon"
     },
     {
-      "q": "What is the hard outer layer that protects the crown of a tooth?",
-      "options": ["Dentin", "Pulp", "Enamel", "Cementum"],
-      "a": "Enamel"
+      "q": "Which forearm bone is located on the pinky-finger side, opposite the radius?",
+      "options": [
+        "Ulna",
+        "Fibula",
+        "Tibia",
+        "Humerus"
+      ],
+      "a": "Ulna"
     },
     {
-      "q": "Which pair of bean-shaped organs filter waste from the blood to produce urine?",
-      "options": ["Lungs", "Kidneys", "Adrenal glands", "Ovaries"],
-      "a": "Kidneys"
+      "q": "Which group of four muscles forms the front of the thigh?",
+      "options": [
+        "Adductors",
+        "Obliques",
+        "Hamstrings",
+        "Quadriceps"
+      ],
+      "a": "Quadriceps"
     },
     {
-      "q": "What is the medical name for the upper arm bone?",
-      "options": ["Radius", "Ulna", "Humerus", "Femur"],
-      "a": "Humerus"
+      "q": "Which group of muscles runs along the back of the thigh and bends the knee?",
+      "options": [
+        "Quadriceps",
+        "Hamstrings",
+        "Calves",
+        "Deltoids"
+      ],
+      "a": "Hamstrings"
     },
     {
-      "q": "Which lower leg bone is larger and commonly called the shinbone?",
-      "options": ["Fibula", "Tibia", "Patella", "Calcaneus"],
-      "a": "Tibia"
+      "q": "Which large fan-shaped muscle makes up the bulk of the chest?",
+      "options": [
+        "Teres major",
+        "Serratus anterior",
+        "Trapezius",
+        "Pectoralis major"
+      ],
+      "a": "Pectoralis major"
     },
     {
-      "q": "Which mineral is a key component of hemoglobin and helps red blood cells carry oxygen?",
-      "options": ["Calcium", "Iron", "Zinc", "Magnesium"],
-      "a": "Iron"
+      "q": "Which muscle in the jaw is primarily responsible for closing the mouth during chewing?",
+      "options": [
+        "Orbicularis oculi",
+        "Sternocleidomastoid",
+        "Masseter",
+        "Platysma"
+      ],
+      "a": "Masseter"
     },
     {
-      "q": "What is the colored pigment in skin and hair that helps protect against UV radiation?",
-      "options": ["Keratin", "Melanin", "Collagen", "Elastin"],
-      "a": "Melanin"
+      "q": "What are the five long bones in the palm of each hand called?",
+      "options": [
+        "Patellae",
+        "Metacarpals",
+        "Metatarsals",
+        "Tarsals"
+      ],
+      "a": "Metacarpals"
     },
     {
-      "q": "Which gland in the neck regulates metabolism and energy use?",
-      "options": ["Adrenal gland", "Thyroid gland", "Pancreas", "Thymus"],
-      "a": "Thyroid gland"
+      "q": "Which type of joint, found in the elbow and knee, allows movement mainly in one plane like a door?",
+      "options": [
+        "Saddle joint",
+        "Hinge joint",
+        "Pivot joint",
+        "Gliding joint"
+      ],
+      "a": "Hinge joint"
     },
     {
-      "q": "What is the medical term for the jawbone?",
-      "options": ["Maxilla", "Mandible", "Zygomatic", "Nasal"],
-      "a": "Mandible"
+      "q": "What lubricating fluid fills the cavity of freely movable joints to reduce friction?",
+      "options": [
+        "Cerebrospinal fluid",
+        "Amniotic fluid",
+        "Synovial fluid",
+        "Pleural fluid"
+      ],
+      "a": "Synovial fluid"
     },
     {
-      "q": "Which nutrient is the body's primary and fastest source of energy?",
-      "options": ["Proteins", "Fats", "Carbohydrates", "Vitamins"],
-      "a": "Carbohydrates"
+      "q": "Which triangular bone sits at the base of the spine between the two hip bones, just above the tailbone?",
+      "options": [
+        "Sacrum",
+        "Sternum",
+        "Scapula",
+        "Sphenoid"
+      ],
+      "a": "Sacrum"
     },
     {
-      "q": "What is the flexible connective tissue found in the nose, ears, and joints?",
-      "options": ["Tendon", "Ligament", "Cartilage", "Marrow"],
-      "a": "Cartilage"
+      "q": "What is the common name for the zygomatic bone of the face?",
+      "options": [
+        "Cheekbone",
+        "Nasal bridge",
+        "Brow bone",
+        "Jawbone"
+      ],
+      "a": "Cheekbone"
     },
     {
-      "q": "Which organ absorbs most of the remaining water from undigested food before elimination?",
-      "options": ["Stomach", "Small intestine", "Large intestine", "Gallbladder"],
-      "a": "Large intestine"
+      "q": "How many pairs of ribs does a typical human have?",
+      "options": [
+        "10 pairs",
+        "14 pairs",
+        "12 pairs",
+        "16 pairs"
+      ],
+      "a": "12 pairs"
     },
     {
-      "q": "What is the soft tissue inside the center of bones where blood cells are made?",
-      "options": ["Cartilage", "Bone marrow", "Periosteum", "Synovium"],
-      "a": "Bone marrow"
+      "q": "Which broad muscle of the upper back and neck helps shrug the shoulders?",
+      "options": [
+        "Trapezius",
+        "Sartorius",
+        "Brachialis",
+        "Soleus"
+      ],
+      "a": "Trapezius"
     },
     {
-      "q": "Which sense organ contains the cochlea and semicircular canals?",
-      "options": ["Eye", "Nose", "Ear", "Tongue"],
-      "a": "Ear"
+      "q": "What is the name of the front abdominal muscle commonly known as the 'six-pack' muscle?",
+      "options": [
+        "Psoas major",
+        "Transversus abdominis",
+        "Rectus abdominis",
+        "External oblique"
+      ],
+      "a": "Rectus abdominis"
     },
     {
-      "q": "What is the medical term for the heel bone?",
-      "options": ["Talus", "Calcaneus", "Metatarsal", "Phalanx"],
-      "a": "Calcaneus"
+      "q": "How many primary (baby) teeth does a young child typically develop?",
+      "options": [
+        "20",
+        "24",
+        "16",
+        "28"
+      ],
+      "a": "20"
     },
     {
-      "q": "Which tubes carry urine from the kidneys to the urinary bladder?",
-      "options": ["Urethra", "Ureters", "Fallopian tubes", "Bronchioles"],
-      "a": "Ureters"
+      "q": "What are the third molars that usually erupt in late adolescence or early adulthood called?",
+      "options": [
+        "Bicuspids",
+        "Incisors",
+        "Canines",
+        "Wisdom teeth"
+      ],
+      "a": "Wisdom teeth"
     },
-  {
-    "q": "Which part of the eye is the black circular opening that lets light in?",
-    "options": ["Cornea", "Pupil", "Retina", "Sclera"],
-    "a": "Pupil"
-  },
-  {
-    "q": "What is the common medical term for the skull?",
-    "options": ["Cranium", "Sternum", "Pelvis", "Patella"],
-    "a": "Cranium"
-  },
-  {
-    "q": "Which organ produces insulin to help regulate blood sugar levels?",
-    "options": ["Liver", "Pancreas", "Spleen", "Gallbladder"],
-    "a": "Pancreas"
-  },
-  {
-    "q": "Which blood vessels carry oxygen-rich blood away from the heart to the rest of the body?",
-    "options": ["Veins", "Arteries", "Capillaries", "Venules"],
-    "a": "Arteries"
-  },
-  {
-    "q": "What is the white outer layer of the eyeball called?",
-    "options": ["Iris", "Cornea", "Sclera", "Lens"],
-    "a": "Sclera"
-  },
-  {
-    "q": "Which small structures on the tongue detect sweet, salty, sour, and bitter flavors?",
-    "options": ["Alveoli", "Taste buds", "Villi", "Follicles"],
-    "a": "Taste buds"
-  },
-  {
-    "q": "What is the common name for the lower leg bone located on the outer side next to the tibia?",
-    "options": ["Femur", "Fibula", "Radius", "Ulna"],
-    "a": "Fibula"
-  },
-  {
-    "q": "Which cells in the blood are primarily responsible for fighting off infections and germs?",
-    "options": ["Red blood cells", "White blood cells", "Platelets", "Plasma"],
-    "a": "White blood cells"
-  },
-  {
-    "q": "What is the medical term for high blood pressure?",
-    "options": ["Hypotension", "Hypertension", "Anemia", "Arrhythmia"],
-    "a": "Hypertension"
-  },
-  {
-    "q": "Which part of the brain is primarily responsible for balance and muscle coordination?",
-    "options": ["Cerebrum", "Cerebellum", "Brainstem", "Pituitary gland"],
-    "a": "Cerebellum"
-  },
-  {
-    "q": "How many permanent teeth does a typical adult human have?",
-    "options": ["24", "28", "32", "36"],
-    "a": "32"
-  },
-  {
-    "q": "What is the medical term for the backbone or spine?",
-    "options": ["Vertebral column", "Thoracic cage", "Pelvic girdle", "Clavicle"],
-    "a": "Vertebral column"
-  },
-  {
-    "q": "Which major blood vessel returns oxygen-poor blood from the body back into the right atrium of the heart?",
-    "options": ["Aorta", "Pulmonary vein", "Vena cava", "Carotid artery"],
-    "a": "Vena cava"
-  },
-  {
-    "q": "What is the medical term for the tube that carries urine from the bladder out of the body?",
-    "options": ["Ureter", "Urethra", "Esophagus", "Trachea"],
-    "a": "Urethra"
-  },
-  {
-    "q": "Which type of blood cells carry oxygen from the lungs to the rest of the body?",
-    "options": ["White blood cells", "Red blood cells", "Platelets", "Stem cells"],
-    "a": "Red blood cells"
-  },
-  {
-    "q": "What is the clear, dome-shaped structure inside the eye that focuses light onto the retina?",
-    "options": ["Iris", "Lens", "Pupil", "Optic nerve"],
-    "a": "Lens"
-  },
-  {
-    "q": "Which muscle is located on the back of the upper arm and straightens the elbow?",
-    "options": ["Bicep", "Tricep", "Deltoid", "Pectoralis"],
-    "a": "Tricep"
-  },
-  {
-    "q": "What is the tough fibrous protein that makes up human hair and fingernails?",
-    "options": ["Collagen", "Keratin", "Elastin", "Melanin"],
-    "a": "Keratin"
-  },
-  {
-    "q": "Which large muscle covers the outer contour of the shoulder?",
-    "options": ["Deltoid", "Quadricep", "Hamstring", "Gastrocnemius"],
-    "a": "Deltoid"
-  },
-  {
-    "q": "What is the common medical name for the hip bone structure that supports the spine?",
-    "options": ["Sternum", "Scapula", "Pelvis", "Cranium"],
-    "a": "Pelvis"
-  },
-  {
-    "q": "Which vitamin is essential for good night vision and healthy eyes?",
-    "options": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin B12"],
-    "a": "Vitamin A"
-  },
-  {
-    "q": "What is the medical term for the throat?",
-    "options": ["Larynx", "Pharynx", "Trachea", "Bronchus"],
-    "a": "Pharynx"
-  },
-  {
-    "q": "Which organ churns food and mixes it with strong digestive acids?",
-    "options": ["Esophagus", "Stomach", "Gallbladder", "Appendix"],
-    "a": "Stomach"
-  },
-  {
-    "q": "What is the common name for the fingers and toes in medical anatomy?",
-    "options": ["Carpals", "Tarsals", "Phalanges", "Metacarpals"],
-    "a": "Phalanges"
-  },
-  {
-    "q": "Which small, tiny blood vessels connect arteries and veins and allow nutrient exchange?",
-    "options": ["Aortas", "Capillaries", "Venae cavae", "Bronchioles"],
-    "a": "Capillaries"
-  },
-  {
-    "q": "What is the medical term for the wrist bones?",
-    "options": ["Tarsals", "Carpals", "Patellae", "Clavicles"],
-    "a": "Carpals"
-  },
-  {
-    "q": "Which condition occurs when the body lacks enough healthy red blood cells or hemoglobin?",
-    "options": ["Hypertension", "Anemia", "Diabetes", "Asthma"],
-    "a": "Anemia"
-  },
-  {
-    "q": "What is the name of the thick bundle of nerves running down the back inside the spine?",
-    "options": ["Optic nerve", "Spinal cord", "Sciatic nerve", "Brainstem"],
-    "a": "Spinal cord"
-  },
-  {
-    "q": "Which liquid fills the space between cells and helps fight infection through lymph nodes?",
-    "options": ["Bile", "Lymph", "Saliva", "Gastric acid"],
-    "a": "Lymph"
-  },
-  {
-    "q": "What is the common name for the calf muscle at the back of the lower leg?",
-    "options": ["Gastrocnemius", "Quadricep", "Bicep", "Deltoid"],
-    "a": "Gastrocnemius"
-  }
-    ],
+    {
+      "q": "Which layer of skin lies directly beneath the epidermis and contains blood vessels and nerve endings?",
+      "options": [
+        "Keratin layer",
+        "Periosteum",
+        "Cuticle",
+        "Dermis"
+      ],
+      "a": "Dermis"
+    },
+    {
+      "q": "Which glands in the skin produce an oily substance called sebum to keep skin and hair moisturized?",
+      "options": [
+        "Sebaceous glands",
+        "Lacrimal glands",
+        "Parotid glands",
+        "Salivary glands"
+      ],
+      "a": "Sebaceous glands"
+    },
+    {
+      "q": "Which glands produce tears to lubricate and protect the eyes?",
+      "options": [
+        "Lacrimal glands",
+        "Sebaceous glands",
+        "Bartholin glands",
+        "Sudoriferous glands"
+      ],
+      "a": "Lacrimal glands"
+    },
+    {
+      "q": "Which lung in the human body is slightly smaller and has two lobes to make room for the heart?",
+      "options": [
+        "Both lungs have two lobes",
+        "Left lung",
+        "Right lung",
+        "Both lungs have four lobes"
+      ],
+      "a": "Left lung"
+    },
+    {
+      "q": "What are the two main air passages that branch off from the trachea into the left and right lungs?",
+      "options": [
+        "Arterioles",
+        "Bronchi",
+        "Villi",
+        "Ureters"
+      ],
+      "a": "Bronchi"
+    },
+    {
+      "q": "What is the small teardrop-shaped piece of tissue hanging down at the back of the soft palate?",
+      "options": [
+        "Tonsil",
+        "Uvula",
+        "Epiglottis",
+        "Frenulum"
+      ],
+      "a": "Uvula"
+    },
+    {
+      "q": "Which pair of lymphatic tissues located at the back of the throat help trap inhaled or swallowed germs?",
+      "options": [
+        "Parathyroids",
+        "Thymus lobes",
+        "Tonsils",
+        "Adrenals"
+      ],
+      "a": "Tonsils"
+    },
+    {
+      "q": "What are the air-filled cavities in the bones of the skull around the nose called?",
+      "options": [
+        "Ventricles",
+        "Alveoli",
+        "Sinuses",
+        "Follicles"
+      ],
+      "a": "Sinuses"
+    },
+    {
+      "q": "Approximately how many liters of blood does an average adult human body contain?",
+      "options": [
+        "14 to 15 liters",
+        "9 to 10 liters",
+        "1 to 2 liters",
+        "4.5 to 5.5 liters"
+      ],
+      "a": "4.5 to 5.5 liters"
+    },
+    {
+      "q": "How many chromosomes are found in a typical human body cell?",
+      "options": [
+        "64",
+        "48",
+        "46",
+        "23"
+      ],
+      "a": "46"
+    },
+    {
+      "q": "Which organelle is known as the powerhouse of the cell because it generates most of the cell's ATP?",
+      "options": [
+        "Golgi apparatus",
+        "Mitochondrion",
+        "Lysosome",
+        "Ribosome"
+      ],
+      "a": "Mitochondrion"
+    },
+    {
+      "q": "What is the twisted-ladder shape of a DNA molecule called?",
+      "options": [
+        "Triple coil",
+        "Beta sheet",
+        "Double helix",
+        "Alpha loop"
+      ],
+      "a": "Double helix"
+    },
+    {
+      "q": "Which organ develops during pregnancy to supply oxygen and nutrients to the fetus via the umbilical cord?",
+      "options": [
+        "Placenta",
+        "Ovary",
+        "Endometrium",
+        "Fallopian tube"
+      ],
+      "a": "Placenta"
+    },
+    {
+      "q": "About how many weeks does a typical full-term human pregnancy last?",
+      "options": [
+        "46 weeks",
+        "40 weeks",
+        "35 weeks",
+        "30 weeks"
+      ],
+      "a": "40 weeks"
+    },
+    {
+      "q": "What clear fluid cushions and protects a developing fetus inside the uterus?",
+      "options": [
+        "Lymphatic fluid",
+        "Synovial fluid",
+        "Serous fluid",
+        "Amniotic fluid"
+      ],
+      "a": "Amniotic fluid"
+    },
+    {
+      "q": "What is the largest organ of the human body overall by surface area and weight?",
+      "options": [
+        "Liver",
+        "Lungs",
+        "Small intestine",
+        "Skin"
+      ],
+      "a": "Skin"
+    },
+    {
+      "q": "Which structure divides the nasal cavity into left and right nostrils?",
+      "options": [
+        "Hard palate",
+        "Ethmoid crest",
+        "Nasal septum",
+        "Turbinate"
+      ],
+      "a": "Nasal septum"
+    },
+    {
+      "q": "Which type of cell division produces two genetically identical daughter cells for growth and repair?",
+      "options": [
+        "Mitosis",
+        "Osmosis",
+        "Phagocytosis",
+        "Meiosis"
+      ],
+      "a": "Mitosis"
+    },
+    {
+      "q": "What is the normal sleep stage characterized by rapid eye movement and vivid dreaming?",
+      "options": [
+        "Stage 1 NREM",
+        "Stage 2 NREM",
+        "REM sleep",
+        "Slow-wave coma"
+      ],
+      "a": "REM sleep"
+    },
+    {
+      "q": "What is the common name for conjunctivitis, an inflammation of the eye's outer membrane?",
+      "options": [
+        "Dry eye",
+        "Stye",
+        "Pink eye",
+        "Lazy eye"
+      ],
+      "a": "Pink eye"
+    },
+    {
+      "q": "What eye condition is caused by a clouding of the eye's natural lens?",
+      "options": [
+        "Myopia",
+        "Astigmatism",
+        "Macular tear",
+        "Cataract"
+      ],
+      "a": "Cataract"
+    },
+    {
+      "q": "What is the medical term for nearsightedness, where distant objects appear blurry?",
+      "options": [
+        "Presbyopia",
+        "Strabismus",
+        "Hyperopia",
+        "Myopia"
+      ],
+      "a": "Myopia"
+    },
+    {
+      "q": "Which chronic respiratory condition causes airways to swell, narrow, and produce extra mucus, leading to wheezing?",
+      "options": [
+        "Asthma",
+        "Sinusitis",
+        "Pleurisy",
+        "Laryngitis"
+      ],
+      "a": "Asthma"
+    },
+    {
+      "q": "What is the medical term for gum inflammation that causes red, swollen, or bleeding gums?",
+      "options": [
+        "Stomatitis",
+        "Bruxism",
+        "Glossitis",
+        "Gingivitis"
+      ],
+      "a": "Gingivitis"
+    },
+    {
+      "q": "Which viral infection causes chickenpox and can reactivate later in life as shingles?",
+      "options": [
+        "Rhinovirus",
+        "Norovirus",
+        "Varicella-zoster virus",
+        "Epstein-Barr virus"
+      ],
+      "a": "Varicella-zoster virus"
+    },
+    {
+      "q": "Which insect transmits the parasite that causes malaria?",
+      "options": [
+        "Deer tick",
+        "Sandfly",
+        "Tsetse fly",
+        "Anopheles mosquito"
+      ],
+      "a": "Anopheles mosquito"
+    },
+    {
+      "q": "Which arachnid transmits the bacterium that causes Lyme disease?",
+      "options": [
+        "Chigger",
+        "Blacklegged tick",
+        "Dust mite",
+        "Brown recluse spider"
+      ],
+      "a": "Blacklegged tick"
+    },
+    {
+      "q": "What bacterial infection is commonly known as lockjaw because it causes painful muscle spasms?",
+      "options": [
+        "Anthrax",
+        "Diphtheria",
+        "Tetanus",
+        "Pertussis"
+      ],
+      "a": "Tetanus"
+    },
+    {
+      "q": "What is the common name for pertussis, a contagious bacterial respiratory infection?",
+      "options": [
+        "Croup",
+        "Walking pneumonia",
+        "Whooping cough",
+        "Scarlet fever"
+      ],
+      "a": "Whooping cough"
+    },
+    {
+      "q": "What is the medical term for a mild traumatic brain injury caused by a bump or blow to the head?",
+      "options": [
+        "Contusion",
+        "Aneurysm",
+        "Concussion",
+        "Hemorrhage"
+      ],
+      "a": "Concussion"
+    },
+    {
+      "q": "What is the difference between a sprain and a strain?",
+      "options": [
+        "A sprain breaks a bone, while a strain bruises skin",
+        "A sprain affects cartilage, while a strain affects nerves",
+        "A sprain occurs only in the ankle, while a strain occurs only in the back",
+        "A sprain injures a ligament, while a strain injures a muscle or tendon"
+      ],
+      "a": "A sprain injures a ligament, while a strain injures a muscle or tendon"
+    },
+    {
+      "q": "What condition causes yellowing of the skin and whites of the eyes due to elevated bilirubin?",
+      "options": [
+        "Erythema",
+        "Pallor",
+        "Jaundice",
+        "Vitiligo"
+      ],
+      "a": "Jaundice"
+    },
+    {
+      "q": "Which skin condition is characterized by red, itchy, inflamed patches and is also called atopic dermatitis?",
+      "options": [
+        "Rosacea",
+        "Impetigo",
+        "Eczema",
+        "Urticaria"
+      ],
+      "a": "Eczema"
+    },
+    {
+      "q": "What is the common name for urticaria, raised itchy welts on the skin often triggered by allergies?",
+      "options": [
+        "Warts",
+        "Blisters",
+        "Hives",
+        "Calluses"
+      ],
+      "a": "Hives"
+    },
+    {
+      "q": "Which autoimmune disorder causes an immune reaction to gluten that damages the small intestine?",
+      "options": [
+        "Gastritis",
+        "Celiac disease",
+        "Crohn disease",
+        "Diverticulitis"
+      ],
+      "a": "Celiac disease"
+    },
+    {
+      "q": "What condition occurs when a person lacks enough lactase enzyme to properly digest milk sugar?",
+      "options": [
+        "Fructose malabsorption",
+        "Lactose intolerance",
+        "Acid reflux",
+        "Galactosemia"
+      ],
+      "a": "Lactose intolerance"
+    },
+    {
+      "q": "What is the medical term for abnormally low blood sugar?",
+      "options": [
+        "Hyperglycemia",
+        "Hypoglycemia",
+        "Hypocalcemia",
+        "Hyperlipidemia"
+      ],
+      "a": "Hypoglycemia"
+    },
+    {
+      "q": "Which condition is characterized by weakened, brittle bones with low bone mineral density?",
+      "options": [
+        "Bursitis",
+        "Osteoporosis",
+        "Tendinitis",
+        "Osteoarthritis"
+      ],
+      "a": "Osteoporosis"
+    },
+    {
+      "q": "What is the common name for a fungal skin infection of the foot, medically called tinea pedis?",
+      "options": [
+        "Athlete's foot",
+        "Bunion",
+        "Plantar wart",
+        "Hammertoe"
+      ],
+      "a": "Athlete's foot"
+    },
+    {
+      "q": "What is the medical term for a severe, potentially life-threatening allergic reaction?",
+      "options": [
+        "Bronchitis",
+        "Rhinitis",
+        "Dermatitis",
+        "Anaphylaxis"
+      ],
+      "a": "Anaphylaxis"
+    },
+    {
+      "q": "Which viral illness is characterized by painful swelling of the parotid salivary glands near the jaw?",
+      "options": [
+        "Rubella",
+        "Polio",
+        "Mumps",
+        "Measles"
+      ],
+      "a": "Mumps"
+    },
+    {
+      "q": "What is the medical term for acid reflux disease, commonly abbreviated GERD?",
+      "options": [
+        "General esophageal reactive disease",
+        "Gastroesophageal reflux disease",
+        "Gastroenteritis reflux deficit",
+        "Gastric enteric renal disorder"
+      ],
+      "a": "Gastroesophageal reflux disease"
+    },
+    {
+      "q": "What is the medical term for a bruise caused by broken blood vessels under the skin?",
+      "options": [
+        "Abrasion",
+        "Incision",
+        "Laceration",
+        "Contusion"
+      ],
+      "a": "Contusion"
+    },
+    {
+      "q": "What is the medical term for tooth decay that creates holes in teeth?",
+      "options": [
+        "Dental calculus",
+        "Dental caries",
+        "Malocclusion",
+        "Periodontitis"
+      ],
+      "a": "Dental caries"
+    },
+    {
+      "q": "Which common viral infection is the most frequent cause of the common cold?",
+      "options": [
+        "Rotavirus",
+        "Hantavirus",
+        "Rhinovirus",
+        "Rabies virus"
+      ],
+      "a": "Rhinovirus"
+    },
+    {
+      "q": "What is the medical term for swelling caused by excess fluid trapped in body tissues?",
+      "options": [
+        "Erythema",
+        "Embolism",
+        "Exudate",
+        "Edema"
+      ],
+      "a": "Edema"
+    },
+    {
+      "q": "What condition causes the skin and underlying tissues to freeze after prolonged exposure to subfreezing temperatures?",
+      "options": [
+        "Frostbite",
+        "Heat exhaustion",
+        "Sunburn",
+        "Chilblains"
+      ],
+      "a": "Frostbite"
+    },
+    {
+      "q": "What is the medical term for a sensation of spinning or dizziness even when standing still?",
+      "options": [
+        "Aphasia",
+        "Lethargy",
+        "Vertigo",
+        "Paresthesia"
+      ],
+      "a": "Vertigo"
+    },
+    {
+      "q": "What is the common term for a myocardial infarction?",
+      "options": [
+        "Heart attack",
+        "Cardiac arrest",
+        "Arrhythmia",
+        "Heart murmur"
+      ],
+      "a": "Heart attack"
+    },
+    {
+      "q": "Which progressive brain disorder is the most common cause of dementia in older adults?",
+      "options": [
+        "Alzheimer disease",
+        "Guillain-Barre syndrome",
+        "Huntington disease",
+        "Bell palsy"
+      ],
+      "a": "Alzheimer disease"
+    },
+    {
+      "q": "What is the common name for a painful red bump on the edge of an eyelid caused by a blocked oil gland?",
+      "options": [
+        "Pinguecula",
+        "Stye",
+        "Xanthelasma",
+        "Pterygium"
+      ],
+      "a": "Stye"
+    },
+    {
+      "q": "What type of fracture occurs when a broken bone pierces through the skin?",
+      "options": [
+        "Open fracture",
+        "Hairline fracture",
+        "Greenstick fracture",
+        "Compression fracture"
+      ],
+      "a": "Open fracture"
+    },
+    {
+      "q": "What is the medical term for habitual teeth grinding, especially during sleep?",
+      "options": [
+        "Bruxism",
+        "Trismus",
+        "Xerostomia",
+        "Halitosis"
+      ],
+      "a": "Bruxism"
+    },
+    {
+      "q": "Which type of germs are antibiotics designed to treat?",
+      "options": [
+        "Allergens",
+        "Prions",
+        "Bacteria",
+        "Viruses"
+      ],
+      "a": "Bacteria"
+    },
+    {
+      "q": "Who discovered penicillin in 1928, ushering in the era of modern antibiotics?",
+      "options": [
+        "Robert Koch",
+        "Louis Pasteur",
+        "Edward Jenner",
+        "Alexander Fleming"
+      ],
+      "a": "Alexander Fleming"
+    },
+    {
+      "q": "Which class of medications blocks histamine receptors to relieve allergy symptoms like sneezing and itching?",
+      "options": [
+        "Anticoagulants",
+        "Antipyretics",
+        "Anticonvulsants",
+        "Antihistamines"
+      ],
+      "a": "Antihistamines"
+    },
+    {
+      "q": "What is an inactive substance given in a clinical trial to compare against an active drug called?",
+      "options": [
+        "Placebo",
+        "Antigen",
+        "Adjuvant",
+        "Probiotic"
+      ],
+      "a": "Placebo"
+    },
+    {
+      "q": "What is a disease outbreak that spreads across multiple countries or continents called?",
+      "options": [
+        "Endemic",
+        "Pandemic",
+        "Sporadic",
+        "Idiopathic"
+      ],
+      "a": "Pandemic"
+    },
+    {
+      "q": "Which B vitamin is strongly recommended before and during early pregnancy to help prevent neural tube defects?",
+      "options": [
+        "Riboflavin",
+        "Folic acid",
+        "Biotin",
+        "Niacin"
+      ],
+      "a": "Folic acid"
+    },
+    {
+      "q": "Which type of dietary carbohydrate cannot be digested by human enzymes but helps support bowel regularity?",
+      "options": [
+        "Maltose",
+        "Glucose",
+        "Dietary fiber",
+        "Glycogen"
+      ],
+      "a": "Dietary fiber"
+    },
+    {
+      "q": "Which class of fatty acids found in fatty fish like salmon is well known for supporting heart health?",
+      "options": [
+        "Trans fatty acids",
+        "Omega-3 fatty acids",
+        "Lauric acids",
+        "Saturated fatty acids"
+      ],
+      "a": "Omega-3 fatty acids"
+    },
+    {
+      "q": "What are live beneficial microorganisms consumed in foods like yogurt to support gut health called?",
+      "options": [
+        "Antiseptics",
+        "Probiotics",
+        "Pathogens",
+        "Antibiotics"
+      ],
+      "a": "Probiotics"
+    },
+    {
+      "q": "Which everyday over-the-counter pain reliever is chemically known as acetylsalicylic acid?",
+      "options": [
+        "Naproxen",
+        "Acetaminophen",
+        "Aspirin",
+        "Ibuprofen"
+      ],
+      "a": "Aspirin"
+    },
+    {
+      "q": "Which English physician developed the first successful smallpox vaccine in 1796?",
+      "options": [
+        "Joseph Lister",
+        "Edward Jenner",
+        "John Snow",
+        "William Harvey"
+      ],
+      "a": "Edward Jenner"
+    },
+    {
+      "q": "What is the practice of separating people who have been exposed to a contagious disease to see if they become sick?",
+      "options": [
+        "Quarantine",
+        "Palliative care",
+        "Triage",
+        "Prophylaxis"
+      ],
+      "a": "Quarantine"
+    },
+    {
+      "q": "What is the process of sorting patients by urgency of need in an emergency room or disaster?",
+      "options": [
+        "Quarantine",
+        "Debridement",
+        "Triage",
+        "Resuscitation"
+      ],
+      "a": "Triage"
+    },
+    {
+      "q": "Which hormone is commonly known as the 'fight-or-flight' hormone released during acute stress?",
+      "options": [
+        "Prolactin",
+        "Gastrin",
+        "Adrenaline",
+        "Calcitonin"
+      ],
+      "a": "Adrenaline"
+    },
+    {
+      "q": "Which natural brain chemicals released during exercise help reduce pain perception and boost mood?",
+      "options": [
+        "Cytokines",
+        "Endorphins",
+        "Histamines",
+        "Prostaglandins"
+      ],
+      "a": "Endorphins"
+    },
+    {
+      "q": "What medical procedure uses a machine to filter waste and excess fluid from the blood when the kidneys fail?",
+      "options": [
+        "Chemotherapy",
+        "Dialysis",
+        "Angioplasty",
+        "Endoscopy"
+      ],
+      "a": "Dialysis"
+    },
+    {
+      "q": "What is the standard name for the childhood vaccine abbreviated MMR?",
+      "options": [
+        "Measles, meningitis, and rotavirus",
+        "Measles, mumps, and rubella",
+        "Meningitis, malaria, and rabies",
+        "Mumps, mononucleosis, and rubella"
+      ],
+      "a": "Measles, mumps, and rubella"
+    },
+    {
+      "q": "What type of medication is specifically used to lower a fever?",
+      "options": [
+        "Antitussive",
+        "Antiemetic",
+        "Antipyretic",
+        "Antispasmodic"
+      ],
+      "a": "Antipyretic"
+    },
+    {
+      "q": "What is the name of the tiny mesh tube inserted into a narrowed artery to help keep it open?",
+      "options": [
+        "Stent",
+        "Shunt",
+        "Cannula",
+        "Catheter"
+      ],
+      "a": "Stent"
+    },
+    {
+      "q": "Which trace mineral is added to table salt in many countries to prevent thyroid goiter?",
+      "options": [
+        "Selenium",
+        "Iodine",
+        "Copper",
+        "Zinc"
+      ],
+      "a": "Iodine"
+    },
+    {
+      "q": "Which mineral is commonly added to drinking water and toothpaste to help prevent tooth decay?",
+      "options": [
+        "Manganese",
+        "Magnesium",
+        "Phosphorus",
+        "Fluoride"
+      ],
+      "a": "Fluoride"
+    },
+    {
+      "q": "What is the term for a medication that can be purchased without a doctor's prescription?",
+      "options": [
+        "Controlled substance",
+        "Compounded drug",
+        "Orphan drug",
+        "Over-the-counter"
+      ],
+      "a": "Over-the-counter"
+    },
+    {
+      "q": "Which body system uses a network of vessels, nodes, and organs to return fluid to the bloodstream and support immunity?",
+      "options": [
+        "Lymphatic system",
+        "Endocrine system",
+        "Muscular system",
+        "Urinary system"
+      ],
+      "a": "Lymphatic system"
+    },
+    {
+      "q": "What is the medical term for the surgical delivery of a baby through incisions in the abdomen and uterus?",
+      "options": [
+        "Hysterectomy",
+        "Laparoscopy",
+        "Episiotomy",
+        "Cesarean section"
+      ],
+      "a": "Cesarean section"
+    },
+    {
+      "q": "What is the term for a doctor's prediction of the likely course and outcome of a disease?",
+      "options": [
+        "Etiology",
+        "Pathology",
+        "Prognosis",
+        "Diagnosis"
+      ],
+      "a": "Prognosis"
+    },
+    {
+      "q": "Which common kitchen-accident injury is classified into first-, second-, and third-degree severity?",
+      "options": [
+        "Burn",
+        "Dislocation",
+        "Hernia",
+        "Fracture"
+      ],
+      "a": "Burn"
+    },
+    {
+      "q": "What is the medical term for a flexible tube inserted into the body to drain fluids or deliver medications?",
+      "options": [
+        "Forceps",
+        "Speculum",
+        "Scalpel",
+        "Catheter"
+      ],
+      "a": "Catheter"
+    },
+    {
+      "q": "Which organ system is responsible for secreting hormones directly into the bloodstream?",
+      "options": [
+        "Exocrine system",
+        "Endocrine system",
+        "Skeletal system",
+        "Respiratory system"
+      ],
+      "a": "Endocrine system"
+    },
+    {
+      "q": "What is the common name for the involuntary spasm of the diaphragm followed by sudden closure of the vocal cords?",
+      "options": [
+        "Cough",
+        "Yawn",
+        "Sneeze",
+        "Hiccup"
+      ],
+      "a": "Hiccup"
+    },
+    {
+      "q": "What is the medical term for difficulty falling asleep or staying asleep?",
+      "options": [
+        "Narcolepsy",
+        "Somnambulism",
+        "Insomnia",
+        "Hypersomnia"
+      ],
+      "a": "Insomnia"
+    },
+    {
+      "q": "Which clear, gel-like substance fills the large space behind the lens of the eyeball to help maintain its round shape?",
+      "options": [
+        "Tear film",
+        "Aqueous humor",
+        "Bile",
+        "Vitreous humor"
+      ],
+      "a": "Vitreous humor"
+    },
+    {
+      "q": "What is the common name for otitis media, a frequent childhood illness?",
+      "options": [
+        "Middle ear infection",
+        "Strep throat",
+        "Pink eye",
+        "Swimmer's ear"
+      ],
+      "a": "Middle ear infection"
+    },
+    {
+      "q": "What is the name of the emergency medication used to rapidly reverse an opioid overdose?",
+      "options": [
+        "Naloxone",
+        "Flumazenil",
+        "Epinephrine",
+        "Atropine"
+      ],
+      "a": "Naloxone"
+    }
+  ],
   "medium": [
     {
-      "q": "Which heart valve separates the left atrium from the left ventricle?",
-      "options": ["Tricuspid valve", "Mitral valve", "Pulmonary valve", "Aortic valve"],
-      "a": "Mitral valve"
+      "q": "Which heart valve separates the left ventricle from the aorta?",
+      "options": [
+        "Tricuspid valve",
+        "Mitral valve",
+        "Pulmonary valve",
+        "Aortic valve"
+      ],
+      "a": "Aortic valve"
     },
     {
-      "q": "What is the medical term for difficulty swallowing?",
-      "options": ["Dysphasia", "Dysphagia", "Dyspnea", "Dyspepsia"],
-      "a": "Dysphagia"
+      "q": "Which electrical relay node delays impulses between the atria and ventricles so the ventricles can fill completely?",
+      "options": [
+        "Carotid body",
+        "Atrioventricular node",
+        "Sinoatrial node",
+        "Purkinje network"
+      ],
+      "a": "Atrioventricular node"
     },
     {
-      "q": "Which gland is often referred to as the master gland of the endocrine system?",
-      "options": ["Thyroid gland", "Adrenal gland", "Pituitary gland", "Pineal gland"],
-      "a": "Pituitary gland"
+      "q": "What is the percentage of blood pumped out of a filled left ventricle with each heartbeat called?",
+      "options": [
+        "Venous return",
+        "Stroke index",
+        "Pulse pressure",
+        "Ejection fraction"
+      ],
+      "a": "Ejection fraction"
     },
     {
-      "q": "What is the medical term for a nosebleed?",
-      "options": ["Hemoptysis", "Epistaxis", "Hematemesis", "Rhinorrhea"],
-      "a": "Epistaxis"
+      "q": "Which common arrhythmia is characterized by rapid, irregular electrical firing in the upper chambers of the heart?",
+      "options": [
+        "Atrial fibrillation",
+        "First-degree AV block",
+        "Sinus bradycardia",
+        "Junctional escape rhythm"
+      ],
+      "a": "Atrial fibrillation"
     },
     {
-      "q": "Which electrolyte is the primary intracellular cation in the human body?",
-      "options": ["Sodium", "Potassium", "Calcium", "Chloride"],
-      "a": "Potassium"
+      "q": "What is the medical term for chest pain or pressure caused by reduced blood flow to the heart muscle?",
+      "options": [
+        "Angina pectoris",
+        "Endocarditis",
+        "Claudication",
+        "Pericarditis"
+      ],
+      "a": "Angina pectoris"
     },
     {
-      "q": "In which part of the digestive tract does the majority of nutrient absorption occur?",
-      "options": ["Stomach", "Small intestine", "Large intestine", "Esophagus"],
-      "a": "Small intestine"
+      "q": "Which potentially fatal condition occurs when a blood clot travels through the bloodstream and lodges in a lung artery?",
+      "options": [
+        "Pleural effusion",
+        "Pneumothorax",
+        "Bronchiectasis",
+        "Pulmonary embolism"
+      ],
+      "a": "Pulmonary embolism"
     },
     {
-      "q": "What is the medical term for abnormally low blood potassium levels?",
-      "options": ["Hyperkalemia", "Hypokalemia", "Hyponatremia", "Hypocalcemia"],
-      "a": "Hypokalemia"
+      "q": "What is the buildup of fatty plaques inside arterial walls that narrows and stiffens blood vessels called?",
+      "options": [
+        "Vasculitis",
+        "Arteriovenous fistula",
+        "Atherosclerosis",
+        "Thrombolysis"
+      ],
+      "a": "Atherosclerosis"
     },
     {
-      "q": "Which nerve innervates the diaphragm to stimulate breathing?",
-      "options": ["Vagus nerve", "Phrenic nerve", "Sciatic nerve", "Radial nerve"],
-      "a": "Phrenic nerve"
+      "q": "What is the medical term for an infection or inflammation of the inner lining of the heart chambers and valves?",
+      "options": [
+        "Myocarditis",
+        "Arteritis",
+        "Pericarditis",
+        "Endocarditis"
+      ],
+      "a": "Endocarditis"
     },
     {
-      "q": "What is the medical term for an abnormally slow resting heart rate?",
-      "options": ["Tachycardia", "Bradycardia", "Fibrillation", "Pericarditis"],
-      "a": "Bradycardia"
+      "q": "Which major vein carries nutrient-rich blood from the gastrointestinal tract directly to the liver for processing?",
+      "options": [
+        "Azygos vein",
+        "Inferior vena cava",
+        "Renal vein",
+        "Hepatic portal vein"
+      ],
+      "a": "Hepatic portal vein"
     },
     {
-      "q": "Which part of the eye contains photoreceptor cells and converts light into neural signals?",
-      "options": ["Cornea", "Lens", "Retina", "Sclera"],
-      "a": "Retina"
+      "q": "What is the longest vein in the human body, running superficially along the inner leg from foot to groin?",
+      "options": [
+        "Cephalic vein",
+        "Femoral vein",
+        "External jugular vein",
+        "Great saphenous vein"
+      ],
+      "a": "Great saphenous vein"
     },
     {
-      "q": "What is the medical term for shortness of breath?",
-      "options": ["Apnea", "Dyspnea", "Bradypnea", "Orthopnea"],
-      "a": "Dyspnea"
+      "q": "What is the medical term for a sudden drop in blood pressure when standing up from a sitting or lying position?",
+      "options": [
+        "Hypertensive crisis",
+        "Orthostatic hypotension",
+        "Malignant hypertension",
+        "Essential hypertension"
+      ],
+      "a": "Orthostatic hypotension"
     },
     {
-      "q": "Which lipoprotein is commonly known as good cholesterol?",
-      "options": ["LDL", "HDL", "VLDL", "Triglycerides"],
-      "a": "HDL"
+      "q": "Which condition causes episodic vasospasm of the fingers or toes in response to cold or stress, turning them white and blue?",
+      "options": [
+        "Erythromelalgia",
+        "Buerger disease",
+        "Lymphedema",
+        "Raynaud phenomenon"
+      ],
+      "a": "Raynaud phenomenon"
     },
     {
-      "q": "Which blood vessel supplies oxygenated blood directly to the heart muscle?",
-      "options": ["Pulmonary artery", "Coronary artery", "Carotid artery", "Subclavian artery"],
-      "a": "Coronary artery"
+      "q": "Which lipoprotein is commonly referred to as 'bad cholesterol' because high levels promote arterial plaque buildup?",
+      "options": [
+        "LDL",
+        "Albumin",
+        "HDL",
+        "Transferrin"
+      ],
+      "a": "LDL"
     },
     {
-      "q": "What is the medical term for inflammation of the liver?",
-      "options": ["Nephritis", "Hepatitis", "Gastritis", "Pancreatitis"],
-      "a": "Hepatitis"
+      "q": "What substance secreted by type II alveolar cells reduces surface tension to keep the lung air sacs from collapsing?",
+      "options": [
+        "Mucin",
+        "Fibrin",
+        "Elastin",
+        "Surfactant"
+      ],
+      "a": "Surfactant"
     },
     {
-      "q": "Which hormone stimulates red blood cell production in the bone marrow?",
-      "options": ["Erythropoietin", "Aldosterone", "Cortisol", "Calcitonin"],
-      "a": "Erythropoietin"
+      "q": "What is the medical term for air trapped in the pleural space, causing partial or complete collapse of a lung?",
+      "options": [
+        "Empyema",
+        "Hemothorax",
+        "Chylothorax",
+        "Pneumothorax"
+      ],
+      "a": "Pneumothorax"
     },
     {
-      "q": "What is the tiny gap between two neurons where neurotransmitters are released?",
-      "options": ["Axon", "Dendrite", "Synapse", "Myelin sheath"],
-      "a": "Synapse"
+      "q": "What is the anatomical ridge at the base of the trachea where it divides into the left and right main bronchi?",
+      "options": [
+        "Apex",
+        "Hilum",
+        "Lingula",
+        "Carina"
+      ],
+      "a": "Carina"
     },
     {
-      "q": "Which bone is located on the thumb side of the human forearm?",
-      "options": ["Ulna", "Radius", "Humerus", "Fibula"],
-      "a": "Radius"
+      "q": "What is the medical term for partial or complete collapse of alveoli in a region of the lung?",
+      "options": [
+        "Atelectasis",
+        "Asbestosis",
+        "Pleurisy",
+        "Bronchiolitis"
+      ],
+      "a": "Atelectasis"
     },
     {
-      "q": "What is the medical term for a blood clot that forms inside a blood vessel?",
-      "options": ["Embolus", "Thrombus", "Aneurysm", "Hematoma"],
-      "a": "Thrombus"
+      "q": "Which central compartment of the thoracic cavity lies between the lungs and houses the heart, trachea, and esophagus?",
+      "options": [
+        "Pericardial sinus",
+        "Mediastinum",
+        "Pleural recess",
+        "Retroperitoneum"
+      ],
+      "a": "Mediastinum"
     },
     {
-      "q": "Which vitamin is essential for synthesizing clotting factors in the liver?",
-      "options": ["Vitamin B12", "Vitamin E", "Vitamin K", "Vitamin A"],
-      "a": "Vitamin K"
+      "q": "What is the volume of air inhaled or exhaled during a single normal, quiet breath called?",
+      "options": [
+        "Inspiratory reserve volume",
+        "Vital capacity",
+        "Tidal volume",
+        "Residual volume"
+      ],
+      "a": "Tidal volume"
     },
     {
-      "q": "What is the medical term for temporary cessation of breathing, especially during sleep?",
-      "options": ["Dyspnea", "Apnea", "Tachypnea", "Stridor"],
-      "a": "Apnea"
-    },
-  {
-    "q": "Which structure in the lungs is the primary site of gas exchange between air and blood?",
-    "options": ["Bronchi", "Bronchioles", "Alveoli", "Trachea"],
-    "a": "Alveoli"
-  },
-  {
-    "q": "What is the primary function of the hormone aldosterone?",
-    "options": ["Regulate blood glucose", "Control metabolic rate", "Regulate sodium and potassium balance", "Stimulate bone growth"],
-    "a": "Regulate sodium and potassium balance"
-  },
-  {
-    "q": "Which chamber of the heart receives oxygenated blood directly from the lungs?",
-    "options": ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"],
-    "a": "Left atrium"
-  },
-  {
-    "q": "What is the medical term for the surgical removal of the gallbladder?",
-    "options": ["Gastrectomy", "Cholecystectomy", "Appendectomy", "Colectomy"],
-    "a": "Cholecystectomy"
-  },
-  {
-    "q": "Which type of joint allows for the greatest range of motion in the human body?",
-    "options": ["Hinge joint", "Ball-and-socket joint", "Pivot joint", "Saddle joint"],
-    "a": "Ball-and-socket joint"
-  },
-  {
-    "q": "What is the enzyme found in saliva that begins the digestion of starches?",
-    "options": ["Pepsin", "Lipase", "Amylase", "Trypsin"],
-    "a": "Amylase"
-  },
-  {
-    "q": "Which part of the nephron is primarily responsible for the reabsorption of water?",
-    "options": ["Glomerulus", "Loop of Henle", "Proximal convoluted tubule", "Distal convoluted tubule"],
-    "a": "Loop of Henle"
-  },
-  {
-    "q": "What is the term for an abnormal lateral curvature of the spine?",
-    "options": ["Kyphosis", "Lordosis", "Scoliosis", "Hernia"],
-    "a": "Scoliosis"
-  },
-  {
-    "q": "Which white blood cells are the first to arrive at the site of an acute bacterial infection?",
-    "options": ["Lymphocytes", "Monocytes", "Neutrophils", "Eosinophils"],
-    "a": "Neutrophils"
-  },
-  {
-    "q": "What is the main physiological role of cortisol in the body?",
-    "options": ["Increase heart rate", "Promote sleep", "Help the body respond to stress and regulate metabolism", "Lower blood pressure"],
-    "a": "Help the body respond to stress and regulate metabolism"
-  },
-  {
-    "q": "Which cranial nerve is responsible for transmitting visual information from the retina to the brain?",
-    "options": ["Trochlear nerve", "Optic nerve", "Oculomotor nerve", "Trigeminal nerve"],
-    "a": "Optic nerve"
-  },
-  {
-    "q": "What is the role of the pyloric sphincter in the digestive system?",
-    "options": ["Prevent stomach acid from entering the esophagus", "Regulate the passage of food from stomach to small intestine", "Control bile flow into the duodenum", "Absorb nutrients from the colon"],
-    "a": "Regulate the passage of food from stomach to small intestine"
-  },
-  {
-    "q": "Which protein is the most abundant in the human body, providing structural support to skin, tendons, and bones?",
-    "options": ["Keratin", "Collagen", "Elastin", "Albumin"],
-    "a": "Collagen"
-  },
-  {
-    "q": "What is the medical term for the inflammation of the membrane lining the abdominal cavity?",
-    "options": ["Gastritis", "Peritonitis", "Pleurisy", "Colitis"],
-    "a": "Peritonitis"
-  },
-  {
-    "q": "Which structure connects the two cerebral hemispheres of the brain?",
-    "options": ["Thalamus", "Corpus callosum", "Brainstem", "Cerebellum"],
-    "a": "Corpus callosum"
-  },
-  {
-    "q": "What condition occurs when the blood supply to part of the brain is interrupted or reduced?",
-    "options": ["Myocardial infarction", "Aneurysm", "Stroke", "Embolism"],
-    "a": "Stroke"
-  },
-  {
-    "q": "Which cells in the stomach secrete hydrochloric acid?",
-    "options": ["Chief cells", "Mucous cells", "Parietal cells", "G cells"],
-    "a": "Parietal cells"
-  },
-  {
-    "q": "What is the function of the Eustachian tube?",
-    "options": ["Amplify sound waves", "Drain fluid and equalize pressure in the middle ear", "House the organs of equilibrium", "Transmit nerve impulses to the auditory cortex"],
-    "a": "Drain fluid and equalize pressure in the middle ear"
-  },
-  {
-    "q": "Which organ is responsible for the production of red blood cells in adults?",
-    "options": ["Liver", "Spleen", "Red bone marrow", "Lymph nodes"],
-    "a": "Red bone marrow"
-  },
-  {
-    "q": "What is the term for the volume of blood pumped by the heart in one minute?",
-    "options": ["Stroke volume", "Cardiac output", "Ejection fraction", "Heart rate"],
-    "a": "Cardiac output"
-  },
-          {
-      "q": "Which valve prevents blood from flowing backward from the right ventricle into the right atrium?",
-      "options": ["Mitral valve", "Tricuspid valve", "Aortic valve", "Pulmonary valve"],
-      "a": "Tricuspid valve"
+      "q": "What is the medical term for an abnormally elevated level of carbon dioxide in the arterial blood?",
+      "options": [
+        "Hypercapnia",
+        "Hypocapnia",
+        "Alkalosis",
+        "Hypoxemia"
+      ],
+      "a": "Hypercapnia"
     },
     {
-      "q": "What is the medical term for low blood sodium levels?",
-      "options": ["Hypernatremia", "Hyponatremia", "Hypokalemia", "Hypocalcemia"],
-      "a": "Hyponatremia"
+      "q": "Which high-pitched inspiratory sound usually indicates narrowing or obstruction of the upper airway?",
+      "options": [
+        "Rhonchi",
+        "Crackles",
+        "Pleural rub",
+        "Stridor"
+      ],
+      "a": "Stridor"
     },
     {
-      "q": "Which hormone secreted by the anterior pituitary stimulates the thyroid gland?",
-      "options": ["ACTH", "TSH", "FSH", "ADH"],
-      "a": "TSH"
+      "q": "What breathing test measures how much air a person can inhale and exhale and how quickly they can empty their lungs?",
+      "options": [
+        "Capnography",
+        "Spirometry",
+        "Polysomnography",
+        "Bronchoscopy"
+      ],
+      "a": "Spirometry"
     },
     {
-      "q": "What is the protective sac that surrounds the heart?",
-      "options": ["Pleura", "Pericardium", "Peritoneum", "Meninges"],
-      "a": "Pericardium"
+      "q": "Which chronic lung disease involves permanent destruction of alveolar walls, reducing surface area for gas exchange?",
+      "options": [
+        "Tuberculosis",
+        "Pneumonia",
+        "Emphysema",
+        "Sarcoidosis"
+      ],
+      "a": "Emphysema"
     },
     {
-      "q": "Which section of the small intestine comes immediately after the stomach?",
-      "options": ["Jejunum", "Ileum", "Duodenum", "Cecum"],
-      "a": "Duodenum"
+      "q": "Which is the final and longest segment of the small intestine, connecting to the large intestine?",
+      "options": [
+        "Jejunum",
+        "Cecum",
+        "Ileum",
+        "Duodenum"
+      ],
+      "a": "Ileum"
     },
     {
-      "q": "What is the medical term for ringing or buzzing in the ears?",
-      "options": ["Vertigo", "Tinnitus", "Otitis", "Presbycusis"],
-      "a": "Tinnitus"
+      "q": "Which middle section of the small intestine lies between the duodenum and the ileum?",
+      "options": [
+        "Fundus",
+        "Jejunum",
+        "Rectum",
+        "Cecum"
+      ],
+      "a": "Jejunum"
     },
     {
-      "q": "Which neurotransmitter is primarily responsible for stimulating skeletal muscle contraction?",
-      "options": ["Dopamine", "Serotonin", "Acetylcholine", "GABA"],
-      "a": "Acetylcholine"
+      "q": "Which cells in the stomach lining secrete pepsinogen, the inactive precursor to the protein-digesting enzyme pepsin?",
+      "options": [
+        "Paneth cells",
+        "Goblet cells",
+        "Parietal cells",
+        "Chief cells"
+      ],
+      "a": "Chief cells"
     },
     {
-      "q": "What is the medical term for an abnormally rapid resting heart rate?",
-      "options": ["Bradycardia", "Tachycardia", "Asystole", "Syncope"],
-      "a": "Tachycardia"
+      "q": "Which bacterium is the primary infectious cause of peptic ulcer disease and chronic gastritis?",
+      "options": [
+        "Campylobacter jejuni",
+        "Vibrio cholerae",
+        "Escherichia coli",
+        "Helicobacter pylori"
+      ],
+      "a": "Helicobacter pylori"
     },
     {
-      "q": "Which structure in the brain acts as the primary relay station for sensory information?",
-      "options": ["Hypothalamus", "Thalamus", "Amygdala", "Hippocampus"],
-      "a": "Thalamus"
+      "q": "What is the medical term for vomiting blood?",
+      "options": [
+        "Hematochezia",
+        "Melena",
+        "Hematemesis",
+        "Hemoptysis"
+      ],
+      "a": "Hematemesis"
     },
     {
-      "q": "What is the medical term for kidney stones?",
-      "options": ["Cholelithiasis", "Nephrolithiasis", "Nephritis", "Pyelonephritis"],
-      "a": "Nephrolithiasis"
+      "q": "What is the medical term for painful swallowing?",
+      "options": [
+        "Odynophagia",
+        "Polyphagia",
+        "Aphagia",
+        "Dysphagia"
+      ],
+      "a": "Odynophagia"
     },
     {
-      "q": "Which vitamin deficiency causes scurvy?",
-      "options": ["Vitamin A", "Vitamin B1", "Vitamin C", "Vitamin D"],
-      "a": "Vitamin C"
+      "q": "What is the medical term for pale, bulky, foul-smelling stools containing excess unabsorbed fat?",
+      "options": [
+        "Hematochezia",
+        "Steatorrhea",
+        "Borborigmi",
+        "Tenesmus"
+      ],
+      "a": "Steatorrhea"
     },
     {
-      "q": "What is the name of the first cervical vertebra that supports the skull?",
-      "options": ["Axis", "Atlas", "Sacrum", "Coccyx"],
-      "a": "Atlas"
+      "q": "Which condition involves chronic, irreversible scarring and nodularity of the liver that impairs its function?",
+      "options": [
+        "Cholecystitis",
+        "Cirrhosis",
+        "Steatosis",
+        "Cholestasis"
+      ],
+      "a": "Cirrhosis"
     },
     {
-      "q": "Which hormone promotes water reabsorption in the kidneys to prevent dehydration?",
-      "options": ["Oxytocin", "Antidiuretic hormone", "Calcitonin", "Glucagon"],
-      "a": "Antidiuretic hormone"
+      "q": "What is the medical term for delayed emptying of the stomach in the absence of a mechanical blockage?",
+      "options": [
+        "Intussusception",
+        "Gastroparesis",
+        "Achalasia",
+        "Pyloric stenosis"
+      ],
+      "a": "Gastroparesis"
     },
     {
-      "q": "What is the medical term for fainting due to a temporary drop in blood flow to the brain?",
-      "options": ["Vertigo", "Syncope", "Ataxia", "Aphasia"],
-      "a": "Syncope"
+      "q": "Which inflammatory bowel disease can affect any part of the GI tract from mouth to anus with skip lesions?",
+      "options": [
+        "Crohn disease",
+        "Celiac disease",
+        "Ulcerative colitis",
+        "Diverticulosis"
+      ],
+      "a": "Crohn disease"
     },
     {
-      "q": "Which type of muscle tissue is found in the walls of hollow internal organs like the stomach and blood vessels?",
-      "options": ["Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Striated muscle"],
-      "a": "Smooth muscle"
+      "q": "Which condition occurs when one segment of the intestine telescopes inside an adjacent segment?",
+      "options": [
+        "Volvulus",
+        "Intussusception",
+        "Hiatal hernia",
+        "Malrotation"
+      ],
+      "a": "Intussusception"
     },
     {
-      "q": "What is the medical term for inflammation of the membranes surrounding the brain and spinal cord?",
-      "options": ["Encephalitis", "Meningitis", "Myelitis", "Neuritis"],
-      "a": "Meningitis"
+      "q": "What is the medical term for twisting of a loop of intestine around its mesentery, risking bowel obstruction?",
+      "options": [
+        "Fistula",
+        "Volvulus",
+        "Diverticulitis",
+        "Intussusception"
+      ],
+      "a": "Volvulus"
     },
     {
-      "q": "Which blood test measures average blood sugar levels over the past two to three months?",
-      "options": ["Fasting glucose", "Hemoglobin A1c", "C-reactive protein", "Lipid panel"],
-      "a": "Hemoglobin A1c"
+      "q": "Which specialized resident macrophages line the sinusoids of the liver and clear pathogens from portal blood?",
+      "options": [
+        "Kupffer cells",
+        "Microglia",
+        "Dust cells",
+        "Langerhans cells"
+      ],
+      "a": "Kupffer cells"
     },
     {
-      "q": "What is the medical term for coughing up blood from the respiratory tract?",
-      "options": ["Hematemesis", "Hemoptysis", "Epistaxis", "Melena"],
-      "a": "Hemoptysis"
+      "q": "What is the classic anatomical landmark on the right lower abdomen where tenderness suggests acute appendicitis?",
+      "options": [
+        "Cullen zone",
+        "McBurney point",
+        "Murphy point",
+        "Rovsing ridge"
+      ],
+      "a": "McBurney point"
     },
     {
-      "q": "Which part of the brain plays a central role in forming new long-term memories?",
-      "options": ["Hippocampus", "Cerebellum", "Medulla oblongata", "Pons"],
-      "a": "Hippocampus"
+      "q": "Which pigment formed from the breakdown of heme gives bile its yellow-green color?",
+      "options": [
+        "Melanin",
+        "Myoglobin",
+        "Bilirubin",
+        "Hemosiderin"
+      ],
+      "a": "Bilirubin"
     },
     {
-      "q": "What is the name of the enzyme that breaks down triglycerides into fatty acids and glycerol?",
-      "options": ["Amylase", "Protease", "Lipase", "Lactase"],
-      "a": "Lipase"
+      "q": "Which tuft of tiny capillaries inside the nephron performs the initial filtration of blood plasma?",
+      "options": [
+        "Collecting duct",
+        "Loop of Henle",
+        "Glomerulus",
+        "Renal pelvis"
+      ],
+      "a": "Glomerulus"
     },
     {
-    "q": "Which protein hormone secreted by the pancreas raises blood glucose levels by stimulating glycogen breakdown in the liver?",
-    "options": ["Insulin", "Glucagon", "Somatostatin", "Gastrin"],
-    "a": "Glucagon"
-  },
-  {
-    "q": "What is the medical term for double vision?",
-    "options": ["Myopia", "Diplopia", "Presbyopia", "Astigmatism"],
-    "a": "Diplopia"
-  },
-  {
-    "q": "Which layer of the meninges is the tough, outermost membrane covering the brain and spinal cord?",
-    "options": ["Pia mater", "Arachnoid mater", "Dura mater", "Periosteum"],
-    "a": "Dura mater"
-  },
-  {
-    "q": "What is the medical term for an excessive accumulation of fluid in the pleural cavity?",
-    "options": ["Pneumothorax", "Pleural effusion", "Atelectasis", "Emphysema"],
-    "a": "Pleural effusion"
-  },
-  {
-    "q": "Which cranial nerve controls facial expression and conveys taste sensations from the anterior two-thirds of the tongue?",
-    "options": ["Trigeminal nerve", "Facial nerve", "Glossopharyngeal nerve", "Hypoglossal nerve"],
-    "a": "Facial nerve"
-  },
-  {
-    "q": "What is the medical term for painful or difficult urination?",
-    "options": ["Polyuria", "Dysuria", "Anuria", "Hematuria"],
-    "a": "Dysuria"
-  },
-  {
-    "q": "Which type of anemia is caused by a deficiency of Vitamin B12 due to a lack of intrinsic factor?",
-    "options": ["Iron-deficiency anemia", "Pernicious anemia", "Sickle cell anemia", "Aplastic anemia"],
-    "a": "Pernicious anemia"
-  },
-  {
-    "q": "What is the name of the pacemaker of the heart located in the right atrium?",
-    "options": ["Atrioventricular node", "Sinoatrial node", "Bundle of His", "Purkinje fibers"],
-    "a": "Sinoatrial node"
-  },
-  {
-    "q": "Which condition is characterized by increased intraocular pressure that can damage the optic nerve?",
-    "options": ["Cataract", "Glaucoma", "Macular degeneration", "Retinal detachment"],
-    "a": "Glaucoma"
-  },
-  {
-    "q": "What is the medical term for the surgical repair or reconstruction of a joint?",
-    "options": ["Arthroscopy", "Arthroplasty", "Arthrodesis", "Arthrotomy"],
-    "a": "Arthroplasty"
-  },
-  {
-    "q": "Which hormone produced by the pineal gland helps regulate sleep-wake cycles?",
-    "options": ["Serotonin", "Melatonin", "Cortisol", "Dopamine"],
-    "a": "Melatonin"
-  },
-  {
-    "q": "What is the medical term for an abnormally high white blood cell count?",
-    "options": ["Leukopenia", "Leukocytosis", "Thrombocytopenia", "Erythrocytosis"],
-    "a": "Leukocytosis"
-  },
-  {
-    "q": "Which part of the brain regulates body temperature, hunger, thirst, and autonomic nervous system activity?",
-    "options": ["Thalamus", "Hypothalamus", "Amygdala", "Pons"],
-    "a": "Hypothalamus"
-  },
-  {
-    "q": "What is the medical term for inflammation of a vein, often accompanied by a blood clot?",
-    "options": ["Arteriosclerosis", "Thrombophlebitis", "Varicosity", "Endocarditis"],
-    "a": "Thrombophlebitis"
-  },
-  {
-    "q": "Which type of bone cell is responsible for breaking down and resorbing bone tissue?",
-    "options": ["Osteoblast", "Osteoclast", "Osteocyte", "Chondrocyte"],
-    "a": "Osteoclast"
-  },
-  {
-    "q": "What is the medical term for the presence of blood in the urine?",
-    "options": ["Proteinuria", "Hematuria", "Glycosuria", "Pyuria"],
-    "a": "Hematuria"
-  },
-  {
-    "q": "Which structure in the inner ear is responsible for hearing by converting sound vibrations into nerve impulses?",
-    "options": ["Semicircular canals", "Cochlea", "Vestibule", "Tympanic membrane"],
-    "a": "Cochlea"
-  },
-  {
-    "q": "What is the medical term for a localized dilation or ballooning of a blood vessel wall?",
-    "options": ["Stenosis", "Aneurysm", "Embolism", "Ischemia"],
-    "a": "Aneurysm"
-  },
-  {
-    "q": "Which vitamin deficiency leads to rickets in children and osteomalacia in adults?",
-    "options": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin E"],
-    "a": "Vitamin D"
-  },
-  {
-    "q": "What is the medical term for the involuntary rhythmic contraction of smooth muscle that moves food through the digestive tract?",
-    "options": ["Segmentation", "Peristalsis", "Mastication", "Deglutition"],
-    "a": "Peristalsis"
-  },
-  {
-    "q": "Which blood vessel carries deoxygenated blood from the right ventricle to the lungs?",
-    "options": ["Pulmonary vein", "Pulmonary artery", "Aorta", "Superior vena cava"],
-    "a": "Pulmonary artery"
-  },
-  {
-    "q": "What is the medical term for a low platelet count?",
-    "options": ["Leukopenia", "Thrombocytopenia", "Neutropenia", "Pancytopenia"],
-    "a": "Thrombocytopenia"
-  },
-  {
-    "q": "Which lobe of the cerebral cortex is primarily responsible for processing auditory information?",
-    "options": ["Frontal lobe", "Parietal lobe", "Temporal lobe", "Occipital lobe"],
-    "a": "Temporal lobe"
-  },
-  {
-    "q": "What is the medical term for gallstones?",
-    "options": ["Nephrolithiasis", "Cholelithiasis", "Cholecystitis", "Cholangitis"],
-    "a": "Cholelithiasis"
-  },
-  {
-    "q": "Which gland secretes parathyroid hormone to increase blood calcium levels?",
-    "options": ["Thyroid gland", "Parathyroid gland", "Adrenal gland", "Thymus"],
-    "a": "Parathyroid gland"
-  },
-  {
-    "q": "What is the medical term for black, tarry stools caused by upper gastrointestinal bleeding?",
-    "options": ["Hematochezia", "Melena", "Steatorrhea", "Diarrhea"],
-    "a": "Melena"
-  },
-  {
-    "q": "Which muscle is the primary extensor of the forearm at the elbow joint?",
-    "options": ["Biceps brachii", "Triceps brachii", "Brachialis", "Deltoid"],
-    "a": "Triceps brachii"
-  },
-  {
-    "q": "What is the medical term for the buildup of fluid in the peritoneal cavity of the abdomen?",
-    "options": ["Edema", "Ascites", "Anasarca", "Lymphedema"],
-    "a": "Ascites"
-  },
-  {
-    "q": "Which cranial nerve is responsible for controlling the muscles of the tongue for speech and swallowing?",
-    "options": ["Vagus nerve", "Accessory nerve", "Hypoglossal nerve", "Glossopharyngeal nerve"],
-    "a": "Hypoglossal nerve"
-  },
-  {
-    "q": "What is the medical term for the death of body tissue due to a lack of blood supply or severe bacterial infection?",
-    "options": ["Fibrosis", "Necrosis", "Atrophy", "Hyperplasia"],
-    "a": "Necrosis"
-  }
-    ],
+      "q": "Which enzyme is released by the kidneys in response to low blood pressure to activate the renin-angiotensin system?",
+      "options": [
+        "Renin",
+        "Pepsin",
+        "Amylase",
+        "Trypsin"
+      ],
+      "a": "Renin"
+    },
+    {
+      "q": "What is the medical term for abnormally low urine output?",
+      "options": [
+        "Nocturia",
+        "Oliguria",
+        "Polyuria",
+        "Enuresis"
+      ],
+      "a": "Oliguria"
+    },
+    {
+      "q": "What is the medical term for waking up repeatedly during the night to urinate?",
+      "options": [
+        "Hematuria",
+        "Anuria",
+        "Nocturia",
+        "Dysuria"
+      ],
+      "a": "Nocturia"
+    },
+    {
+      "q": "What is the medical term for a bacterial infection that ascends to involve the kidney itself?",
+      "options": [
+        "Prostatitis",
+        "Pyelonephritis",
+        "Cystitis",
+        "Urethritis"
+      ],
+      "a": "Pyelonephritis"
+    },
+    {
+      "q": "What is the medical term for swelling of a kidney due to backup of urine from a blocked urinary tract?",
+      "options": [
+        "Nephrosclerosis",
+        "Hydronephrosis",
+        "Renal ptosis",
+        "Polycystic kidney"
+      ],
+      "a": "Hydronephrosis"
+    },
+    {
+      "q": "Which muscle-metabolism waste product is routinely measured in blood tests to estimate kidney filtration function?",
+      "options": [
+        "Bilirubin",
+        "Ketones",
+        "Ammonia",
+        "Creatinine"
+      ],
+      "a": "Creatinine"
+    },
+    {
+      "q": "What is the medical term for abnormally high potassium levels in the blood, which can trigger dangerous arrhythmias?",
+      "options": [
+        "Hypernatremia",
+        "Hypokalemia",
+        "Hypercalcemia",
+        "Hyperkalemia"
+      ],
+      "a": "Hyperkalemia"
+    },
+    {
+      "q": "What is the medical term for abnormally high calcium levels in the blood?",
+      "options": [
+        "Hyperphosphatemia",
+        "Hypermagnesemia",
+        "Hypercalcemia",
+        "Hypocalcemia"
+      ],
+      "a": "Hypercalcemia"
+    },
+    {
+      "q": "Which common non-cancerous enlargement of the prostate gland can obstruct urine flow in older men?",
+      "options": [
+        "Epididymitis",
+        "Benign prostatic hyperplasia",
+        "Hydrocele",
+        "Varicocele"
+      ],
+      "a": "Benign prostatic hyperplasia"
+    },
+    {
+      "q": "What is the medical term for excessive protein in the urine, a hallmark of glomerular kidney damage?",
+      "options": [
+        "Glycosuria",
+        "Ketonuria",
+        "Pyuria",
+        "Proteinuria"
+      ],
+      "a": "Proteinuria"
+    },
+    {
+      "q": "Which hormone secreted by the anterior pituitary stimulates milk production after childbirth?",
+      "options": [
+        "Prolactin",
+        "Inhibin",
+        "Progesterone",
+        "Oxytocin"
+      ],
+      "a": "Prolactin"
+    },
+    {
+      "q": "Which hormone produced by the thyroid's parafollicular (C) cells helps lower blood calcium levels?",
+      "options": [
+        "Parathyroid hormone",
+        "Aldosterone",
+        "Calcitonin",
+        "Thyroxine"
+      ],
+      "a": "Calcitonin"
+    },
+    {
+      "q": "Which autoimmune disorder is the most common cause of hyperthyroidism and often causes bulging eyes?",
+      "options": [
+        "Hashimoto thyroiditis",
+        "Graves disease",
+        "Cushing disease",
+        "Addison disease"
+      ],
+      "a": "Graves disease"
+    },
+    {
+      "q": "Which autoimmune condition is the most common cause of hypothyroidism in iodine-sufficient regions?",
+      "options": [
+        "Riedel thyroiditis",
+        "Graves disease",
+        "Hashimoto thyroiditis",
+        "Subacute thyroiditis"
+      ],
+      "a": "Hashimoto thyroiditis"
+    },
+    {
+      "q": "Which condition results from primary adrenal insufficiency, causing low cortisol and aldosterone levels?",
+      "options": [
+        "Acromegaly",
+        "Cushing syndrome",
+        "Conn syndrome",
+        "Addison disease"
+      ],
+      "a": "Addison disease"
+    },
+    {
+      "q": "Which disorder is caused by excess growth hormone in adults, leading to enlarged hands, feet, and facial bones?",
+      "options": [
+        "Myxedema",
+        "Acromegaly",
+        "Gigantism",
+        "Cretinism"
+      ],
+      "a": "Acromegaly"
+    },
+    {
+      "q": "Which hormone produced primarily by fat cells signals satiety to the brain and helps regulate energy balance?",
+      "options": [
+        "Leptin",
+        "Secretin",
+        "Ghrelin",
+        "Motilin"
+      ],
+      "a": "Leptin"
+    },
+    {
+      "q": "Which hormone secreted mainly by an empty stomach stimulates appetite and is often called the 'hunger hormone'?",
+      "options": [
+        "Cholecystokinin",
+        "Ghrelin",
+        "Somatostatin",
+        "Leptin"
+      ],
+      "a": "Ghrelin"
+    },
+    {
+      "q": "What is the metabolic process by which the liver synthesizes new glucose from non-carbohydrate precursors like amino acids?",
+      "options": [
+        "Glycolysis",
+        "Glycogenesis",
+        "Beta-oxidation",
+        "Gluconeogenesis"
+      ],
+      "a": "Gluconeogenesis"
+    },
+    {
+      "q": "Which serious complication of Type 1 diabetes occurs when insulin deficiency leads to high blood sugar and acidic ketone buildup?",
+      "options": [
+        "Hypoglycemic coma",
+        "Lactic alkalosis",
+        "Diabetic ketoacidosis",
+        "Metabolic alkalosis"
+      ],
+      "a": "Diabetic ketoacidosis"
+    },
+    {
+      "q": "Which rare catecholamine-secreting tumor of the adrenal medulla causes episodic spikes in blood pressure, sweating, and palpitations?",
+      "options": [
+        "Glucagonoma",
+        "Pheochromocytoma",
+        "Prolactinoma",
+        "Insulinoma"
+      ],
+      "a": "Pheochromocytoma"
+    },
+    {
+      "q": "Which condition characterized by extreme thirst and dilute urine is caused by a lack of or resistance to ADH rather than high blood sugar?",
+      "options": [
+        "Gestational diabetes",
+        "SIADH",
+        "Diabetes insipidus",
+        "Type 2 diabetes mellitus"
+      ],
+      "a": "Diabetes insipidus"
+    },
+    {
+      "q": "Which almond-shaped brain structure in the limbic system plays a central role in processing fear and emotional responses?",
+      "options": [
+        "Medulla oblongata",
+        "Pineal gland",
+        "Pons",
+        "Amygdala"
+      ],
+      "a": "Amygdala"
+    },
+    {
+      "q": "Which lobe of the cerebral cortex at the back of the brain is primarily responsible for visual processing?",
+      "options": [
+        "Parietal lobe",
+        "Temporal lobe",
+        "Frontal lobe",
+        "Occipital lobe"
+      ],
+      "a": "Occipital lobe"
+    },
+    {
+      "q": "Which region in the dominant frontal lobe is primarily responsible for speech production and motor articulation?",
+      "options": [
+        "Fusiform gyrus",
+        "Wernicke area",
+        "Broca area",
+        "Angular gyrus"
+      ],
+      "a": "Broca area"
+    },
+    {
+      "q": "Which region in the dominant temporal lobe is primarily responsible for language comprehension?",
+      "options": [
+        "Primary motor cortex",
+        "Olfactory bulb",
+        "Wernicke area",
+        "Broca area"
+      ],
+      "a": "Wernicke area"
+    },
+    {
+      "q": "Which delicate innermost layer of the meninges adheres directly to the surface of the brain and spinal cord?",
+      "options": [
+        "Pia mater",
+        "Dura mater",
+        "Arachnoid mater",
+        "Epineurium"
+      ],
+      "a": "Pia mater"
+    },
+    {
+      "q": "Which specialized vascular structure inside the brain's ventricles produces most of the cerebrospinal fluid?",
+      "options": [
+        "Arachnoid granulation",
+        "Choroid plexus",
+        "Foramen of Monro",
+        "Septum pellucidum"
+      ],
+      "a": "Choroid plexus"
+    },
+    {
+      "q": "Which glial cells produce the myelin sheath around axons in the peripheral nervous system?",
+      "options": [
+        "Schwann cells",
+        "Microglia",
+        "Astrocytes",
+        "Ependymal cells"
+      ],
+      "a": "Schwann cells"
+    },
+    {
+      "q": "Which glial cells form the myelin sheath around axons in the central nervous system?",
+      "options": [
+        "Satellite cells",
+        "Schwann cells",
+        "Oligodendrocytes",
+        "Microglia"
+      ],
+      "a": "Oligodendrocytes"
+    },
+    {
+      "q": "Which neurotransmitter is the primary inhibitory chemical messenger in the adult human brain?",
+      "options": [
+        "Norepinephrine",
+        "GABA",
+        "Substance P",
+        "Glutamate"
+      ],
+      "a": "GABA"
+    },
+    {
+      "q": "Which neurotransmitter is the primary excitatory chemical messenger in the central nervous system?",
+      "options": [
+        "Glycine",
+        "GABA",
+        "Serotonin",
+        "Glutamate"
+      ],
+      "a": "Glutamate"
+    },
+    {
+      "q": "Loss of dopamine-producing neurons in the substantia nigra is the hallmark pathology of which movement disorder?",
+      "options": [
+        "Tourette syndrome",
+        "Essential tremor",
+        "Amyotrophic lateral sclerosis",
+        "Parkinson disease"
+      ],
+      "a": "Parkinson disease"
+    },
+    {
+      "q": "Which cranial nerve provides primary facial sensation and controls the muscles of mastication?",
+      "options": [
+        "Trigeminal nerve",
+        "Olfactory nerve",
+        "Trochlear nerve",
+        "Accessory nerve"
+      ],
+      "a": "Trigeminal nerve"
+    },
+    {
+      "q": "Which cranial nerve is responsible for both hearing and equilibrium?",
+      "options": [
+        "Glossopharyngeal nerve",
+        "Optic nerve",
+        "Vestibulocochlear nerve",
+        "Oculomotor nerve"
+      ],
+      "a": "Vestibulocochlear nerve"
+    },
+    {
+      "q": "Which autoimmune disorder causes fluctuating muscle weakness due to antibodies attacking acetylcholine receptors at the neuromuscular junction?",
+      "options": [
+        "Muscular dystrophy",
+        "Myasthenia gravis",
+        "Fibromyalgia",
+        "Polymyositis"
+      ],
+      "a": "Myasthenia gravis"
+    },
+    {
+      "q": "Which acute post-infectious autoimmune neuropathy causes progressive ascending muscle weakness and loss of reflexes?",
+      "options": [
+        "Bell palsy",
+        "Guillain-Barre syndrome",
+        "Charcot-Marie-Tooth disease",
+        "Carpal tunnel syndrome"
+      ],
+      "a": "Guillain-Barre syndrome"
+    },
+    {
+      "q": "What is the medical term for drooping of the upper eyelid?",
+      "options": [
+        "Mydriasis",
+        "Miosis",
+        "Exophthalmos",
+        "Ptosis"
+      ],
+      "a": "Ptosis"
+    },
+    {
+      "q": "What is the medical term for abnormal constriction of the pupil?",
+      "options": [
+        "Strabismus",
+        "Ptosis",
+        "Mydriasis",
+        "Miosis"
+      ],
+      "a": "Miosis"
+    },
+    {
+      "q": "What is the medical term for an impaired ability to understand or produce language due to brain injury?",
+      "options": [
+        "Ataxia",
+        "Agnosia",
+        "Aphasia",
+        "Apraxia"
+      ],
+      "a": "Aphasia"
+    },
+    {
+      "q": "What is the medical term for a tingling, prickling, or 'pins-and-needles' sensation on the skin?",
+      "options": [
+        "Paresthesia",
+        "Hyperalgesia",
+        "Anesthesia",
+        "Spasticity"
+      ],
+      "a": "Paresthesia"
+    },
+    {
+      "q": "What is the medical term for paralysis affecting one entire side of the body?",
+      "options": [
+        "Hemiplegia",
+        "Quadriplegia",
+        "Monoplegia",
+        "Paraplegia"
+      ],
+      "a": "Hemiplegia"
+    },
+    {
+      "q": "What is the medical term for sudden, temporary weakness or paralysis of the muscles on one side of the face?",
+      "options": [
+        "Torticollis",
+        "Bell palsy",
+        "Trigeminal neuralgia",
+        "Horner syndrome"
+      ],
+      "a": "Bell palsy"
+    },
+    {
+      "q": "What is the medical term for extreme sensitivity or discomfort in the eyes when exposed to light?",
+      "options": [
+        "Scotoma",
+        "Chromatopsia",
+        "Nyctalopia",
+        "Photophobia"
+      ],
+      "a": "Photophobia"
+    },
+    {
+      "q": "Which type of bone cell is responsible for synthesizing and depositing new bone matrix?",
+      "options": [
+        "Osteoblast",
+        "Fibroblast",
+        "Osteoclast",
+        "Chondrocyte"
+      ],
+      "a": "Osteoblast"
+    },
+    {
+      "q": "What is the name of the second cervical vertebra, which has a peg-like projection (dens) allowing the head to rotate?",
+      "options": [
+        "Sacrum",
+        "Axis",
+        "Atlas",
+        "Prominens"
+      ],
+      "a": "Axis"
+    },
+    {
+      "q": "What is the medical term for an excessive outward curvature of the upper thoracic spine, producing a rounded back?",
+      "options": [
+        "Spondylolisthesis",
+        "Scoliosis",
+        "Kyphosis",
+        "Lordosis"
+      ],
+      "a": "Kyphosis"
+    },
+    {
+      "q": "What is the dense fibrous membrane that covers the outer surface of bones and provides nourishment and attachment for tendons?",
+      "options": [
+        "Synovium",
+        "Endosteum",
+        "Perichondrium",
+        "Periosteum"
+      ],
+      "a": "Periosteum"
+    },
+    {
+      "q": "Which inflammatory arthritis is caused by the deposition of monosodium urate (uric acid) crystals in joints?",
+      "options": [
+        "Psoriatic arthritis",
+        "Osteoarthritis",
+        "Pseudogout",
+        "Gout"
+      ],
+      "a": "Gout"
+    },
+    {
+      "q": "Which degenerative joint disease results from wear-and-tear breakdown of articular cartilage over time?",
+      "options": [
+        "Rheumatoid arthritis",
+        "Ankylosing spondylitis",
+        "Osteoarthritis",
+        "Reactive arthritis"
+      ],
+      "a": "Osteoarthritis"
+    },
+    {
+      "q": "What is the rapid breakdown of damaged skeletal muscle tissue that releases myoglobin into the bloodstream and can injure the kidneys?",
+      "options": [
+        "Tendinosis",
+        "Myositis",
+        "Rhabdomyolysis",
+        "Sarcopenia"
+      ],
+      "a": "Rhabdomyolysis"
+    },
+    {
+      "q": "What surgical emergency occurs when rising pressure inside a closed fascial space compromises blood flow to muscles and nerves?",
+      "options": [
+        "Compartment syndrome",
+        "Bursitis",
+        "Synovitis",
+        "Crush neuropathy"
+      ],
+      "a": "Compartment syndrome"
+    },
+    {
+      "q": "Which chronic skin condition causes rapid skin cell turnover, leading to thick, silvery-scaled red plaques?",
+      "options": [
+        "Seborrheic keratosis",
+        "Vitiligo",
+        "Psoriasis",
+        "Rosacea"
+      ],
+      "a": "Psoriasis"
+    },
+    {
+      "q": "Which skin disorder causes patches of skin to lose their pigment due to destruction of melanocytes?",
+      "options": [
+        "Albinism",
+        "Acanthosis nigricans",
+        "Vitiligo",
+        "Melasma"
+      ],
+      "a": "Vitiligo"
+    },
+    {
+      "q": "Which type of skin cancer is the most common worldwide and arises from the deepest layer of the epidermis?",
+      "options": [
+        "Basal cell carcinoma",
+        "Merkel cell carcinoma",
+        "Kaposi sarcoma",
+        "Melanoma"
+      ],
+      "a": "Basal cell carcinoma"
+    },
+    {
+      "q": "What is the medical term for pinpoint, non-blanching red or purple spots on the skin caused by minor capillary bleeding?",
+      "options": [
+        "Petechiae",
+        "Papules",
+        "Pustules",
+        "Vesicles"
+      ],
+      "a": "Petechiae"
+    },
+    {
+      "q": "What is the medical term for hair loss from the scalp or body?",
+      "options": [
+        "Hyperhidrosis",
+        "Alopecia",
+        "Onychomycosis",
+        "Hirsutism"
+      ],
+      "a": "Alopecia"
+    },
+    {
+      "q": "Which acute bacterial infection of the dermis and subcutaneous tissue causes a warm, red, swollen, tender area of skin?",
+      "options": [
+        "Eczema",
+        "Contact dermatitis",
+        "Cellulitis",
+        "Pityriasis rosea"
+      ],
+      "a": "Cellulitis"
+    },
+    {
+      "q": "Which type of white blood cell increases prominently during parasitic infections and allergic reactions?",
+      "options": [
+        "Monocytes",
+        "Neutrophils",
+        "Lymphocytes",
+        "Eosinophils"
+      ],
+      "a": "Eosinophils"
+    },
+    {
+      "q": "Which lymphocytes mature into plasma cells that produce and secrete antibodies?",
+      "options": [
+        "B lymphocytes",
+        "Cytotoxic T cells",
+        "Helper T cells",
+        "Natural killer cells"
+      ],
+      "a": "B lymphocytes"
+    },
+    {
+      "q": "Which soluble plasma protein is converted into insoluble fibrin strands to stabilize a blood clot?",
+      "options": [
+        "Fibrinogen",
+        "Globulin",
+        "Ferritin",
+        "Albumin"
+      ],
+      "a": "Fibrinogen"
+    },
+    {
+      "q": "Which blood protein is the primary intracellular storage form of iron and is measured to assess body iron stores?",
+      "options": [
+        "Transferrin",
+        "Ceruloplasmin",
+        "Ferritin",
+        "Haptoglobin"
+      ],
+      "a": "Ferritin"
+    },
+    {
+      "q": "Which inherited hemoglobin disorder causes red blood cells to become rigid and crescent-shaped under low oxygen?",
+      "options": [
+        "Polycythemia vera",
+        "Spherocytosis",
+        "Aplastic anemia",
+        "Sickle cell disease"
+      ],
+      "a": "Sickle cell disease"
+    },
+    {
+      "q": "What is the medical term for an abnormally elevated concentration of red blood cells in the blood?",
+      "options": [
+        "Leukopenia",
+        "Pancytopenia",
+        "Polycythemia",
+        "Thrombocytosis"
+      ],
+      "a": "Polycythemia"
+    },
+    {
+      "q": "What is the medical term for a life-threatening organ dysfunction caused by a dysregulated host response to infection?",
+      "options": [
+        "Sepsis",
+        "Viremia",
+        "Colonization",
+        "Latency"
+      ],
+      "a": "Sepsis"
+    },
+    {
+      "q": "What is the term for an infection acquired by a patient while receiving care in a hospital or healthcare facility?",
+      "options": [
+        "Opportunistic vector",
+        "Nosocomial infection",
+        "Congenital infection",
+        "Zoonotic infection"
+      ],
+      "a": "Nosocomial infection"
+    },
+    {
+      "q": "Which virus is the most common cause of infectious mononucleosis?",
+      "options": [
+        "Adenovirus",
+        "Epstein-Barr virus",
+        "Cytomegalovirus",
+        "Parvovirus B19"
+      ],
+      "a": "Epstein-Barr virus"
+    },
+    {
+      "q": "Which spore-forming bacterium frequently causes severe antibiotic-associated diarrhea and pseudomembranous colitis?",
+      "options": [
+        "Staphylococcus epidermidis",
+        "Clostridioides difficile",
+        "Streptococcus pyogenes",
+        "Pseudomonas aeruginosa"
+      ],
+      "a": "Clostridioides difficile"
+    },
+    {
+      "q": "Which acid-fast bacterium is the causative agent of tuberculosis?",
+      "options": [
+        "Borrelia burgdorferi",
+        "Treponema pallidum",
+        "Legionella pneumophila",
+        "Mycobacterium tuberculosis"
+      ],
+      "a": "Mycobacterium tuberculosis"
+    },
+    {
+      "q": "What does the acronym MRSA stand for in clinical microbiology?",
+      "options": [
+        "Macrolide-resistant Salmonella enterica",
+        "Metronidazole-resistant Shigella aerogenes",
+        "Methicillin-resistant Staphylococcus aureus",
+        "Multi-resistant Streptococcus agalactiae"
+      ],
+      "a": "Methicillin-resistant Staphylococcus aureus"
+    },
+    {
+      "q": "Which inherited blood disorder is characterized by reduced synthesis of either alpha- or beta-globin chains of hemoglobin?",
+      "options": [
+        "Porphyria",
+        "Methemoglobinemia",
+        "Thalassemia",
+        "Hemochromatosis"
+      ],
+      "a": "Thalassemia"
+    }
+  ],
   "hard": [
     {
-      "q": "Which autoantibody is most specifically associated with Systemic Lupus Erythematosus?",
-      "options": ["Anti-CCP", "Anti-dsDNA", "Anti-Jo-1", "Anti-mitochondrial"],
-      "a": "Anti-dsDNA"
-    },
-  {
-    "q": "Which autoantibody is most specifically associated with CREST syndrome (limited cutaneous systemic sclerosis)?",
-    "options": ["Anti-dsDNA", "Anti-centromere", "Anti-Jo-1", "Anti-smooth muscle"],
-    "a": "Anti-centromere"
-  },
-  {
-    "q": "What is the primary mechanism of action of clopidogrel?",
-    "options": ["Inhibition of cyclooxygenase-1", "Irreversible blockade of P2Y12 ADP receptors on platelets", "Direct inhibition of Factor Xa", "Antagonism of glycoprotein IIb/IIIa receptors"],
-    "a": "Irreversible blockade of P2Y12 ADP receptors on platelets"
-  },
-  {
-    "q": "Which bacterial toxin cleaves SNARE proteins to prevent acetylcholine release at the neuromuscular junction, causing flaccid paralysis?",
-    "options": ["Tetanus toxin", "Botulinum toxin", "Shiga toxin", "Pertussis toxin"],
-    "a": "Botulinum toxin"
-  },
-  {
-    "q": "Which nerve is most commonly injured in a fracture of the surgical neck of the humerus?",
-    "options": ["Radial nerve", "Axillary nerve", "Musculocutaneous nerve", "Ulnar nerve"],
-    "a": "Axillary nerve"
-  },
-  {
-    "q": "What is the classic triad of symptoms seen in cardiac tamponade (Beck's triad)?",
-    "options": ["Hypotension, jugular venous distension, muffled heart sounds", "Hypertension, bradycardia, irregular respirations", "Fever, night sweats, unintentional weight loss", "Confusion, ataxia, ophthalmoplegia"],
-    "a": "Hypotension, jugular venous distension, muffled heart sounds"
-  },
-  {
-    "q": "Which lysosomal enzyme is deficient in Gaucher disease, leading to glucocerebroside accumulation in macrophages?",
-    "options": ["Hexosaminidase A", "Glucocerebrosidase", "Sphingomyelinase", "Iduronate-2-sulfatase"],
-    "a": "Glucocerebrosidase"
-  },
-  {
-    "q": "Which class of diuretics acts by competitively antagonizing aldosterone receptors in the cortical collecting duct?",
-    "options": ["Loop diuretics", "Thiazide diuretics", "Potassium-sparing diuretics", "Carbonic anhydrase inhibitors"],
-    "a": "Potassium-sparing diuretics"
-  },
-  {
-    "q": "Which rotator cuff muscle is the only one that inserts on the lesser tubercle of the humerus and performs internal rotation?",
-    "options": ["Supraspinatus", "Infraspinatus", "Teres minor", "Subscapularis"],
-    "a": "Subscapularis"
-  },
-  {
-    "q": "What is the pathognomonic histological finding in Hodgkin lymphoma?",
-    "options": ["Auer rods", "Reed-Sternberg cells", "Birbeck granules", "Psammoma bodies"],
-    "a": "Reed-Sternberg cells"
-  },
-  {
-    "q": "Which foramen in the skull base transmits the mandibular division of the trigeminal nerve (CN V3)?",
-    "options": ["Foramen rotundum", "Foramen ovale", "Foramen spinosum", "Foramen magnum"],
-    "a": "Foramen ovale"
-  },
-  {
-    "q": "Which coagulation factor is deficient in Hemophilia A?",
-    "options": ["Factor VII", "Factor VIII", "Factor IX", "Factor XI"],
-    "a": "Factor VIII"
-  },
-  {
-    "q": "What is the primary mechanism of action of digoxin in heart failure?",
-    "options": ["Beta-1 adrenergic agonism", "Inhibition of Na+/K+ ATPase", "Activation of guanylate cyclase", "Blockade of L-type calcium channels"],
-    "a": "Inhibition of Na+/K+ ATPase"
-  },
-  {
-    "q": "Which artery supplies the inferior wall of the left ventricle and the AV node in approximately 85% of the population?",
-    "options": ["Left anterior descending artery", "Right coronary artery", "Left circumflex artery", "Internal thoracic artery"],
-    "a": "Right coronary artery"
-  },
-  {
-    "q": "Which B vitamin serves as a precursor to coenzyme A (CoA) and is essential for fatty acid synthesis?",
-    "options": ["Riboflavin (Vitamin B2)", "Niacin (Vitamin B3)", "Pantothenic acid (Vitamin B5)", "Biotin (Vitamin B7)"],
-    "a": "Pantothenic acid (Vitamin B5)"
-  },
-  {
-    "q": "What is the most common cause of Cushing syndrome overall?",
-    "options": ["Pituitary corticotroph adenoma", "Exogenous glucocorticoid administration", "Ectopic ACTH-secreting small cell lung cancer", "Adrenal cortical carcinoma"],
-    "a": "Exogenous glucocorticoid administration"
-  },
-  {
-    "q": "Which pharyngeal pouch gives rise to the inferior parathyroid glands and the thymus?",
-    "options": ["First pharyngeal pouch", "Second pharyngeal pouch", "Third pharyngeal pouch", "Fourth pharyngeal pouch"],
-    "a": "Third pharyngeal pouch"
-  },
-  {
-    "q": "Which chromosomal translocation is characteristic of chronic myeloid leukemia (CML) and forms the BCR-ABL fusion gene?",
-    "options": ["t(8;14)", "t(9;22)", "t(14;18)", "t(15;17)"],
-    "a": "t(9;22)"
-  },
-  {
-    "q": "Which cellular transporter is inhibited by thiazide diuretics in the distal convoluted tubule?",
-    "options": ["NKCC2 cotransporter", "NCC Na+/Cl- cotransporter", "ENaC sodium channel", "SGLT2 cotransporter"],
-    "a": "NCC Na+/Cl- cotransporter"
-  },
-  {
-    "q": "What is the primary mechanism of action of heparin?",
-    "options": ["Inhibition of vitamin K epoxide reductase", "Potentiation of antithrombin III activity", "Direct inhibition of free and clot-bound thrombin", "Inhibition of factor XIII cross-linking"],
-    "a": "Potentiation of antithrombin III activity"
-  },
-  {
-    "q": "Which cardiac biomarker rises within 3 to 6 hours of myocardial infarction and remains elevated for 7 to 10 days?",
-    "options": ["CK-MB", "Troponin I", "Myoglobin", "Brain natriuretic peptide"],
-    "a": "Troponin I"
-  },
-  {
-    "q": "Which type of hypersensitivity reaction is mediated by immune complex deposition and complement activation, as seen in serum sickness?",
-    "options": ["Type I hypersensitivity", "Type II hypersensitivity", "Type III hypersensitivity", "Type IV hypersensitivity"],
-    "a": "Type III hypersensitivity"
-  },
-  {
-    "q": "What is the primary biochemical defect in maple syrup urine disease?",
-    "options": ["Deficiency of phenylalanine hydroxylase", "Deficiency of branched-chain alpha-keto acid dehydrogenase", "Deficiency of homogentisate oxidase", "Deficiency of cystathionine beta-synthase"],
-    "a": "Deficiency of branched-chain alpha-keto acid dehydrogenase"
-  },
-  {
-    "q": "Which structure forms the anterior boundary of the epiploic foramen (foramen of Winslow)?",
-    "options": ["Inferior vena cava", "Hepatoduodenal ligament", "Caudate lobe of the liver", "First part of the duodenum"],
-    "a": "Hepatoduodenal ligament"
-  },
-  {
-    "q": "What is the antidote for heparin overdose?",
-    "options": ["Vitamin K", "Protamine sulfate", "Idarucizumab", "Deferoxamine"],
-    "a": "Protamine sulfate"
-  },
-  {
-    "q": "Which immunoglobulin is primarily responsible for mucosal immunity and is transported across epithelial cells via secretory component?",
-    "options": ["IgA", "IgD", "IgE", "IgG"],
-    "a": "IgA"
-  },
-  {
-    "q": "Which ligament of the knee prevents posterior displacement of the tibia on the femur?",
-    "options": ["Anterior cruciate ligament", "Posterior cruciate ligament", "Medial collateral ligament", "Oblique popliteal ligament"],
-    "a": "Posterior cruciate ligament"
-  },
-  {
-    "q": "Which enzyme catalyzes the rate-limiting step of glycolysis?",
-    "options": ["Hexokinase", "Phosphofructokinase-1", "Pyruvate kinase", "Glucokinase"],
-    "a": "Phosphofructokinase-1"
-  },
-  {
-    "q": "What is the primary mechanism of action of allopurinol in the treatment of chronic gout?",
-    "options": ["Inhibition of xanthine oxidase", "Enhancement of renal uric acid excretion", "Inhibition of microtubule polymerization", "Blockade of interleukin-1 beta receptors"],
-    "a": "Inhibition of xanthine oxidase"
-  },
-  {
-    "q": "Which dural venous sinus runs along the superior margin of the falx cerebri and drains into the confluence of sinuses?",
-    "options": ["Cavernous sinus", "Superior sagittal sinus", "Sigmoid sinus", "Straight sinus"],
-    "a": "Superior sagittal sinus"
-  },
-  {
-    "q": "Which congenital heart defect is characterized by overriding aorta, pulmonary stenosis, ventricular septal defect, and right ventricular hypertrophy?",
-    "options": ["Tetralogy of Fallot", "Transposition of the great arteries", "Truncus arteriosus", "Ebstein anomaly"],
-    "a": "Tetralogy of Fallot"
-  },
-    {
-      "q": "What is the triad of symptoms seen in Wernicke encephalopathy?",
-      "options": ["Fever, neck stiffness, photophobia", "Confusion, ataxia, ophthalmoplegia", "Hypertension, bradycardia, irregular respiration", "Jaundice, fever, right upper quadrant pain"],
-      "a": "Confusion, ataxia, ophthalmoplegia"
+      "q": "Which autoantibody has the highest specificity for rheumatoid arthritis?",
+      "options": [
+        "Anti-dsDNA",
+        "Anti-Smith",
+        "Anti-mitochondrial",
+        "Anti-CCP"
+      ],
+      "a": "Anti-CCP"
     },
     {
-      "q": "Which cranial nerve passes through the cribriform plate of the ethmoid bone?",
-      "options": ["Cranial Nerve I", "Cranial Nerve II", "Cranial Nerve V", "Cranial Nerve VII"],
-      "a": "Cranial Nerve I"
+      "q": "Which autoantibody is classically associated with primary biliary cholangitis?",
+      "options": [
+        "Anti-mitochondrial antibody",
+        "Anti-LKM-1",
+        "Anti-Jo-1",
+        "Anti-smooth muscle antibody"
+      ],
+      "a": "Anti-mitochondrial antibody"
     },
     {
-      "q": "What is the normal arterial blood pH range in a healthy human adult?",
-      "options": ["7.15 - 7.25", "7.35 - 7.45", "7.50 - 7.60", "7.25 - 7.35"],
-      "a": "7.35 - 7.45"
+      "q": "Which autoantibody is most strongly associated with granulomatosis with polyangiitis (formerly Wegener granulomatosis)?",
+      "options": [
+        "Anti-centromere",
+        "PR3-ANCA (c-ANCA)",
+        "Anti-Scl-70",
+        "MPO-ANCA (p-ANCA)"
+      ],
+      "a": "PR3-ANCA (c-ANCA)"
     },
     {
-      "q": "Which class of medications works by inhibiting HMG-CoA reductase?",
-      "options": ["Beta-blockers", "Statins", "ACE inhibitors", "Loop diuretics"],
-      "a": "Statins"
+      "q": "Which autoantibody is characteristically linked to diffuse cutaneous systemic sclerosis?",
+      "options": [
+        "Anti-histone",
+        "Anti-Scl-70 (anti-topoisomerase I)",
+        "Anti-centromere",
+        "Anti-U1 RNP"
+      ],
+      "a": "Anti-Scl-70 (anti-topoisomerase I)"
     },
     {
-      "q": "What is the medical term for bluish discoloration of the skin due to low blood oxygen?",
-      "options": ["Jaundice", "Cyanosis", "Erythema", "Pallor"],
-      "a": "Cyanosis"
+      "q": "Which autoantibodies are most closely associated with Sjogren syndrome?",
+      "options": [
+        "Anti-Jo-1 and Anti-Mi-2",
+        "Anti-CCP and Rheumatoid factor",
+        "Anti-GBM and c-ANCA",
+        "Anti-Ro (SSA) and Anti-La (SSB)"
+      ],
+      "a": "Anti-Ro (SSA) and Anti-La (SSB)"
     },
     {
-      "q": "Which cells in the pancreas secrete glucagon?",
-      "options": ["Beta cells", "Alpha cells", "Delta cells", "Acinar cells"],
-      "a": "Alpha cells"
+      "q": "Which autoantibody targets the alpha-3 chain of type IV collagen in Goodpasture syndrome?",
+      "options": [
+        "Anti-desmoglein antibody",
+        "Anti-GBM antibody",
+        "Anti-cardiolipin antibody",
+        "Anti-PLA2R antibody"
+      ],
+      "a": "Anti-GBM antibody"
     },
     {
-      "q": "Which ligament prevents anterior displacement of the tibia relative to the femur?",
-      "options": ["Posterior cruciate ligament", "Anterior cruciate ligament", "Medial collateral ligament", "Lateral collateral ligament"],
-      "a": "Anterior cruciate ligament"
+      "q": "Which type of hypersensitivity reaction is mediated by sensitized T lymphocytes rather than antibodies, as seen in poison ivy contact dermatitis?",
+      "options": [
+        "Type I hypersensitivity",
+        "Type III hypersensitivity",
+        "Type II hypersensitivity",
+        "Type IV hypersensitivity"
+      ],
+      "a": "Type IV hypersensitivity"
     },
     {
-      "q": "What is the clinical term for involuntary rhythmic eye movements?",
-      "options": ["Strabismus", "Nystagmus", "Diplopia", "Ptosis"],
-      "a": "Nystagmus"
+      "q": "Which primary immunodeficiency is caused by a 22q11.2 microdeletion leading to thymic aplasia and hypoparathyroidism?",
+      "options": [
+        "Chédiak-Higashi syndrome",
+        "Wiskott-Aldrich syndrome",
+        "DiGeorge syndrome",
+        "Bruton agammaglobulinemia"
+      ],
+      "a": "DiGeorge syndrome"
     },
     {
-      "q": "Which artery is most commonly ruptured in an epidural hematoma?",
-      "options": ["Middle cerebral artery", "Middle meningeal artery", "Anterior communicating artery", "Basilar artery"],
-      "a": "Middle meningeal artery"
+      "q": "Deficiency of the terminal complement proteins C5 through C9 (membrane attack complex) specifically predisposes patients to recurrent infections by which bacterial genus?",
+      "options": [
+        "Staphylococcus",
+        "Clostridium",
+        "Pseudomonas",
+        "Neisseria"
+      ],
+      "a": "Neisseria"
     },
     {
-      "q": "What is the antidote for acetaminophen overdose?",
-      "options": ["Naloxone", "N-acetylcysteine", "Flumazenil", "Atropine"],
-      "a": "N-acetylcysteine"
+      "q": "Which immunoglobulin isotype circulates primarily as a pentamer and is the first antibody produced during a primary immune response?",
+      "options": [
+        "IgM",
+        "IgG",
+        "IgD",
+        "IgA"
+      ],
+      "a": "IgM"
     },
     {
-      "q": "Which condition is characterized by demyelination of central nervous system axons?",
-      "options": ["Guillain-Barré syndrome", "Multiple sclerosis", "Myasthenia gravis", "Amyotrophic lateral sclerosis"],
-      "a": "Multiple sclerosis"
+      "q": "What is the primary mechanism of action of metformin in reducing hyperglycemia in Type 2 diabetes?",
+      "options": [
+        "Inhibition of hepatic gluconeogenesis via AMPK activation",
+        "Inhibition of SGLT2 in the proximal tubule",
+        "Activation of PPAR-gamma in adipocytes",
+        "Stimulation of beta-cell insulin exocytosis"
+      ],
+      "a": "Inhibition of hepatic gluconeogenesis via AMPK activation"
     },
     {
-      "q": "What is the medical term for the surgical creation of an opening into the trachea?",
-      "options": ["Tracheotomy", "Tracheostomy", "Thoracentesis", "Intubation"],
-      "a": "Tracheostomy"
+      "q": "Which antidote is a competitive antagonist at the GABA-A receptor benzodiazepine binding site used in benzodiazepine overdose?",
+      "options": [
+        "Naloxone",
+        "N-acetylcysteine",
+        "Flumazenil",
+        "Fomepizole"
+      ],
+      "a": "Flumazenil"
     },
     {
-      "q": "Which cranial nerve innervates the lateral rectus muscle of the eye?",
-      "options": ["Oculomotor nerve", "Trochlear nerve", "Abducens nerve", "Optic nerve"],
-      "a": "Abducens nerve"
+      "q": "Which antidote inhibits alcohol dehydrogenase to prevent toxic metabolite formation in methanol or ethylene glycol poisoning?",
+      "options": [
+        "Fomepizole",
+        "Methylene blue",
+        "Deferoxamine",
+        "Pralidoxime"
+      ],
+      "a": "Fomepizole"
     },
     {
-      "q": "What is the name of the ring of arteries at the base of the brain that provides collateral blood flow?",
-      "options": ["Circle of Willis", "Loop of Henle", "Foramen of Monro", "Aqueduct of Sylvius"],
-      "a": "Circle of Willis"
-    },
-        {
-      "q": "Which histological layer of the heart wall is composed primarily of cardiac muscle tissue?",
-      "options": ["Epicardium", "Myocardium", "Endocardium", "Pericardium"],
-      "a": "Myocardium"
-    },
-    {
-      "q": "What is the primary mechanism of action of non-steroidal anti-inflammatory drugs (NSAIDs)?",
-      "options": ["Inhibition of lipoxygenase", "Inhibition of cyclooxygenase", "Antagonism of histamine receptors", "Blockade of voltage-gated sodium channels"],
-      "a": "Inhibition of cyclooxygenase"
+      "q": "Which medication regenerates acetylcholinesterase by removing the phosphoryl group in organophosphate poisoning?",
+      "options": [
+        "Atropine",
+        "Pyridostigmine",
+        "Pralidoxime (2-PAM)",
+        "Physostigmine"
+      ],
+      "a": "Pralidoxime (2-PAM)"
     },
     {
-      "q": "Which brain structure is primarily responsible for the regulation of circadian rhythms?",
-      "options": ["Superior colliculus", "Suprachiasmatic nucleus", "Substantia nigra", "Lateral geniculate nucleus"],
-      "a": "Suprachiasmatic nucleus"
+      "q": "What is the primary treatment for symptomatic methemoglobinemia?",
+      "options": [
+        "Methylene blue",
+        "Hydroxocobalamin",
+        "Sodium bicarbonate",
+        "Calcium gluconate"
+      ],
+      "a": "Methylene blue"
     },
     {
-      "q": "During which phase of the cardiac cycle do the semilunar valves open?",
-      "options": ["Isovolumetric contraction", "Ventricular ejection", "Isovolumetric relaxation", "Ventricular filling"],
-      "a": "Ventricular ejection"
+      "q": "What is the primary mechanism of action of methotrexate?",
+      "options": [
+        "Competitive inhibition of dihydrofolate reductase",
+        "Stabilization of microtubules during mitosis",
+        "Direct alkylation of guanine residues in DNA",
+        "Inhibition of ribonucleotide reductase"
+      ],
+      "a": "Competitive inhibition of dihydrofolate reductase"
     },
     {
-      "q": "Which immunoglobulin isotype is the primary mediator of Type I hypersensitivity reactions?",
-      "options": ["IgA", "IgE", "IgG", "IgM"],
-      "a": "IgE"
+      "q": "What is the mechanism of action of vancomycin against Gram-positive bacteria?",
+      "options": [
+        "Binding the 50S ribosomal subunit to block translocation",
+        "Binding D-Ala-D-Ala to inhibit peptidoglycan cross-linking",
+        "Disrupting ergosterol in the fungal cell membrane",
+        "Inhibiting DNA gyrase and topoisomerase IV"
+      ],
+      "a": "Binding D-Ala-D-Ala to inhibit peptidoglycan cross-linking"
     },
     {
-      "q": "What is the specific site of ribosome synthesis and assembly within the eukaryotic cell?",
-      "options": ["Rough endoplasmic reticulum", "Nucleolus", "Golgi apparatus", "Cytosol"],
-      "a": "Nucleolus"
+      "q": "Which antimycobacterial drug inhibits DNA-dependent RNA polymerase and famously turns body fluids orange-red?",
+      "options": [
+        "Rifampin",
+        "Pyrazinamide",
+        "Ethambutol",
+        "Isoniazid"
+      ],
+      "a": "Rifampin"
     },
     {
-      "q": "Which hormone, synthesized by the hypothalamus and released by the posterior pituitary, stimulates uterine contractions during labor?",
-      "options": ["Prolactin", "Oxytocin", "Follicle-stimulating hormone", "Luteinizing hormone"],
-      "a": "Oxytocin"
+      "q": "Which class of antibiotics works by inhibiting bacterial DNA gyrase (topoisomerase II) and topoisomerase IV?",
+      "options": [
+        "Tetracyclines",
+        "Macrolides",
+        "Fluoroquinolones",
+        "Cephalosporins"
+      ],
+      "a": "Fluoroquinolones"
     },
     {
-      "q": "What is the primary histological feature that distinguishes cardiac muscle tissue from skeletal muscle tissue?",
-      "options": ["Striations", "Intercalated discs", "Multinucleated cells", "Voluntary control"],
-      "a": "Intercalated discs"
+      "q": "What is the primary mechanism of action of acetazolamide in the proximal convoluted tubule?",
+      "options": [
+        "Antagonism of vasopressin V2 receptors",
+        "Inhibition of carbonic anhydrase",
+        "Inhibition of the Na+/K+/2Cl- cotransporter",
+        "Blockade of epithelial sodium channels (ENaC)"
+      ],
+      "a": "Inhibition of carbonic anhydrase"
     },
     {
-      "q": "Which renal tubule segment is impermeable to water under normal physiological conditions?",
-      "options": ["Proximal convoluted tubule", "Descending limb of loop of Henle", "Ascending limb of loop of Henle", "Collecting duct"],
-      "a": "Ascending limb of loop of Henle"
+      "q": "Why is carbidopa routinely combined with levodopa in the treatment of Parkinson disease?",
+      "options": [
+        "It inhibits peripheral DOPA decarboxylase to increase CNS levodopa availability",
+        "It crosses the blood-brain barrier to inhibit COMT",
+        "It blocks central MAO-B to prevent dopamine breakdown",
+        "It directly stimulates striatal D2 receptors"
+      ],
+      "a": "It inhibits peripheral DOPA decarboxylase to increase CNS levodopa availability"
     },
     {
-      "q": "What is the clinical definition of a third-degree heart block?",
-      "options": ["Prolonged PR interval", "Intermittent failure of AV conduction", "Complete dissociation between atrial and ventricular activity", "Premature ventricular contractions"],
-      "a": "Complete dissociation between atrial and ventricular activity"
+      "q": "What is the primary mechanism of action of direct oral anticoagulants like apixaban and rivaroxaban?",
+      "options": [
+        "Activation of plasminogen to plasmin",
+        "Direct inhibition of Factor Xa",
+        "Direct inhibition of thrombin (Factor IIa)",
+        "Irreversible blockade of P2Y12 receptors"
+      ],
+      "a": "Direct inhibition of Factor Xa"
     },
     {
-      "q": "Which factor is responsible for stabilizing the tertiary structure of proteins via the formation of inter-chain covalent bonds?",
-      "options": ["Hydrogen bonds", "Disulfide bridges", "Hydrophobic interactions", "Ionic bonds"],
-      "a": "Disulfide bridges"
+      "q": "What is the primary mechanism of action of dabigatran?",
+      "options": [
+        "Direct Factor Xa inhibition",
+        "Inhibition of vitamin K epoxide reductase",
+        "Blockade of glycoprotein IIb/IIIa receptors",
+        "Direct thrombin (Factor IIa) inhibition"
+      ],
+      "a": "Direct thrombin (Factor IIa) inhibition"
     },
     {
-      "q": "What is the primary physiological effect of atrial natriuretic peptide (ANP)?",
-      "options": ["Conserve sodium and water", "Promote sodium and water excretion", "Increase peripheral vascular resistance", "Stimulate aldosterone secretion"],
-      "a": "Promote sodium and water excretion"
+      "q": "What is the primary mechanism of action of colchicine in acute gout flares?",
+      "options": [
+        "Inhibition of xanthine oxidase",
+        "Blockade of IL-6 receptors",
+        "Inhibition of renal URAT1 transporter",
+        "Inhibition of microtubule polymerization to impair neutrophil chemotaxis"
+      ],
+      "a": "Inhibition of microtubule polymerization to impair neutrophil chemotaxis"
     },
     {
-      "q": "Which cranial nerve provides parasympathetic innervation to the thoracic and abdominal viscera up to the splenic flexure?",
-      "options": ["Glossopharyngeal nerve", "Accessory nerve", "Vagus nerve", "Hypoglossal nerve"],
-      "a": "Vagus nerve"
+      "q": "Accumulation of which vasoactive peptide is primarily responsible for the dry cough and angioedema associated with ACE inhibitors?",
+      "options": [
+        "Bradykinin",
+        "Angiotensin II",
+        "Endothelin-1",
+        "Histamine"
+      ],
+      "a": "Bradykinin"
     },
     {
-      "q": "What is the term for the movement of leukocytes out of the circulatory system and towards the site of tissue damage or infection?",
-      "options": ["Chemotaxis", "Diapedesis", "Phagocytosis", "Opsonization"],
-      "a": "Diapedesis"
+      "q": "Which antifungal agent binds ergosterol in fungal cell membranes to form pores that leak intracellular electrolytes?",
+      "options": [
+        "Flucytosine",
+        "Amphotericin B",
+        "Terbinafine",
+        "Caspofungin"
+      ],
+      "a": "Amphotericin B"
     },
     {
-      "q": "Which zone of the adrenal cortex is specifically responsible for the secretion of mineralocorticoids?",
-      "options": ["Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Adrenal medulla"],
-      "a": "Zona glomerulosa"
+      "q": "What is the mechanism of action of sildenafil in treating erectile dysfunction and pulmonary arterial hypertension?",
+      "options": [
+        "Inhibition of phosphodiesterase-5 (PDE-5) to increase cGMP",
+        "Blockade of alpha-1 adrenergic receptors",
+        "Inhibition of endothelin-A receptors",
+        "Activation of beta-2 adrenergic receptors to increase cAMP"
+      ],
+      "a": "Inhibition of phosphodiesterase-5 (PDE-5) to increase cGMP"
     },
     {
-      "q": "What is the primary enzymatic defect associated with Phenylketonuria (PKU)?",
-      "options": ["Tyrosinase", "Phenylalanine hydroxylase", "Homogentisate 1,2-dioxygenase", "Branched-chain alpha-keto acid dehydrogenase"],
-      "a": "Phenylalanine hydroxylase"
+      "q": "What is the primary mechanism of action of paclitaxel in cancer chemotherapy?",
+      "options": [
+        "Inhibition of thymidylate synthase",
+        "Cross-linking of DNA strands via platinum adducts",
+        "Hyperstabilization of microtubules preventing depolymerization",
+        "Inhibition of topoisomerase I"
+      ],
+      "a": "Hyperstabilization of microtubules preventing depolymerization"
     },
     {
-      "q": "Which structure in the inner ear transduces mechanical vibrations into electrical signals via shearing forces on hair cells?",
-      "options": ["Utricle", "Saccule", "Organ of Corti", "Ampulla"],
-      "a": "Organ of Corti"
+      "q": "Which peripheral nerve is most commonly injured in a midshaft fracture of the humerus, resulting in wrist drop?",
+      "options": [
+        "Median nerve",
+        "Ulnar nerve",
+        "Radial nerve",
+        "Musculocutaneous nerve"
+      ],
+      "a": "Radial nerve"
     },
     {
-      "q": "What is the primary buffering system responsible for maintaining the pH of extracellular fluid?",
-      "options": ["Phosphate buffer system", "Protein buffer system", "Bicarbonate buffer system", "Hemoglobin buffer system"],
-      "a": "Bicarbonate buffer system"
+      "q": "Injury to which nerve at the neck of the fibula classically produces foot drop and loss of ankle eversion?",
+      "options": [
+        "Obturator nerve",
+        "Tibial nerve",
+        "Common fibular (peroneal) nerve",
+        "Saphenous nerve"
+      ],
+      "a": "Common fibular (peroneal) nerve"
     },
     {
-      "q": "Which type of collagen is predominantly found in hyaline cartilage?",
-      "options": ["Type I collagen", "Type II collagen", "Type III collagen", "Type IV collagen"],
-      "a": "Type II collagen"
+      "q": "Injury to which nerve causes paralysis of the serratus anterior muscle and a winged scapula?",
+      "options": [
+        "Long thoracic nerve",
+        "Suprascapular nerve",
+        "Dorsal scapular nerve",
+        "Thoracodorsal nerve"
+      ],
+      "a": "Long thoracic nerve"
     },
     {
-      "q": "What is the term for an increase in the size of cells resulting in an enlargement of an organ or tissue?",
-      "options": ["Hyperplasia", "Hypertrophy", "Metaplasia", "Dysplasia"],
-      "a": "Hypertrophy"
-    },
-        {
-      "q": "Which autoantibody is most strongly associated with drug-induced lupus erythematosus?",
-      "options": ["Anti-Smith", "Anti-histone", "Anti-centromere", "Anti-Scl-70"],
-      "a": "Anti-histone"
-    },
-    {
-      "q": "What is the primary mechanism of action of warfarin?",
-      "options": ["Direct thrombin inhibition", "Inhibition of vitamin K epoxide reductase", "Activation of antithrombin III", "Blockade of platelet ADP receptors"],
-      "a": "Inhibition of vitamin K epoxide reductase"
+      "q": "Which skull base foramen transmits the maxillary division of the trigeminal nerve (CN V2)?",
+      "options": [
+        "Foramen spinosum",
+        "Foramen rotundum",
+        "Foramen ovale",
+        "Foramen lacerum"
+      ],
+      "a": "Foramen rotundum"
     },
     {
-      "q": "Which bacterial toxin acts by irreversibly inhibiting elongation factor-2 (EF-2) via ADP-ribosylation?",
-      "options": ["Cholera toxin", "Diphtheria toxin", "Tetanus toxin", "Botulinum toxin"],
-      "a": "Diphtheria toxin"
+      "q": "Which cranial nerves exit the skull together through the jugular foramen?",
+      "options": [
+        "CN IX, X, and XI",
+        "CN III, IV, and VI",
+        "CN V, VII, and XII",
+        "CN VII and VIII"
+      ],
+      "a": "CN IX, X, and XI"
     },
     {
-      "q": "Which nerve passes beneath the flexor retinaculum through the carpal tunnel?",
-      "options": ["Ulnar nerve", "Radial nerve", "Median nerve", "Musculocutaneous nerve"],
-      "a": "Median nerve"
+      "q": "Occlusion of which artery classically causes lateral medullary (Wallenberg) syndrome?",
+      "options": [
+        "Posterior inferior cerebellar artery (PICA)",
+        "Anterior cerebral artery",
+        "Anterior spinal artery",
+        "Superior cerebellar artery"
+      ],
+      "a": "Posterior inferior cerebellar artery (PICA)"
     },
     {
-      "q": "What is the classic triad of symptoms associated with normal pressure hydrocephalus?",
-      "options": ["Gait disturbance, urinary incontinence, dementia", "Tremor, rigidity, bradykinesia", "Fever, headache, nuchal rigidity", "Hematuria, flank pain, palpable abdominal mass"],
-      "a": "Gait disturbance, urinary incontinence, dementia"
+      "q": "What is the classic clinical triad of Horner syndrome caused by disruption of the oculosympathetic pathway?",
+      "options": [
+        "Ptosis, mydriasis, and diplopia",
+        "Ptosis, miosis, and anhidrosis",
+        "Ataxia, nystagmus, and dysarthria",
+        "Exophthalmos, lid lag, and tremor"
+      ],
+      "a": "Ptosis, miosis, and anhidrosis"
     },
     {
-      "q": "Which enzyme is deficient in Tay-Sachs disease, leading to GM2 ganglioside accumulation?",
-      "options": ["Glucocerebrosidase", "Hexosaminidase A", "Sphingomyelinase", "Alpha-galactosidase A"],
-      "a": "Hexosaminidase A"
+      "q": "What is the classic triad of Cushing reflex indicating dangerously elevated intracranial pressure?",
+      "options": [
+        "Fever, nuchal rigidity, and photophobia",
+        "Hypertension, bradycardia, and irregular respirations",
+        "Headache, papilledema, and tinnitus",
+        "Hypotension, tachycardia, and tachypnea"
+      ],
+      "a": "Hypertension, bradycardia, and irregular respirations"
     },
     {
-      "q": "Which part of the nephron is the primary site of action for loop diuretics such as furosemide?",
-      "options": ["Proximal convoluted tubule", "Thin descending limb", "Thick ascending limb of loop of Henle", "Cortical collecting duct"],
-      "a": "Thick ascending limb of loop of Henle"
+      "q": "Which embryological remnant fails to obliterate in a Meckel diverticulum?",
+      "options": [
+        "Vitelline (omphalomesenteric) duct",
+        "Thyroglossal duct",
+        "Allantois",
+        "Urachus"
+      ],
+      "a": "Vitelline (omphalomesenteric) duct"
     },
     {
-      "q": "Which muscle is primarily responsible for initiating the first 15 degrees of shoulder abduction?",
-      "options": ["Deltoid", "Supraspinatus", "Infraspinatus", "Subscapularis"],
-      "a": "Supraspinatus"
+      "q": "What fibrous ligament in adults is the embryological remnant of the fetal ductus arteriosus?",
+      "options": [
+        "Ligamentum venosum",
+        "Ligamentum arteriosum",
+        "Ligamentum teres hepatis",
+        "Median umbilical ligament"
+      ],
+      "a": "Ligamentum arteriosum"
     },
     {
-      "q": "What is the primary histological finding in Barrett esophagus?",
-      "options": ["Squamous cell hyperplasia", "Intestinal metaplasia with goblet cells", "Caseating granulomas", "Transmural lymphocytic infiltration"],
-      "a": "Intestinal metaplasia with goblet cells"
+      "q": "Which three anatomical structures form the borders of the femoral triangle?",
+      "options": [
+        "Pectineus, iliopsoas, and tensor fasciae latae",
+        "Sartorius, vastus medialis, and adductor magnus",
+        "Inguinal ligament, gracilis, and rectus femoris",
+        "Inguinal ligament, sartorius, and adductor longus"
+      ],
+      "a": "Inguinal ligament, sartorius, and adductor longus"
     },
     {
-      "q": "Which cranial nerve exits the skull via the stylomastoid foramen?",
-      "options": ["Trigeminal nerve", "Facial nerve", "Glossopharyngeal nerve", "Vagus nerve"],
-      "a": "Facial nerve"
+      "q": "Hemisection of the spinal cord resulting in ipsilateral motor and proprioception loss with contralateral pain and temperature loss is known as what syndrome?",
+      "options": [
+        "Anterior cord syndrome",
+        "Central cord syndrome",
+        "Cauda equina syndrome",
+        "Brown-Sequard syndrome"
+      ],
+      "a": "Brown-Sequard syndrome"
     },
     {
-      "q": "Which coagulation factor is deficient in Hemophilia B?",
-      "options": ["Factor VIII", "Factor IX", "Factor XI", "Factor XII"],
-      "a": "Factor IX"
+      "q": "Which heart sound occurs in late diastole when the atria contract forcefully against a stiff, non-compliant ventricle?",
+      "options": [
+        "S3",
+        "S2",
+        "S4",
+        "S1"
+      ],
+      "a": "S4"
     },
     {
-      "q": "What is the mechanism of action of omeprazole?",
-      "options": ["H2 histamine receptor antagonism", "Irreversible inhibition of H+/K+ ATPase", "Neutralization of gastric hydrochloric acid", "Prostaglandin E1 analog activation"],
-      "a": "Irreversible inhibition of H+/K+ ATPase"
+      "q": "Which chromosomal translocation creates the PML-RARA fusion protein in acute promyelocytic leukemia (APL)?",
+      "options": [
+        "t(15;17)",
+        "t(9;22)",
+        "t(8;14)",
+        "t(14;18)"
+      ],
+      "a": "t(15;17)"
     },
     {
-      "q": "Which artery supplies the majority of the lateral surface of the cerebral hemisphere, including Broca's and Wernicke's areas?",
-      "options": ["Anterior cerebral artery", "Middle cerebral artery", "Posterior cerebral artery", "Vertebral artery"],
-      "a": "Middle cerebral artery"
+      "q": "Which chromosomal translocation causes c-MYC overexpression in Burkitt lymphoma?",
+      "options": [
+        "t(15;17)",
+        "t(8;14)",
+        "t(11;14)",
+        "t(14;18)"
+      ],
+      "a": "t(8;14)"
     },
     {
-      "q": "Which vitamin serves as an essential cofactor for transketolase and pyruvate dehydrogenase?",
-      "options": ["Thiamine (Vitamin B1)", "Riboflavin (Vitamin B2)", "Niacin (Vitamin B3)", "Pyridoxine (Vitamin B6)"],
-      "a": "Thiamine (Vitamin B1)"
+      "q": "Which chromosomal translocation leads to BCL-2 overexpression and inhibition of apoptosis in follicular lymphoma?",
+      "options": [
+        "t(12;21)",
+        "t(9;22)",
+        "t(14;18)",
+        "t(8;14)"
+      ],
+      "a": "t(14;18)"
     },
     {
-      "q": "What is the primary cause of primary hyperaldosteronism (Conn syndrome)?",
-      "options": ["Renal artery stenosis", "Aldosterone-producing adrenal adenoma", "Pituitary corticotroph adenoma", "Autoimmune destruction of the adrenal cortex"],
-      "a": "Aldosterone-producing adrenal adenoma"
+      "q": "Needle-shaped cytoplasmic inclusions composed of fused myeloperoxidase granules, called Auer rods, are characteristic of which leukemia?",
+      "options": [
+        "Hairy cell leukemia",
+        "Acute lymphoblastic leukemia (ALL)",
+        "Chronic lymphocytic leukemia (CLL)",
+        "Acute myeloid leukemia (AML)"
+      ],
+      "a": "Acute myeloid leukemia (AML)"
     },
     {
-      "q": "Which pharyngeal arch gives rise to the muscles of mastication?",
-      "options": ["First pharyngeal arch", "Second pharyngeal arch", "Third pharyngeal arch", "Fourth pharyngeal arch"],
-      "a": "First pharyngeal arch"
+      "q": "Which eosinophilic cytoplasmic inclusions found in Purkinje cells and hippocampal neurons are pathognomonic for rabies?",
+      "options": [
+        "Lewy bodies",
+        "Aschoff bodies",
+        "Mallory-Denk bodies",
+        "Negri bodies"
+      ],
+      "a": "Negri bodies"
     },
     {
-      "q": "What is the gold-standard diagnostic test for confirming giant cell (temporal) arteritis?",
-      "options": ["Erythrocyte sedimentation rate", "Temporal artery biopsy", "Carotid duplex ultrasound", "Cranial CT angiography"],
-      "a": "Temporal artery biopsy"
+      "q": "Which protein aggregates form the Lewy bodies seen in Parkinson disease and Lewy body dementia?",
+      "options": [
+        "Tau",
+        "Beta-amyloid",
+        "Alpha-synuclein",
+        "Huntingtin"
+      ],
+      "a": "Alpha-synuclein"
     },
     {
-      "q": "Which transporter is defective in cystic fibrosis?",
-      "options": ["CFTR chloride channel", "ENaC sodium channel", "Aquaporin-2 water channel", "NKCC2 cotransporter"],
-      "a": "CFTR chloride channel"
+      "q": "What are the three components of Virchow triad that predispose a patient to venous thrombosis?",
+      "options": [
+        "Fever, jaundice, and right upper quadrant pain",
+        "Hypotension, bradycardia, and hypothermia",
+        "Stasis, endothelial injury, and hypercoagulability",
+        "Hemolysis, elevated liver enzymes, and low platelets"
+      ],
+      "a": "Stasis, endothelial injury, and hypercoagulability"
     },
     {
-      "q": "Which heart sound is caused by rapid ventricular filling in early diastole and can indicate volume overload in older adults?",
-      "options": ["S1", "S2", "S3", "S4"],
-      "a": "S3"
+      "q": "What is Charcot triad, classically associated with acute ascending cholangitis?",
+      "options": [
+        "Hypotension, muffled heart sounds, and JVD",
+        "Confusion, ataxia, and ophthalmoplegia",
+        "Fever, jaundice, and right upper quadrant pain",
+        "Gait disturbance, dementia, and urinary incontinence"
+      ],
+      "a": "Fever, jaundice, and right upper quadrant pain"
     },
     {
-      "q": "Which antiarrhythmic drug class acts primarily by blocking potassium channels and prolonging repolarization?",
-      "options": ["Class I", "Class II", "Class III", "Class IV"],
-      "a": "Class III"
+      "q": "Which corneal finding caused by copper deposition in Descemet membrane is characteristic of Wilson disease?",
+      "options": [
+        "Arcus senilis",
+        "Lisch nodules",
+        "Kayser-Fleischer rings",
+        "Brushfield spots"
+      ],
+      "a": "Kayser-Fleischer rings"
+    },
+    {
+      "q": "Which gene mutation causes Marfan syndrome by disrupting elastic fiber assembly?",
+      "options": [
+        "ATP7B",
+        "CFTR",
+        "COL1A1 (type I collagen)",
+        "FBN1 (fibrillin-1)"
+      ],
+      "a": "FBN1 (fibrillin-1)"
+    },
+    {
+      "q": "Which type of collagen is primarily defective in osteogenesis imperfecta?",
+      "options": [
+        "Type IV collagen",
+        "Type II collagen",
+        "Type I collagen",
+        "Type III collagen"
+      ],
+      "a": "Type I collagen"
+    },
+    {
+      "q": "Which type of collagen is defective in Alport syndrome, causing glomerulonephritis, sensorineural deafness, and ocular abnormalities?",
+      "options": [
+        "Type III collagen",
+        "Type I collagen",
+        "Type IV collagen",
+        "Type II collagen"
+      ],
+      "a": "Type IV collagen"
+    },
+    {
+      "q": "Which structural defect of motile cilia causes Kartagener syndrome (primary ciliary dyskinesia with situs inversus)?",
+      "options": [
+        "Actin filament defect",
+        "Dynein arm defect",
+        "Lamin A/C defect",
+        "Spectrin defect"
+      ],
+      "a": "Dynein arm defect"
+    },
+    {
+      "q": "Which lysosomal enzyme is deficient in Fabry disease, causing ceramide trihexoside (Gb3) accumulation?",
+      "options": [
+        "Glucocerebrosidase",
+        "Hexosaminidase A",
+        "Sphingomyelinase",
+        "Alpha-galactosidase A"
+      ],
+      "a": "Alpha-galactosidase A"
+    },
+    {
+      "q": "Which enzyme is deficient in Niemann-Pick disease types A and B, leading to sphingomyelin accumulation and a cherry-red macula?",
+      "options": [
+        "Galactocerebrosidase",
+        "Arylsulfatase A",
+        "Sphingomyelinase",
+        "Alpha-L-iduronidase"
+      ],
+      "a": "Sphingomyelinase"
+    },
+    {
+      "q": "Which enzyme is deficient in Von Gierke disease (Type I glycogen storage disease), causing severe fasting hypoglycemia and hepatomegaly?",
+      "options": [
+        "Debranching enzyme",
+        "Acid alpha-glucosidase",
+        "Muscle glycogen phosphorylase",
+        "Glucose-6-phosphatase"
+      ],
+      "a": "Glucose-6-phosphatase"
+    },
+    {
+      "q": "Which purine salvage enzyme is deficient in Lesch-Nyhan syndrome, causing hyperuricemia, gout, and self-mutilating behavior?",
+      "options": [
+        "PRPP synthetase",
+        "HGPRT (hypoxanthine-guanine phosphoribosyltransferase)",
+        "Adenosine deaminase",
+        "Xanthine oxidase"
+      ],
+      "a": "HGPRT (hypoxanthine-guanine phosphoribosyltransferase)"
+    },
+    {
+      "q": "Which enzyme catalyzes the rate-limiting step of the urea cycle in liver mitochondria?",
+      "options": [
+        "Arginase",
+        "Argininosuccinate lyase",
+        "Carbamoyl phosphate synthetase I",
+        "Ornithine transcarbamylase"
+      ],
+      "a": "Carbamoyl phosphate synthetase I"
+    },
+    {
+      "q": "Which enzyme catalyzes the rate-limiting step of de novo fatty acid synthesis?",
+      "options": [
+        "Hormone-sensitive lipase",
+        "HMG-CoA reductase",
+        "Carnitine palmitoyltransferase I",
+        "Acetyl-CoA carboxylase"
+      ],
+      "a": "Acetyl-CoA carboxylase"
+    },
+    {
+      "q": "Heinz bodies and bite cells on a peripheral blood smear after oxidative stress are classic findings in which enzyme deficiency?",
+      "options": [
+        "Pyruvate kinase deficiency",
+        "Hexokinase deficiency",
+        "Glucose-6-phosphate dehydrogenase (G6PD) deficiency",
+        "Aldolase B deficiency"
+      ],
+      "a": "Glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+    },
+    {
+      "q": "Severe deficiency of which B vitamin causes pellagra, classically presenting with dermatitis, diarrhea, and dementia?",
+      "options": [
+        "Biotin (Vitamin B7)",
+        "Riboflavin (Vitamin B2)",
+        "Pyridoxine (Vitamin B6)",
+        "Niacin (Vitamin B3)"
+      ],
+      "a": "Niacin (Vitamin B3)"
+    },
+    {
+      "q": "Which proto-oncogene mutation underlies Multiple Endocrine Neoplasia type 2A (MEN 2A) and MEN 2B?",
+      "options": [
+        "APC",
+        "MEN1 (menin)",
+        "VHL",
+        "RET"
+      ],
+      "a": "RET"
     }
-    
-    
   ]
 }
