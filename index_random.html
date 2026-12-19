@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,12 +12,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DJ's Trivia Party - Global Ultimate Platform</title>
-    </head>
-    <script>
-  window.addEventListener('error', function(event) {
-    alert('Error: ' + event.message + ' at line ' + event.lineno);
-  });
-</script>
 
 
     <script type="module">
@@ -218,12 +213,13 @@
             if (!chatMessagesContainer) return;
 
 
-            const q = query(collection(db, "global_chat"), orderBy("timestamp", "asc"), limit(50));
+            const q = query(collection(db, "global_chat"), orderBy("timestamp", "desc"), limit(50));
 
 
             onSnapshot(q, (snapshot) => {
                 chatMessagesContainer.innerHTML = '';
-                snapshot.forEach((docSnap) => {
+                const docs = [...snapshot.docs].reverse();
+                docs.forEach((docSnap) => {
                     const data = docSnap.data();
                     const msgDiv = document.createElement('div');
                     msgDiv.className = 'chat-message';
@@ -246,6 +242,13 @@
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
             }, (error) => {
                 console.error("Chat listener error:", error);
+                chatMessagesContainer.innerHTML = '';
+                const errMsg = document.createElement('div');
+                errMsg.style.color = '#94a3b8';
+                errMsg.style.textAlign = 'center';
+                errMsg.style.padding = '1rem';
+                errMsg.textContent = 'Unable to load chat right now.';
+                chatMessagesContainer.appendChild(errMsg);
             });
         }
 
@@ -632,9 +635,6 @@
 
 
         initChatListener();
-        if (typeof window.autoRestoreVersusSession === 'function') {
-            window.autoRestoreVersusSession();
-        }
     </script>
     <style>
         :root {
@@ -1393,6 +1393,16 @@
 
     <!-- SCRIPT LOGIC -->
     <script>
+        if (typeof window.shuffleArray !== 'function') {
+            window.shuffleArray = function(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            };
+        }
+
         const CUSTOM_CATEGORIES = {
             culinary: { title: "Culinary Master", url: "https://raw.githubusercontent.com/ennisday21/Trivia-game-/refs/heads/main/culinary_questions.json" },
             medical: { title: "Medical Pro", url: "https://raw.githubusercontent.com/ennisday21/Trivia-game-/refs/heads/main/medical_questions.json" }
@@ -2023,9 +2033,19 @@
                     };
 
 
-                    await window.createOnlineVersusRoom(vsRoomCode, initialRoomState);
-                    renderOnlineLobbyPlayers(initialRoomState);
-                    attachOnlineRoomListener(vsRoomCode);
+                    try {
+                        await window.createOnlineVersusRoom(vsRoomCode, initialRoomState);
+                        renderOnlineLobbyPlayers(initialRoomState);
+                        attachOnlineRoomListener(vsRoomCode);
+                    } catch (err) {
+                        console.error("Failed to create online versus room:", err);
+                        window.clearVersusSession();
+                        syncRoomBtn.classList.add('hidden');
+                        onlineLobbyScreen.classList.add('hidden');
+                        versusConfigScreen.classList.remove('hidden');
+                        alert("Could not create the online room. Please check your connection and try again.");
+                        return;
+                    }
                 } else {
                     const code = document.getElementById('vs-room-code-input').value.trim().toUpperCase();
                     if (!code) {
@@ -2034,23 +2054,32 @@
                     }
 
 
-                    const joinedRoom = await window.joinOnlineVersusRoom(code, {
-                        id: vsMyPlayerId,
-                        name: myName,
-                        totalScore: 0,
-                        arcadePoints: 0,
-                        roundStreak: 0,
-                        maxStreak: 0,
-                        questionsAnswered: 0,
-                        correctAnswers: 0,
-                        lives: 3,
-                        finishedRound: false,
-                        forfeited: false,
-                        activePerks: {
-                            streakShield: false,
-                            sabotageRemaining: 0
-                        }
-                    });
+                    let joinedRoom = null;
+                    try {
+                        joinedRoom = await window.joinOnlineVersusRoom(code, {
+                            id: vsMyPlayerId,
+                            name: myName,
+                            totalScore: 0,
+                            arcadePoints: 0,
+                            roundStreak: 0,
+                            maxStreak: 0,
+                            questionsAnswered: 0,
+                            correctAnswers: 0,
+                            lives: 3,
+                            finishedRound: false,
+                            forfeited: false,
+                            activePerks: {
+                                streakShield: false,
+                                sabotageRemaining: 0
+                            }
+                        });
+                    } catch (err) {
+                        console.error("Failed to join online versus room:", err);
+                        onlineLobbyScreen.classList.add('hidden');
+                        versusConfigScreen.classList.remove('hidden');
+                        alert("Could not join the online room. Please check your connection and try again.");
+                        return;
+                    }
 
 
                     if (!joinedRoom) {
@@ -3739,3 +3768,4 @@
     </script>
 </body>
 </html>
+```
