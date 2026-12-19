@@ -1168,6 +1168,9 @@
         .room-code-copy-btn { padding: 0.55rem 0.9rem; font-size: 0.85rem; background: #334155; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; white-space: nowrap; }
         .room-code-copy-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
         .room-code-copy-btn.copied { background: rgba(16, 185, 129, 0.2); border-color: var(--accent-green); color: #6ee7b7; }
+        .room-code-share-btn { padding: 0.55rem 0.9rem; font-size: 0.85rem; background: rgba(139, 92, 246, 0.22); color: #fcd34d; border: 1px solid var(--accent-gold); border-radius: 8px; cursor: pointer; font-weight: 700; transition: all 0.2s; white-space: nowrap; }
+        .room-code-share-btn:hover { background: rgba(245, 158, 11, 0.22); color: #fef08a; border-color: #fde68a; }
+        .room-code-share-btn.copied { background: rgba(16, 185, 129, 0.2); border-color: var(--accent-green); color: #6ee7b7; }
         .nudge-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.45rem; align-items: center; }
         .nudge-btn { padding: 0.3rem 0.65rem; font-size: 0.75rem; border-radius: 6px; border: 1px solid rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.14); color: #fcd34d; cursor: pointer; font-weight: 700; }
         .nudge-btn:hover:not(:disabled) { background: rgba(245, 158, 11, 0.28); }
@@ -1335,7 +1338,7 @@
                     </div>
                                         <div id="vs-join-code-wrapper" class="form-group hidden">
                         <label for="vs-room-code-input">Enter 4-Letter Room Code:</label>
-                        <input type="text" id="vs-room-code-input" class="form-control" maxlength="6" placeholder="e.g. ABCD" style="text-transform: uppercase;">
+                        <input type="text" id="vs-room-code-input" class="form-control" maxlength="12" placeholder="e.g. ABCD" style="text-transform: uppercase;">
                     </div>
                     <div class="alert-toggle-row">
                         <label for="vs-match-alerts-toggle" style="font-size: 0.9rem; color: #e2e8f0; cursor: pointer;">
@@ -1404,6 +1407,7 @@
             <div class="room-code-row">
                 <div id="lobby-room-code-display" style="font-size: 2.6rem; font-weight: 900; letter-spacing: 0.25rem; color: var(--accent-purple);">----</div>
                 <button type="button" id="copy-lobby-code-btn" class="room-code-copy-btn" aria-label="Copy room code">📋 Copy</button>
+                <button type="button" id="share-lobby-link-btn" class="room-code-share-btn" aria-label="Share invite link">🔗 Share Link</button>
             </div>
             <div id="lobby-players-list" style="background: #0f172a; padding: 1rem; border-radius: 10px; border: 1px solid #334155; margin-bottom: 1.25rem; text-align: left;">
                 <p style="color: #94a3b8; font-weight: bold; margin-bottom: 0.5rem;">Connected Players:</p>
@@ -2334,9 +2338,10 @@
         lbCategoryFilter.addEventListener('change', refreshFilteredLeaderboard);
 
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
+            let storedUser = '';
             if (typeof window.getStoredUsername === 'function') {
-                const storedUser = window.getStoredUsername();
+                storedUser = window.getStoredUsername() || '';
                 if (storedUser) {
                     profileNameInput.value = storedUser;
                     playerNameInput.value = storedUser;
@@ -2344,6 +2349,39 @@
                     if (p1Input) p1Input.value = storedUser;
                     document.getElementById('vs-online-my-name').value = storedUser;
                 }
+            }
+            const invitedRoomCode = sanitizeRoomCodeParam(new URLSearchParams(window.location.search).get('room'));
+            if (invitedRoomCode) {
+                const savedRooms = (typeof window.getSavedVersusRooms === 'function') ? window.getSavedVersusRooms() : [];
+                const existingEntry = savedRooms.find(item => sanitizeRoomCodeParam(item.roomCode) === invitedRoomCode);
+                if (existingEntry) {
+                    const resumed = await resumeOnlineRoomByCode(existingEntry.roomCode, existingEntry.playerIndex, existingEntry.playerId);
+                    if (resumed) {
+                        stripRoomQueryParam();
+                        return;
+                    }
+                }
+                isVersus = true;
+                dashboard.classList.add('hidden');
+                configScreen.classList.add('hidden');
+                onlineLobbyScreen.classList.add('hidden');
+                resultsScreen.classList.add('hidden');
+                versusConfigScreen.classList.remove('hidden');
+                homeBtn.classList.remove('hidden');
+                if (typeof vsConnOnlineBtn !== 'undefined' && vsConnOnlineBtn) vsConnOnlineBtn.click();
+                if (typeof vsRoleJoinBtn !== 'undefined' && vsRoleJoinBtn) vsRoleJoinBtn.click();
+                const roomCodeInput = document.getElementById('vs-room-code-input');
+                if (roomCodeInput) roomCodeInput.value = invitedRoomCode;
+                const myNameInput = document.getElementById('vs-online-my-name');
+                const hasName = Boolean((myNameInput && myNameInput.value.trim()) || storedUser);
+                setTimeout(() => {
+                    if (hasName) {
+                        document.getElementById('start-versus-btn')?.focus();
+                    } else if (myNameInput) {
+                        myNameInput.focus();
+                    }
+                }, 0);
+                return;
             }
             if (typeof window.autoRestoreVersusSession === 'function') {
                 window.autoRestoreVersusSession();
@@ -2425,6 +2463,54 @@
             () => vsRoomCode,
             '📋 Copy Code'
         );
+
+        function buildRoomInviteUrl(code) {
+            const cleanCode = String(code || '').trim().toUpperCase();
+            return 'https://ennisday21.github.io/Trivia-game-/index_random.html?room=' + encodeURIComponent(cleanCode);
+        }
+
+        function sanitizeRoomCodeParam(raw) {
+            return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+        }
+
+        function stripRoomQueryParam() {
+            try {
+                if (new URLSearchParams(window.location.search).has('room')) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            } catch (e) {}
+        }
+
+        const shareLobbyLinkBtn = document.getElementById('share-lobby-link-btn');
+        if (shareLobbyLinkBtn) {
+            const defaultShareLabel = '🔗 Share Link';
+            shareLobbyLinkBtn.addEventListener('click', async () => {
+                const code = (document.getElementById('lobby-room-code-display')?.textContent || '').trim().toUpperCase();
+                if (!code || code === '----') return;
+                const inviteUrl = buildRoomInviteUrl(code);
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: "DJ's Trivia Party",
+                            text: "Join my DJ's Trivia Party match! Code: " + code,
+                            url: inviteUrl
+                        });
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+                const ok = await copyTextWithFallback(inviteUrl);
+                if (ok) {
+                    shareLobbyLinkBtn.classList.add('copied');
+                    shareLobbyLinkBtn.textContent = '✓ Link Copied!';
+                    setTimeout(() => {
+                        shareLobbyLinkBtn.classList.remove('copied');
+                        shareLobbyLinkBtn.textContent = defaultShareLabel;
+                    }, 1500);
+                }
+            });
+        }
 
         function stopTabTitleFlash() {
             if (titleFlashTimer) {
@@ -2693,7 +2779,7 @@
             if (!roomData) {
                 window.removeSavedVersusRoom(code);
                 updateMyMatchesBadge();
-                return;
+                return false;
             }
             isVersus = true;
             vsConnection = 'online';
@@ -2730,6 +2816,8 @@
                 applyOnlineRoomState(roomData, true);
             }
             attachOnlineRoomListener(vsRoomCode);
+            stripRoomQueryParam();
+            return true;
         }
 
         document.getElementById('my-matches-btn').addEventListener('click', openMyMatchesModal);
@@ -3252,6 +3340,7 @@
                                         vsRoomCode = code;
                     vsMyPlayerIndex = (joinedRoom.playerOrder || []).indexOf(vsMyPlayerId);
                     window.saveVersusSession(vsRoomCode, vsMyPlayerIndex, vsMyPlayerId);
+                    stripRoomQueryParam();
                     const matchAlertsJoin = Boolean(document.getElementById('vs-match-alerts-toggle')?.checked);
                     window.setRoomAlertsEnabled(vsRoomCode, matchAlertsJoin);
                     updateMyMatchesBadge();
@@ -4174,7 +4263,7 @@
                         const phaseLabel = phase.text;
                         try {
                             await window.sendOnlineNudge(vsRoomCode, vsMyPlayerId, myName, pid, phaseLabel);
-                            lastNudgeCopiedInfo[pid] = `Hey ${p.name}! Gentle nudge from ${myName} in DJ's Trivia Party — we're waiting on you (${phaseLabel}). Room code: ${vsRoomCode}. Join here: ${GAME_SHARE_URL}`;
+                            lastNudgeCopiedInfo[pid] = `Hey ${p.name}! Gentle nudge from ${myName} in DJ's Trivia Party — we're waiting on you (${phaseLabel}). Room code: ${vsRoomCode}. Join here: ${buildRoomInviteUrl(vsRoomCode)}`;
                             showSilentInAppNudgeToast(`Sent a silent nudge to ${p.name} (${phaseLabel}).`);
                             renderOnlineScoreboard(latestOnlineRoomData || roomData);
                         } catch (e) {
