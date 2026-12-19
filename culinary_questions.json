@@ -1,308 +1,3158 @@
 {
   "easy": [
     {
-      "q": "Which tool is commonly used to strain liquids or sift dry ingredients?",
-      "options": ["Spatula", "Colander", "Whisk", "Ladle"],
-      "a": "Colander"
+      "q": "What is the main ingredient in traditional guacamole?",
+      "options": [
+        "Tomato",
+        "Avocado",
+        "Tomatillo",
+        "Cucumber"
+      ],
+      "a": "Avocado"
     },
     {
-      "q": "What is the main ingredient in traditional meringue?",
-      "options": ["Egg yolks", "Egg whites", "Heavy cream", "Butter"],
-      "a": "Egg whites"
+      "q": "Which herb is the primary base of classic Italian pesto alla Genovese?",
+      "options": [
+        "Parsley",
+        "Cilantro",
+        "Basil",
+        "Oregano"
+      ],
+      "a": "Basil"
     },
     {
-      "q": "Which fruit is traditionally used to make applesauce and cider?",
-      "options": ["Pear", "Apple", "Peach", "Plum"],
-      "a": "Apple"
+      "q": "Which legume is the main ingredient in traditional hummus?",
+      "options": [
+        "Chickpeas",
+        "Lentils",
+        "Black beans",
+        "Kidney beans"
+      ],
+      "a": "Chickpeas"
     },
     {
-      "q": "What cooking method involves submerging food gently in liquid just below the boiling point?",
-      "options": ["Poaching", "Broiling", "Roasting", "Grilling"],
-      "a": "Poaching"
+      "q": "Dried grapes are commonly known by what name?",
+      "options": [
+        "Dates",
+        "Figs",
+        "Apricots",
+        "Raisins"
+      ],
+      "a": "Raisins"
     },
     {
-      "q": "Which spice gives traditional yellow curry its bright color?",
-      "options": ["Paprika", "Turmeric", "Cumin", "Coriander"],
-      "a": "Turmeric"
+      "q": "Traditional Parmigiano-Reggiano cheese is made from the milk of which animal?",
+      "options": [
+        "Sheep",
+        "Cow",
+        "Goat",
+        "Water buffalo"
+      ],
+      "a": "Cow"
     },
     {
-      "q": "What is the main ingredient in traditional tofu?",
-      "options": ["Rice", "Soybeans", "Almonds", "Oats"],
-      "a": "Soybeans"
+      "q": "Which part of the cinnamon tree is harvested to produce cinnamon spice?",
+      "options": [
+        "Inner bark",
+        "Dried flower buds",
+        "Seeds",
+        "Roots"
+      ],
+      "a": "Inner bark"
     },
     {
-      "q": "Which cut of pork does traditional bacon come from?",
-      "options": ["Pork belly", "Pork tenderloin", "Pork shoulder", "Pork chop"],
-      "a": "Pork belly"
+      "q": "Which country is traditional kimchi most closely associated with?",
+      "options": [
+        "Japan",
+        "Thailand",
+        "Korea",
+        "Vietnam"
+      ],
+      "a": "Korea"
     },
     {
-      "q": "What is a dried plum commonly called?",
-      "options": ["Raisin", "Prune", "Date", "Fig"],
-      "a": "Prune"
+      "q": "Which beverage is traditionally used to soak the ladyfingers in tiramisu?",
+      "options": [
+        "Black tea",
+        "Milk",
+        "Orange juice",
+        "Coffee"
+      ],
+      "a": "Coffee"
     },
     {
-      "q": "What is the liquid leftover after churning cream into butter?",
-      "options": ["Whey", "Buttermilk", "Heavy cream", "Evaporated milk"],
-      "a": "Buttermilk"
+      "q": "Which kitchen tool is used to flatten dough to an even thickness?",
+      "options": [
+        "Mandoline",
+        "Rolling pin",
+        "Mortar",
+        "Peeler"
+      ],
+      "a": "Rolling pin"
     },
     {
-      "q": "Which vegetable is fermented to make traditional sauerkraut?",
-      "options": ["Cucumber", "Cabbage", "Radish", "Turnip"],
-      "a": "Cabbage"
+      "q": "What does the Italian culinary phrase 'al dente' literally mean when describing cooked pasta?",
+      "options": [
+        "In the sauce",
+        "Soft and tender",
+        "To the tooth",
+        "From the pot"
+      ],
+      "a": "To the tooth"
     },
     {
-      "q": "What is the primary cooking liquid used in a standard risotto?",
-      "options": ["Water", "Wine", "Stock", "Milk"],
-      "a": "Stock"
+      "q": "Which seed is ground to make traditional tahini paste?",
+      "options": [
+        "Sesame seed",
+        "Sunflower seed",
+        "Pumpkin seed",
+        "Flaxseed"
+      ],
+      "a": "Sesame seed"
     },
     {
-      "q": "Which poultry product comes from chickens and is commonly fried or scrambled?",
-      "options": ["Egg", "Duck", "Quail", "Goose"],
-      "a": "Egg"
+      "q": "Traditional pumpernickel bread is primarily made with flour from which grain?",
+      "options": [
+        "Oats",
+        "Millet",
+        "Sorghum",
+        "Rye"
+      ],
+      "a": "Rye"
     },
     {
-      "q": "What is the common term for grating citrus peel?",
-      "options": ["Peeling", "Zesting", "Mincing", "Coring"],
-      "a": "Zesting"
+      "q": "In traditional ceviche, raw fish is primarily denatured and firm-textured using what ingredient?",
+      "options": [
+        "Boiling water",
+        "Citrus juice",
+        "Olive oil",
+        "Soy sauce"
+      ],
+      "a": "Citrus juice"
     },
     {
-      "q": "Which grain is used to make traditional Japanese sake?",
-      "options": ["Barley", "Wheat", "Rice", "Corn"],
-      "a": "Rice"
+      "q": "What is the main purpose of a double boiler when melting chocolate?",
+      "options": [
+        "To cool chocolate rapidly",
+        "To whip air into chocolate",
+        "To provide gentle, indirect heat",
+        "To caramelize the sugar"
+      ],
+      "a": "To provide gentle, indirect heat"
     },
     {
-      "q": "What is the process of removing the core and seeds from an apple?",
-      "options": ["Peeling", "Coring", "Pitting", "Trimming"],
-      "a": "Coring"
+      "q": "What type of clay oven is traditionally used to bake Indian naan flatbread?",
+      "options": [
+        "Tandoor",
+        "Dutch oven",
+        "Smoker",
+        "Salamander"
+      ],
+      "a": "Tandoor"
     },
     {
-      "q": "Which cooking method uses submerged, circulating hot water in vacuum-sealed bags?",
-      "options": ["Poaching", "Sous vide", "Braising", "Roasting"],
-      "a": "Sous vide"
+      "q": "Botanically speaking, which common red salad ingredient is classified as a fruit rather than a vegetable?",
+      "options": [
+        "Carrot",
+        "Radish",
+        "Celery",
+        "Tomato"
+      ],
+      "a": "Tomato"
     },
     {
-      "q": "What is the French term for a mixture of chopped herbs tied in a bundle?",
-      "options": ["Mirepoix", "Bouquet garni", "Soffritto", "Pesto"],
-      "a": "Bouquet garni"
+      "q": "Which green vegetable is most commonly pickled in brine or vinegar to make dill pickles?",
+      "options": [
+        "Cucumber",
+        "Celery",
+        "Zucchini",
+        "Okra"
+      ],
+      "a": "Cucumber"
     },
     {
-      "q": "Which common kitchen appliance uses circulating hot air to cook food?",
-      "options": ["Toaster", "Air fryer", "Blender", "Microwave"],
-      "a": "Air fryer"
+      "q": "Which starchy tuber is traditionally sliced and fried to make French fries?",
+      "options": [
+        "Turnip",
+        "Potato",
+        "Parsnip",
+        "Beet"
+      ],
+      "a": "Potato"
     },
     {
-      "q": "What is the primary grain used to make traditional corn tortillas in Mexico?",
-      "options": ["Wheat", "Corn", "Rice", "Barley"],
-      "a": "Corn"
+      "q": "Which pungent bulb vegetable is famous for releasing sulfur compounds that make cooks' eyes water when sliced?",
+      "options": [
+        "Garlic",
+        "Fennel",
+        "Onion",
+        "Leek"
+      ],
+      "a": "Onion"
     },
     {
-      "q": "Which condiment made from oil, vinegar, and seasonings is used for salads?",
-      "options": ["Mayonnaise", "Vinaigrette", "Ketchup", "Mustard"],
-      "a": "Vinaigrette"
+      "q": "What are the individual segments inside a bulb of garlic called?",
+      "options": [
+        "Flakes",
+        "Pods",
+        "Stalks",
+        "Cloves"
+      ],
+      "a": "Cloves"
+    },
+    {
+      "q": "Which edible part of the ginger plant is commonly grated or sliced in cooking?",
+      "options": [
+        "Rhizome",
+        "Flowers",
+        "Leaves",
+        "Seeds"
+      ],
+      "a": "Rhizome"
+    },
+    {
+      "q": "Which crunchy green vegetable is typically eaten as long stalks and paired with peanut butter or buffalo wings?",
+      "options": [
+        "Asparagus",
+        "Celery",
+        "Broccoli",
+        "Spinach"
+      ],
+      "a": "Celery"
+    },
+    {
+      "q": "What are the tree-like flowering heads of broccoli and cauliflower called?",
+      "options": [
+        "Caps",
+        "Fronds",
+        "Florets",
+        "Sprouts"
+      ],
+      "a": "Florets"
+    },
+    {
+      "q": "Which leafy green vegetable is famous for wilting dramatically in volume when sautéed?",
+      "options": [
+        "Iceberg lettuce",
+        "Brussels sprouts",
+        "Artichoke",
+        "Spinach"
+      ],
+      "a": "Spinach"
+    },
+    {
+      "q": "Which pigment gives orange carrots their bright color?",
+      "options": [
+        "Beta-carotene",
+        "Chlorophyll",
+        "Anthocyanin",
+        "Melanin"
+      ],
+      "a": "Beta-carotene"
+    },
+    {
+      "q": "Which small green citrus fruit is traditionally squeezed into key lime pie and margaritas?",
+      "options": [
+        "Grapefruit",
+        "Lime",
+        "Tangerine",
+        "Pomelo"
+      ],
+      "a": "Lime"
+    },
+    {
+      "q": "Which yellow tropical fruit is well known for its high potassium content and is frequently mashed into bread?",
+      "options": [
+        "Mango",
+        "Papaya",
+        "Banana",
+        "Pineapple"
+      ],
+      "a": "Banana"
+    },
+    {
+      "q": "Which popular red berry is distinctive for having its tiny seed-like achenes on the outside of its skin?",
+      "options": [
+        "Raspberry",
+        "Blueberry",
+        "Blackberry",
+        "Strawberry"
+      ],
+      "a": "Strawberry"
+    },
+    {
+      "q": "Which spiky tropical fruit is traditionally placed on top of a classic Hawaiian pizza?",
+      "options": [
+        "Pineapple",
+        "Coconut",
+        "Kiwi",
+        "Guava"
+      ],
+      "a": "Pineapple"
+    },
+    {
+      "q": "Which large orange winter squash is traditionally pureed to make classic American Thanksgiving pie?",
+      "options": [
+        "Acorn squash",
+        "Pumpkin",
+        "Zucchini",
+        "Spaghetti squash"
+      ],
+      "a": "Pumpkin"
+    },
+    {
+      "q": "Which long, thin, crusty loaf of bread is an iconic staple of French bakeries?",
+      "options": [
+        "Ciabatta",
+        "Focaccia",
+        "Baguette",
+        "Challah"
+      ],
+      "a": "Baguette"
+    },
+    {
+      "q": "Which flaky, crescent-shaped French pastry is traditionally eaten for breakfast?",
+      "options": [
+        "Brioche",
+        "Scone",
+        "Eclair",
+        "Croissant"
+      ],
+      "a": "Croissant"
+    },
+    {
+      "q": "Which round Middle Eastern flatbread puffs up during baking to form a hollow pocket?",
+      "options": [
+        "Pita",
+        "Focaccia",
+        "Tortilla",
+        "Injera"
+      ],
+      "a": "Pita"
+    },
+    {
+      "q": "Which tangy bread is leavened using a naturally fermented mixture of flour and water known as a starter?",
+      "options": [
+        "Cornbread",
+        "Sourdough",
+        "Soda bread",
+        "Matzo"
+      ],
+      "a": "Sourdough"
+    },
+    {
+      "q": "Which ring-shaped bread roll is traditionally boiled briefly in water before being baked?",
+      "options": [
+        "Kaiser roll",
+        "English muffin",
+        "Bagel",
+        "Biscuit"
+      ],
+      "a": "Bagel"
+    },
+    {
+      "q": "Which long, thin, cylindrical Italian pasta is classically served with meatballs and tomato sauce?",
+      "options": [
+        "Penne",
+        "Rigatoni",
+        "Fusilli",
+        "Spaghetti"
+      ],
+      "a": "Spaghetti"
+    },
+    {
+      "q": "Which curved, hollow tube pasta is the standard shape used in American mac and cheese?",
+      "options": [
+        "Elbow macaroni",
+        "Linguine",
+        "Angel hair",
+        "Pappardelle"
+      ],
+      "a": "Elbow macaroni"
+    },
+    {
+      "q": "Which cylinder-shaped Italian pasta features diagonally cut ends resembling quill pens?",
+      "options": [
+        "Ziti",
+        "Penne",
+        "Bucatini",
+        "Tagliatelle"
+      ],
+      "a": "Penne"
+    },
+    {
+      "q": "Which wide, flat sheets of pasta are layered with sauce, cheese, and fillings in an oven-baked casserole?",
+      "options": [
+        "Orzo",
+        "Ravioli",
+        "Lasagna",
+        "Cavatappi"
+      ],
+      "a": "Lasagna"
+    },
+    {
+      "q": "Which flat, ribbon-shaped Italian pasta is traditionally tossed in creamy Alfredo sauce?",
+      "options": [
+        "Rotini",
+        "Ditalini",
+        "Gemelli",
+        "Fettuccine"
+      ],
+      "a": "Fettuccine"
+    },
+    {
+      "q": "Which North African staple consists of tiny steamed granules of rolled durum wheat semolina?",
+      "options": [
+        "Couscous",
+        "Polenta",
+        "Quinoa",
+        "Millet"
+      ],
+      "a": "Couscous"
+    },
+    {
+      "q": "Which protein-rich edible seed native to the Andes is cooked and eaten like a grain?",
+      "options": [
+        "Barley",
+        "Quinoa",
+        "Spelt",
+        "Teff"
+      ],
+      "a": "Quinoa"
+    },
+    {
+      "q": "Which warm breakfast porridge is made by simmering rolled or steel-cut oats in water or milk?",
+      "options": [
+        "Grits",
+        "Congee",
+        "Oatmeal",
+        "Cream of Wheat"
+      ],
+      "a": "Oatmeal"
+    },
+    {
+      "q": "What is the traditional northern Italian dish made from boiled cornmeal?",
+      "options": [
+        "Bruschetta",
+        "Gnocchi",
+        "Focaccia",
+        "Polenta"
+      ],
+      "a": "Polenta"
+    },
+    {
+      "q": "Which rich, tender French bread is made with a high proportion of eggs and butter?",
+      "options": [
+        "Brioche",
+        "Lavash",
+        "Ciabatta",
+        "Fougasse"
+      ],
+      "a": "Brioche"
+    },
+    {
+      "q": "Which soft, mild white Italian cheese is most commonly melted on top of pizza?",
+      "options": [
+        "Feta",
+        "Mozzarella",
+        "Roquefort",
+        "Manchego"
+      ],
+      "a": "Mozzarella"
+    },
+    {
+      "q": "Which popular sharp cow's milk cheese originated in the English village of the same name in Somerset?",
+      "options": [
+        "Edam",
+        "Gouda",
+        "Cheddar",
+        "Havarti"
+      ],
+      "a": "Cheddar"
+    },
+    {
+      "q": "Which soft, bloomy-rind cow's milk cheese is named after a historic region in northern France?",
+      "options": [
+        "Gruyère",
+        "Fontina",
+        "Asiago",
+        "Brie"
+      ],
+      "a": "Brie"
+    },
+    {
+      "q": "Which brined, crumbly white cheese is a traditional staple of Greek salads?",
+      "options": [
+        "Feta",
+        "Provolone",
+        "Ricotta",
+        "Monterey Jack"
+      ],
+      "a": "Feta"
+    },
+    {
+      "q": "Which creamy, mildly sweet Italian whey cheese is commonly layered inside lasagna and stuffed shells?",
+      "options": [
+        "Gorgonzola",
+        "Ricotta",
+        "Taleggio",
+        "Caciocavallo"
+      ],
+      "a": "Ricotta"
+    },
+    {
+      "q": "What causes the characteristic holes, or 'eyes,' in traditional Swiss Emmental cheese?",
+      "options": [
+        "Mechanical punching",
+        "Melting wax",
+        "Gas bubbles from bacteria during aging",
+        "Salt crystals"
+      ],
+      "a": "Gas bubbles from bacteria during aging"
+    },
+    {
+      "q": "Which category of cheese is characterized by edible blue or blue-green veins of Penicillium mold?",
+      "options": [
+        "String cheese",
+        "Cottage cheese",
+        "Cream cheese",
+        "Blue cheese"
+      ],
+      "a": "Blue cheese"
+    },
+    {
+      "q": "Which thick, tangy dairy product is produced by bacterial fermentation of milk?",
+      "options": [
+        "Yogurt",
+        "Condensed milk",
+        "Half-and-half",
+        "Ghee"
+      ],
+      "a": "Yogurt"
+    },
+    {
+      "q": "Which thick, sweet canned dairy product is made by removing water from cow's milk and adding sugar?",
+      "options": [
+        "Skim milk",
+        "Sweetened condensed milk",
+        "Whey",
+        "Half-and-half"
+      ],
+      "a": "Sweetened condensed milk"
+    },
+    {
+      "q": "What is an egg cooked in its shell in boiling water until both the white and yolk are completely solid called?",
+      "options": [
+        "Soft-boiled egg",
+        "Poached egg",
+        "Hard-boiled egg",
+        "Coddled egg"
+      ],
+      "a": "Hard-boiled egg"
+    },
+    {
+      "q": "Which fried egg style is cooked on one side only without flipping, leaving the yolk bright and intact on top?",
+      "options": [
+        "Over hard",
+        "Shirred",
+        "Scrambled",
+        "Sunny-side up"
+      ],
+      "a": "Sunny-side up"
+    },
+    {
+      "q": "Which classic breakfast dish consists of beaten eggs cooked in a skillet and folded around fillings like cheese or vegetables?",
+      "options": [
+        "Omelet",
+        "Benedict",
+        "Custard",
+        "Soufflé"
+      ],
+      "a": "Omelet"
+    },
+    {
+      "q": "What are hard-boiled egg halves whose yolks are mashed with mayonnaise and mustard and piped back in called?",
+      "options": [
+        "Scotch eggs",
+        "Deviled eggs",
+        "Pickled eggs",
+        "Tea eggs"
+      ],
+      "a": "Deviled eggs"
+    },
+    {
+      "q": "Which tangy, cultured cream product is a classic topping for baked potatoes and tacos?",
+      "options": [
+        "Skim milk",
+        "Sweetened condensed milk",
+        "Sour cream",
+        "Clotted cream"
+      ],
+      "a": "Sour cream"
+    },
+    {
+      "q": "Which soft, spreadable white cheese is the signature base of New York-style cheesecake?",
+      "options": [
+        "Swiss cheese",
+        "Cheddar",
+        "Provolone",
+        "Cream cheese"
+      ],
+      "a": "Cream cheese"
+    },
+    {
+      "q": "Which traditional Japanese dish features vinegared rice paired with raw fish, seafood, or vegetables?",
+      "options": [
+        "Sushi",
+        "Sukiyaki",
+        "Yakitori",
+        "Tonkatsu"
+      ],
+      "a": "Sushi"
+    },
+    {
+      "q": "Which Vietnamese soup consists of aromatic broth, rice noodles, herbs, and thinly sliced beef or chicken?",
+      "options": [
+        "Laksa",
+        "Pho",
+        "Tom kha",
+        "Borscht"
+      ],
+      "a": "Pho"
+    },
+    {
+      "q": "Which stir-fried rice noodle dish flavored with tamarind, fish sauce, and peanuts is a famous street food of Thailand?",
+      "options": [
+        "Bibimbap",
+        "Chow mein",
+        "Pad Thai",
+        "Nasi goreng"
+      ],
+      "a": "Pad Thai"
+    },
+    {
+      "q": "Which deep-fried balls or patties made from ground chickpeas or fava beans are a classic Middle Eastern street food?",
+      "options": [
+        "Arancini",
+        "Samosa",
+        "Empanada",
+        "Falafel"
+      ],
+      "a": "Falafel"
+    },
+    {
+      "q": "Which Greek sandwich typically features rotisserie-cooked meat, tomatoes, onions, and tzatziki wrapped in pita?",
+      "options": [
+        "Gyro",
+        "Panini",
+        "Bánh mì",
+        "Cubano"
+      ],
+      "a": "Gyro"
+    },
+    {
+      "q": "Which hearty paprika-seasoned beef stew is a national dish of Hungary?",
+      "options": [
+        "Cassoulet",
+        "Goulash",
+        "Pot-au-feu",
+        "Irish stew"
+      ],
+      "a": "Goulash"
+    },
+    {
+      "q": "Which Austrian classic consists of a thin, breaded, pan-fried cutlet traditionally made of veal?",
+      "options": [
+        "Coq au vin",
+        "Beef Wellington",
+        "Wiener schnitzel",
+        "Osso buco"
+      ],
+      "a": "Wiener schnitzel"
+    },
+    {
+      "q": "Which iconic Canadian comfort food consists of French fries topped with cheese curds and brown gravy?",
+      "options": [
+        "Chili fries",
+        "Shepherd's pie",
+        "Bangers and mash",
+        "Poutine"
+      ],
+      "a": "Poutine"
+    },
+    {
+      "q": "Which classic British takeaway meal pairs battered, deep-fried white fish with thick-cut fried potatoes?",
+      "options": [
+        "Fish and chips",
+        "Toad in the hole",
+        "Ploughman's lunch",
+        "Cornish pasty"
+      ],
+      "a": "Fish and chips"
+    },
+    {
+      "q": "Which official state cuisine stew of Louisiana combines a dark roux or okra with meat or seafood and the 'holy trinity' of vegetables?",
+      "options": [
+        "Ciuppin",
+        "Gumbo",
+        "Chili con carne",
+        "Cioppino"
+      ],
+      "a": "Gumbo"
+    },
+    {
+      "q": "Which Mexican dish consists of rolled tortillas filled with meat or cheese, covered in chili sauce, and baked?",
+      "options": [
+        "Quesadillas",
+        "Tostadas",
+        "Enchiladas",
+        "Tamales"
+      ],
+      "a": "Enchiladas"
+    },
+    {
+      "q": "Which popular Japanese noodle soup features wheat noodles in a savory broth topped with slices of pork, nori, and scallions?",
+      "options": [
+        "Miso soup",
+        "Pho",
+        "Wonton soup",
+        "Ramen"
+      ],
+      "a": "Ramen"
+    },
+    {
+      "q": "Which traditional Eastern European soup gets its signature deep red color from beets?",
+      "options": [
+        "Borscht",
+        "Minestrone",
+        "Mulligatawny",
+        "Avgolemono"
+      ],
+      "a": "Borscht"
+    },
+    {
+      "q": "Which triangular fried or baked South Asian pastry is typically filled with spiced potatoes, peas, or lentils?",
+      "options": [
+        "Dumpling",
+        "Samosa",
+        "Pierogi",
+        "Spring roll"
+      ],
+      "a": "Samosa"
+    },
+    {
+      "q": "Which classic Italian appetizer consists of grilled bread rubbed with garlic and topped with diced tomatoes and olive oil?",
+      "options": [
+        "Carpaccio",
+        "Caprese",
+        "Bruschetta",
+        "Frittata"
+      ],
+      "a": "Bruschetta"
+    },
+    {
+      "q": "Which widely used spice is produced by drying the cooked unripe berries of the Piper nigrum vine?",
+      "options": [
+        "Caraway",
+        "Allspice",
+        "Mustard seed",
+        "Black pepper"
+      ],
+      "a": "Black pepper"
+    },
+    {
+      "q": "Which aromatic Mediterranean herb is a classic dried seasoning sprinkled on pizza and Greek salads?",
+      "options": [
+        "Oregano",
+        "Dill",
+        "Chives",
+        "Tarragon"
+      ],
+      "a": "Oregano"
+    },
+    {
+      "q": "Which woody perennial herb has fragrant, pine-like needles and is often roasted with lamb or potatoes?",
+      "options": [
+        "Mint",
+        "Rosemary",
+        "Cilantro",
+        "Chervil"
+      ],
+      "a": "Rosemary"
+    },
+    {
+      "q": "Which refreshing green herb is muddled into mojitos and paired with lamb in British mint sauce?",
+      "options": [
+        "Sage",
+        "Bay leaf",
+        "Mint",
+        "Marjoram"
+      ],
+      "a": "Mint"
+    },
+    {
+      "q": "Which feathery green herb is strongly associated with pickled cucumbers and Scandinavian salmon dishes?",
+      "options": [
+        "Lemongrass",
+        "Thyme",
+        "Savory",
+        "Dill"
+      ],
+      "a": "Dill"
+    },
+    {
+      "q": "Which vibrant red spice is made by grinding dried sweet or mildly spicy Capsicum annuum peppers?",
+      "options": [
+        "Paprika",
+        "Sumac",
+        "Cumin",
+        "Fenugreek"
+      ],
+      "a": "Paprika"
+    },
+    {
+      "q": "Which fragrant brown spice is the grated seed of the Myristica fragrans tree and is commonly sprinkled on eggnog?",
+      "options": [
+        "Anise",
+        "Nutmeg",
+        "Cardamom",
+        "Coriander"
+      ],
+      "a": "Nutmeg"
+    },
+    {
+      "q": "Vanilla flavoring is naturally derived from the cured seed pods of which type of flowering plant?",
+      "options": [
+        "Rose",
+        "Lily",
+        "Orchid",
+        "Hibiscus"
+      ],
+      "a": "Orchid"
+    },
+    {
+      "q": "Which bright red table condiment is primarily made from tomatoes, vinegar, sugar, and spices?",
+      "options": [
+        "Mustard",
+        "Relish",
+        "Chutney",
+        "Ketchup"
+      ],
+      "a": "Ketchup"
+    },
+    {
+      "q": "Which salty dark brown Asian liquid condiment is traditionally brewed from fermented soybeans and wheat?",
+      "options": [
+        "Soy sauce",
+        "Oyster sauce",
+        "Hoisin sauce",
+        "Sesame oil"
+      ],
+      "a": "Soy sauce"
+    },
+    {
+      "q": "Which sweet pancake topping is made by boiling down the sap of sugar maple trees?",
+      "options": [
+        "Molasses",
+        "Maple syrup",
+        "Agave nectar",
+        "Golden syrup"
+      ],
+      "a": "Maple syrup"
+    },
+    {
+      "q": "Which herb's fresh leaves are called cilantro in North America while its dried seeds are called coriander?",
+      "options": [
+        "Parsley",
+        "Fennel",
+        "Coriander",
+        "Cumin"
+      ],
+      "a": "Coriander"
+    },
+    {
+      "q": "Which savory fermented English condiment contains anchovies, vinegar, molasses, and tamarind?",
+      "options": [
+        "Steak sauce",
+        "Tabasco sauce",
+        "Tartar sauce",
+        "Worcestershire sauce"
+      ],
+      "a": "Worcestershire sauce"
+    },
+    {
+      "q": "Which bright yellow condiment is made by grinding the seeds of the Brassica or Sinapis plant with vinegar and water?",
+      "options": [
+        "Mustard",
+        "Aioli",
+        "Hollandaise",
+        "Remoulade"
+      ],
+      "a": "Mustard"
+    },
+    {
+      "q": "Which sweet, viscous food substance is produced by honeybees from flower nectar?",
+      "options": [
+        "Corn syrup",
+        "Honey",
+        "Treacle",
+        "Caramel"
+      ],
+      "a": "Honey"
+    },
+    {
+      "q": "Which wire kitchen utensil is designed to blend ingredients smoothly and incorporate air into mixtures?",
+      "options": [
+        "Ladle",
+        "Tongs",
+        "Whisk",
+        "Masher"
+      ],
+      "a": "Whisk"
+    },
+    {
+      "q": "Which deep-bowled, long-handled spoon is specifically used for serving soups and stews?",
+      "options": [
+        "Slotted spoon",
+        "Skimmer",
+        "Spatula",
+        "Ladle"
+      ],
+      "a": "Ladle"
+    },
+    {
+      "q": "Which pincer-like kitchen tool is used to grip and turn hot food on a grill or in a skillet?",
+      "options": [
+        "Tongs",
+        "Pastry brush",
+        "Zester",
+        "Ricer"
+      ],
+      "a": "Tongs"
+    },
+    {
+      "q": "Which type of knife features a saw-like toothed edge ideal for slicing crusty bread without crushing it?",
+      "options": [
+        "Paring knife",
+        "Serrated knife",
+        "Boning knife",
+        "Cleaver"
+      ],
+      "a": "Serrated knife"
+    },
+    {
+      "q": "At standard sea-level atmospheric pressure, at what temperature does pure water boil?",
+      "options": [
+        "180°F (82°C)",
+        "250°F (121°C)",
+        "212°F (100°C)",
+        "300°F (149°C)"
+      ],
+      "a": "212°F (100°C)"
+    },
+    {
+      "q": "Which flat, rimmed metal pan is used in an oven to bake cookies and roast vegetables?",
+      "options": [
+        "Loaf pan",
+        "Bundt pan",
+        "Springform pan",
+        "Baking sheet"
+      ],
+      "a": "Baking sheet"
+    },
+    {
+      "q": "Which heavy, lidded cast-iron pot is prized for baking crusty bread and simmering stews both on the stovetop and in the oven?",
+      "options": [
+        "Dutch oven",
+        "Wok",
+        "Saucepan",
+        "Roasting rack"
+      ],
+      "a": "Dutch oven"
+    },
+    {
+      "q": "Which wide, deep, round-bottomed pan is traditionally used for high-heat stir-frying in Chinese cooking?",
+      "options": [
+        "Griddle",
+        "Wok",
+        "Sauté pan",
+        "Crepe pan"
+      ],
+      "a": "Wok"
+    },
+    {
+      "q": "Which small, short-bladed kitchen knife is designed for intricate tasks like peeling fruit and trimming vegetables?",
+      "options": [
+        "Chef's knife",
+        "Carving knife",
+        "Paring knife",
+        "Santoku knife"
+      ],
+      "a": "Paring knife"
+    },
+    {
+      "q": "Which hand-held kitchen tool has small sharp holes or blades used to shred cheese or vegetables?",
+      "options": [
+        "Funnel",
+        "Mortar",
+        "Tenderizer",
+        "Grater"
+      ],
+      "a": "Grater"
+    },
+    {
+      "q": "Which electric countertop appliance cooks food gently over several hours at a low, steady temperature?",
+      "options": [
+        "Slow cooker",
+        "Pressure cooker",
+        "Toaster oven",
+        "Food processor"
+      ],
+      "a": "Slow cooker"
+    },
+    {
+      "q": "Which baking pan has a removable latch-side ring so delicate cheesecakes can be unmolded without flipping them?",
+      "options": [
+        "Tube pan",
+        "Springform pan",
+        "Tart pan",
+        "Pie dish"
+      ],
+      "a": "Springform pan"
+    },
+    {
+      "q": "Which tool consists of a heavy bowl and a club-shaped grinder used to crush spices, herbs, and garlic into a paste?",
+      "options": [
+        "Sieve",
+        "Mandoline",
+        "Mortar and pestle",
+        "Food mill"
+      ],
+      "a": "Mortar and pestle"
+    },
+    {
+      "q": "Which thin, flexible kitchen utensil is used to scrape every bit of batter out of a mixing bowl?",
+      "options": [
+        "Bench scraper",
+        "Meat fork",
+        "Pastry cutter",
+        "Rubber spatula"
+      ],
+      "a": "Rubber spatula"
+    },
+    {
+      "q": "Which simple kitchen instrument is inserted into the thickest part of meat to check if it has reached a safe internal temperature?",
+      "options": [
+        "Meat thermometer",
+        "Timer",
+        "Baster",
+        "Scale"
+      ],
+      "a": "Meat thermometer"
+    },
+    {
+      "q": "Which tree's beans are fermented, roasted, and ground to make chocolate?",
+      "options": [
+        "Coffee",
+        "Cacao",
+        "Carob",
+        "Kola"
+      ],
+      "a": "Cacao"
+    },
+    {
+      "q": "Which cold Italian frozen dessert is churned slower than American ice cream for a denser, silkier texture?",
+      "options": [
+        "Sherbet",
+        "Sorbet",
+        "Gelato",
+        "Granita"
+      ],
+      "a": "Gelato"
+    },
+    {
+      "q": "Which dairy-free frozen dessert is made primarily from fruit puree, water, and sugar?",
+      "options": [
+        "Parfait",
+        "Custard",
+        "Frozen yogurt",
+        "Sorbet"
+      ],
+      "a": "Sorbet"
+    },
+    {
+      "q": "Which popular breakfast pastry is made from batter cooked between two hinged, patterned hot iron plates?",
+      "options": [
+        "Waffle",
+        "Pancake",
+        "Crepe",
+        "French toast"
+      ],
+      "a": "Waffle"
+    },
+    {
+      "q": "Which very thin French pancake can be filled with sweet fruit or savory ham and cheese?",
+      "options": [
+        "Blini",
+        "Crepe",
+        "Scone",
+        "Muffin"
+      ],
+      "a": "Crepe"
+    },
+    {
+      "q": "Which breakfast dish is made by dipping slices of bread in beaten egg and milk and frying them in a pan?",
+      "options": [
+        "Frittata",
+        "Eggs Benedict",
+        "French toast",
+        "Hash browns"
+      ],
+      "a": "French toast"
+    },
+    {
+      "q": "Which nut is roasted and ground to make traditional peanut butter?",
+      "options": [
+        "Macadamia",
+        "Cashew",
+        "Pecan",
+        "Peanut"
+      ],
+      "a": "Peanut"
+    },
+    {
+      "q": "Which green nut is famously used to flavor pale green Italian gelato and Middle Eastern pastries?",
+      "options": [
+        "Pistachio",
+        "Pine nut",
+        "Brazil nut",
+        "Chestnut"
+      ],
+      "a": "Pistachio"
+    },
+    {
+      "q": "Which small, pink-fleshed ocean fish is widely smoked to make lox for bagels?",
+      "options": [
+        "Cod",
+        "Salmon",
+        "Tilapia",
+        "Halibut"
+      ],
+      "a": "Salmon"
+    },
+    {
+      "q": "Which popular shellfish is commonly steamed and served with drawn butter in New England?",
+      "options": [
+        "Sardine",
+        "Trout",
+        "Lobster",
+        "Catfish"
+      ],
+      "a": "Lobster"
+    },
+    {
+      "q": "Which crustacean is the star ingredient in shrimp scampi and shrimp cocktail?",
+      "options": [
+        "Squid",
+        "Clam",
+        "Mussel",
+        "Shrimp"
+      ],
+      "a": "Shrimp"
+    },
+    {
+      "q": "What is the culinary term for squid when it is battered and fried as an appetizer?",
+      "options": [
+        "Calamari",
+        "Scallops",
+        "Escargot",
+        "Octopus"
+      ],
+      "a": "Calamari"
+    },
+    {
+      "q": "Which oil pressed from the fruit of Olea europaea trees is a cornerstone of Mediterranean cooking?",
+      "options": [
+        "Canola oil",
+        "Olive oil",
+        "Peanut oil",
+        "Corn oil"
+      ],
+      "a": "Olive oil"
+    },
+    {
+      "q": "Which common kitchen sweetener is refined primarily from sugarcane or sugar beets?",
+      "options": [
+        "Saccharin",
+        "Stevia",
+        "Granulated sugar",
+        "Maltodextrin"
+      ],
+      "a": "Granulated sugar"
+    },
+    {
+      "q": "Which dark, thick syrup is a byproduct of refining sugarcane into white sugar and gives gingerbread its deep flavor?",
+      "options": [
+        "Mirin",
+        "Simple syrup",
+        "Grenadine",
+        "Molasses"
+      ],
+      "a": "Molasses"
+    },
+    {
+      "q": "Which Japanese green tea powder is whisked with hot water and also used to flavor cakes and lattes?",
+      "options": [
+        "Matcha",
+        "Oolong",
+        "Chai",
+        "Rooibos"
+      ],
+      "a": "Matcha"
+    },
+    {
+      "q": "Which strong Italian coffee brewing method forces hot water under high pressure through finely ground coffee?",
+      "options": [
+        "Cold brew",
+        "Espresso",
+        "French press",
+        "Percolator"
+      ],
+      "a": "Espresso"
+    },
+    {
+      "q": "Which classic espresso drink combines equal parts espresso, steamed milk, and milk foam?",
+      "options": [
+        "Macchiato",
+        "Americano",
+        "Cappuccino",
+        "Affogato"
+      ],
+      "a": "Cappuccino"
+    },
+    {
+      "q": "Which fizzy, sweet fermented tea beverage is made using a symbiotic culture of bacteria and yeast (SCOBY)?",
+      "options": [
+        "Horchata",
+        "Kefir",
+        "Kvass",
+        "Kombucha"
+      ],
+      "a": "Kombucha"
+    },
+    {
+      "q": "Which traditional Mexican sandwich is served on a crusty white roll such as a bolillo or telera?",
+      "options": [
+        "Torta",
+        "Burrito",
+        "Tamale",
+        "Chalupa"
+      ],
+      "a": "Torta"
+    },
+    {
+      "q": "Which grilled American sandwich features melted cheese between two buttered slices of bread?",
+      "options": [
+        "Club sandwich",
+        "Grilled cheese",
+        "Reuben",
+        "BLT"
+      ],
+      "a": "Grilled cheese"
+    },
+    {
+      "q": "What are the three main fillings abbreviated in a classic BLT sandwich?",
+      "options": [
+        "Brie, lemon, and thyme",
+        "Beef, leek, and turkey",
+        "Bacon, lettuce, and tomato",
+        "Bread, lamb, and turnip"
+      ],
+      "a": "Bacon, lettuce, and tomato"
+    },
+    {
+      "q": "Which classic American side salad is made primarily from shredded raw cabbage dressed in mayonnaise or vinaigrette?",
+      "options": [
+        "Tabbouleh",
+        "Waldorf salad",
+        "Caprese salad",
+        "Coleslaw"
+      ],
+      "a": "Coleslaw"
+    },
+    {
+      "q": "Which crisp Italian salad pairs sliced fresh tomatoes, fresh mozzarella, sweet basil, and olive oil?",
+      "options": [
+        "Caprese salad",
+        "Nicoise salad",
+        "Cobb salad",
+        "Caesar salad"
+      ],
+      "a": "Caprese salad"
+    },
+    {
+      "q": "Which popular bar snack is made from roasted corn kernels that burst open when heated?",
+      "options": [
+        "Pretzels",
+        "Popcorn",
+        "Pork rinds",
+        "Plantain chips"
+      ],
+      "a": "Popcorn"
+    },
+    {
+      "q": "Which twisted knot-shaped baked snack is traditionally dipped in a baking soda or lye bath to give it a brown, chewy crust?",
+      "options": [
+        "Breadstick",
+        "Croissant",
+        "Pretzel",
+        "Cracker"
+      ],
+      "a": "Pretzel"
+    },
+    {
+      "q": "Which classic campfire treat sandwiches toasted marshmallow and melted chocolate between two graham crackers?",
+      "options": [
+        "Blondie",
+        "Whoopie pie",
+        "Brownie",
+        "S'more"
+      ],
+      "a": "S'more"
+    },
+    {
+      "q": "Which dense, fudgy American chocolate baked square is typically cut into bars and served as a dessert?",
+      "options": [
+        "Brownie",
+        "Pound cake",
+        "Chiffon cake",
+        "Shortbread"
+      ],
+      "a": "Brownie"
+    },
+    {
+      "q": "Which traditional British teatime baked good is slightly crumbly, lightly sweetened, and served with clotted cream and jam?",
+      "options": [
+        "Éclair",
+        "Scone",
+        "Strudel",
+        "Churro"
+      ],
+      "a": "Scone"
+    },
+    {
+      "q": "Which sweet, fried dough treat is often ring-shaped and finished with glaze, icing, or cinnamon sugar?",
+      "options": [
+        "Muffin",
+        "Bagel",
+        "Doughnut",
+        "Biscuit"
+      ],
+      "a": "Doughnut"
     }
   ],
   "medium": [
     {
-      "q": "What is the French term for a mixture of diced onions, carrots, and celery?",
-      "options": ["Sofrito", "Mirepoix", "Duxelles", "Roux"],
-      "a": "Mirepoix"
+      "q": "What is the culinary term for adding liquid to a hot pan to dissolve browned bits stuck to the bottom?",
+      "options": [
+        "Reducing",
+        "Deglazing",
+        "Basting",
+        "Steeping"
+      ],
+      "a": "Deglazing"
     },
     {
-      "q": "Which gas produced by yeast makes bread dough rise?",
-      "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
-      "a": "Carbon dioxide"
+      "q": "Which light, crisp Japanese batter is traditionally made with ice-cold water and flour to coat seafood and vegetables?",
+      "options": [
+        "Panko",
+        "Teriyaki",
+        "Tempura",
+        "Katsu"
+      ],
+      "a": "Tempura"
     },
     {
-      "q": "What is the main ingredient in traditional baba ganoush?",
-      "options": ["Zucchini", "Eggplant", "Artichoke", "Cauliflower"],
-      "a": "Eggplant"
+      "q": "Which knife cut involves stacking leafy herbs or greens, rolling them tightly, and slicing them into thin ribbons?",
+      "options": [
+        "Chiffonade",
+        "Julienne",
+        "Batonnet",
+        "Tourné"
+      ],
+      "a": "Chiffonade"
     },
     {
-      "q": "What type of nut is used to make traditional marzipan?",
-      "options": ["Walnut", "Almond", "Hazelnut", "Pistachio"],
-      "a": "Almond"
+      "q": "A classic French roux is cooked from equal parts by weight of fat and what other ingredient?",
+      "options": [
+        "Cornstarch",
+        "Heavy cream",
+        "Egg yolks",
+        "Flour"
+      ],
+      "a": "Flour"
     },
     {
-      "q": "Which cut of beef is used to make traditional filet mignon?",
-      "options": ["Chuck", "Tenderloin", "Ribeye", "Brisket"],
-      "a": "Tenderloin"
+      "q": "Traditional Pecorino Romano cheese is made exclusively from the milk of which animal?",
+      "options": [
+        "Cow",
+        "Sheep",
+        "Goat",
+        "Water buffalo"
+      ],
+      "a": "Sheep"
     },
     {
-      "q": "Which of the following is considered one of the five French 'Mother Sauces'?",
-      "options": ["Hollandaise", "Pesto", "Bolognese", "Teriyaki"],
-      "a": "Hollandaise"
+      "q": "Which savory, sweet, and spicy fermented chili paste is a staple condiment of Korean cuisine?",
+      "options": [
+        "Harissa",
+        "Sambal oelek",
+        "Gochujang",
+        "Doubanjiang"
+      ],
+      "a": "Gochujang"
     },
     {
-      "q": "What is the culinary term for cooking food slowly in a covered pot with a small amount of liquid?",
-      "options": ["Braising", "Roasting", "Grilling", "Blanching"],
-      "a": "Braising"
+      "q": "Traditional Japanese soba noodles are primarily made from which type of flour?",
+      "options": [
+        "Buckwheat",
+        "Cornmeal",
+        "Chickpea",
+        "Semolina"
+      ],
+      "a": "Buckwheat"
     },
     {
-      "q": "Which type of mushroom preparation involves finely chopping them and cooking them down to a paste?",
-      "options": ["Compote", "Duxelles", "Tapenade", "Confit"],
-      "a": "Duxelles"
+      "q": "What does 'blind baking' a pie crust mean?",
+      "options": [
+        "Baking at a low temperature overnight",
+        "Baking with the oven light off",
+        "Baking without using butter",
+        "Baking the crust without its filling"
+      ],
+      "a": "Baking the crust without its filling"
     },
     {
-      "q": "What is the protein found in wheat that gives bread its elasticity?",
-      "options": ["Casein", "Gluten", "Collagen", "Whey"],
-      "a": "Gluten"
+      "q": "Which part of the plant are culinary cloves harvested from?",
+      "options": [
+        "Dried berries",
+        "Unopened flower buds",
+        "Tree bark",
+        "Seed pods"
+      ],
+      "a": "Unopened flower buds"
     },
     {
-      "q": "Which baking method involves wrapping food in pastry before baking?",
-      "options": ["Au gratin", "En croûte", "Bain-marie", "Sous vide"],
-      "a": "En croûte"
+      "q": "Traditional Indonesian tempeh is made by fermenting cooked soybeans with which type of organism?",
+      "options": [
+        "Baker's yeast",
+        "Lactic acid bacteria",
+        "Rhizopus mold",
+        "Acetic acid bacteria"
+      ],
+      "a": "Rhizopus mold"
     },
     {
-      "q": "What is the process of briefly boiling vegetables and then plunging them into ice water?",
-      "options": ["Steaming", "Sweating", "Blanching", "Poaching"],
-      "a": "Blanching"
+      "q": "Classic chocolate ganache is an emulsion of chocolate and what other primary ingredient?",
+      "options": [
+        "Heavy cream",
+        "Egg whites",
+        "Condensed milk",
+        "Corn syrup"
+      ],
+      "a": "Heavy cream"
     },
     {
-      "q": "Which culinary term describes cooking an ingredient in fat over low heat until it softens without browning?",
-      "options": ["Sweating", "Sautéing", "Caramelizing", "Deglazing"],
-      "a": "Sweating"
+      "q": "What is the culinary term for the continued rise in a food's internal temperature after it is removed from the heat source?",
+      "options": [
+        "Flash cooking",
+        "Reverse searing",
+        "Thermal shock",
+        "Carryover cooking"
+      ],
+      "a": "Carryover cooking"
     },
     {
-      "q": "What is the term for the brown bits left at the bottom of a pan after cooking meat, used to make sauce?",
-      "options": ["Roux", "Fond", "Slurry", "Emulsion"],
-      "a": "Fond"
+      "q": "What is a dried poblano chili pepper most commonly called in Mexican cuisine?",
+      "options": [
+        "Guajillo",
+        "Ancho",
+        "Árbol",
+        "Pasilla"
+      ],
+      "a": "Ancho"
     },
     {
-      "q": "Which spice is derived from the stigma of the Crocus sativus flower and is the most expensive by weight?",
-      "options": ["Cardamom", "Saffron", "Turmeric", "Vanilla"],
-      "a": "Saffron"
+      "q": "Which classic French pastry dough is cooked on the stovetop before baking and is used to make profiteroles and éclairs?",
+      "options": [
+        "Pâte sucrée",
+        "Pâte brisée",
+        "Pâte à choux",
+        "Phyllo"
+      ],
+      "a": "Pâte à choux"
     },
     {
-      "q": "What is the traditional Japanese seasoning paste made from fermented soybeans, salt, and koji?",
-      "options": ["Miso", "Tahini", "Gochujang", "Doubanjiang"],
-      "a": "Miso"
+      "q": "In traditional mayonnaise, which ingredient provides lecithin to help emulsify the oil and acid?",
+      "options": [
+        "Egg yolk",
+        "Salt",
+        "White sugar",
+        "Water"
+      ],
+      "a": "Egg yolk"
     },
     {
-      "q": "Which culinary technique uses a blowtorch to melt or brown the top of a dish, such as crème brûlée?",
-      "options": ["Flambé", "Gratiner", "Glazing", "Caramelizing"],
-      "a": "Gratiner"
+      "q": "Which classic French knife cut slices vegetables into thin, matchstick-sized strips?",
+      "options": [
+        "Julienne",
+        "Dice",
+        "Rough chop",
+        "Rondelle"
+      ],
+      "a": "Julienne"
     },
     {
-      "q": "What is the process of clarifying butter by separating the milk solids from the fat?",
-      "options": ["Rendering", "Emulsifying", "Clarifying", "Tempering"],
-      "a": "Clarifying"
+      "q": "What is the culinary term for soaking meat or poultry in a saltwater solution before cooking to retain moisture and season it?",
+      "options": [
+        "Basting",
+        "Brining",
+        "Curing",
+        "Poaching"
+      ],
+      "a": "Brining"
     },
     {
-      "q": "Which cut of beef is also known as a New York Strip in the United States?",
-      "options": ["Ribeye", "Tenderloin", "Top Loin", "Chuck"],
-      "a": "Top Loin"
+      "q": "Which high-heat cooking method browns the surface of meat rapidly in a hot pan to develop flavor?",
+      "options": [
+        "Simmering",
+        "Steaming",
+        "Searing",
+        "Stewing"
+      ],
+      "a": "Searing"
     },
     {
-      "q": "What is the French term for cooking meat in its own fat, often preserved in a jar?",
-      "options": ["Confit", "Ragoût", "Fricassée", "Blanquette"],
-      "a": "Confit"
+      "q": "What is the process of cooking sugar or the natural sugars in foods like onions until they turn golden-brown and nutty called?",
+      "options": [
+        "Gelatinizing",
+        "Emulsifying",
+        "Fermenting",
+        "Caramelizing"
+      ],
+      "a": "Caramelizing"
     },
     {
-      "q": "Which starch is commonly used in Asian cuisine to thicken sauces, derived from cassava root?",
-      "options": ["Cornstarch", "Arrowroot", "Tapioca starch", "Potato starch"],
-      "a": "Tapioca starch"
+      "q": "Which dry-heat oven method cooks food rapidly using direct, intense radiant heat from above?",
+      "options": [
+        "Broiling",
+        "Baking",
+        "Braising",
+        "Steaming"
+      ],
+      "a": "Broiling"
+    },
+    {
+      "q": "What does it mean to 'score' the top of a loaf of bread dough or duck breast skin before cooking?",
+      "options": [
+        "Brush it with egg wash",
+        "Make shallow cuts across the surface",
+        "Prick it with a fork",
+        "Coat it in flour"
+      ],
+      "a": "Make shallow cuts across the surface"
+    },
+    {
+      "q": "Which cooking technique involves spooning or brushing pan juices or melted butter over meat as it roasts?",
+      "options": [
+        "Skimming",
+        "Dredging",
+        "Basting",
+        "Glazing"
+      ],
+      "a": "Basting"
+    },
+    {
+      "q": "What does 'dredging' mean in culinary preparation?",
+      "options": [
+        "Draining pasta in a colander",
+        "Straining soup through a mesh",
+        "Removing fat from a stock",
+        "Lightly coating food in flour or crumbs before cooking"
+      ],
+      "a": "Lightly coating food in flour or crumbs before cooking"
+    },
+    {
+      "q": "Which method involves gently simmering a liquid uncovered to evaporate water, thicken it, and concentrate its flavor?",
+      "options": [
+        "Reducing",
+        "Tempering",
+        "Infusing",
+        "Steeping"
+      ],
+      "a": "Reducing"
+    },
+    {
+      "q": "What is the culinary term for igniting alcohol in a pan to burn off the raw spirits and leave behind its flavor?",
+      "options": [
+        "Sautéing",
+        "Flambéing",
+        "Charring",
+        "Smoking"
+      ],
+      "a": "Flambéing"
+    },
+    {
+      "q": "Which knife technique uses a rocking motion to chop garlic or herbs into very tiny, uniform pieces?",
+      "options": [
+        "Julienne",
+        "Batonnet",
+        "Mincing",
+        "Filleting"
+      ],
+      "a": "Mincing"
+    },
+    {
+      "q": "What is the culinary term for cooking food in a liquid held just below a full boil, with gentle bubbles rising to the surface?",
+      "options": [
+        "Searing",
+        "Rolling boil",
+        "Roasting",
+        "Simmering"
+      ],
+      "a": "Simmering"
+    },
+    {
+      "q": "What is the culinary term for soaking ingredients like tea leaves or herbs in hot liquid to extract their flavor?",
+      "options": [
+        "Steeping",
+        "Searing",
+        "Grinding",
+        "Basting"
+      ],
+      "a": "Steeping"
+    },
+    {
+      "q": "Which cooking method uses a small amount of oil in a hot pan while tossing bite-sized ingredients constantly?",
+      "options": [
+        "Stewing",
+        "Stir-frying",
+        "Deep-frying",
+        "Curing"
+      ],
+      "a": "Stir-frying"
+    },
+    {
+      "q": "What does 'parboiling' mean when preparing vegetables or potatoes?",
+      "options": [
+        "Boiling food until it turns to puree",
+        "Boiling food in milk instead of water",
+        "Boiling food partially so it finishes cooking via another method",
+        "Boiling food with the lid off"
+      ],
+      "a": "Boiling food partially so it finishes cooking via another method"
+    },
+    {
+      "q": "What is the culinary term for slowly cooking fatty meat scraps to melt out their liquid fat for cooking?",
+      "options": [
+        "Scalding",
+        "Blanching",
+        "Curdling",
+        "Rendering"
+      ],
+      "a": "Rendering"
+    },
+    {
+      "q": "Unlike baking soda, what extra component does baking powder already contain so it can leaven dough with just moisture?",
+      "options": [
+        "A dry acid",
+        "Yeast",
+        "Salt",
+        "Sugar"
+      ],
+      "a": "A dry acid"
+    },
+    {
+      "q": "In cake baking, what is the technique of beating softened butter and sugar together until light and fluffy called?",
+      "options": [
+        "Cut-in",
+        "Creaming",
+        "Proofing",
+        "Scalding"
+      ],
+      "a": "Creaming"
+    },
+    {
+      "q": "In bread making, what is the final rise of shaped yeast dough just before it goes into the oven called?",
+      "options": [
+        "Docking",
+        "Kneading",
+        "Proofing",
+        "Scoring"
+      ],
+      "a": "Proofing"
+    },
+    {
+      "q": "What is the thin initial layer of frosting spread over a cake to trap loose crumbs before the final icing coat called?",
+      "options": [
+        "Royal icing",
+        "Mirror glaze",
+        "Fondant",
+        "Crumb coat"
+      ],
+      "a": "Crumb coat"
+    },
+    {
+      "q": "Which crisp, oblong Italian almond cookies are traditionally baked twice?",
+      "options": [
+        "Biscotti",
+        "Amaretti",
+        "Pizzelle",
+        "Savoiardi"
+      ],
+      "a": "Biscotti"
+    },
+    {
+      "q": "Which delicate French sandwich confection is made with meringue, almond flour, and a buttercream or jam filling?",
+      "options": [
+        "Madeleine",
+        "Macaron",
+        "Financier",
+        "Canelé"
+      ],
+      "a": "Macaron"
+    },
+    {
+      "q": "Which Sicilian pastry consists of a tube-shaped fried dough shell filled with sweet, creamy ricotta?",
+      "options": [
+        "Sfogliatella",
+        "Bomboloni",
+        "Cannoli",
+        "Zeppole"
+      ],
+      "a": "Cannoli"
+    },
+    {
+      "q": "Which rich Middle Eastern and Mediterranean pastry is layered with phyllo dough, chopped nuts, and honey or syrup?",
+      "options": [
+        "Mille-feuille",
+        "Strudel",
+        "Galette",
+        "Baklava"
+      ],
+      "a": "Baklava"
+    },
+    {
+      "q": "What is the classic French pourable vanilla custard sauce made from egg yolks, sugar, and milk or cream called?",
+      "options": [
+        "Crème anglaise",
+        "Crème fraîche",
+        "Chantilly",
+        "Beurre noisette"
+      ],
+      "a": "Crème anglaise"
+    },
+    {
+      "q": "What is the process of carefully heating and cooling melted chocolate so it sets with a glossy shine and crisp snap called?",
+      "options": [
+        "Conching",
+        "Tempering",
+        "Blooming",
+        "Clarifying"
+      ],
+      "a": "Tempering"
+    },
+    {
+      "q": "What is the purpose of 'docking' pastry dough with a fork before baking?",
+      "options": [
+        "To tenderize the butter",
+        "To add decorative stripes",
+        "To let steam escape and prevent puffing",
+        "To speed up browning"
+      ],
+      "a": "To let steam escape and prevent puffing"
+    },
+    {
+      "q": "Which shell-shaped small French sponge cakes are baked in scalloped molds and famously mentioned by Marcel Proust?",
+      "options": [
+        "Profiteroles",
+        "Palmiers",
+        "Tuiles",
+        "Madeleines"
+      ],
+      "a": "Madeleines"
+    },
+    {
+      "q": "What is 'brown butter,' known in French as beurre noisette?",
+      "options": [
+        "Butter cooked until its milk solids toast and smell nutty",
+        "Butter mixed with cocoa powder",
+        "Butter whipped with brown sugar",
+        "Butter aged in wooden barrels"
+      ],
+      "a": "Butter cooked until its milk solids toast and smell nutty"
+    },
+    {
+      "q": "Which classic French caramelized upside-down apple tart is named after two sisters who ran a hotel in Lamotte-Beuvron?",
+      "options": [
+        "Clafoutis",
+        "Tarte Tatin",
+        "Tarte Bourdaloue",
+        "Galette des Rois"
+      ],
+      "a": "Tarte Tatin"
+    },
+    {
+      "q": "Which confection is made by cooking nuts (usually almonds or pecans) in caramelized sugar?",
+      "options": [
+        "Fudge",
+        "Nougat",
+        "Praline",
+        "Divinity"
+      ],
+      "a": "Praline"
+    },
+    {
+      "q": "Which rustic French baked fruit dessert consists of black cherries baked in a thick, flan-like batter?",
+      "options": [
+        "Saint-Honoré",
+        "Financier",
+        "Kouign-amann",
+        "Clafoutis"
+      ],
+      "a": "Clafoutis"
+    },
+    {
+      "q": "Which firm Spanish sheep's milk cheese is produced in the La Mancha region?",
+      "options": [
+        "Manchego",
+        "Mahón",
+        "Idiazábal",
+        "Cabrales"
+      ],
+      "a": "Manchego"
+    },
+    {
+      "q": "Which semi-hard Cypriot cheese has a high melting point, making it famous for grilling or pan-frying?",
+      "options": [
+        "Burrata",
+        "Halloumi",
+        "Brie",
+        "Camembert"
+      ],
+      "a": "Halloumi"
+    },
+    {
+      "q": "Which smooth, velvety Italian cream cheese is the traditional dairy base of tiramisu?",
+      "options": [
+        "Taleggio",
+        "Fontina",
+        "Mascarpone",
+        "Scamorza"
+      ],
+      "a": "Mascarpone"
+    },
+    {
+      "q": "Which nutty, firm Swiss cheese is a classic choice for melting over French onion soup and in fondue?",
+      "options": [
+        "Cotija",
+        "Stilton",
+        "Chevre",
+        "Gruyère"
+      ],
+      "a": "Gruyère"
+    },
+    {
+      "q": "Which famous French blue cheese is made exclusively from sheep's milk and aged in natural limestone caves?",
+      "options": [
+        "Roquefort",
+        "Gorgonzola",
+        "Danablu",
+        "Stilton"
+      ],
+      "a": "Roquefort"
+    },
+    {
+      "q": "Which Italian dry-cured ham is thinly sliced and often served uncooked wrapped around melon or figs?",
+      "options": [
+        "Soppressata",
+        "Prosciutto",
+        "Mortadella",
+        "Speck"
+      ],
+      "a": "Prosciutto"
+    },
+    {
+      "q": "Which unsmoked Italian salt-cured pork belly is commonly diced and rendered for pasta sauces?",
+      "options": [
+        "Salami",
+        "Capicola",
+        "Pancetta",
+        "Pepperoni"
+      ],
+      "a": "Pancetta"
+    },
+    {
+      "q": "Which spice gives traditional Spanish chorizo its deep red color and smoky flavor?",
+      "options": [
+        "Cayenne",
+        "Saffron",
+        "Turmeric",
+        "Smoked paprika"
+      ],
+      "a": "Smoked paprika"
+    },
+    {
+      "q": "Which cultured French cream is thicker, richer, and less tangy than American sour cream and resists curdling when boiled?",
+      "options": [
+        "Crème fraîche",
+        "Clotted cream",
+        "Mascarpone",
+        "Quark"
+      ],
+      "a": "Crème fraîche"
+    },
+    {
+      "q": "Which Italian city is historically famous for producing traditional aged balsamic vinegar?",
+      "options": [
+        "Naples",
+        "Modena",
+        "Venice",
+        "Turin"
+      ],
+      "a": "Modena"
+    },
+    {
+      "q": "Which briny, finely chopped Provençal spread is traditionally made from olives, capers, and anchovies?",
+      "options": [
+        "Romesco",
+        "Pesto",
+        "Tapenade",
+        "Chimichurri"
+      ],
+      "a": "Tapenade"
+    },
+    {
+      "q": "Which pungent amber liquid condiment made from fermented fish and salt is a cornerstone of Southeast Asian cooking?",
+      "options": [
+        "Black vinegar",
+        "Hoisin sauce",
+        "Ponzu",
+        "Fish sauce"
+      ],
+      "a": "Fish sauce"
+    },
+    {
+      "q": "Which fresh Italian cheese consists of a mozzarella outer shell filled with stracciatella curds and cream?",
+      "options": [
+        "Burrata",
+        "Provolone",
+        "Asiago",
+        "Grana Padano"
+      ],
+      "a": "Burrata"
+    },
+    {
+      "q": "Which famous veined Italian blue cheese is made from cow's milk and named after a town near Milan?",
+      "options": [
+        "Roquefort",
+        "Gorgonzola",
+        "Stilton",
+        "Cambozola"
+      ],
+      "a": "Gorgonzola"
+    },
+    {
+      "q": "Which small, oily, salt-cured fish is a traditional umami-rich ingredient in authentic Caesar salad dressing?",
+      "options": [
+        "Mackerel",
+        "Sardine",
+        "Anchovy",
+        "Herring"
+      ],
+      "a": "Anchovy"
+    },
+    {
+      "q": "Which crumbly, salty aged Mexican cow's milk cheese is named after a town in Michoacán and sprinkled over elote and tacos?",
+      "options": [
+        "Manchego",
+        "Oaxaca",
+        "Asadero",
+        "Cotija"
+      ],
+      "a": "Cotija"
+    },
+    {
+      "q": "Which aromatic green seed pod spice belongs to the ginger family and is essential in chai tea and Scandinavian baking?",
+      "options": [
+        "Cardamom",
+        "Allspice",
+        "Juniper",
+        "Caraway"
+      ],
+      "a": "Cardamom"
+    },
+    {
+      "q": "Which eight-pointed dried fruit spice has a strong licorice-like flavor and is a key component of Chinese five-spice powder?",
+      "options": [
+        "Black cardamom",
+        "Star anise",
+        "Mace",
+        "Galangal"
+      ],
+      "a": "Star anise"
+    },
+    {
+      "q": "Which deep crimson, tart Middle Eastern spice is made from the dried, ground berries of a wild shrub?",
+      "options": [
+        "Safflower",
+        "Annatto",
+        "Sumac",
+        "Urfa biber"
+      ],
+      "a": "Sumac"
+    },
+    {
+      "q": "Which fragrant Middle Eastern spice blend typically combines wild thyme, toasted sesame seeds, and sumac?",
+      "options": [
+        "Dukkah",
+        "Garam masala",
+        "Ras el hanout",
+        "Za'atar"
+      ],
+      "a": "Za'atar"
+    },
+    {
+      "q": "Which warming Indian spice blend translates literally from Hindi as 'hot spice mixture'?",
+      "options": [
+        "Garam masala",
+        "Chaat masala",
+        "Panch phoron",
+        "Curry powder"
+      ],
+      "a": "Garam masala"
+    },
+    {
+      "q": "Which dried herb blend from southern France typically includes thyme, rosemary, savory, marjoram, and oregano?",
+      "options": [
+        "Fines herbes",
+        "Herbes de Provence",
+        "Gremolata",
+        "Persillade"
+      ],
+      "a": "Herbes de Provence"
+    },
+    {
+      "q": "Authentic Japanese wasabi paste is grated from the stem (rhizome) of a plant belonging to the same family as which vegetable?",
+      "options": [
+        "Garlic and onion",
+        "Ginger and turmeric",
+        "Horseradish and mustard",
+        "Carrot and celery"
+      ],
+      "a": "Horseradish and mustard"
+    },
+    {
+      "q": "Which fragrant, citrusy stalk is bruised and simmered in Thai curries and soups like tom yum?",
+      "options": [
+        "Chive",
+        "Celery",
+        "Rhubarb",
+        "Lemongrass"
+      ],
+      "a": "Lemongrass"
+    },
+    {
+      "q": "Which mild, copper-skinned member of the onion family grows in clusters like garlic and is prized in French sauces?",
+      "options": [
+        "Shallot",
+        "Pearl onion",
+        "Cipollini",
+        "Vidalia onion"
+      ],
+      "a": "Shallot"
+    },
+    {
+      "q": "Which earthy, warm spice seed is a staple of both Indian curries and Mexican chili powders?",
+      "options": [
+        "Poppy seed",
+        "Cumin",
+        "Celery seed",
+        "Dill seed"
+      ],
+      "a": "Cumin"
+    },
+    {
+      "q": "Which sweet, anise-flavored seeds are traditionally used to season Italian pork sausage?",
+      "options": [
+        "Sesame seeds",
+        "Mustard seeds",
+        "Fennel seeds",
+        "Flaxseeds"
+      ],
+      "a": "Fennel seeds"
+    },
+    {
+      "q": "Which spice is actually the dried reddish lacy aril that surrounds the nutmeg seed?",
+      "options": [
+        "Galangal",
+        "Allspice",
+        "Cassia",
+        "Mace"
+      ],
+      "a": "Mace"
+    },
+    {
+      "q": "Which herb with a subtle licorice flavor is essential in classic French Béarnaise sauce?",
+      "options": [
+        "Tarragon",
+        "Sage",
+        "Basil",
+        "Cilantro"
+      ],
+      "a": "Tarragon"
+    },
+    {
+      "q": "Which pungent, bitter-sweet spice seed from the legume family gives maple-like aroma to Indian curries and chutneys?",
+      "options": [
+        "Coriander",
+        "Fenugreek",
+        "Caraway",
+        "Ajwain"
+      ],
+      "a": "Fenugreek"
+    },
+    {
+      "q": "Which classic Italian garnish combines finely chopped parsley, garlic, and lemon zest, traditionally served over osso buco?",
+      "options": [
+        "Pesto",
+        "Soffritto",
+        "Gremolata",
+        "Battuto"
+      ],
+      "a": "Gremolata"
+    },
+    {
+      "q": "Which single dried berry native to Jamaica tastes like a combination of cinnamon, nutmeg, and cloves?",
+      "options": [
+        "Sichuan peppercorn",
+        "Juniper berry",
+        "Pink peppercorn",
+        "Allspice"
+      ],
+      "a": "Allspice"
+    },
+    {
+      "q": "Which small, dome-shaped southern Italian pasta translates literally to 'little ears'?",
+      "options": [
+        "Orecchiette",
+        "Farfalle",
+        "Conchiglie",
+        "Cavatelli"
+      ],
+      "a": "Orecchiette"
+    },
+    {
+      "q": "Which bow-tie-shaped Italian pasta translates literally to 'butterflies'?",
+      "options": [
+        "Fusilli",
+        "Farfalle",
+        "Gemelli",
+        "Radiatori"
+      ],
+      "a": "Farfalle"
+    },
+    {
+      "q": "Which small Italian pasta shape closely resembles grains of rice or barley?",
+      "options": [
+        "Ditalini",
+        "Acini di pepe",
+        "Orzo",
+        "Stelline"
+      ],
+      "a": "Orzo"
+    },
+    {
+      "q": "Which soft Italian dumplings are most classically made from mashed potatoes, flour, and sometimes egg?",
+      "options": [
+        "Cappelletti",
+        "Tortellini",
+        "Agnolotti",
+        "Gnocchi"
+      ],
+      "a": "Gnocchi"
+    },
+    {
+      "q": "Which thick, chewy white Japanese wheat noodles are often served in a hot soy-seasoned broth?",
+      "options": [
+        "Udon",
+        "Somen",
+        "Rice vermicelli",
+        "Glass noodles"
+      ],
+      "a": "Udon"
+    },
+    {
+      "q": "Which fragrant long-grain white rice originating in the Indian subcontinent is prized for biryanis and pilafs?",
+      "options": [
+        "Carnaroli",
+        "Basmati",
+        "Bomba",
+        "Calrose"
+      ],
+      "a": "Basmati"
+    },
+    {
+      "q": "Which aromatic long-grain rice variety is the signature staple grain of Thailand?",
+      "options": [
+        "Valencia rice",
+        "Arborio rice",
+        "Jasmine rice",
+        "Black rice"
+      ],
+      "a": "Jasmine rice"
+    },
+    {
+      "q": "Botanically, what is North American wild rice actually?",
+      "options": [
+        "A toasted oat groat",
+        "A genetically modified brown rice",
+        "A variety of black barley",
+        "The seed of an aquatic grass"
+      ],
+      "a": "The seed of an aquatic grass"
+    },
+    {
+      "q": "Which quick-cooking whole grain made from parboiled, dried, and cracked wheat is the base of tabbouleh salad?",
+      "options": [
+        "Bulgur",
+        "Farro",
+        "Freekeh",
+        "Spelt"
+      ],
+      "a": "Bulgur"
+    },
+    {
+      "q": "Which ring-shaped stuffed Italian pasta originated in the Emilia-Romagna region, particularly Bologna and Modena?",
+      "options": [
+        "Ravioli",
+        "Tortellini",
+        "Manicotti",
+        "Cannelloni"
+      ],
+      "a": "Tortellini"
+    },
+    {
+      "q": "Which thick spaghetti-like Italian pasta has a tiny hollow hole running lengthwise through its center?",
+      "options": [
+        "Capellini",
+        "Linguine",
+        "Bucatini",
+        "Tagliolini"
+      ],
+      "a": "Bucatini"
+    },
+    {
+      "q": "Which ancient hulled wheat grain with a chewy texture and nutty flavor is widely used in Tuscan soups and salads?",
+      "options": [
+        "Amaranth",
+        "Millet",
+        "Sorghum",
+        "Farro"
+      ],
+      "a": "Farro"
+    },
+    {
+      "q": "What gives traditional Japanese ramen noodles their signature yellow hue and springy, chewy texture?",
+      "options": [
+        "Alkaline mineral water (kansui)",
+        "Saffron threads",
+        "Turmeric powder",
+        "Cornmeal"
+      ],
+      "a": "Alkaline mineral water (kansui)"
+    },
+    {
+      "q": "Which chewy Italian pasta shape consists of wide, flat ribbons often paired with rich game or meat ragù?",
+      "options": [
+        "Vermicelli",
+        "Pappardelle",
+        "Bucatini",
+        "Macaroni"
+      ],
+      "a": "Pappardelle"
+    },
+    {
+      "q": "What is the traditional name for toasted green durum wheat popular in Levantine cooking?",
+      "options": [
+        "Polenta",
+        "Couscous",
+        "Freekeh",
+        "Grits"
+      ],
+      "a": "Freekeh"
+    },
+    {
+      "q": "Which coarse flour milled from hard durum wheat is the primary ingredient in dried Italian pasta?",
+      "options": [
+        "Spelt flour",
+        "Cake flour",
+        "Rice flour",
+        "Semolina"
+      ],
+      "a": "Semolina"
+    },
+    {
+      "q": "Which vibrant green herb sauce made with parsley, garlic, oregano, olive oil, and vinegar is a classic Argentine accompaniment to grilled beef?",
+      "options": [
+        "Chimichurri",
+        "Salsa verde",
+        "Chermoula",
+        "Zhoug"
+      ],
+      "a": "Chimichurri"
+    },
+    {
+      "q": "Which cool, creamy Greek yogurt sauce is flavored with grated cucumber, garlic, olive oil, and dill or mint?",
+      "options": [
+        "Raita",
+        "Tzatziki",
+        "Toum",
+        "Labneh"
+      ],
+      "a": "Tzatziki"
+    },
+    {
+      "q": "Which husked green fruit is the primary base of traditional Mexican salsa verde?",
+      "options": [
+        "Chayote",
+        "Green tomato",
+        "Tomatillo",
+        "Avocado"
+      ],
+      "a": "Tomatillo"
+    },
+    {
+      "q": "Which complex Mexican sauce family, famously associated with Oaxaca and Puebla, often combines dried chilies, spices, nuts, and sometimes chocolate?",
+      "options": [
+        "Recado",
+        "Adobo",
+        "Escabeche",
+        "Mole"
+      ],
+      "a": "Mole"
+    },
+    {
+      "q": "Which chilled Spanish soup from Andalusia is blended from raw tomatoes, cucumbers, peppers, garlic, olive oil, and bread?",
+      "options": [
+        "Gazpacho",
+        "Vichyssoise",
+        "Ribollita",
+        "Caldo verde"
+      ],
+      "a": "Gazpacho"
+    },
+    {
+      "q": "Which classic Roman pasta dish relies on an emulsion of eggs, hard cheese, black pepper, and cured pork without heavy cream?",
+      "options": [
+        "Alfredo",
+        "Carbonara",
+        "Arrabbiata",
+        "Puttanesca"
+      ],
+      "a": "Carbonara"
+    },
+    {
+      "q": "What distinguishes Manhattan clam chowder from New England clam chowder?",
+      "options": [
+        "Served chilled instead of hot",
+        "The use of oysters instead of clams",
+        "A clear tomato-based broth instead of cream",
+        "Thickened with cornmeal instead of potatoes"
+      ],
+      "a": "A clear tomato-based broth instead of cream"
+    },
+    {
+      "q": "Which spicy, hot-and-sour Thai soup is typically flavored with lemongrass, galangal, kaffir lime leaves, and chilies?",
+      "options": [
+        "Sinigang",
+        "Pho",
+        "Laksa",
+        "Tom yum"
+      ],
+      "a": "Tom yum"
+    },
+    {
+      "q": "Which classic Italian vegetable soup is typically thickened with beans and small pasta or rice?",
+      "options": [
+        "Minestrone",
+        "Stracciatella",
+        "Zuppa toscana",
+        "Pasta e fagioli"
+      ],
+      "a": "Minestrone"
+    },
+    {
+      "q": "Which chilled French soup is traditionally made from pureed leeks, potatoes, onions, broth, and cream?",
+      "options": [
+        "Potage Parmentier",
+        "Vichyssoise",
+        "Bouillabaisse",
+        "Bisque"
+      ],
+      "a": "Vichyssoise"
+    },
+    {
+      "q": "Which spicy Roman tomato pasta sauce translates to 'angry' in Italian due to its generous red chili flakes?",
+      "options": [
+        "Marinara",
+        "Amatriciana",
+        "Arrabbiata",
+        "Norma"
+      ],
+      "a": "Arrabbiata"
+    },
+    {
+      "q": "Which classic Catalan nut-and-roasted-red-pepper sauce is served with grilled calçots (green onions) and seafood?",
+      "options": [
+        "Mojo verde",
+        "Alioli",
+        "Sofrito",
+        "Romesco"
+      ],
+      "a": "Romesco"
+    },
+    {
+      "q": "Which savory Italian meat sauce originating in Bologna is slowly simmered with aromatics, wine, milk, and a modest amount of tomato?",
+      "options": [
+        "Ragù alla Bolognese",
+        "Ragù alla Napoletana",
+        "Puttanesca",
+        "Cacio e pepe"
+      ],
+      "a": "Ragù alla Bolognese"
+    },
+    {
+      "q": "Which creamy cold sauce made from mayonnaise, finely chopped pickles, capers, and herbs is traditionally served with fried fish?",
+      "options": [
+        "Cocktail sauce",
+        "Tartar sauce",
+        "Thousand Island",
+        "Ranch dressing"
+      ],
+      "a": "Tartar sauce"
+    },
+    {
+      "q": "Which thick, smooth French soup is classically made from roasted shellfish shells such as lobster, crab, or shrimp?",
+      "options": [
+        "Pot-au-feu",
+        "Consommé",
+        "Bisque",
+        "Garbure"
+      ],
+      "a": "Bisque"
+    },
+    {
+      "q": "Which classic southern Italian pasta sauce combines tomatoes, olives, capers, anchovies, and garlic?",
+      "options": [
+        "Aglio e olio",
+        "Carbonara",
+        "Cacio e pepe",
+        "Puttanesca"
+      ],
+      "a": "Puttanesca"
     }
   ],
   "hard": [
     {
-      "q": "What is the specific culinary term for cutting vegetables into a precise cube measuring 1/8 inch by 1/8 inch by 1/8 inch?",
-      "options": ["Brunoise", "Macédoine", "Jardinière", "Paysanne"],
-      "a": "Brunoise"
+      "q": "In classical French cuisine, what does it mean to cook a sauce or custard 'to nappe'?",
+      "options": [
+        "Reduced until it forms soft caramel peaks",
+        "Thick enough to coat the back of a spoon",
+        "Strained twice through cheesecloth",
+        "Whipped until stiff and glossy"
+      ],
+      "a": "Thick enough to coat the back of a spoon"
     },
     {
-      "q": "Which French culinary term refers to the process of rolling pastry dough with alternating layers of butter to create flaky layers?",
-      "options": ["Lamination", "Turning", "Pleating", "Folding"],
-      "a": "Lamination"
+      "q": "What is the traditional Mesoamerican process of soaking and cooking dried maize in an alkaline solution called?",
+      "options": [
+        "Malting",
+        "Saccharification",
+        "Nixtamalization",
+        "Parboiling"
+      ],
+      "a": "Nixtamalization"
     },
     {
-      "q": "What is the role of cream of tartar when whipping egg whites for meringue?",
-      "options": ["It adds flavor", "It stabilizes the foam", "It speeds up whipping", "It prevents browning"],
-      "a": "It stabilizes the foam"
+      "q": "What is the classical French technique of wrapping a lean cut of meat in strips of fat before roasting called?",
+      "options": [
+        "Barding",
+        "Larding",
+        "Studding",
+        "Pounding"
+      ],
+      "a": "Barding"
     },
     {
-      "q": "Which specific cut of meat in a pig is used to make traditional Guanciale?",
-      "options": ["Belly", "Pork cheek/jowl", "Loin", "Shoulder"],
-      "a": "Pork cheek/jowl"
+      "q": "What is the classic Italian dessert custard made by whisking egg yolks, sugar, and Marsala wine over gentle heat?",
+      "options": [
+        "Panna cotta",
+        "Semifreddo",
+        "Cannoli",
+        "Zabaglione"
+      ],
+      "a": "Zabaglione"
     },
     {
-      "q": "What is the process of adding cold butter to a warm sauce at the end of cooking to add gloss and richness called?",
-      "options": ["Monter au beurre", "Dépouiller", "Déglaçage", "Passer"],
-      "a": "Monter au beurre"
+      "q": "What is the scientific genus of the mold (specifically A. oryzae) traditionally used to make koji for soy sauce and sake?",
+      "options": [
+        "Penicillium",
+        "Aspergillus",
+        "Saccharomyces",
+        "Lactobacillus"
+      ],
+      "a": "Aspergillus"
     },
     {
-      "q": "Which traditional Spanish dish is cooked in a wide, shallow pan and uses short-grain rice flavored with saffron?",
-      "options": ["Paella", "Fideuà", "Arroz con pollo", "Risotto"],
-      "a": "Paella"
+      "q": "How is a traditional French Génoise sponge cake primarily leavened?",
+      "options": [
+        "Baking soda and buttermilk",
+        "Active dry yeast",
+        "Air whipped into whole eggs",
+        "Cream of tartar and oil"
+      ],
+      "a": "Air whipped into whole eggs"
     },
     {
-      "q": "What is the term for a conical sieve used to strain stocks and sauces to a very smooth consistency?",
-      "options": ["Chinois", "Tamis", "Passoire", "Etamine"],
-      "a": "Chinois"
+      "q": "What does it mean to 'suprême' a citrus fruit?",
+      "options": [
+        "Remove the peel, pith, and membranes to leave pure segments",
+        "Candy thin slices in simple syrup",
+        "Juice and reduce the juice to a glaze",
+        "Char-grill halves cut-side down"
+      ],
+      "a": "Remove the peel, pith, and membranes to leave pure segments"
     },
     {
-      "q": "Which chemical reaction between amino acids and reducing sugars gives browned food its distinctive flavor?",
-      "options": ["Maillard reaction", "Caramelization", "Oxidation", "Fermentation"],
-      "a": "Maillard reaction"
+      "q": "How many sides does a classically cut 'tourné' (football-shaped) vegetable have in French culinary tradition?",
+      "options": [
+        "Four",
+        "Six",
+        "Nine",
+        "Seven"
+      ],
+      "a": "Seven"
     },
     {
-      "q": "What is the French term for a clear soup made from a richly flavored stock that has been clarified?",
-      "options": ["Bouillon", "Consommé", "Velouté", "Bisque"],
-      "a": "Consommé"
+      "q": "What is the traditional Provençal garlicky saffron-and-chili sauce served alongside bouillabaisse?",
+      "options": [
+        "Aïoli",
+        "Rouille",
+        "Rémoulade",
+        "Gribiche"
+      ],
+      "a": "Rouille"
     },
     {
-      "q": "Which specific bacteria is commonly associated with improperly canned foods, producing a deadly neurotoxin?",
-      "options": ["Salmonella", "Listeria", "Clostridium botulinum", "E. coli"],
-      "a": "Clostridium botulinum"
+      "q": "In candy making, approximately what temperature range corresponds to the 'soft-ball' stage of cooked sugar syrup?",
+      "options": [
+        "212°F–218°F (100°C–103°C)",
+        "270°F–290°F (132°C–143°C)",
+        "235°F–240°F (112°C–116°C)",
+        "300°F–310°F (149°C–154°C)"
+      ],
+      "a": "235°F–240°F (112°C–116°C)"
     },
     {
-      "q": "What is the purpose of 'resting' a large piece of meat after roasting?",
-      "options": ["To cool down", "To redistribute juices", "To allow the crust to crisp", "To finish cooking the center"],
-      "a": "To redistribute juices"
+      "q": "In French poultry butchery, what is the prized, tender piece of dark meat located in the hollow of the back near the thigh called?",
+      "options": [
+        "Sot-l'y-laisse (oyster)",
+        "Suprême",
+        "Tenderloin",
+        "Ballotine"
+      ],
+      "a": "Sot-l'y-laisse (oyster)"
     },
     {
-      "q": "Which traditional French sauce is made by reducing white wine and shallots, then mounting with cold butter?",
-      "options": ["Béarnaise", "Beurre Blanc", "Hollandaise", "Velouté"],
-      "a": "Beurre Blanc"
+      "q": "In classical French sauce-making, what is a 'liaison' used to thicken and enrich a sauce just before serving?",
+      "options": [
+        "A paste of raw butter and flour",
+        "A slurry of cornstarch and cold water",
+        "A reduction of red wine and shallots",
+        "A mixture of egg yolks and heavy cream"
+      ],
+      "a": "A mixture of egg yolks and heavy cream"
     },
     {
-      "q": "What is the culinary term for tying a roast with butcher's twine to ensure even cooking?",
-      "options": ["Trussing", "Barding", "Larding", "Rolling"],
-      "a": "Trussing"
+      "q": "Which naturally occurring structural polysaccharide in fruit cell walls forms the gel network in jams and jellies when combined with acid and sugar?",
+      "options": [
+        "Amylose",
+        "Pectin",
+        "Casein",
+        "Gelatin"
+      ],
+      "a": "Pectin"
     },
     {
-      "q": "Which type of flour has the highest protein content, making it ideal for bread making?",
-      "options": ["Cake flour", "Pastry flour", "Bread flour", "All-purpose flour"],
-      "a": "Bread flour"
+      "q": "Traditional Italian bresaola is an air-dried, salted charcuterie specialty most commonly made from which meat?",
+      "options": [
+        "Pork",
+        "Duck",
+        "Beef",
+        "Lamb"
+      ],
+      "a": "Beef"
     },
     {
-      "q": "What is the main difference between a Velouté sauce and a Béchamel sauce?",
-      "options": ["The thickening agent", "The liquid used", "The type of fat", "The cooking time"],
-      "a": "The liquid used"
+      "q": "What is traditional Japanese hon-mirin?",
+      "options": [
+        "A sweet rice wine used in cooking",
+        "A fermented black bean paste",
+        "A seasoned rice vinegar for sushi",
+        "A toasted sesame chili oil"
+      ],
+      "a": "A sweet rice wine used in cooking"
     },
     {
-      "q": "Which specific pepper is smoked and dried to make the Mexican spice known as Chipotle?",
-      "options": ["Poblano", "Jalapeño", "Serrano", "Habanero"],
-      "a": "Jalapeño"
+      "q": "Which French cooking technique seals fish or vegetables inside a folded parchment paper pouch so they steam in their own juices?",
+      "options": [
+        "En croûte",
+        "En papillote",
+        "À la nage",
+        "Sous cloche"
+      ],
+      "a": "En papillote"
     },
     {
-      "q": "What is the term for a Japanese dashi made from shaved bonito flakes and kombu?",
-      "options": ["Ichiban dashi", "Niban dashi", "Shio dashi", "Shoyu dashi"],
-      "a": "Ichiban dashi"
+      "q": "What is the standard classical French ratio of onions to carrots to celery in a traditional mirepoix?",
+      "options": [
+        "3 parts onion, 2 parts carrot, 1 part celery",
+        "1 part onion, 1 part carrot, 1 part celery",
+        "2 parts onion, 1 part carrot, 1 part celery",
+        "1 part onion, 2 parts carrot, 1 part celery"
+      ],
+      "a": "2 parts onion, 1 part carrot, 1 part celery"
     },
     {
-      "q": "Which culinary technique involves cooking food submerged in fat at a low temperature for a long period, primarily for preservation?",
-      "options": ["Frying", "Confit", "Poaching", "Braising"],
-      "a": "Confit"
+      "q": "In classical French culinary terminology, what is a 'gastrique'?",
+      "options": [
+        "A fermented herb butter",
+        "A clarified fish stock reduced to a glaze",
+        "A cold emulsion of olive oil and mustard",
+        "Caramelized sugar deglazed with vinegar"
+      ],
+      "a": "Caramelized sugar deglazed with vinegar"
     },
     {
-      "q": "What is the process of gently mixing a light, airy ingredient into a heavier mixture using a gentle up-and-over motion?",
-      "options": ["Whisking", "Folding", "Beating", "Whipping"],
-      "a": "Folding"
+      "q": "What is a 'court-bouillon' in French cuisine?",
+      "options": [
+        "A quickly simmered, aromatic poaching liquid used primarily for fish and shellfish",
+        "A 24-hour roasted veal bone stock",
+        "A clarified double beef consommé",
+        "A sweet fruit poaching syrup"
+      ],
+      "a": "A quickly simmered, aromatic poaching liquid used primarily for fish and shellfish"
     },
     {
-      "q": "What is the culinary term for a mixture of raw butter and flour kneaded together to thicken sauces at the end of cooking?",
-      "options": ["Slurry", "Roux", "Beurre manié", "Liaison"],
-      "a": "Beurre manié"
+      "q": "In classical French knife skills, what are the standard dimensions of a 'macédoine' dice?",
+      "options": [
+        "1/8 inch (3 mm) cube",
+        "1/4 inch (6 mm) cube",
+        "1/2 inch (12 mm) cube",
+        "3/4 inch (19 mm) cube"
+      ],
+      "a": "1/4 inch (6 mm) cube"
+    },
+    {
+      "q": "What is a 'ballotine' in traditional French charcuterie and poultry cookery?",
+      "options": [
+        "A roasted whole bird glazed in port",
+        "A puff pastry shell filled with mushrooms",
+        "A boned thigh or bird stuffed with forcemeat, rolled into a bundle, and cooked",
+        "A layered vegetable terrine"
+      ],
+      "a": "A boned thigh or bird stuffed with forcemeat, rolled into a bundle, and cooked"
+    },
+    {
+      "q": "What is the classical French oval, three-sided scoop shape formed using two spoons for mousses, sorbets, or fish forcemeat called?",
+      "options": [
+        "Dariole",
+        "Roulade",
+        "Timbale",
+        "Quenelle"
+      ],
+      "a": "Quenelle"
+    },
+    {
+      "q": "What does the French restaurant term 'à la meunière' indicate about how fish is prepared?",
+      "options": [
+        "Dredged in flour, pan-fried in butter, and finished with brown butter, lemon, and parsley",
+        "Poached in champagne and topped with caviar",
+        "Baked inside a salt crust",
+        "Grilled over grapevine cuttings"
+      ],
+      "a": "Dredged in flour, pan-fried in butter, and finished with brown butter, lemon, and parsley"
+    },
+    {
+      "q": "In classical French cuisine, what is 'larding'?",
+      "options": [
+        "Brushing melted lard over puff pastry",
+        "Threading strips of fatback into the interior of lean meat using a specialized needle",
+        "Frying potatoes twice in pork fat",
+        "Wrapping a roast in bacon strips"
+      ],
+      "a": "Threading strips of fatback into the interior of lean meat using a specialized needle"
+    },
+    {
+      "q": "Which enzyme is primarily responsible for the enzymatic browning of cut apples, avocados, and potatoes when exposed to oxygen?",
+      "options": [
+        "Protease",
+        "Amylase",
+        "Polyphenol oxidase",
+        "Lipase"
+      ],
+      "a": "Polyphenol oxidase"
+    },
+    {
+      "q": "What is the food science term for starch granules absorbing water and swelling under heat to thicken a liquid?",
+      "options": [
+        "Sublimation",
+        "Retrogradation",
+        "Coagulation",
+        "Gelatinization"
+      ],
+      "a": "Gelatinization"
+    },
+    {
+      "q": "Which chemical process causes baked bread to turn firm and stale over time as starch molecules recrystallize?",
+      "options": [
+        "Retrogradation",
+        "Caramelization",
+        "Oxidation",
+        "Hydrolysis"
+      ],
+      "a": "Retrogradation"
+    },
+    {
+      "q": "Which pungent organosulfur compound is formed enzymatically only when raw garlic cloves are crushed or chopped?",
+      "options": [
+        "Capsaicin",
+        "Allicin",
+        "Piperine",
+        "Eugenol"
+      ],
+      "a": "Allicin"
+    },
+    {
+      "q": "Which alkaloid compound is responsible for the sharp pungency of black pepper?",
+      "options": [
+        "Menthol",
+        "Capsaicin",
+        "Piperine",
+        "Limonene"
+      ],
+      "a": "Piperine"
+    },
+    {
+      "q": "Which amino acid salt is primarily responsible for the savory 'umami' taste discovered by Kikunae Ikeda in 1908?",
+      "options": [
+        "Leucine",
+        "Glycine",
+        "Tryptophan",
+        "Glutamate"
+      ],
+      "a": "Glutamate"
+    },
+    {
+      "q": "Which genus of bacteria converts ethanol into acetic acid during traditional vinegar production?",
+      "options": [
+        "Acetobacter",
+        "Lactobacillus",
+        "Saccharomyces",
+        "Streptococcus"
+      ],
+      "a": "Acetobacter"
+    },
+    {
+      "q": "Why does fresh pineapple prevent a gelatin dessert from setting unless the fruit is cooked first?",
+      "options": [
+        "Its sugar content is too high",
+        "It contains bromelain, an enzyme that breaks down gelatin proteins",
+        "Its vitamin C neutralizes water",
+        "It lowers the freezing point"
+      ],
+      "a": "It contains bromelain, an enzyme that breaks down gelatin proteins"
+    },
+    {
+      "q": "Which structural protein in tough cuts of beef breaks down into rich, silky gelatin during long, slow, moist cooking?",
+      "options": [
+        "Elastin",
+        "Keratin",
+        "Collagen",
+        "Albumin"
+      ],
+      "a": "Collagen"
+    },
+    {
+      "q": "In professional baking formulas using 'baker's percentages,' which ingredient is always set to 100%?",
+      "options": [
+        "Total sugar weight",
+        "Total water weight",
+        "Total dough weight",
+        "Total flour weight"
+      ],
+      "a": "Total flour weight"
+    },
+    {
+      "q": "What is the bread-making technique of mixing only flour and water and letting them rest before adding salt and yeast, popularized by Raymond Calvel?",
+      "options": [
+        "Autolyse",
+        "Bulk fermentation",
+        "Bassinage",
+        "Lamination"
+      ],
+      "a": "Autolyse"
+    },
+    {
+      "q": "Which traditional French pre-ferment consists of equal weights of flour and water (100% hydration) with a tiny amount of commercial yeast?",
+      "options": [
+        "Biga",
+        "Poolish",
+        "Pâte fermentée",
+        "Levain dur"
+      ],
+      "a": "Poolish"
+    },
+    {
+      "q": "Which traditional Italian pre-ferment is notably stiff (typically 50%–60% hydration) and adds nutty complexity and strength to ciabatta?",
+      "options": [
+        "Tangzhong",
+        "Poolish",
+        "Biga",
+        "Sponge"
+      ],
+      "a": "Biga"
+    },
+    {
+      "q": "Which specific cocoa butter crystal polymorph must chocolatiers promote during tempering to achieve a glossy, snappy finish?",
+      "options": [
+        "Form III",
+        "Form I (Gamma)",
+        "Form II (Alpha)",
+        "Form V (Beta)"
+      ],
+      "a": "Form V (Beta)"
+    },
+    {
+      "q": "How is an Italian meringue prepared differently from a French meringue?",
+      "options": [
+        "Hot sugar syrup cooked to the soft-ball stage is streamed into whipping egg whites",
+        "Egg whites and sugar are warmed over a water bath before whipping",
+        "Powdered sugar is folded into dry-whipped yolks",
+        "Cornstarch is baked into the foam"
+      ],
+      "a": "Hot sugar syrup cooked to the soft-ball stage is streamed into whipping egg whites"
+    },
+    {
+      "q": "What is 'frangipane' in classical European pastry?",
+      "options": [
+        "A caramelized hazelnut brittle",
+        "A sweet almond cream filling made from ground almonds, butter, sugar, and eggs",
+        "A puff pastry glaze made from apricot jam",
+        "A citrus-infused sponge cake"
+      ],
+      "a": "A sweet almond cream filling made from ground almonds, butter, sugar, and eggs"
+    },
+    {
+      "q": "What distinguishes high-grade 'couverture' chocolate from standard baking chocolate?",
+      "options": [
+        "The addition of vegetable shortening",
+        "The complete absence of sugar",
+        "A higher percentage of cocoa butter (typically at least 31%) for fluid tempering and dipping",
+        "Double-roasted cacao nibs"
+      ],
+      "a": "A higher percentage of cocoa butter (typically at least 31%) for fluid tempering and dipping"
+    },
+    {
+      "q": "Which Asian bread-making method cooks a small portion of the recipe's flour and liquid into a roux-like paste to keep milk bread soft for days?",
+      "options": [
+        "Scaffolding",
+        "Autolyse",
+        "Bassinage",
+        "Tangzhong"
+      ],
+      "a": "Tangzhong"
+    },
+    {
+      "q": "Which tiny, nutrient-dense ancient grain is fermented to make traditional Ethiopian injera flatbread?",
+      "options": [
+        "Teff",
+        "Millet",
+        "Sorghum",
+        "Fonio"
+      ],
+      "a": "Teff"
+    },
+    {
+      "q": "Which fiery, complex Ethiopian spice blend features red chilies, fenugreek, korarima, and garlic?",
+      "options": [
+        "Mitmita",
+        "Berbere",
+        "Ras el hanout",
+        "Baharat"
+      ],
+      "a": "Berbere"
+    },
+    {
+      "q": "Which Moroccan and North African spice blend's name translates from Arabic as 'head of the shop'?",
+      "options": [
+        "Harissa",
+        "Chermoula",
+        "Ras el hanout",
+        "Dukkah"
+      ],
+      "a": "Ras el hanout"
+    },
+    {
+      "q": "Which smoky, garlicky roasted chili paste is a staple condiment of Tunisia and North Africa?",
+      "options": [
+        "Ajvar",
+        "Zhug",
+        "Muhammara",
+        "Harissa"
+      ],
+      "a": "Harissa"
+    },
+    {
+      "q": "Which thick, syrupy, palm-sugar-sweetened Indonesian soy sauce is essential in nasi goreng and satay glazes?",
+      "options": [
+        "Kecap manis",
+        "Tamari",
+        "Shoyu",
+        "Maggi"
+      ],
+      "a": "Kecap manis"
+    },
+    {
+      "q": "Which richly spiced, slow-caramelized coconut beef dish originated with the Minangkabau people of West Sumatra, Indonesia?",
+      "options": [
+        "Massaman",
+        "Rendang",
+        "Adobo",
+        "Laksa"
+      ],
+      "a": "Rendang"
+    },
+    {
+      "q": "Which bright yellow-orange Peruvian chili pepper is foundational to dishes like causa, papa a la huancaína, and ají de gallina?",
+      "options": [
+        "Habanero",
+        "Rocoto",
+        "Ají amarillo",
+        "Scotch bonnet"
+      ],
+      "a": "Ají amarillo"
+    },
+    {
+      "q": "Which fish is dried, smoked, fermented, and shaved paper-thin to make Japanese katsuobushi (bonito flakes)?",
+      "options": [
+        "Sardine",
+        "Atlantic mackerel",
+        "Yellowtail",
+        "Skipjack tuna"
+      ],
+      "a": "Skipjack tuna"
+    },
+    {
+      "q": "Which Japanese citrus-based dipping sauce combines soy sauce with yuzu or sudachi juice, mirin, and dashi?",
+      "options": [
+        "Ponzu",
+        "Tare",
+        "Tsuyu",
+        "Tonkatsu sauce"
+      ],
+      "a": "Ponzu"
+    },
+    {
+      "q": "Which cut of veal is cross-cut with the marrow bone intact to make traditional Milanese osso buco?",
+      "options": [
+        "Loin",
+        "Shank",
+        "Shoulder",
+        "Rib"
+      ],
+      "a": "Shank"
+    },
+    {
+      "q": "Which prized beef cut, known in France as 'onglet' and nicknamed the 'butcher's steak,' hangs from the animal's diaphragm?",
+      "options": [
+        "Skirt steak",
+        "Flank steak",
+        "Hanger steak",
+        "Flat iron steak"
+      ],
+      "a": "Hanger steak"
+    },
+    {
+      "q": "Which triangular Brazilian churrasco beef cut comes from the top sirloin cap with a thick layer of fat intact?",
+      "options": [
+        "Coulotte roast",
+        "Tri-tip",
+        "Bavette",
+        "Picanha"
+      ],
+      "a": "Picanha"
+    },
+    {
+      "q": "What is the highest grade of Spanish Jamón Ibérico, made from free-range Iberian pigs finished on acorns?",
+      "options": [
+        "Bellota",
+        "Cebo",
+        "Serrano",
+        "Bodega"
+      ],
+      "a": "Bellota"
+    },
+    {
+      "q": "Which fiery, spreadable pork salumi made with Calabrian chilies is a specialty of southern Italy?",
+      "options": [
+        "Soppressata",
+        "'Nduja",
+        "Finocchiona",
+        "Culatello"
+      ],
+      "a": "'Nduja"
+    },
+    {
+      "q": "What is Mediterranean 'bottarga,' often grated over pasta like a briny, golden cheese?",
+      "options": [
+        "Dried salted anchovy fillets",
+        "Aged sheep's milk ricotta",
+        "Salted, cured fish roe sac (typically gray mullet or tuna)",
+        "Fermented squid ink paste"
+      ],
+      "a": "Salted, cured fish roe sac (typically gray mullet or tuna)"
+    },
+    {
+      "q": "In Japanese sushi, which anatomical part of the sea urchin is served as 'uni'?",
+      "options": [
+        "Adductor muscle",
+        "Mantle muscle",
+        "Tentacles",
+        "Gonads (reproductive organs)"
+      ],
+      "a": "Gonads (reproductive organs)"
+    },
+    {
+      "q": "Which unpasteurized French Alpine cow's milk AOP cheese is produced in the Jura Mountains and aged in large wheels?",
+      "options": [
+        "Comté",
+        "Reblochon",
+        "Époisses",
+        "Saint-Nectaire"
+      ],
+      "a": "Comté"
+    },
+    {
+      "q": "Which pungent, washed-rind cow's milk cheese from Burgundy, France, is traditionally washed with Marc de Bourgogne pomace brandy?",
+      "options": [
+        "Camembert",
+        "Époisses",
+        "Morbier",
+        "Tomme de Savoie"
+      ],
+      "a": "Époisses"
+    },
+    {
+      "q": "Which of Auguste Escoffier's five French Mother Sauces is made from brown veal stock thickened with a brown roux?",
+      "options": [
+        "Béchamel",
+        "Velouté",
+        "Espagnole",
+        "Tomate"
+      ],
+      "a": "Espagnole"
+    },
+    {
+      "q": "In classical French cuisine, how is a traditional 'demi-glace' made?",
+      "options": [
+        "Blending roasted tomatoes with olive oil",
+        "Simmering white wine and shallots with heavy cream",
+        "Mounting veal stock with cold butter",
+        "Combining equal parts Espagnole sauce and brown stock and reducing by half"
+      ],
+      "a": "Combining equal parts Espagnole sauce and brown stock and reducing by half"
+    },
+    {
+      "q": "Which derivative of Béchamel sauce is enriched with grated Gruyère and Parmesan cheeses?",
+      "options": [
+        "Sauce Mornay",
+        "Sauce Soubise",
+        "Sauce Nantua",
+        "Sauce Suprême"
+      ],
+      "a": "Sauce Mornay"
+    },
+    {
+      "q": "Which classic French cold emulsified sauce is made by mashing hard-boiled egg yolks with oil, mustard, vinegar, cornichons, capers, and herbs?",
+      "options": [
+        "Sauce Rémoulade",
+        "Sauce Gribiche",
+        "Sauce Ravigote",
+        "Sauce Tartare"
+      ],
+      "a": "Sauce Gribiche"
+    },
+    {
+      "q": "Which derivative of Béarnaise sauce is flavored and tinted with tomato puree?",
+      "options": [
+        "Sauce Maltaise",
+        "Sauce Foyot",
+        "Sauce Choron",
+        "Sauce Mousseline"
+      ],
+      "a": "Sauce Choron"
+    },
+    {
+      "q": "Which traditional Greek sauce and soup base is made by tempering whisked eggs with fresh lemon juice and hot broth?",
+      "options": [
+        "Melitzanosalata",
+        "Skordalia",
+        "Taramosalata",
+        "Avgolemono"
+      ],
+      "a": "Avgolemono"
+    },
+    {
+      "q": "Which Spanish region around Jerez is the protected origin of authentic Sherry vinegar (Vinagre de Jerez)?",
+      "options": [
+        "Andalusia",
+        "Catalonia",
+        "Galicia",
+        "Rioja"
+      ],
+      "a": "Andalusia"
+    },
+    {
+      "q": "Which legendary French chef codified the brigade de cuisine kitchen hierarchy and authored 'Le Guide Culinaire' in 1903?",
+      "options": [
+        "Paul Bocuse",
+        "Auguste Escoffier",
+        "Fernand Point",
+        "Alain Ducasse"
+      ],
+      "a": "Auguste Escoffier"
+    },
+    {
+      "q": "In what year did the French tire company Michelin publish the very first Michelin Guide to encourage road travel?",
+      "options": [
+        "1885",
+        "1926",
+        "1900",
+        "1931"
+      ],
+      "a": "1900"
     }
   ]
 }
