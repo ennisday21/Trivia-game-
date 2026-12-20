@@ -168,6 +168,41 @@
             } catch (e) {}
         }
 
+        const ALERT_TYPE_CONFIG = {
+            nudge: { lsKey: 'dj_trivia_alerts_nudges_enabled', field: 'alertNudges' },
+            next_round: { lsKey: 'dj_trivia_alerts_next_round_enabled', field: 'alertNextRound' },
+            reward: { lsKey: 'dj_trivia_alerts_reward_enabled', field: 'alertReward' },
+            invite: { lsKey: 'dj_trivia_alerts_invites_enabled', field: 'alertInvites' }
+        };
+
+        function getAlertTypeEnabled(type) {
+            const cfg = ALERT_TYPE_CONFIG[type];
+            if (!cfg) return true;
+            try {
+                const raw = localStorage.getItem(cfg.lsKey);
+                return raw === null ? true : raw === 'true';
+            } catch (e) {
+                return true;
+            }
+        }
+
+        function setAlertTypeEnabled(type, enabled) {
+            const cfg = ALERT_TYPE_CONFIG[type];
+            if (!cfg) return;
+            try {
+                localStorage.setItem(cfg.lsKey, enabled ? 'true' : 'false');
+            } catch (e) {}
+        }
+
+        function getAllAlertTypePrefs() {
+            return {
+                alertNudges: getAlertTypeEnabled('nudge'),
+                alertNextRound: getAlertTypeEnabled('next_round'),
+                alertReward: getAlertTypeEnabled('reward'),
+                alertInvites: getAlertTypeEnabled('invite')
+            };
+        }
+
         async function savePushTokenToFirestore(token) {
             if (!token) return;
             const clientId = getOrCreateClientId();
@@ -175,6 +210,7 @@
                 await setDoc(doc(db, "push_tokens", clientId), {
                     token: token,
                     soundEnabled: getAlertsSoundEnabled(),
+                    ...getAllAlertTypePrefs(),
                     updatedAt: serverTimestamp()
                 }, { merge: true });
             } catch (e) {}
@@ -186,6 +222,18 @@
             try {
                 await setDoc(doc(db, "push_tokens", clientId), {
                     soundEnabled: Boolean(soundEnabled),
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+            } catch (e) {}
+        }
+
+        async function syncPushAlertPrefsToFirestore() {
+            if (!FCM_VAPID_KEY) return;
+            if (!getAlertsEnabled()) return;
+            const clientId = getOrCreateClientId();
+            try {
+                await setDoc(doc(db, "push_tokens", clientId), {
+                    ...getAllAlertTypePrefs(),
                     updatedAt: serverTimestamp()
                 }, { merge: true });
             } catch (e) {}
@@ -231,10 +279,14 @@
             } catch (e) {}
         }
 
-        function sendPushNotificationToPlayers(targetPlayerIds, title, body, roomCode = '') {
+        function sendPushNotificationToPlayers(targetPlayerIds, title, body, roomCode = '', alertType = '') {
             if (!PUSH_WORKER_URL || !Array.isArray(targetPlayerIds) || !targetPlayerIds.length) return;
             const targets = targetPlayerIds.filter(Boolean);
             if (!targets.length) return;
+            const cleanCode = String(roomCode || '').trim().toUpperCase();
+            const targetUrl = (alertType === 'invite' && cleanCode)
+                ? `https://trivia.ennisday21dev.com/?room=${encodeURIComponent(cleanCode)}`
+                : 'https://trivia.ennisday21dev.com/';
             try {
                 fetch(PUSH_WORKER_URL, {
                     method: 'POST',
@@ -243,8 +295,9 @@
                         targets: targets,
                         title: title,
                         body: body,
-                        roomCode: roomCode || '',
-                        url: 'https://trivia.ennisday21dev.com/'
+                        roomCode: cleanCode,
+                        alertType: alertType || '',
+                        url: targetUrl
                     })
                 }).catch(() => null);
             } catch (e) {}
@@ -1222,7 +1275,8 @@
                 [toId],
                 "DJ's Trivia Party — Nudge",
                 `${fromName || 'A player'} sent a gentle nudge in room ${roomCode}.`,
-                roomCode
+                roomCode,
+                'nudge'
             );
             return nudgeObj;
         }
@@ -1352,7 +1406,11 @@
         window.setAlertsSoundEnabled = setAlertsSoundEnabled;
         window.registerRemotePushIfConfigured = registerRemotePushIfConfigured;
         window.unregisterRemotePushIfConfigured = unregisterRemotePushIfConfigured;
+        window.getAlertTypeEnabled = getAlertTypeEnabled;
+        window.setAlertTypeEnabled = setAlertTypeEnabled;
+        window.getAllAlertTypePrefs = getAllAlertTypePrefs;
         window.syncPushSoundPrefToFirestore = syncPushSoundPrefToFirestore;
+        window.syncPushAlertPrefsToFirestore = syncPushAlertPrefsToFirestore;
         window.sendPushNotificationToPlayers = sendPushNotificationToPlayers;
         window.getRoomAlertsEnabled = getRoomAlertsEnabled;
         window.setRoomAlertsEnabled = setRoomAlertsEnabled;
@@ -1676,6 +1734,39 @@
             vertical-align: middle;
         }
 
+
+        /* Large Text Mode (Options -> Text Size) */
+        html.large-text-mode #question-text,
+        html.large-text-mode #online-question-text,
+        html.large-text-mode .question-text {
+            font-size: 1.55rem !important;
+            line-height: 1.48 !important;
+        }
+        html.large-text-mode .option-btn,
+        html.large-text-mode .answer-btn,
+        html.large-text-mode #options-grid button {
+            font-size: 1.2rem !important;
+            padding: 1.05rem 1.2rem !important;
+            line-height: 1.4 !important;
+        }
+        html.large-text-mode .card p,
+        html.large-text-mode .modal-content p,
+        html.large-text-mode .modal-content label {
+            font-size: 1.08rem;
+            line-height: 1.5;
+        }
+        @media (max-width: 600px) {
+            html.large-text-mode #question-text,
+            html.large-text-mode #online-question-text,
+            html.large-text-mode .question-text {
+                font-size: 1.32rem !important;
+            }
+            html.large-text-mode .option-btn,
+            html.large-text-mode .answer-btn,
+            html.large-text-mode #options-grid button {
+                font-size: 1.1rem !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1690,7 +1781,7 @@
         <div class="nav-controls">
             <span id="streak-counter">🔥 Streak: 0</span>
             <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
-            <button id="sync-room-btn" class="btn-gold hidden">🔄 Sync Room</button>
+            <button type="button" id="update-app-btn" class="btn-secondary">↻ Update App</button>
             <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
             <button type="button" id="options-btn" class="btn-secondary">☰ Options</button>
             <button id="chat-btn">💬 Global Chat</button>
@@ -1806,6 +1897,14 @@
                         <label for="vs-room-code-input">Enter 4-Letter Room Code:</label>
                         <input type="text" id="vs-room-code-input" class="form-control" maxlength="12" placeholder="e.g. ABCD" style="text-transform: uppercase;">
                     </div>
+                    <div id="recent-opponents-section" class="hidden" style="border-top: 1px solid #334155; padding-top: 0.75rem; text-align: left;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent-gold);">Recent Opponents</span>
+                            <button type="button" id="clear-recent-opponents-btn" style="background: transparent; border: 1px solid #475569; color: #94a3b8; border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.72rem; cursor: pointer;">Clear list</button>
+                        </div>
+                        <div id="recent-opponents-list" style="display: flex; flex-direction: column; gap: 0.4rem;"></div>
+                        <p id="recent-opponents-status" style="font-size: 0.78rem; color: var(--accent-gold); margin: 0.35rem 0 0; min-height: 1em;"></p>
+                    </div>
                 </div>
 
 
@@ -1856,6 +1955,7 @@
                 <button type="button" id="copy-lobby-code-btn" class="room-code-copy-btn" aria-label="Copy room code">📋 Copy</button>
                 <button type="button" id="share-lobby-link-btn" class="room-code-share-btn" aria-label="Share invite link">🔗 Share Link</button>
             </div>
+            <p id="lobby-share-status" style="font-size: 0.82rem; color: var(--accent-gold); margin: 0.25rem 0 0.75rem; min-height: 1.1em;"></p>
             <div id="lobby-match-summary" class="lobby-match-summary">
                 <div class="lobby-match-summary-title">Match Settings</div>
                 <div class="lobby-summary-grid">
@@ -2191,7 +2291,7 @@
     <li style="margin-bottom: 8px;">
       <strong style="color: #f8fafc;">Online Versus Rooms (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">versus_rooms</code>):</strong>
       Room code and room state, turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
-    <li style="margin-bottom: 8px;"><strong style="color: #f8fafc;">Optional Push Notification Tokens (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">push_tokens</code>):</strong> Only created if you explicitly switch ON the <em>Alerts</em> toggle in the Options menu. Stores your random client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), browser Web Push/FCM token, your Notification Sound preference (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">soundEnabled</code>), and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>. Automatically deleted when you turn <em>Alerts</em> OFF or on request via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>.
+    <li style="margin-bottom: 8px;"><strong style="color: #f8fafc;">Optional Push Notification Tokens (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">push_tokens</code>):</strong> Only created if you explicitly switch ON the <em>Alerts</em> toggle in the Options menu. Stores your random client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), browser Web Push/FCM token, your Notification Sound preference (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">soundEnabled</code>), your optional per-type Versus alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNudges</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNextRound</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertReward</code>, and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertInvites</code>), and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>. Automatically deleted when you turn <em>Alerts</em> OFF or on request via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>.
     </li>
   </ul>
 
@@ -2207,6 +2307,10 @@
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_vs_player_idx</code> &amp; <code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_vs_player_id</code> &mdash; your player slot index and player ID for your active Versus room session.</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_alerts_enabled</code> &mdash; your global browser alert toggle preference (OFF by default).</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_alerts_sound_enabled</code> &mdash; your optional Notification Sound sub-toggle preference when Alerts is ON (defaults to ON, using your device&rsquo;s default notification sound unless muted).</li>
+    <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_alerts_nudges_enabled</code>, <code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_alerts_next_round_enabled</code>, <code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_alerts_reward_enabled</code>, and <code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_alerts_invites_enabled</code> &mdash; optional per-type Versus alert preferences (Nudges, Next round started, Reward turn, and Rematch invites), each defaulting to ON when Alerts is enabled.</li>
+    <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_recent_opponents</code> &mdash; an optional local <em>Recent Opponents</em> list (up to 10 entries, storing only display name, anonymous device <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">clientId</code>, and last-played timestamp). Stored exclusively in your browser&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code> with no account required, and removable per entry or clearable anytime inside the Versus menu.</li>
+    <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_text_size</code> and <code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_haptics_enabled</code> &mdash; your local display Text Size (<em>Normal</em> or <em>Large</em>) and Vibration/Haptics preferences, stored exclusively on your device (never sent to Firebase).</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #f8fafc;">Clear My Local Data:</strong> You can tap <em>Clear My Local Data</em> inside the <em>Options</em> menu anytime to remove all locally saved <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_*</code> preferences (including <em>Recent Opponents</em>, saved history, and room lists) and delete your device&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> record if Alerts was enabled.</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_room_alerts</code> &mdash; legacy per-room alert preference key (superseded by the single global Alerts toggle in the Options menu).</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_private_history</code> &mdash; your private saved match history (date, mode, category, score, best streak, accuracy, and outcome) when you tap <em>Save to My Profile</em>. <strong style="color: #f8fafc;">This data stays strictly on your device and is never sent to Firebase or shared with other players.</strong></li>
   </ul>
@@ -2219,7 +2323,7 @@
     Browser notifications in DJ's Trivia Party are <strong style="color: #f8fafc;">opt-in and OFF by default</strong>. When you enable the <em>Alerts</em> toggle in the Options menu, an optional <em>Notification Sound</em> sub-toggle appears underneath (defaulting to ON so it respects your device&rsquo;s default notification sound/vibrate settings; you can turn it OFF anytime to keep alerts silent). Alerts contain <strong style="color: #f8fafc;">high-level status text only</strong> (for example, &ldquo;Round ready&rdquo; or &ldquo;Gentle nudge&rdquo;&mdash;never scores, streaks, or question numbers) and never include timers or auto-skips.
   </p>
   <p style="margin: 0 0 14px 0;">
-    When configured, optional closed-app Web Push notifications are delivered through <strong style="color: #f8fafc;">Firebase Cloud Messaging (FCM)</strong> and a lightweight <strong style="color: #f8fafc;">Cloudflare Worker</strong> sender so alerts can arrive even when the app tab is closed. Your device push token is stored in Firestore (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code>) only while <em>Alerts</em> is switched ON, and is deleted when you switch <em>Alerts</em> OFF or request removal via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>. You can also revoke notifications anytime in your browser or device settings.
+    When configured, optional closed-app Web Push notifications (including optional rematch invite alerts triggered via <em>Invite Again</em>) are delivered through <strong style="color: #f8fafc;">Firebase Cloud Messaging (FCM)</strong> and a lightweight <strong style="color: #f8fafc;">Cloudflare Worker</strong> sender only to devices with <em>Alerts</em> and the corresponding alert type (such as <em>Rematch invites</em>) turned ON. Your device push token and alert preferences are stored in Firestore (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code>) only while <em>Alerts</em> is switched ON, and are deleted when you switch <em>Alerts</em> OFF or request removal via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>. Shareable room invite links use an optional query parameter (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?room=CODE</code>) purely to route your browser into joining that match, and it is cleared from the address bar after opening. You can also revoke notifications anytime in your browser or device settings.
   </p>
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">5. Third-Party Services &amp; External APIs</h2>
@@ -2317,7 +2421,7 @@
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">3. Local Storage, Private Match History &amp; Silent Alerts</h2>
   <p style="margin: 0 0 14px 0;">
-    Certain features&mdash;including your saved display name, your <em>My Matches</em> room list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_vs_rooms</code>), your private saved match history (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_private_history</code>), and optional browser alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_enabled</code> and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_sound_enabled</code>)&mdash;are stored in your browser's <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code>. Clearing browser data permanently deletes those local records. Alerts are opt-in and OFF by default, include an optional Notification Sound sub-toggle when enabled (using device default notification settings unless muted), contain high-level status text only (never scores, streaks, or question numbers), and may optionally be delivered while the app is closed via Firebase Cloud Messaging (FCM) and a Cloudflare Worker. Delivery is best-effort and depends on your browser, network, and device battery/notification settings.
+    Certain features&mdash;including your saved display name, your <em>My Matches</em> room list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_vs_rooms</code>), your optional <em>Recent Opponents</em> list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_recent_opponents</code>, max 10 entries, removable or clearable anytime), your private saved match history (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_private_history</code>), and optional browser alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_enabled</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_sound_enabled</code>, and per-type Versus alert toggles for Nudges, Next round started, Reward turn, and Rematch invites)&mdash;are stored in your browser's <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code>. You can remove these local records anytime using <em>Clear My Local Data</em> inside the <em>Options</em> menu (which also deletes your device&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> record if Alerts was enabled) or by clearing browser data. Optional Text Size (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_text_size</code>) and Vibration/Haptics (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_haptics_enabled</code>) preferences are stored locally only and respect your device&rsquo;s system settings. Alerts are opt-in and OFF by default, include optional Notification Sound and per-type sub-toggles when enabled (stored in <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> while Alerts is ON), contain high-level status text only (never scores, streaks, or question numbers), and may optionally be delivered while the app is closed (including optional rematch invites) via Firebase Cloud Messaging (FCM) and a Cloudflare Worker. Shareable invite links use an optional <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?room=CODE</code> query parameter strictly to join a match. Delivery is best-effort and depends on your browser, network, and device battery/notification settings.
   </p>
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">4. Fair Play &amp; Acceptable Use</h2>
@@ -2463,6 +2567,25 @@
                     <label for="options-sound-toggle" style="font-weight: 600; color: #e2e8f0; cursor: pointer; font-size: 0.92rem;">Notification Sound<br><small style="color: #94a3b8; font-weight: normal;">Uses your device's default notification sound when ON</small></label>
                     <input type="checkbox" id="options-sound-toggle" checked>
                 </div>
+                <div id="options-alert-types-group" class="hidden" style="margin-top: 0.5rem; margin-left: 0.75rem; padding: 0.65rem 0.75rem; background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-blue); border-radius: 8px; display: flex; flex-direction: column; gap: 0.45rem;">
+                    <div style="font-size: 0.76rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;">Notify me for:</div>
+                    <label class="alert-toggle-row" style="padding: 0.25rem 0; background: transparent; border: none; font-size: 0.9rem; color: #e2e8f0; cursor: pointer;">
+                        <span>Nudges</span>
+                        <input type="checkbox" id="options-alert-nudges-toggle" checked>
+                    </label>
+                    <label class="alert-toggle-row" style="padding: 0.25rem 0; background: transparent; border: none; font-size: 0.9rem; color: #e2e8f0; cursor: pointer;">
+                        <span>Next round started</span>
+                        <input type="checkbox" id="options-alert-next-round-toggle" checked>
+                    </label>
+                    <label class="alert-toggle-row" style="padding: 0.25rem 0; background: transparent; border: none; font-size: 0.9rem; color: #e2e8f0; cursor: pointer;">
+                        <span>Reward turn</span>
+                        <input type="checkbox" id="options-alert-reward-toggle" checked>
+                    </label>
+                    <label class="alert-toggle-row" style="padding: 0.25rem 0; background: transparent; border: none; font-size: 0.9rem; color: #e2e8f0; cursor: pointer;">
+                        <span>Rematch invites</span>
+                        <input type="checkbox" id="options-alert-invites-toggle" checked>
+                    </label>
+                </div>
                 <p style="font-size: 0.82rem; color: #94a3b8; margin: 0.5rem 0 0; line-height: 1.45;">OFF by default (opt-in). Shows high-level status updates only (never scores, streaks, or question numbers) with no timers or auto-skips.</p>
                 <p id="options-alerts-status" style="font-size: 0.8rem; color: var(--accent-gold); margin: 0.35rem 0 0; min-height: 1.1em;"></p>
             </div>
@@ -2484,6 +2607,33 @@
                 <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Share App</div>
                 <button type="button" id="options-share-btn" style="width: 100%; background-color: var(--accent-blue); margin-bottom: 0.4rem;">🔗 Share DJ's Trivia Party</button>
                 <p id="options-share-status" style="font-size: 0.82rem; color: var(--accent-gold); margin: 0; min-height: 1.1em; line-height: 1.45;"></p>
+            </div>
+
+            <div id="options-display-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;">
+                <div>
+                    <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.45rem;">Text Size</div>
+                    <div class="toggle-row" style="gap: 0.5rem;">
+                        <button type="button" id="options-text-normal-btn" class="toggle-btn selected" style="flex: 1;">Normal</button>
+                        <button type="button" id="options-text-large-btn" class="toggle-btn" style="flex: 1;">Large</button>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 0.75rem;">
+                    <label class="alert-toggle-row" style="padding: 0; background: transparent; border: none; cursor: pointer;">
+                        <span style="font-weight: 700; color: #f8fafc;">Vibration / Haptics</span>
+                        <input type="checkbox" id="options-haptics-toggle" checked>
+                    </label>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.35rem 0 0; line-height: 1.4;">Follows your device's vibration settings when turned on.</p>
+                </div>
+            </div>
+
+            <div id="options-clear-data-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
+                <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Local Data</div>
+                <button type="button" id="options-clear-data-btn" style="width: 100%; background-color: #7f1d1d; color: #fecaca; border: 1px solid #ef4444;">Clear My Local Data</button>
+                <div id="options-clear-confirm-row" class="hidden" style="display: flex; gap: 0.5rem; margin-top: 0.55rem;">
+                    <button type="button" id="options-confirm-clear-btn" style="flex: 1; background-color: var(--accent-red); color: #fff;">Confirm Clear</button>
+                    <button type="button" id="options-cancel-clear-btn" class="btn-secondary" style="flex: 1;">Cancel</button>
+                </div>
+                <p id="options-clear-status" style="font-size: 0.8rem; color: var(--accent-gold); margin: 0.4rem 0 0; min-height: 1.1em; line-height: 1.4;"></p>
             </div>
 
             <button type="button" id="close-options-btn" class="btn-secondary" style="width: 100%;">Close Options</button>
@@ -3016,7 +3166,7 @@
 
             dashboard.classList.add('hidden');
             homeBtn.classList.remove('hidden');
-            syncRoomBtn.classList.remove('hidden');
+            if (syncRoomBtn) syncRoomBtn.classList.remove('hidden');
 
 
             await ensureCategoryBankLoaded(currentCategories);
@@ -3040,7 +3190,28 @@
         window.autoRestoreVersusSession = autoRestoreVersusSession;
 
 
-        syncRoomBtn.addEventListener('click', async () => {
+        const updateAppBtn = document.getElementById('update-app-btn');
+        if (updateAppBtn) {
+            updateAppBtn.addEventListener('click', async () => {
+                updateAppBtn.disabled = true;
+                updateAppBtn.textContent = 'Updating...';
+                try {
+                    if ('serviceWorker' in navigator && typeof navigator.serviceWorker.getRegistrations === 'function') {
+                        const regs = await navigator.serviceWorker.getRegistrations();
+                        await Promise.all(regs.map(reg => reg.update().catch(() => null)));
+                    }
+                } catch (e) {}
+                try {
+                    if ('caches' in window && typeof caches.keys === 'function') {
+                        const keys = await caches.keys();
+                        await Promise.all(keys.map(k => caches.delete(k).catch(() => false)));
+                    }
+                } catch (e) {}
+                window.location.reload();
+            });
+        }
+
+        if (syncRoomBtn) syncRoomBtn.addEventListener('click', async () => {
             if (!vsRoomCode) return;
             syncRoomBtn.disabled = true;
             syncRoomBtn.textContent = "Syncing...";
@@ -3134,6 +3305,7 @@
                 if (myNameInput && savedProfileName) {
                     myNameInput.value = savedProfileName;
                 }
+                stripRoomQueryParam();
                 const hasName = Boolean((myNameInput && myNameInput.value.trim()) || savedProfileName);
                 setTimeout(() => {
                     if (hasName) {
@@ -3262,13 +3434,18 @@
                     }
                 }
                 const ok = await copyTextWithFallback(inviteUrl);
+                const lobbyShareStatusEl = document.getElementById('lobby-share-status');
                 if (ok) {
                     shareLobbyLinkBtn.classList.add('copied');
                     shareLobbyLinkBtn.textContent = '✓ Link Copied!';
+                    if (lobbyShareStatusEl) lobbyShareStatusEl.textContent = 'Invite link copied!';
                     setTimeout(() => {
                         shareLobbyLinkBtn.classList.remove('copied');
                         shareLobbyLinkBtn.textContent = defaultShareLabel;
-                    }, 1500);
+                        if (lobbyShareStatusEl && lobbyShareStatusEl.textContent === 'Invite link copied!') {
+                            lobbyShareStatusEl.textContent = '';
+                        }
+                    }, 2500);
                 }
             });
         }
@@ -3300,9 +3477,10 @@
         });
         window.addEventListener('focus', stopTabTitleFlash);
 
-        async function showSilentLocalBrowserNotification(title, body, flashText) {
+        async function showSilentLocalBrowserNotification(title, body, flashText, alertType = '') {
             if (!document.hidden) return;
             if (!window.getAlertsEnabled || !window.getAlertsEnabled()) return;
+            if (alertType && window.getAlertTypeEnabled && !window.getAlertTypeEnabled(alertType)) return;
             if (vsRoomCode && window.getRoomAlertsEnabled && !window.getRoomAlertsEnabled(vsRoomCode)) return;
 
             startTabTitleFlash(flashText);
@@ -3441,6 +3619,23 @@
                 optionsSoundToggle.disabled = !alertsOn;
                 optionsSoundToggle.checked = window.getAlertsSoundEnabled ? window.getAlertsSoundEnabled() : true;
             }
+            const alertTypesGroup = document.getElementById('options-alert-types-group');
+            if (alertTypesGroup) {
+                alertTypesGroup.classList.toggle('hidden', !alertsOn);
+            }
+            const perTypeIds = [
+                ['options-alert-nudges-toggle', 'nudge'],
+                ['options-alert-next-round-toggle', 'next_round'],
+                ['options-alert-reward-toggle', 'reward'],
+                ['options-alert-invites-toggle', 'invite']
+            ];
+            for (const [elId, typeKey] of perTypeIds) {
+                const el = document.getElementById(elId);
+                if (el) {
+                    el.disabled = !alertsOn;
+                    el.checked = window.getAlertTypeEnabled ? window.getAlertTypeEnabled(typeKey) : true;
+                }
+            }
         }
         const optionsInstallBtn = document.getElementById('options-install-btn');
         const optionsInstallHint = document.getElementById('options-install-hint');
@@ -3567,6 +3762,20 @@
             });
         }
 
+        [
+            ['options-alert-nudges-toggle', 'nudge'],
+            ['options-alert-next-round-toggle', 'next_round'],
+            ['options-alert-reward-toggle', 'reward'],
+            ['options-alert-invites-toggle', 'invite']
+        ].forEach(([elId, typeKey]) => {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.addEventListener('change', () => {
+                if (window.setAlertTypeEnabled) window.setAlertTypeEnabled(typeKey, Boolean(el.checked));
+                if (window.syncPushAlertPrefsToFirestore) window.syncPushAlertPrefsToFirestore();
+            });
+        });
+
         if (optionsBtn && optionsModal) {
             optionsBtn.addEventListener('click', () => {
                 if (optionsAlertsToggle) {
@@ -3581,15 +3790,129 @@
                 }
                 updateInstallAppUI();
                 if (optionsShareStatus) optionsShareStatus.textContent = '';
+                if (optionsClearConfirmRow) optionsClearConfirmRow.classList.add('hidden');
+                if (optionsClearStatus) optionsClearStatus.textContent = '';
+                if (optionsHapticsToggle) optionsHapticsToggle.checked = getHapticsEnabled();
+                try { applyTextSizePref(localStorage.getItem(TEXT_SIZE_KEY) || 'normal'); } catch (e) {}
                 optionsModal.classList.remove('hidden');
             });
         }
         if (closeOptionsBtn && optionsModal) {
             closeOptionsBtn.addEventListener('click', () => optionsModal.classList.add('hidden'));
         }
+
+        document.addEventListener('click', (e) => {
+            const target = e.target;
+            if (!target || typeof target.closest !== 'function') return;
+            if (target.closest('#options-grid button, .option-btn, .answer-btn')) {
+                if (window.triggerHaptic) window.triggerHaptic(25);
+            }
+        });
         if (optionsModal) {
             optionsModal.addEventListener('click', (e) => {
                 if (e.target === optionsModal) optionsModal.classList.add('hidden');
+            });
+        }
+
+        // Text Size (Normal / Large)
+        const TEXT_SIZE_KEY = 'dj_trivia_text_size';
+        const optionsTextNormalBtn = document.getElementById('options-text-normal-btn');
+        const optionsTextLargeBtn = document.getElementById('options-text-large-btn');
+
+        function applyTextSizePref(size) {
+            const mode = size === 'large' ? 'large' : 'normal';
+            document.documentElement.classList.toggle('large-text-mode', mode === 'large');
+            if (optionsTextNormalBtn) optionsTextNormalBtn.classList.toggle('selected', mode === 'normal');
+            if (optionsTextLargeBtn) optionsTextLargeBtn.classList.toggle('selected', mode === 'large');
+            try { localStorage.setItem(TEXT_SIZE_KEY, mode); } catch (e) {}
+        }
+        try {
+            applyTextSizePref(localStorage.getItem(TEXT_SIZE_KEY) || 'normal');
+        } catch (e) {
+            applyTextSizePref('normal');
+        }
+        if (optionsTextNormalBtn) optionsTextNormalBtn.addEventListener('click', () => applyTextSizePref('normal'));
+        if (optionsTextLargeBtn) optionsTextLargeBtn.addEventListener('click', () => applyTextSizePref('large'));
+
+        // Vibration / Haptics (follows device settings when ON)
+        const HAPTICS_KEY = 'dj_trivia_haptics_enabled';
+        const optionsHapticsToggle = document.getElementById('options-haptics-toggle');
+
+        function getHapticsEnabled() {
+            try {
+                const raw = localStorage.getItem(HAPTICS_KEY);
+                return raw === null ? true : raw === 'true';
+            } catch (e) {
+                return true;
+            }
+        }
+        function triggerHaptic(pattern) {
+            if (!getHapticsEnabled()) return;
+            try {
+                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(pattern);
+                }
+            } catch (e) {}
+        }
+        window.triggerHaptic = triggerHaptic;
+        if (optionsHapticsToggle) {
+            optionsHapticsToggle.checked = getHapticsEnabled();
+            optionsHapticsToggle.addEventListener('change', () => {
+                try {
+                    localStorage.setItem(HAPTICS_KEY, optionsHapticsToggle.checked ? 'true' : 'false');
+                } catch (e) {}
+                if (optionsHapticsToggle.checked) triggerHaptic(20);
+            });
+        }
+
+        // Clear My Local Data (two-step inline confirmation, no confirm()/alert())
+        const optionsClearDataBtn = document.getElementById('options-clear-data-btn');
+        const optionsClearConfirmRow = document.getElementById('options-clear-confirm-row');
+        const optionsConfirmClearBtn = document.getElementById('options-confirm-clear-btn');
+        const optionsCancelClearBtn = document.getElementById('options-cancel-clear-btn');
+        const optionsClearStatus = document.getElementById('options-clear-status');
+
+        if (optionsClearDataBtn && optionsClearConfirmRow) {
+            optionsClearDataBtn.addEventListener('click', () => {
+                optionsClearConfirmRow.classList.remove('hidden');
+                if (optionsClearStatus) optionsClearStatus.textContent = 'Remove saved preferences, history, rooms, and recent opponents on this device?';
+            });
+        }
+        if (optionsCancelClearBtn && optionsClearConfirmRow) {
+            optionsCancelClearBtn.addEventListener('click', () => {
+                optionsClearConfirmRow.classList.add('hidden');
+                if (optionsClearStatus) optionsClearStatus.textContent = '';
+            });
+        }
+        if (optionsConfirmClearBtn && optionsClearConfirmRow) {
+            optionsConfirmClearBtn.addEventListener('click', async () => {
+                optionsConfirmClearBtn.disabled = true;
+                try {
+                    if (window.unregisterRemotePushIfConfigured) {
+                        await window.unregisterRemotePushIfConfigured();
+                    }
+                } catch (e) {}
+                try {
+                    const keysToRemove = [];
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && k.startsWith('dj_trivia_')) keysToRemove.push(k);
+                    }
+                    keysToRemove.forEach(k => localStorage.removeItem(k));
+                } catch (e) {}
+                if (optionsAlertsToggle) optionsAlertsToggle.checked = false;
+                if (typeof syncOptionsSoundUI === 'function') syncOptionsSoundUI();
+                if (optionsAlertsStatus) optionsAlertsStatus.textContent = 'Alerts are OFF.';
+                applyTextSizePref('normal');
+                if (optionsHapticsToggle) optionsHapticsToggle.checked = true;
+                if (typeof renderRecentOpponents === 'function') renderRecentOpponents();
+                if (typeof updateMyMatchesBadge === 'function') updateMyMatchesBadge();
+                if (typeof renderProfileMatchHistory === 'function') renderProfileMatchHistory();
+                if (typeof profileNameInput !== 'undefined' && profileNameInput) profileNameInput.value = '';
+                if (typeof playerNameInput !== 'undefined' && playerNameInput) playerNameInput.value = '';
+                optionsClearConfirmRow.classList.add('hidden');
+                optionsConfirmClearBtn.disabled = false;
+                if (optionsClearStatus) optionsClearStatus.textContent = 'Local data cleared.';
             });
         }
         updateInstallAppUI();
@@ -3808,7 +4131,7 @@
             versusConfigScreen.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             homeBtn.classList.remove('hidden');
-            syncRoomBtn.classList.remove('hidden');
+            if (syncRoomBtn) syncRoomBtn.classList.remove('hidden');
 
             await ensureCategoryBankLoaded(currentCategories);
             if (roomData.status === 'waiting') {
@@ -4240,7 +4563,7 @@
             window.saveVersusSession(vsRoomCode, vsMyPlayerIndex, vsMyPlayerId);
             stripRoomQueryParam();
             updateMyMatchesBadge();
-            syncRoomBtn.classList.remove('hidden');
+            if (syncRoomBtn) syncRoomBtn.classList.remove('hidden');
 
 
             currentMode = joinedRoom.subMode;
@@ -4289,6 +4612,208 @@
             }
         }
 
+        const RECENT_OPPONENTS_KEY = 'dj_trivia_recent_opponents';
+        const MAX_RECENT_OPPONENTS = 10;
+
+        function getRecentOpponents() {
+            try {
+                const raw = localStorage.getItem(RECENT_OPPONENTS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed.filter(o => o && o.clientId && o.name) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecentOpponents(list) {
+            try {
+                localStorage.setItem(RECENT_OPPONENTS_KEY, JSON.stringify((list || []).slice(0, MAX_RECENT_OPPONENTS)));
+            } catch (e) {}
+        }
+
+        function recordRecentOpponentsFromRoom(roomData) {
+            if (!roomData || !roomData.playersMap) return;
+            const myId = (typeof window.getOrCreateClientId === 'function')
+                ? window.getOrCreateClientId()
+                : vsMyPlayerId;
+            const entries = Object.values(roomData.playersMap);
+            const others = entries.filter(p => p && p.id && p.id !== myId && p.id !== vsMyPlayerId && p.name);
+            if (!others.length) return;
+            let list = getRecentOpponents();
+            const now = Date.now();
+            for (const opp of others) {
+                list = list.filter(item => item.clientId !== opp.id);
+                list.unshift({
+                    clientId: String(opp.id),
+                    name: String(opp.name).trim().slice(0, 40),
+                    lastPlayedAt: now
+                });
+            }
+            saveRecentOpponents(list);
+            renderRecentOpponents();
+        }
+
+        function removeRecentOpponent(clientId) {
+            const list = getRecentOpponents().filter(item => item.clientId !== clientId);
+            saveRecentOpponents(list);
+            renderRecentOpponents();
+        }
+
+        function clearRecentOpponents() {
+            saveRecentOpponents([]);
+            renderRecentOpponents();
+        }
+
+        async function inviteRecentOpponentAgain(opp) {
+            if (!opp || !opp.clientId) return;
+            const statusEl = document.getElementById('recent-opponents-status');
+            if (statusEl) statusEl.textContent = 'Creating room...';
+            const myNameInput = document.getElementById('vs-online-my-name');
+            const myName = (myNameInput?.value.trim() || localStorage.getItem('dj_trivia_username') || 'Player').slice(0, 40);
+            if (myNameInput && !myNameInput.value.trim()) myNameInput.value = myName;
+
+            if (typeof vsRoleHostBtn !== 'undefined' && vsRoleHostBtn) vsRoleHostBtn.click();
+            vsConnection = 'online';
+            vsOnlineRole = 'host';
+            vsMyPlayerId = (typeof window.getOrCreateClientId === 'function')
+                ? window.getOrCreateClientId()
+                : ('p_' + Math.random().toString(36).slice(2, 10));
+            vsMyPlayerIndex = 0;
+
+            const newCode = (typeof generateRoomCode === 'function')
+                ? generateRoomCode()
+                : Math.random().toString(36).replace(/[^A-Z0-9]/gi, '').slice(0, 4).toUpperCase().padEnd(4, 'X');
+            vsRoomCode = newCode;
+
+            const selectedCats = (typeof getSelectedCategories === 'function')
+                ? getSelectedCategories('vs')
+                : ['all'];
+            const normCats = normalizeCategoriesArray(selectedCats, 'all');
+            currentCategories = normCats;
+            currentCategory = normCats.length === 1 ? normCats[0] : 'all';
+            currentMode = vsSubMode || 'versus_survival';
+            currentDifficulty = (vsSubMode === 'versus_survival') ? 'all' : (document.getElementById('vs-difficulty-select')?.value || 'all');
+            vsTargetScore = Number(document.getElementById('vs-target-score-select')?.value || 100);
+
+            const initialRoomState = {
+                roomCode: newCode,
+                hostId: vsMyPlayerId,
+                status: 'waiting',
+                subMode: currentMode,
+                category: currentCategory,
+                categories: currentCategories,
+                difficulty: currentDifficulty,
+                targetScore: vsTargetScore,
+                currentRound: 1,
+                roundWinnerId: null,
+                winnerId: null,
+                tiebreakerPlayers: [],
+                rpsChoices: {},
+                lastRpsSummary: '',
+                playerOrder: [vsMyPlayerId],
+                playersMap: {
+                    [vsMyPlayerId]: {
+                        id: vsMyPlayerId,
+                        name: myName,
+                        totalScore: 0,
+                        roundScore: 0,
+                        arcadePoints: 0,
+                        roundStreak: 0,
+                        maxStreak: 0,
+                        cycleStep: 0,
+                        pendingBonusChoice: false,
+                        pendingBonusHard: false,
+                        questionsAnswered: 0,
+                        correctAnswers: 0,
+                        lives: 3,
+                        finishedRound: false,
+                        forfeited: false,
+                        activePerks: {
+                            streakShield: false,
+                            sabotageRemaining: 0,
+                            sabotageCategoryPending: false,
+                            sabotageCategory: null
+                        }
+                    }
+                }
+            };
+
+            try {
+                await window.createOnlineVersusRoom(newCode, initialRoomState);
+                if (typeof window.saveVersusSession === 'function') {
+                    window.saveVersusSession(newCode, 0, vsMyPlayerId);
+                }
+                if (typeof window.sendPushNotificationToPlayers === 'function') {
+                    window.sendPushNotificationToPlayers(
+                        [opp.clientId],
+                        "DJ's Trivia Party — Invite",
+                        `${myName} invited you to a Versus match!`,
+                        newCode,
+                        'invite'
+                    );
+                }
+                const inviteUrl = buildRoomInviteUrl(newCode);
+                versusConfigScreen.classList.add('hidden');
+                onlineLobbyScreen.classList.remove('hidden');
+                const codeDisplay = document.getElementById('lobby-room-code-display');
+                if (codeDisplay) codeDisplay.textContent = newCode;
+                const lobbyShareStatusEl = document.getElementById('lobby-share-status');
+                if (lobbyShareStatusEl) {
+                    lobbyShareStatusEl.textContent = `Invite sent to ${opp.name}! Link: ${inviteUrl}`;
+                }
+                if (statusEl) statusEl.textContent = '';
+                renderOnlineLobbyPlayers(initialRoomState);
+                attachOnlineRoomListener(newCode);
+            } catch (err) {
+                if (statusEl) statusEl.textContent = 'Could not create rematch room. Please try again.';
+            }
+        }
+
+        function renderRecentOpponents() {
+            const section = document.getElementById('recent-opponents-section');
+            const listEl = document.getElementById('recent-opponents-list');
+            if (!section || !listEl) return;
+            const list = getRecentOpponents();
+            if (!list.length) {
+                section.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+            section.classList.remove('hidden');
+            listEl.innerHTML = '';
+            list.forEach(opp => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:0.45rem;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:0.4rem 0.55rem;';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = opp.name;
+                nameSpan.style.cssText = 'color:#f8fafc;font-size:0.88rem;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+
+                const inviteBtn = document.createElement('button');
+                inviteBtn.type = 'button';
+                inviteBtn.textContent = 'Invite Again';
+                inviteBtn.style.cssText = 'background:var(--accent-blue);color:#fff;border:none;border-radius:6px;padding:0.25rem 0.55rem;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;';
+                inviteBtn.addEventListener('click', () => inviteRecentOpponentAgain(opp));
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.textContent = '×';
+                removeBtn.setAttribute('aria-label', 'Remove ' + opp.name);
+                removeBtn.style.cssText = 'background:transparent;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:0.15rem 0.45rem;font-size:0.85rem;cursor:pointer;line-height:1;';
+                removeBtn.addEventListener('click', () => removeRecentOpponent(opp.clientId));
+
+                row.appendChild(nameSpan);
+                row.appendChild(inviteBtn);
+                row.appendChild(removeBtn);
+                listEl.appendChild(row);
+            });
+        }
+
+        const clearRecentOpponentsBtn = document.getElementById('clear-recent-opponents-btn');
+        if (clearRecentOpponentsBtn) {
+            clearRecentOpponentsBtn.addEventListener('click', clearRecentOpponents);
+        }
+
 
         vsConnOnlineBtn.addEventListener('click', () => {
             vsConnection = 'online';
@@ -4297,6 +4822,7 @@
             document.getElementById('vs-local-names-box').classList.add('hidden');
             document.getElementById('vs-online-box').classList.remove('hidden');
             prefillOnlineDisplayName(false);
+            renderRecentOpponents();
             if (vsOnlineRole === 'join') {
                 document.getElementById('vs-match-settings-wrapper').classList.add('hidden');
             }
@@ -4475,7 +5001,7 @@
                     vsMyPlayerIndex = 0;
                                         window.saveVersusSession(vsRoomCode, vsMyPlayerIndex, vsMyPlayerId);
                     updateMyMatchesBadge();
-                    syncRoomBtn.classList.remove('hidden');
+                    if (syncRoomBtn) syncRoomBtn.classList.remove('hidden');
 
 
                     versusConfigScreen.classList.add('hidden');
@@ -4533,7 +5059,7 @@
                     } catch (err) {
                         console.error("Failed to create online versus room:", err);
                         window.clearVersusSession();
-                        syncRoomBtn.classList.add('hidden');
+                        if (syncRoomBtn) syncRoomBtn.classList.add('hidden');
                         onlineLobbyScreen.classList.add('hidden');
                         versusConfigScreen.classList.remove('hidden');
                         alert("Could not create the online room. Please check your connection and try again.");
@@ -4596,7 +5122,7 @@
             latestOnlineRoomData = null;
 
 
-            syncRoomBtn.classList.add('hidden');
+            if (syncRoomBtn) syncRoomBtn.classList.add('hidden');
             forfeitVersusBtn.classList.add('hidden');
             onlineRewardModal.classList.add('hidden');
             rpsTiebreakerModal.classList.add('hidden');
@@ -5804,6 +6330,7 @@
             sabotageBox.classList.add('hidden');
 
             if (isWinner) {
+                if (window.triggerHaptic) window.triggerHaptic([30, 40, 30]);
                 subtitle.textContent = `You won Round ${roomData.currentRound || 1} with a streak of ${winner?.roundStreak || 0}! Pick your reward to launch Round ${(roomData.currentRound || 1) + 1}:`;
                 controls.classList.remove('hidden');
                 waitingBox.classList.add('hidden');
@@ -6088,6 +6615,7 @@
             if (!roomData) return;
             const prevRoom = latestOnlineRoomData;
             latestOnlineRoomData = roomData;
+            recordRecentOpponentsFromRoom(roomData);
 
             // Detect rematch triggered by host while on Game Over screen
             const rematchCount = roomData.rematchCount || 0;
@@ -6113,9 +6641,12 @@
             if (incomingNudge && incomingNudge.id && incomingNudge.id !== lastSeenNudgeId) {
                 lastSeenNudgeId = incomingNudge.id;
                 if (incomingNudge.toId === vsMyPlayerId && (Date.now() - (incomingNudge.sentAt || 0) < 120000)) {
-                    const nudgeMsg = `${incomingNudge.fromName || 'A player'} sent a gentle nudge: ${incomingNudge.phase || 'Waiting on you'}.`;
-                    showSilentInAppNudgeToast(nudgeMsg, incomingNudge);
-                    showSilentLocalBrowserNotification("DJ's Trivia Party — Nudge", nudgeMsg, "(1) Nudge! - DJ's Trivia Party");
+                    const nudgesAllowed = !window.getAlertTypeEnabled || window.getAlertTypeEnabled('nudge');
+                    if (nudgesAllowed) {
+                        const nudgeMsg = `${incomingNudge.fromName || 'A player'} sent a gentle nudge: ${incomingNudge.phase || 'Waiting on you'}.`;
+                        showSilentInAppNudgeToast(nudgeMsg, incomingNudge);
+                        showSilentLocalBrowserNotification("DJ's Trivia Party — Nudge", nudgeMsg, "(1) Nudge! - DJ's Trivia Party", 'nudge');
+                    }
                 }
             }
 
@@ -6124,23 +6655,34 @@
             if (prevRoom && roundAlertKey !== lastSeenRoundAlertKey) {
                 const becameNewRound = roomData.status === 'playing' && (roomData.currentRound || 1) > (prevRoom.currentRound || 1);
                 const myRewardTurn = roomData.status === 'reward' && roomData.roundWinnerId === vsMyPlayerId;
+                const isRewardPhase = roomData.status === 'reward';
                 if (becameNewRound || myRewardTurn) {
+                    const alertType = becameNewRound ? 'next_round' : 'reward';
                     const alertBody = becameNewRound
-                        ? `Round ${roomData.currentRound || 1} is ready in room ${vsRoomCode}!`
-                        : `You won Round ${roomData.currentRound || 1} — pick your reward!`;
-                    showSilentLocalBrowserNotification("DJ's Trivia Party — Round Ready", alertBody, "(1) Round Ready! - DJ's Trivia Party");
-                    if (roomData.hostId === vsMyPlayerId && window.sendPushNotificationToPlayers) {
-                        const targetIds = becameNewRound
-                            ? (roomData.playerOrder || []).filter(pid => pid && pid !== vsMyPlayerId)
-                            : (roomData.roundWinnerId && roomData.roundWinnerId !== vsMyPlayerId ? [roomData.roundWinnerId] : []);
+                        ? `Next round is ready in room ${vsRoomCode}!`
+                        : `Your reward turn is ready in room ${vsRoomCode}!`;
+                    showSilentLocalBrowserNotification("DJ's Trivia Party — Round Ready", alertBody, "(1) Round Ready! - DJ's Trivia Party", alertType);
+                }
+                if (roomData.hostId === vsMyPlayerId && window.sendPushNotificationToPlayers) {
+                    if (becameNewRound) {
+                        const targetIds = (roomData.playerOrder || []).filter(pid => pid && pid !== vsMyPlayerId);
                         if (targetIds.length) {
                             window.sendPushNotificationToPlayers(
                                 targetIds,
                                 "DJ's Trivia Party — Round Ready",
-                                becameNewRound ? `Next round is ready in room ${vsRoomCode}.` : `Your reward turn is ready in room ${vsRoomCode}.`,
-                                vsRoomCode
+                                `Next round is ready in room ${vsRoomCode}.`,
+                                vsRoomCode,
+                                'next_round'
                             );
                         }
+                    } else if (isRewardPhase && roomData.roundWinnerId && roomData.roundWinnerId !== vsMyPlayerId) {
+                        window.sendPushNotificationToPlayers(
+                            [roomData.roundWinnerId],
+                            "DJ's Trivia Party — Reward Turn",
+                            `Your reward turn is ready in room ${vsRoomCode}.`,
+                            vsRoomCode,
+                            'reward'
+                        );
                     }
                 }
             }
@@ -6208,7 +6750,7 @@
                 function endOnlineVersusMatch(roomData) {
             window.clearVersusSession();
             updateMyMatchesBadge();
-            syncRoomBtn.classList.add('hidden');
+            if (syncRoomBtn) syncRoomBtn.classList.add('hidden');
             forfeitVersusBtn.classList.add('hidden');
             roundNumberBadge.classList.add('hidden');
             const activeCodeBar = document.getElementById('active-room-code-bar');
