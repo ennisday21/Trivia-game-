@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "What classic 1939 movie features Dorothy Gale traveling down the Yellow Brick Road?",
+      "options": [
+        "It's a Wonderful Life",
+        "Gone with the Wind",
+        "The Wizard of Oz",
+        "Snow White and the Seven Dwarfs"
+      ],
+      "a": "The Wizard of Oz"
+    },
+    {
+      "q": "In 'The Wizard of Oz', what color are Dorothy's magical slippers?",
+      "options": [
+        "Ruby",
+        "Silver",
+        "Gold",
+        "Emerald"
+      ],
+      "a": "Ruby"
+    },
+    {
+      "q": "Which 1942 romantic drama is set in Morocco and stars Humphrey Bogart as Rick Blaine?",
+      "options": [
+        "The Maltese Falcon",
+        "Citizen Kane",
+        "Sunset Boulevard",
+        "Casablanca"
+      ],
+      "a": "Casablanca"
+    },
+    {
+      "q": "In 'It's a Wonderful Life', what is the name of the guardian angel sent to help George Bailey?",
+      "options": [
+        "Michael Newman",
+        "Gabriel Vance",
+        "Clarence Odbody",
+        "Henry Dudley"
+      ],
+      "a": "Clarence Odbody"
+    },
+    {
+      "q": "Which 1960 Alfred Hitchcock thriller features the famous shower scene at the Bates Motel?",
+      "options": [
+        "The Birds",
+        "Psycho",
+        "Rear Window",
+        "Vertigo"
+      ],
+      "a": "Psycho"
+    },
+    {
+      "q": "Which classic 1952 musical stars Gene Kelly singing and dancing in a downpour?",
+      "options": [
+        "An American in Paris",
+        "Top Hat",
+        "West Side Story",
+        "Singin' in the Rain"
+      ],
+      "a": "Singin' in the Rain"
+    },
+    {
+      "q": "Who plays the nanny Mary Poppins in the 1964 Disney film?",
+      "options": [
+        "Debbie Reynolds",
+        "Angela Lansbury",
+        "Julie Andrews",
+        "Audrey Hepburn"
+      ],
+      "a": "Julie Andrews"
+    },
+    {
+      "q": "In 'The Sound of Music', which country is the von Trapp family from?",
+      "options": [
+        "Germany",
+        "Austria",
+        "Hungary",
+        "Switzerland"
+      ],
+      "a": "Austria"
+    },
+    {
+      "q": "Which 1975 Steven Spielberg film made moviegoers afraid to go in the ocean?",
+      "options": [
+        "Deep Blue Sea",
+        "Poseidon",
+        "Jaws",
+        "The Abyss"
+      ],
+      "a": "Jaws"
+    },
+    {
+      "q": "What is the name of the shark-hunting boat in 'Jaws'?",
+      "options": [
+        "Ahab",
+        "Orca",
+        "Nautilus",
+        "Pequod"
+      ],
+      "a": "Orca"
+    },
+    {
+      "q": "Which 1976 boxing movie stars Sylvester Stallone as an underdog Philadelphia fighter?",
+      "options": [
+        "Million Dollar Baby",
+        "Raging Bull",
+        "Rocky",
+        "Cinderella Man"
+      ],
+      "a": "Rocky"
+    },
+    {
+      "q": "In 'Back to the Future', what type of car is modified into a time machine?",
+      "options": [
+        "Mustang",
+        "Corvette",
+        "DeLorean",
+        "Camaro"
+      ],
+      "a": "DeLorean"
+    },
+    {
+      "q": "Who plays Marty McFly in the 'Back to the Future' trilogy?",
+      "options": [
+        "Ralph Macchio",
+        "Matthew Broderick",
+        "River Phoenix",
+        "Michael J. Fox"
+      ],
+      "a": "Michael J. Fox"
+    },
+    {
+      "q": "In 'E.T. the Extra-Terrestrial', what candy does Elliott use to lure E.T.?",
+      "options": [
+        "Skittles",
+        "Reese's Pieces",
+        "M&M's",
+        "Jelly Belly"
+      ],
+      "a": "Reese's Pieces"
+    },
+    {
+      "q": "What 1984 comedy features three paranormal investigators catching ghosts in New York City?",
+      "options": [
+        "Ghostbusters",
+        "Men in Black",
+        "Gremlins",
+        "Beetlejuice"
+      ],
+      "a": "Ghostbusters"
+    },
+    {
+      "q": "Which 1985 adventure film follows a group of kids hunting for One-Eyed Willy's treasure?",
+      "options": [
+        "The Monster Squad",
+        "Stand by Me",
+        "The Goonies",
+        "Explorers"
+      ],
+      "a": "The Goonies"
+    },
+    {
+      "q": "In 'Ferris Bueller's Day Off', what city do Ferris and his friends explore?",
+      "options": [
+        "Boston",
+        "New York",
+        "Chicago",
+        "Los Angeles"
+      ],
+      "a": "Chicago"
+    },
+    {
+      "q": "What 1987 fantasy romance includes the famous line 'As you wish'?",
+      "options": [
+        "The Princess Bride",
+        "Stardust",
+        "Legend",
+        "Labyrinth"
+      ],
+      "a": "The Princess Bride"
+    },
+    {
+      "q": "Which 1990 holiday comedy stars Macaulay Culkin as Kevin McCallister?",
+      "options": [
+        "Elf",
+        "Home Alone",
+        "The Santa Clause",
+        "Jingle All the Way"
+      ],
+      "a": "Home Alone"
+    },
+    {
+      "q": "In 'Home Alone', where is Kevin's family traveling when they leave him behind?",
+      "options": [
+        "Paris",
+        "Miami",
+        "London",
+        "Rome"
+      ],
+      "a": "Paris"
+    },
+    {
+      "q": "What 1993 dinosaur thriller takes place on a fictional island off Costa Rica?",
+      "options": [
+        "Land of the Lost",
+        "Jurassic Park",
+        "King Kong",
+        "Godzilla"
+      ],
+      "a": "Jurassic Park"
+    },
+    {
+      "q": "Which 1994 drama features Tom Hanks running across the United States?",
+      "options": [
+        "Forrest Gump",
+        "Big",
+        "Apollo 13",
+        "Cast Away"
+      ],
+      "a": "Forrest Gump"
+    },
+    {
+      "q": "In 'Forrest Gump', what box-of-chocolates comparison does Forrest's mother make?",
+      "options": [
+        "Life",
+        "Love",
+        "Friendship",
+        "Luck"
+      ],
+      "a": "Life"
+    },
+    {
+      "q": "Who plays Jack Dawson opposite Kate Winslet's Rose in 1997's 'Titanic'?",
+      "options": [
+        "Brad Pitt",
+        "Matt Damon",
+        "Leonardo DiCaprio",
+        "Johnny Depp"
+      ],
+      "a": "Leonardo DiCaprio"
+    },
+    {
+      "q": "Which 1999 sci-fi film popularized the 'bullet time' effect and the choice between a red pill and a blue pill?",
+      "options": [
+        "Total Recall",
+        "The Matrix",
+        "Blade Runner",
+        "Dark City"
+      ],
+      "a": "The Matrix"
+    },
+    {
+      "q": "Who is the creator of the 'Star Wars' franchise?",
+      "options": [
+        "Steven Spielberg",
+        "Ridley Scott",
+        "George Lucas",
+        "James Cameron"
+      ],
+      "a": "George Lucas"
+    },
+    {
+      "q": "In 'Star Wars', what is the name of Han Solo's spaceship?",
+      "options": [
+        "Serenity",
+        "X-Wing",
+        "USS Enterprise",
+        "Millennium Falcon"
+      ],
+      "a": "Millennium Falcon"
+    },
+    {
+      "q": "What weapon do Jedi Knights traditionally wield in 'Star Wars'?",
+      "options": [
+        "Trident",
+        "Lightsaber",
+        "Phaser",
+        "Blaster"
+      ],
+      "a": "Lightsaber"
+    },
+    {
+      "q": "Who is Darth Vader's son in the original 'Star Wars' trilogy?",
+      "options": [
+        "Obi-Wan Kenobi",
+        "Lando Calrissian",
+        "Wedge Antilles",
+        "Luke Skywalker"
+      ],
+      "a": "Luke Skywalker"
+    },
+    {
+      "q": "Which iconic character speaks in backwards-sounding syntax in 'Star Wars'?",
+      "options": [
+        "Chewbacca",
+        "C-3PO",
+        "Yoda",
+        "Jabba the Hutt"
+      ],
+      "a": "Yoda"
+    },
+    {
+      "q": "What is the name of the school attended by Harry Potter?",
+      "options": [
+        "Ilvermorny",
+        "Durmstrang",
+        "Hogwarts",
+        "Beauxbatons"
+      ],
+      "a": "Hogwarts"
+    },
+    {
+      "q": "In 'Harry Potter', what kind of animal delivers wizard mail?",
+      "options": [
+        "Owl",
+        "Hawk",
+        "Bat",
+        "Raven"
+      ],
+      "a": "Owl"
+    },
+    {
+      "q": "Who are Harry Potter's two best friends at school?",
+      "options": [
+        "Draco Malfoy and Ginny Weasley",
+        "Fred and George Weasley",
+        "Neville Longbottom and Luna Lovegood",
+        "Ron Weasley and Hermione Granger"
+      ],
+      "a": "Ron Weasley and Hermione Granger"
+    },
+    {
+      "q": "What is the name of the main villain in the 'Harry Potter' series?",
+      "options": [
+        "Grindelwald",
+        "Lord Voldemort",
+        "Saruman",
+        "Sauron"
+      ],
+      "a": "Lord Voldemort"
+    },
+    {
+      "q": "In 'The Lord of the Rings', what object must Frodo destroy in Mount Doom?",
+      "options": [
+        "The Elder Wand",
+        "The Infinity Stone",
+        "The One Ring",
+        "The Arkenstone"
+      ],
+      "a": "The One Ring"
+    },
+    {
+      "q": "Which wizard guides Frodo and the Fellowship in 'The Lord of the Rings'?",
+      "options": [
+        "Merlin",
+        "Radagast",
+        "Gandalf",
+        "Dumbledore"
+      ],
+      "a": "Gandalf"
+    },
+    {
+      "q": "Who plays Tony Stark / Iron Man in the Marvel Cinematic Universe?",
+      "options": [
+        "Chris Hemsworth",
+        "Robert Downey Jr.",
+        "Mark Ruffalo",
+        "Chris Evans"
+      ],
+      "a": "Robert Downey Jr."
+    },
+    {
+      "q": "What metal is Captain America's shield made of?",
+      "options": [
+        "Adamantium",
+        "Titanium",
+        "Uru",
+        "Vibranium"
+      ],
+      "a": "Vibranium"
+    },
+    {
+      "q": "Who is the purple titan villain seeking the Infinity Stones in 'Avengers: Infinity War'?",
+      "options": [
+        "Loki",
+        "Ultron",
+        "Thanos",
+        "Kang"
+      ],
+      "a": "Thanos"
+    },
+    {
+      "q": "Which superhero is known as the Friendly Neighborhood hero from Queens, New York?",
+      "options": [
+        "Spider-Man",
+        "Ant-Man",
+        "Daredevil",
+        "Batman"
+      ],
+      "a": "Spider-Man"
+    },
+    {
+      "q": "What is the secret identity of Batman?",
+      "options": [
+        "Barry Allen",
+        "Oliver Queen",
+        "Bruce Wayne",
+        "Clark Kent"
+      ],
+      "a": "Bruce Wayne"
+    },
+    {
+      "q": "What fictional city does Batman protect?",
+      "options": [
+        "Gotham City",
+        "Central City",
+        "Star City",
+        "Metropolis"
+      ],
+      "a": "Gotham City"
+    },
+    {
+      "q": "What weakness famously robs Superman of his powers?",
+      "options": [
+        "Silver",
+        "Kryptonite",
+        "Vibranium",
+        "Adamantium"
+      ],
+      "a": "Kryptonite"
+    },
+    {
+      "q": "Which newspaper does Clark Kent work for in Metropolis?",
+      "options": [
+        "The Daily Planet",
+        "The Gotham Gazette",
+        "The New York Ledger",
+        "The Daily Bugle"
+      ],
+      "a": "The Daily Planet"
+    },
+    {
+      "q": "What is the code number of British secret agent James Bond?",
+      "options": [
+        "001",
+        "009",
+        "005",
+        "007"
+      ],
+      "a": "007"
+    },
+    {
+      "q": "What cocktail order is James Bond famous for asking to be 'shaken, not stirred'?",
+      "options": [
+        "Negroni",
+        "Martini",
+        "Old Fashioned",
+        "Manhattan"
+      ],
+      "a": "Martini"
+    },
+    {
+      "q": "Who plays archaeologist Indiana Jones?",
+      "options": [
+        "Harrison Ford",
+        "Mel Gibson",
+        "Kurt Russell",
+        "Tom Selleck"
+      ],
+      "a": "Harrison Ford"
+    },
+    {
+      "q": "Which pirate captain is portrayed by Johnny Depp in 'Pirates of the Caribbean'?",
+      "options": [
+        "Jack Sparrow",
+        "Will Turner",
+        "Hector Barbossa",
+        "Davy Jones"
+      ],
+      "a": "Jack Sparrow"
+    },
+    {
+      "q": "What franchise stars Vin Diesel as street racer Dominic Toretto?",
+      "options": [
+        "Fast & Furious",
+        "Transporter",
+        "Mad Max",
+        "Need for Speed"
+      ],
+      "a": "Fast & Furious"
+    },
+    {
+      "q": "What is the name of the deadly arena competition in 'The Hunger Games'?",
+      "options": [
+        "The Reaping",
+        "The Purge",
+        "The Maze",
+        "The Hunger Games"
+      ],
+      "a": "The Hunger Games"
+    },
+    {
+      "q": "Who plays Katniss Everdeen in the 'Hunger Games' films?",
+      "options": [
+        "Shailene Woodley",
+        "Kristen Stewart",
+        "Jennifer Lawrence",
+        "Emma Watson"
+      ],
+      "a": "Jennifer Lawrence"
+    },
+    {
+      "q": "What prehistoric monsters battle giant apes in the MonsterVerse franchise?",
+      "options": [
+        "Godzilla and King Kong",
+        "Kraken and Leviathan",
+        "Mothra and Rodan",
+        "T-Rex and Velociraptor"
+      ],
+      "a": "Godzilla and King Kong"
+    },
+    {
+      "q": "In 'Men in Black', what device do agents use to erase witnesses' memories?",
+      "options": [
+        "Tricorder",
+        "Neuralyzer",
+        "Flux Capacitor",
+        "Sonic Screwdriver"
+      ],
+      "a": "Neuralyzer"
+    },
+    {
+      "q": "Which 2026 franchise hit follows Din Djarin and Grogu on the big screen?",
+      "options": [
+        "Star Wars: Rogue Squadron",
+        "Star Wars: Ahsoka",
+        "Star Wars: The Bad Batch",
+        "Star Wars: The Mandalorian and Grogu"
+      ],
+      "a": "Star Wars: The Mandalorian and Grogu"
+    },
+    {
+      "q": "Which 2026 superhero sequel features Spider-Man in a new theatrical chapter?",
+      "options": [
+        "Spider-Man: Across Time",
+        "Spider-Man: Web of Shadows",
+        "Spider-Man: Homecoming Again",
+        "Spider-Man: Brand New Day"
+      ],
+      "a": "Spider-Man: Brand New Day"
+    },
+    {
+      "q": "What is the name of the young lion prince in Disney's 1994 classic 'The Lion King'?",
+      "options": [
+        "Scar",
+        "Mufasa",
+        "Kovu",
+        "Simba"
+      ],
+      "a": "Simba"
+    },
+    {
+      "q": "In 'The Lion King', what Swahili phrase means 'no worries'?",
+      "options": [
+        "Carpe Diem",
+        "Hakuna Matata",
+        "C'est la vie",
+        "Pura Vida"
+      ],
+      "a": "Hakuna Matata"
+    },
+    {
+      "q": "Which 1995 Pixar film was the first feature-length computer-animated movie?",
+      "options": [
+        "A Bug's Life",
+        "Finding Nemo",
+        "Monsters, Inc.",
+        "Toy Story"
+      ],
+      "a": "Toy Story"
+    },
+    {
+      "q": "Who voices Woody the cowboy in the 'Toy Story' movies?",
+      "options": [
+        "John Goodman",
+        "Billy Crystal",
+        "Tim Allen",
+        "Tom Hanks"
+      ],
+      "a": "Tom Hanks"
+    },
+    {
+      "q": "What is Buzz Lightyear's famous catchphrase?",
+      "options": [
+        "Up, up, and away!",
+        "Yippee-ki-yay!",
+        "To infinity and beyond!",
+        "I am your father!"
+      ],
+      "a": "To infinity and beyond!"
+    },
+    {
+      "q": "Which 2003 Pixar movie follows Marlin searching the ocean for his lost son?",
+      "options": [
+        "Luca",
+        "The Little Mermaid",
+        "Finding Nemo",
+        "Shark Tale"
+      ],
+      "a": "Finding Nemo"
+    },
+    {
+      "q": "In 'Finding Nemo', what type of fish is Dory?",
+      "options": [
+        "Pufferfish",
+        "Clownfish",
+        "Angelfish",
+        "Regal blue tang"
+      ],
+      "a": "Regal blue tang"
+    },
+    {
+      "q": "Which green ogre stars in the DreamWorks animated franchise beginning in 2001?",
+      "options": [
+        "Sulley",
+        "Shrek",
+        "Mike Wazowski",
+        "Hulk"
+      ],
+      "a": "Shrek"
+    },
+    {
+      "q": "What is the name of the talking donkey in 'Shrek'?",
+      "options": [
+        "Donkey",
+        "Puss",
+        "Gingy",
+        "Farquaad"
+      ],
+      "a": "Donkey"
+    },
+    {
+      "q": "Which 2013 Disney movie features sisters Elsa and Anna in the kingdom of Arendelle?",
+      "options": [
+        "Brave",
+        "Tangled",
+        "Frozen",
+        "Moana"
+      ],
+      "a": "Frozen"
+    },
+    {
+      "q": "What is the name of the cheerful snowman in 'Frozen'?",
+      "options": [
+        "Olaf",
+        "Hans",
+        "Sven",
+        "Kristoff"
+      ],
+      "a": "Olaf"
+    },
+    {
+      "q": "Which 2016 Disney animated movie features a Polynesian teen sailing to find the demigod Maui?",
+      "options": [
+        "Moana",
+        "Brave",
+        "Tangled",
+        "Zootopia"
+      ],
+      "a": "Moana"
+    },
+    {
+      "q": "In 'The Little Mermaid', what is the name of Ariel's crab friend?",
+      "options": [
+        "Sebastian",
+        "Flounder",
+        "Scuttle",
+        "Triton"
+      ],
+      "a": "Sebastian"
+    },
+    {
+      "q": "In 'Aladdin', who voices the Genie in the 1992 animated classic?",
+      "options": [
+        "Will Smith",
+        "Robin Williams",
+        "Jim Carrey",
+        "Eddie Murphy"
+      ],
+      "a": "Robin Williams"
+    },
+    {
+      "q": "Which Disney princess loses a glass slipper at a royal ball?",
+      "options": [
+        "Snow White",
+        "Belle",
+        "Aurora",
+        "Cinderella"
+      ],
+      "a": "Cinderella"
+    },
+    {
+      "q": "What Pixar movie features an elderly man tying thousands of balloons to his house?",
+      "options": [
+        "Inside Out",
+        "Wall-E",
+        "Up",
+        "Soul"
+      ],
+      "a": "Up"
+    },
+    {
+      "q": "What is the name of the cooking rat in Pixar's 'Ratatouille'?",
+      "options": [
+        "Linguini",
+        "Remy",
+        "Emile",
+        "Skinner"
+      ],
+      "a": "Remy"
+    },
+    {
+      "q": "In 'Inside Out', which emotion is colored yellow?",
+      "options": [
+        "Fear",
+        "Joy",
+        "Anger",
+        "Sadness"
+      ],
+      "a": "Joy"
+    },
+    {
+      "q": "Which 2021 Disney animated film features the Madrigal family and the song 'We Don't Talk About Bruno'?",
+      "options": [
+        "Turning Red",
+        "Encanto",
+        "Coco",
+        "Raya and the Last Dragon"
+      ],
+      "a": "Encanto"
+    },
+    {
+      "q": "In 'Coco', what Mexican holiday serves as the backdrop for the story?",
+      "options": [
+        "Cinco de Mayo",
+        "Dia de los Muertos",
+        "Las Posadas",
+        "Carnaval"
+      ],
+      "a": "Dia de los Muertos"
+    },
+    {
+      "q": "What little yellow creatures serve Gru in the 'Despicable Me' franchise?",
+      "options": [
+        "Minions",
+        "Oompa Loompas",
+        "Gremlins",
+        "Smurfs"
+      ],
+      "a": "Minions"
+    },
+    {
+      "q": "Which 2026 Pixar sequel brings Woody, Buzz, and the gang back for a fifth movie?",
+      "options": [
+        "Cars 4",
+        "Incredibles 3",
+        "Inside Out 3",
+        "Toy Story 5"
+      ],
+      "a": "Toy Story 5"
+    },
+    {
+      "q": "Which 2026 Nintendo animated sequel blasts Mario and friends into outer space?",
+      "options": [
+        "The Super Mario Galaxy Movie",
+        "Luigi's Mansion Movie",
+        "Super Mario Sunshine Movie",
+        "Donkey Kong Country Movie"
+      ],
+      "a": "The Super Mario Galaxy Movie"
+    },
+    {
+      "q": "Which 2009 James Cameron sci-fi blockbuster takes place on the moon Pandora?",
+      "options": [
+        "Interstellar",
+        "Avatar",
+        "Dune",
+        "Elysium"
+      ],
+      "a": "Avatar"
+    },
+    {
+      "q": "What 2023 summer blockbuster brought Mattel's famous doll to live action starring Margot Robbie?",
+      "options": [
+        "Barbie",
+        "American Girl",
+        "Polly Pocket",
+        "Bratz"
+      ],
+      "a": "Barbie"
+    },
+    {
+      "q": "Who plays the title role in the 2023 biographical film 'Oppenheimer'?",
+      "options": [
+        "Rami Malek",
+        "Tom Hardy",
+        "Christian Bale",
+        "Cillian Murphy"
+      ],
+      "a": "Cillian Murphy"
+    },
+    {
+      "q": "Which 2023 sequel to 'Spider-Man: Into the Spider-Verse' stars Miles Morales?",
+      "options": [
+        "Spider-Man: No Way Home",
+        "Spider-Man: Far From Home",
+        "Spider-Man: Across the Spider-Verse",
+        "Spider-Man: New Universe"
+      ],
+      "a": "Spider-Man: Across the Spider-Verse"
+    },
+    {
+      "q": "Who plays Willy Wonka in the 1971 film 'Willy Wonka & the Chocolate Factory'?",
+      "options": [
+        "Gene Wilder",
+        "Johnny Depp",
+        "Robin Williams",
+        "Timothee Chalamet"
+      ],
+      "a": "Gene Wilder"
+    },
+    {
+      "q": "Who directed 'Jurassic Park', 'Jaws', and 'E.T. the Extra-Terrestrial'?",
+      "options": [
+        "George Lucas",
+        "Christopher Nolan",
+        "James Cameron",
+        "Steven Spielberg"
+      ],
+      "a": "Steven Spielberg"
+    },
+    {
+      "q": "Who plays the lead character in the 'John Wick' action franchise?",
+      "options": [
+        "Keanu Reeves",
+        "Liam Neeson",
+        "Jason Statham",
+        "Tom Cruise"
+      ],
+      "a": "Keanu Reeves"
+    },
+    {
+      "q": "Who plays Ethan Hunt in the 'Mission: Impossible' film series?",
+      "options": [
+        "Matt Damon",
+        "Daniel Craig",
+        "Tom Cruise",
+        "Brad Pitt"
+      ],
+      "a": "Tom Cruise"
+    },
+    {
+      "q": "Which 1994 Quentin Tarantino film features Vincent Vega and Jules Winnfield?",
+      "options": [
+        "Pulp Fiction",
+        "Jackie Brown",
+        "Reservoir Dogs",
+        "Kill Bill"
+      ],
+      "a": "Pulp Fiction"
+    },
+    {
+      "q": "What is the name of the hotel featured in Stanley Kubrick's 'The Shining'?",
+      "options": [
+        "The Bates Motel",
+        "The Continental",
+        "The Overlook Hotel",
+        "The Grand Budapest Hotel"
+      ],
+      "a": "The Overlook Hotel"
+    },
+    {
+      "q": "Which 1972 crime classic stars Marlon Brando as Don Vito Corleone?",
+      "options": [
+        "Goodfellas",
+        "Casino",
+        "The Godfather",
+        "Scarface"
+      ],
+      "a": "The Godfather"
+    },
+    {
+      "q": "Which actor stars as the suave thief Danny Ocean in 'Ocean's Eleven' (2001)?",
+      "options": [
+        "Brad Pitt",
+        "Ben Affleck",
+        "Matt Damon",
+        "George Clooney"
+      ],
+      "a": "George Clooney"
+    },
+    {
+      "q": "Which 2001 movie stars Reese Witherspoon as Harvard Law student Elle Woods?",
+      "options": [
+        "Clueless",
+        "Miss Congeniality",
+        "Mean Girls",
+        "Legally Blonde"
+      ],
+      "a": "Legally Blonde"
+    },
+    {
+      "q": "What 2004 teen comedy popularized the phrase 'On Wednesdays we wear pink'?",
+      "options": [
+        "10 Things I Hate About You",
+        "Mean Girls",
+        "Easy A",
+        "Clueless"
+      ],
+      "a": "Mean Girls"
+    },
+    {
+      "q": "Who plays Miranda Priestly in 'The Devil Wears Prada' and its 2026 sequel?",
+      "options": [
+        "Anne Hathaway",
+        "Meryl Streep",
+        "Helen Mirren",
+        "Glenn Close"
+      ],
+      "a": "Meryl Streep"
+    },
+    {
+      "q": "Which 2003 Christmas movie stars Will Ferrell as Buddy, a human raised by elves?",
+      "options": [
+        "Elf",
+        "The Polar Express",
+        "Home Alone",
+        "How the Grinch Stole Christmas"
+      ],
+      "a": "Elf"
+    },
+    {
+      "q": "In 'Die Hard', what building is taken over by terrorists during a Christmas party?",
+      "options": [
+        "Sears Tower",
+        "Nakatomi Plaza",
+        "Trump Tower",
+        "Empire State Building"
+      ],
+      "a": "Nakatomi Plaza"
+    },
+    {
+      "q": "Which 1999 thriller features the famous quote 'I see dead people'?",
+      "options": [
+        "The Others",
+        "The Sixth Sense",
+        "Insidious",
+        "Poltergeist"
+      ],
+      "a": "The Sixth Sense"
+    },
+    {
+      "q": "What 2008 superhero film features Heath Ledger's Oscar-winning role as the Joker?",
+      "options": [
+        "Batman Begins",
+        "The Dark Knight",
+        "Joker",
+        "Suicide Squad"
+      ],
+      "a": "The Dark Knight"
+    },
+    {
+      "q": "In 'Gladiator', what Roman general turns arena fighter, played by Russell Crowe?",
+      "options": [
+        "Spartacus",
+        "Maximus Decimus Meridius",
+        "Julius Caesar",
+        "Marcus Aurelius"
+      ],
+      "a": "Maximus Decimus Meridius"
+    },
+    {
+      "q": "Which 2010 Christopher Nolan film lets thieves enter people's dreams?",
+      "options": [
+        "Tenet",
+        "Interstellar",
+        "Memento",
+        "Inception"
+      ],
+      "a": "Inception"
+    },
+    {
+      "q": "Which 2024 musical film adaptation explores the backstory of Elphaba and Glinda?",
+      "options": [
+        "Wonka",
+        "The Greatest Showman",
+        "Wicked",
+        "La La Land"
+      ],
+      "a": "Wicked"
+    },
+    {
+      "q": "What is the name of the coffee shop where the main characters hang out in 'Friends'?",
+      "options": [
+        "Monk's Cafe",
+        "MacLaren's Pub",
+        "Central Perk",
+        "Luke's Diner"
+      ],
+      "a": "Central Perk"
+    },
+    {
+      "q": "Which character in 'Friends' is famous for the catchphrase 'How you doin'?'?",
+      "options": [
+        "Chandler Bing",
+        "Ross Geller",
+        "Gunther",
+        "Joey Tribbiani"
+      ],
+      "a": "Joey Tribbiani"
+    },
+    {
+      "q": "What paper company serves as the workplace in the U.S. version of 'The Office'?",
+      "options": [
+        "Wernham Hogg",
+        "Sabre",
+        "Dunder Mifflin",
+        "Vance Refrigeration"
+      ],
+      "a": "Dunder Mifflin"
+    },
+    {
+      "q": "Who plays regional manager Michael Scott on 'The Office'?",
+      "options": [
+        "Steve Carell",
+        "Rainn Wilson",
+        "John Krasinski",
+        "Ed Helms"
+      ],
+      "a": "Steve Carell"
+    },
+    {
+      "q": "What fictional town in Indiana is the setting for 'Stranger Things'?",
+      "options": [
+        "Twin Peaks",
+        "Hawkins",
+        "Sunnydale",
+        "Derry"
+      ],
+      "a": "Hawkins"
+    },
+    {
+      "q": "What is the name of the girl with telekinetic powers in 'Stranger Things'?",
+      "options": [
+        "Robin",
+        "Max",
+        "Nancy",
+        "Eleven"
+      ],
+      "a": "Eleven"
+    },
+    {
+      "q": "In 'Breaking Bad', what is the street alias used by Walter White?",
+      "options": [
+        "Pinkman",
+        "Fring",
+        "Scarface",
+        "Heisenberg"
+      ],
+      "a": "Heisenberg"
+    },
+    {
+      "q": "What subject did Walter White teach before turning to crime in 'Breaking Bad'?",
+      "options": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "History"
+      ],
+      "a": "Chemistry"
+    },
+    {
+      "q": "What animated family lives in the town of Springfield?",
+      "options": [
+        "Bob's Burgers",
+        "The Simpsons",
+        "King of the Hill",
+        "Family Guy"
+      ],
+      "a": "The Simpsons"
+    },
+    {
+      "q": "What is the name of the baby in 'The Simpsons'?",
+      "options": [
+        "Stewie",
+        "Lisa",
+        "Bart",
+        "Maggie"
+      ],
+      "a": "Maggie"
+    },
+    {
+      "q": "What is the name of the talking dog in 'Family Guy'?",
+      "options": [
+        "Snoopy",
+        "Scooby-Doo",
+        "Santa's Little Helper",
+        "Brian"
+      ],
+      "a": "Brian"
+    },
+    {
+      "q": "Which long-running sci-fi show features the starship USS Enterprise?",
+      "options": [
+        "Battlestar Galactica",
+        "Stargate SG-1",
+        "Babylon 5",
+        "Star Trek"
+      ],
+      "a": "Star Trek"
+    },
+    {
+      "q": "What Vulcan salute phrase is spoken by Spock in 'Star Trek'?",
+      "options": [
+        "May the Force be with you",
+        "Make it so",
+        "So say we all",
+        "Live long and prosper"
+      ],
+      "a": "Live long and prosper"
+    },
+    {
+      "q": "Which British sci-fi series features a time traveler known as the Doctor and a blue police box?",
+      "options": [
+        "Red Dwarf",
+        "Black Mirror",
+        "Doctor Who",
+        "Sherlock"
+      ],
+      "a": "Doctor Who"
+    },
+    {
+      "q": "What is the name of the fantasy continent where noble houses fight for the Iron Throne in 'Game of Thrones'?",
+      "options": [
+        "Essos",
+        "Westeros",
+        "Narnia",
+        "Middle-earth"
+      ],
+      "a": "Westeros"
+    },
+    {
+      "q": "Which 'Game of Thrones' character is known as the Mother of Dragons?",
+      "options": [
+        "Daenerys Targaryen",
+        "Arya Stark",
+        "Sansa Stark",
+        "Cersei Lannister"
+      ],
+      "a": "Daenerys Targaryen"
+    },
+    {
+      "q": "Which 1990s sitcom centers on four friends living in Manhattan and was described as 'a show about nothing'?",
+      "options": [
+        "Frasier",
+        "Seinfeld",
+        "Friends",
+        "Cheers"
+      ],
+      "a": "Seinfeld"
+    },
+    {
+      "q": "In 'Seinfeld', what is the name of Jerry's eccentric neighbor who bursts through the door?",
+      "options": [
+        "George Costanza",
+        "Newman",
+        "Frank Costanza",
+        "Cosmo Kramer"
+      ],
+      "a": "Cosmo Kramer"
+    },
+    {
+      "q": "Which 1980s sitcom is set in a Boston bar 'where everybody knows your name'?",
+      "options": [
+        "Cheers",
+        "M*A*S*H",
+        "Taxi",
+        "Night Court"
+      ],
+      "a": "Cheers"
+    },
+    {
+      "q": "Which animated sitcom follows SpongeBob working at the Krusty Krab?",
+      "options": [
+        "SpongeBob SquarePants",
+        "Fairly OddParents",
+        "Hey Arnold!",
+        "Rugrats"
+      ],
+      "a": "SpongeBob SquarePants"
+    },
+    {
+      "q": "What is the name of SpongeBob's starfish best friend?",
+      "options": [
+        "Sandy Cheeks",
+        "Squidward Tentacles",
+        "Mr. Krabs",
+        "Patrick Star"
+      ],
+      "a": "Patrick Star"
+    },
+    {
+      "q": "Which classic TV series stars Lucille Ball as Lucy Ricardo?",
+      "options": [
+        "I Love Lucy",
+        "The Honeymooners",
+        "The Mary Tyler Moore Show",
+        "Bewitched"
+      ],
+      "a": "I Love Lucy"
+    },
+    {
+      "q": "In 'Parks and Recreation', what Indiana town does Leslie Knope work to improve?",
+      "options": [
+        "Pawnee",
+        "Springfield",
+        "Scranton",
+        "Eagleton"
+      ],
+      "a": "Pawnee"
+    },
+    {
+      "q": "Which comedy series follows a group of detectives at Brooklyn's 99th precinct?",
+      "options": [
+        "Superstore",
+        "Brooklyn Nine-Nine",
+        "Psych",
+        "Scrubs"
+      ],
+      "a": "Brooklyn Nine-Nine"
+    },
+    {
+      "q": "What long-running CBS reality competition strands castaways on a remote island to 'Outwit, Outplay, Outlast'?",
+      "options": [
+        "Survivor",
+        "Big Brother",
+        "The Amazing Race",
+        "The Challenge"
+      ],
+      "a": "Survivor"
+    },
+    {
+      "q": "Which reality singing competition crowned Kelly Clarkson as its very first winner in 2002?",
+      "options": [
+        "America's Got Talent",
+        "The Voice",
+        "American Idol",
+        "The X Factor"
+      ],
+      "a": "American Idol"
+    },
+    {
+      "q": "What TV medical drama premiered in 2005 and follows Meredith Grey in Seattle?",
+      "options": [
+        "ER",
+        "The Good Doctor",
+        "Grey's Anatomy",
+        "House"
+      ],
+      "a": "Grey's Anatomy"
+    },
+    {
+      "q": "What Hulu mystery-comedy stars Steve Martin, Martin Short, and Selena Gomez as true-crime podcasters?",
+      "options": [
+        "Only Murders in the Building",
+        "Poker Face",
+        "Knives Out",
+        "White Lotus"
+      ],
+      "a": "Only Murders in the Building"
+    },
+    {
+      "q": "Which Apple TV+ comedy stars Jason Sudeikis as an American football coach hired in England?",
+      "options": [
+        "Mythic Quest",
+        "Shrinking",
+        "Ted Lasso",
+        "The Morning Show"
+      ],
+      "a": "Ted Lasso"
+    },
+    {
+      "q": "Which animated Netflix series adapts the adventures of Wednesday Addams at Nevermore Academy?",
+      "options": [
+        "Sabrina",
+        "Stranger Things",
+        "Wednesday",
+        "Riverdale"
+      ],
+      "a": "Wednesday"
+    },
+    {
+      "q": "Which South Korean Netflix survival drama features contestants playing deadly children's games for prize money?",
+      "options": [
+        "Kingdom",
+        "All of Us Are Dead",
+        "Alice in Borderland",
+        "Squid Game"
+      ],
+      "a": "Squid Game"
+    },
+    {
+      "q": "What 2000s sitcom stars Bryan Cranston as Hal, the chaotic dad of four boys?",
+      "options": [
+        "Everybody Loves Raymond",
+        "Malcolm in the Middle",
+        "Modern Family",
+        "My Name Is Earl"
+      ],
+      "a": "Malcolm in the Middle"
+    },
+    {
+      "q": "Which 1990s sitcom starred Will Smith as a teenager sent from Philadelphia to live with rich relatives?",
+      "options": [
+        "The Fresh Prince of Bel-Air",
+        "Family Matters",
+        "Martin",
+        "Living Single"
+      ],
+      "a": "The Fresh Prince of Bel-Air"
+    },
+    {
+      "q": "What iconic cartoon mystery gang travels around in the Mystery Machine?",
+      "options": [
+        "The Jetsons",
+        "Josie and the Pussycats",
+        "The Flintstones",
+        "Scooby-Doo"
+      ],
+      "a": "Scooby-Doo"
+    },
+    {
+      "q": "In 'The Flintstones', what is the name of Fred Flintstone's prehistoric town?",
+      "options": [
+        "Hill Valley",
+        "Quahog",
+        "Bedrock",
+        "Springfield"
+      ],
+      "a": "Bedrock"
+    }
+  ],
+  "medium": [
+    {
+      "q": "Who directed the 1993 Holocaust drama 'Schindler's List'?",
+      "options": [
+        "Martin Scorsese",
+        "Ridley Scott",
+        "Steven Spielberg",
+        "Roman Polanski"
+      ],
+      "a": "Steven Spielberg"
+    },
+    {
+      "q": "Which director is known for the 1990 mob classic 'Goodfellas' and 2006's 'The Departed'?",
+      "options": [
+        "Brian De Palma",
+        "Francis Ford Coppola",
+        "Quentin Tarantino",
+        "Martin Scorsese"
+      ],
+      "a": "Martin Scorsese"
+    },
+    {
+      "q": "Who directed 'The Silence of the Lambs' (1991)?",
+      "options": [
+        "Ridley Scott",
+        "Oliver Stone",
+        "David Fincher",
+        "Jonathan Demme"
+      ],
+      "a": "Jonathan Demme"
+    },
+    {
+      "q": "Which filmmaker directed 'Alien' (1979) and 'Blade Runner' (1982)?",
+      "options": [
+        "George Miller",
+        "Ridley Scott",
+        "John Carpenter",
+        "James Cameron"
+      ],
+      "a": "Ridley Scott"
+    },
+    {
+      "q": "Who directed the 1999 drama 'Fight Club' and 2010's 'The Social Network'?",
+      "options": [
+        "Spike Jonze",
+        "Christopher Nolan",
+        "David Fincher",
+        "Darren Aronofsky"
+      ],
+      "a": "David Fincher"
+    },
+    {
+      "q": "Which director won Best Director at the 2020 Oscars for 'Parasite'?",
+      "options": [
+        "Park Chan-wook",
+        "Bong Joon Ho",
+        "Ryusuke Hamaguchi",
+        "Hirokazu Kore-eda"
+      ],
+      "a": "Bong Joon Ho"
+    },
+    {
+      "q": "Who directed 'Get Out' (2017) and 'Nope' (2022)?",
+      "options": [
+        "Jordan Peele",
+        "Robert Eggers",
+        "Ari Aster",
+        "Ryan Coogler"
+      ],
+      "a": "Jordan Peele"
+    },
+    {
+      "q": "Which director is famous for symmetrical compositions in 'The Grand Budapest Hotel'?",
+      "options": [
+        "Sofia Coppola",
+        "Taika Waititi",
+        "Wes Anderson",
+        "Noah Baumbach"
+      ],
+      "a": "Wes Anderson"
+    },
+    {
+      "q": "Who directed the 2021 and 2024 'Dune' films?",
+      "options": [
+        "Denis Villeneuve",
+        "Alex Garland",
+        "Ridley Scott",
+        "Christopher Nolan"
+      ],
+      "a": "Denis Villeneuve"
+    },
+    {
+      "q": "Who directed 'Everything Everywhere All at Once' (2022)?",
+      "options": [
+        "Phil Lord and Christopher Miller",
+        "Daniel Kwan and Daniel Scheinert",
+        "Josh and Benny Safdie",
+        "Joe and Anthony Russo"
+      ],
+      "a": "Daniel Kwan and Daniel Scheinert"
+    },
+    {
+      "q": "Who directed 'Black Panther' (2018) and the 2025 vampire hit 'Sinners'?",
+      "options": [
+        "Ryan Coogler",
+        "Antoine Fuqua",
+        "Barry Jenkins",
+        "Steve McQueen"
+      ],
+      "a": "Ryan Coogler"
+    },
+    {
+      "q": "Who directed 'One Battle After Another', winner of Best Picture at the 2026 Oscars?",
+      "options": [
+        "Paul Thomas Anderson",
+        "Joachim Trier",
+        "Josh Safdie",
+        "Chloé Zhao"
+      ],
+      "a": "Paul Thomas Anderson"
+    },
+    {
+      "q": "Who directed 'Anora', winner of Best Picture at the 2025 Oscars?",
+      "options": [
+        "Coralie Fargeat",
+        "Brady Corbet",
+        "Edward Berger",
+        "Sean Baker"
+      ],
+      "a": "Sean Baker"
+    },
+    {
+      "q": "Which Japanese filmmaker directed 'Seven Samurai' (1954) and 'Rashomon' (1950)?",
+      "options": [
+        "Yasujiro Ozu",
+        "Akira Kurosawa",
+        "Masaki Kobayashi",
+        "Hayao Miyazaki"
+      ],
+      "a": "Akira Kurosawa"
+    },
+    {
+      "q": "Who directed Studio Ghibli's 'Spirited Away' (2001)?",
+      "options": [
+        "Makoto Shinkai",
+        "Hayao Miyazaki",
+        "Mamoru Hosoda",
+        "Isao Takahata"
+      ],
+      "a": "Hayao Miyazaki"
+    },
+    {
+      "q": "Which director made 'Mad Max: Fury Road' (2015)?",
+      "options": [
+        "Peter Jackson",
+        "Zack Snyder",
+        "James Cameron",
+        "George Miller"
+      ],
+      "a": "George Miller"
+    },
+    {
+      "q": "Who directed 'The Shawshank Redemption' (1994)?",
+      "options": [
+        "Ron Howard",
+        "Frank Darabont",
+        "Rob Reiner",
+        "Robert Zemeckis"
+      ],
+      "a": "Frank Darabont"
+    },
+    {
+      "q": "Which director is behind 'Pan's Labyrinth' (2006) and 'The Shape of Water' (2017)?",
+      "options": [
+        "Alejandro G. Inarritu",
+        "Pedro Almodovar",
+        "Guillermo del Toro",
+        "Alfonso Cuaron"
+      ],
+      "a": "Guillermo del Toro"
+    },
+    {
+      "q": "What 2026 sci-fi thriller directed by Steven Spielberg marked his highest opening weekend for an original film?",
+      "options": [
+        "The Fabelmans",
+        "Close Encounters",
+        "West Side Story",
+        "Disclosure Day"
+      ],
+      "a": "Disclosure Day"
+    },
+    {
+      "q": "Which director made 'Citizen Kane' (1941) at age 25?",
+      "options": [
+        "Alfred Hitchcock",
+        "Billy Wilder",
+        "John Ford",
+        "Orson Welles"
+      ],
+      "a": "Orson Welles"
+    },
+    {
+      "q": "Who directed 'Apocalypse Now' (1979)?",
+      "options": [
+        "Michael Cimino",
+        "Oliver Stone",
+        "Francis Ford Coppola",
+        "Stanley Kubrick"
+      ],
+      "a": "Francis Ford Coppola"
+    },
+    {
+      "q": "Which filmmaker directed 'Do the Right Thing' (1989) and 'Malcolm X' (1992)?",
+      "options": [
+        "Antoine Fuqua",
+        "F. Gary Gray",
+        "Spike Lee",
+        "John Singleton"
+      ],
+      "a": "Spike Lee"
+    },
+    {
+      "q": "What was the first non-English-language film to win the Academy Award for Best Picture?",
+      "options": [
+        "Amour",
+        "Roma",
+        "Parasite",
+        "Crouching Tiger, Hidden Dragon"
+      ],
+      "a": "Parasite"
+    },
+    {
+      "q": "Which 1997 film tied the record for most Oscar wins with 11?",
+      "options": [
+        "Schindler's List",
+        "Braveheart",
+        "Titanic",
+        "The English Patient"
+      ],
+      "a": "Titanic"
+    },
+    {
+      "q": "Who won Best Actor at the 97th Academy Awards (2025) for 'The Brutalist'?",
+      "options": [
+        "Ralph Fiennes",
+        "Timothee Chalamet",
+        "Adrien Brody",
+        "Colman Domingo"
+      ],
+      "a": "Adrien Brody"
+    },
+    {
+      "q": "Who won Best Actress at the 97th Academy Awards (2025) for 'Anora'?",
+      "options": [
+        "Demi Moore",
+        "Cynthia Erivo",
+        "Fernanda Torres",
+        "Mikey Madison"
+      ],
+      "a": "Mikey Madison"
+    },
+    {
+      "q": "Which Latvian film won Best Animated Feature at the 2025 Oscars?",
+      "options": [
+        "Flow",
+        "Memoir of a Snail",
+        "Inside Out 2",
+        "The Wild Robot"
+      ],
+      "a": "Flow"
+    },
+    {
+      "q": "Who won Best Actor at the 98th Academy Awards (2026) for 'Sinners'?",
+      "options": [
+        "Leonardo DiCaprio",
+        "Michael B. Jordan",
+        "Sean Penn",
+        "Timothee Chalamet"
+      ],
+      "a": "Michael B. Jordan"
+    },
+    {
+      "q": "Who won Best Actress at the 98th Academy Awards (2026) for 'Hamnet'?",
+      "options": [
+        "Cynthia Erivo",
+        "Carey Mulligan",
+        "Emma Stone",
+        "Jessie Buckley"
+      ],
+      "a": "Jessie Buckley"
+    },
+    {
+      "q": "Which animated feature won both Best Animated Feature and Best Original Song ('Golden') at the 2026 Oscars?",
+      "options": [
+        "Elio",
+        "Zootopia 2",
+        "Hoppers",
+        "KPop Demon Hunters"
+      ],
+      "a": "KPop Demon Hunters"
+    },
+    {
+      "q": "Which film received a record-setting 16 nominations at the 98th Academy Awards in 2026?",
+      "options": [
+        "One Battle After Another",
+        "Frankenstein",
+        "Marty Supreme",
+        "Sinners"
+      ],
+      "a": "Sinners"
+    },
+    {
+      "q": "Who hosted both the 97th (2025) and 98th (2026) Academy Awards ceremonies?",
+      "options": [
+        "Chris Rock",
+        "Conan O'Brien",
+        "Jimmy Kimmel",
+        "Stephen Colbert"
+      ],
+      "a": "Conan O'Brien"
+    },
+    {
+      "q": "Who holds the record for the most Academy Award acting nominations?",
+      "options": [
+        "Meryl Streep",
+        "Katharine Hepburn",
+        "Jack Nicholson",
+        "Bette Davis"
+      ],
+      "a": "Meryl Streep"
+    },
+    {
+      "q": "Which film swept the 'Big Five' Oscars (Picture, Director, Actor, Actress, Screenplay) in 1992?",
+      "options": [
+        "The Silence of the Lambs",
+        "Dances with Wolves",
+        "Forrest Gump",
+        "Unforgiven"
+      ],
+      "a": "The Silence of the Lambs"
+    },
+    {
+      "q": "Who won Best Lead Actor in a Drama Series at both the 2025 and 2026 Emmys for 'The Pitt'?",
+      "options": [
+        "Noah Wyle",
+        "Adam Scott",
+        "Sterling K. Brown",
+        "Gary Oldman"
+      ],
+      "a": "Noah Wyle"
+    },
+    {
+      "q": "Which comedy star won Best Lead Actress in a Comedy Series at the 2025 and 2026 Emmys for 'Hacks'?",
+      "options": [
+        "Lisa Kudrow",
+        "Ayo Edebiri",
+        "Quinta Brunson",
+        "Jean Smart"
+      ],
+      "a": "Jean Smart"
+    },
+    {
+      "q": "Who won Best Lead Actress in a Drama Series at the 2026 Emmys for 'Pluribus'?",
+      "options": [
+        "Zendaya",
+        "Carrie Coon",
+        "Rhea Seehorn",
+        "Keri Russell"
+      ],
+      "a": "Rhea Seehorn"
+    },
+    {
+      "q": "Which Apple TV comedy series won Outstanding Comedy Series at the 78th Primetime Emmys in 2026?",
+      "options": [
+        "Widow's Bay",
+        "Hacks",
+        "Shrinking",
+        "The Studio"
+      ],
+      "a": "Widow's Bay"
+    },
+    {
+      "q": "Who won Best Lead Actress in a Drama Series at the 2025 Emmys for 'Severance'?",
+      "options": [
+        "Britt Lower",
+        "Bella Ramsey",
+        "Kathy Bates",
+        "Keri Russell"
+      ],
+      "a": "Britt Lower"
+    },
+    {
+      "q": "Which actress won the 2025 Emmy for Lead Actress in a Limited Series for 'The Penguin'?",
+      "options": [
+        "Michelle Williams",
+        "Cristin Milioti",
+        "Cate Blanchett",
+        "Rashida Jones"
+      ],
+      "a": "Cristin Milioti"
+    },
+    {
+      "q": "Which comedian won Best Supporting Actor at the 2025 Oscars for 'A Real Pain'?",
+      "options": [
+        "Yura Borisov",
+        "Guy Pearce",
+        "Jeremy Strong",
+        "Kieran Culkin"
+      ],
+      "a": "Kieran Culkin"
+    },
+    {
+      "q": "Which country won Best International Feature Film at the 2026 Oscars with 'Sentimental Value'?",
+      "options": [
+        "Norway",
+        "Brazil",
+        "Spain",
+        "France"
+      ],
+      "a": "Norway"
+    },
+    {
+      "q": "In 'The Lord of the Rings', what is the name of the peaceful homeland of the Hobbits?",
+      "options": [
+        "Gondor",
+        "Rohan",
+        "The Shire",
+        "Rivendell"
+      ],
+      "a": "The Shire"
+    },
+    {
+      "q": "In 'Blade Runner' (1982), what city does the story take place in during November 2019?",
+      "options": [
+        "Chicago",
+        "Tokyo",
+        "New York",
+        "Los Angeles"
+      ],
+      "a": "Los Angeles"
+    },
+    {
+      "q": "In 'The Truman Show', what is the name of the artificial island town Truman lives in?",
+      "options": [
+        "Pleasantville",
+        "Bedford Falls",
+        "Seahaven",
+        "Twin Peaks"
+      ],
+      "a": "Seahaven"
+    },
+    {
+      "q": "What is the name of the fictional African nation ruled by T'Challa in 'Black Panther'?",
+      "options": [
+        "Latveria",
+        "Zamunda",
+        "Wakanda",
+        "Genovia"
+      ],
+      "a": "Wakanda"
+    },
+    {
+      "q": "In 'The Princess Diaries', what European country is Mia Thermopolis revealed to be princess of?",
+      "options": [
+        "Aldovia",
+        "Belgravia",
+        "Genovia",
+        "Sokovia"
+      ],
+      "a": "Genovia"
+    },
+    {
+      "q": "What fictional town in California is the setting for 'Back to the Future'?",
+      "options": [
+        "Bayside",
+        "Hill Valley",
+        "Santa Carla",
+        "Sunnydale"
+      ],
+      "a": "Hill Valley"
+    },
+    {
+      "q": "What is the name of the fictional New Jersey town in 'The Sopranos' where Tony Soprano lives?",
+      "options": [
+        "Newark Heights",
+        "Bada Bing",
+        "North Caldwell",
+        "Pine Barrens"
+      ],
+      "a": "North Caldwell"
+    },
+    {
+      "q": "In 'Mad Men', what advertising agency does Don Draper work at in the early seasons?",
+      "options": [
+        "McCann Erickson",
+        "Pearson Hardman",
+        "Sterling Cooper",
+        "Dunder Mifflin"
+      ],
+      "a": "Sterling Cooper"
+    },
+    {
+      "q": "In 'Better Call Saul', what was Saul Goodman's original birth name?",
+      "options": [
+        "Jimmy McGill",
+        "Gene Takavic",
+        "Chuck McGill",
+        "Howard Hamlin"
+      ],
+      "a": "Jimmy McGill"
+    },
+    {
+      "q": "What fictional company do the employees work for on the Apple TV+ thriller 'Severance'?",
+      "options": [
+        "Cyberdyne Systems",
+        "Tyrell Corporation",
+        "Waystar Royco",
+        "Lumon Industries"
+      ],
+      "a": "Lumon Industries"
+    },
+    {
+      "q": "What media conglomerate is run by the Roy family in HBO's 'Succession'?",
+      "options": [
+        "Meridian Media",
+        "Pierpoint & Co.",
+        "Initech",
+        "Waystar Royco"
+      ],
+      "a": "Waystar Royco"
+    },
+    {
+      "q": "What city is the setting for the sitcom 'It's Always Sunny in Philadelphia'?",
+      "options": [
+        "Boston",
+        "Chicago",
+        "Philadelphia",
+        "Baltimore"
+      ],
+      "a": "Philadelphia"
+    },
+    {
+      "q": "In 'Arrested Development', what kind of food stand does the Bluth family run on the boardwalk?",
+      "options": [
+        "Pretzel cart",
+        "Frozen banana stand",
+        "Taco truck",
+        "Ice cream parlor"
+      ],
+      "a": "Frozen banana stand"
+    },
+    {
+      "q": "What is the name of the fictional town in Washington where 'Twin Peaks' is set?",
+      "options": [
+        "Twin Peaks",
+        "Cicely",
+        "Bright Falls",
+        "Gravity Falls"
+      ],
+      "a": "Twin Peaks"
+    },
+    {
+      "q": "In 'The Wire', which U.S. city is the focus of every season?",
+      "options": [
+        "Baltimore",
+        "Philadelphia",
+        "Newark",
+        "Detroit"
+      ],
+      "a": "Baltimore"
+    },
+    {
+      "q": "What is the name of the fictional university town in 'Buffy the Vampire Slayer'?",
+      "options": [
+        "Capeside",
+        "Beacon Hills",
+        "Mystic Falls",
+        "Sunnydale"
+      ],
+      "a": "Sunnydale"
+    },
+    {
+      "q": "In 'Star Wars: The Empire Strikes Back', what icy planet houses the Rebel Alliance's Echo Base?",
+      "options": [
+        "Hoth",
+        "Naboo",
+        "Tatooine",
+        "Endor"
+      ],
+      "a": "Hoth"
+    },
+    {
+      "q": "In 'Avatar', what mineral are humans mining on Pandora?",
+      "options": [
+        "Vibranium",
+        "Adamantium",
+        "Kryptonite",
+        "Unobtanium"
+      ],
+      "a": "Unobtanium"
+    },
+    {
+      "q": "In 'Dune', what desert planet is the sole source of the spice melange?",
+      "options": [
+        "Giedi Prime",
+        "Arrakis",
+        "Tatooine",
+        "Caladan"
+      ],
+      "a": "Arrakis"
+    },
+    {
+      "q": "In 'The Hunger Games', which district is Katniss Everdeen from?",
+      "options": [
+        "District 1",
+        "District 12",
+        "District 4",
+        "District 11"
+      ],
+      "a": "District 12"
+    },
+    {
+      "q": "What decade did the original 'Ghostbusters', 'Gremlins', and 'The Terminator' all release in?",
+      "options": [
+        "1960s",
+        "1990s",
+        "1980s",
+        "1970s"
+      ],
+      "a": "1980s"
+    },
+    {
+      "q": "In which decade was Alfred Hitchcock's 'Rear Window' released?",
+      "options": [
+        "1930s",
+        "1960s",
+        "1940s",
+        "1950s"
+      ],
+      "a": "1950s"
+    },
+    {
+      "q": "Which decade saw the theatrical premiere of both 'Jurassic Park' and 'Pulp Fiction'?",
+      "options": [
+        "1970s",
+        "1990s",
+        "2000s",
+        "1980s"
+      ],
+      "a": "1990s"
+    },
+    {
+      "q": "In 'The Shawshank Redemption', what item does Andy Dufresne use to escape prison over 19 years?",
+      "options": [
+        "A file",
+        "A rock hammer",
+        "A spoon",
+        "A screwdriver"
+      ],
+      "a": "A rock hammer"
+    },
+    {
+      "q": "In 'Fight Club', what is the name of the narrator's alter ego played by Brad Pitt?",
+      "options": [
+        "Tyler Durden",
+        "Robert Paulson",
+        "Jack Vance",
+        "Marla Singer"
+      ],
+      "a": "Tyler Durden"
+    },
+    {
+      "q": "In 'The Usual Suspects', what is the mythical crime lord's name?",
+      "options": [
+        "Verbal Kint",
+        "Keyser Soze",
+        "Hans Gruber",
+        "Dean Keaton"
+      ],
+      "a": "Keyser Soze"
+    },
+    {
+      "q": "What is the real identity of the fictional island in 'Jurassic Park'?",
+      "options": [
+        "Isla Sorna",
+        "Isla Nublar",
+        "Skull Island",
+        "Oahu"
+      ],
+      "a": "Isla Nublar"
+    },
+    {
+      "q": "In 'The Wizard of Oz', who is the man behind the curtain in Emerald City?",
+      "options": [
+        "Glinda's brother",
+        "A wicked sorcerer",
+        "A humbug balloonist from Omaha",
+        "A munchkin king"
+      ],
+      "a": "A humbug balloonist from Omaha"
+    },
+    {
+      "q": "In 'Schindler's List', what single color stands out on a little girl's coat in the mostly black-and-white film?",
+      "options": [
+        "Blue",
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "a": "Red"
+    },
+    {
+      "q": "In 'Good Will Hunting', what prestigious university does Will Hunting work at as a janitor?",
+      "options": [
+        "Harvard",
+        "Yale",
+        "Stanford",
+        "MIT"
+      ],
+      "a": "MIT"
+    },
+    {
+      "q": "In 'The Matrix', what is Neo's real name in the simulated world?",
+      "options": [
+        "Cypher Lane",
+        "Morpheus Vance",
+        "John Wick",
+        "Thomas Anderson"
+      ],
+      "a": "Thomas Anderson"
+    },
+    {
+      "q": "What is the name of the computer AI aboard the ship in '2001: A Space Odyssey'?",
+      "options": [
+        "MOTHER",
+        "JARVIS",
+        "HAL 9000",
+        "Skynet"
+      ],
+      "a": "HAL 9000"
+    },
+    {
+      "q": "Which 1990s NBC sitcom starred Kelsey Grammer as a Seattle radio psychiatrist?",
+      "options": [
+        "Seinfeld",
+        "Frasier",
+        "Wings",
+        "Mad About You"
+      ],
+      "a": "Frasier"
+    },
+    {
+      "q": "What spin-off series originated from 'Breaking Bad' and ran for six seasons?",
+      "options": [
+        "El Camino",
+        "Fargo",
+        "Better Call Saul",
+        "Ozark"
+      ],
+      "a": "Better Call Saul"
+    },
+    {
+      "q": "Which 'Game of Thrones' prequel series premiered on HBO in 2022?",
+      "options": [
+        "A Knight of the Seven Kingdoms",
+        "The Rings of Power",
+        "House of the Dragon",
+        "The Witcher"
+      ],
+      "a": "House of the Dragon"
+    },
+    {
+      "q": "What 1970s sitcom spun off both 'The Jeffersons' and 'Maude'?",
+      "options": [
+        "The Mary Tyler Moore Show",
+        "Good Times",
+        "Sanford and Son",
+        "All in the Family"
+      ],
+      "a": "All in the Family"
+    },
+    {
+      "q": "Which Netflix series starred Jason Bateman as a financial advisor laundering money for a cartel in Missouri?",
+      "options": [
+        "Narcos",
+        "Bloodline",
+        "Mindhunter",
+        "Ozark"
+      ],
+      "a": "Ozark"
+    },
+    {
+      "q": "Who created the comedy-drama series 'The Sopranos'?",
+      "options": [
+        "David Simon",
+        "Vince Gilligan",
+        "Matthew Weiner",
+        "David Chase"
+      ],
+      "a": "David Chase"
+    },
+    {
+      "q": "What fictional town in Colorado is the setting for 'South Park'?",
+      "options": [
+        "Boulder",
+        "South Park",
+        "Aspen",
+        "Springfield"
+      ],
+      "a": "South Park"
+    },
+    {
+      "q": "Which animated series created by Matt Groening is set in the year 3000?",
+      "options": [
+        "Adventure Time",
+        "Rick and Morty",
+        "Futurama",
+        "Disenchantment"
+      ],
+      "a": "Futurama"
+    },
+    {
+      "q": "In 'Friends', what is the profession of Ross Geller?",
+      "options": [
+        "Paleontologist",
+        "Chef",
+        "Geologist",
+        "Archaeologist"
+      ],
+      "a": "Paleontologist"
+    },
+    {
+      "q": "What is the name of the hospital in the sitcom 'Scrubs'?",
+      "options": [
+        "Sacred Heart Hospital",
+        "Princeton-Plainsboro",
+        "County General",
+        "Seattle Grace"
+      ],
+      "a": "Sacred Heart Hospital"
+    },
+    {
+      "q": "In 'House', what hospital does Dr. Gregory House work at?",
+      "options": [
+        "Princeton-Plainsboro Teaching Hospital",
+        "Mercy West",
+        "Sacred Heart Hospital",
+        "St. Eligius"
+      ],
+      "a": "Princeton-Plainsboro Teaching Hospital"
+    },
+    {
+      "q": "In 'Community', what is the name of the community college attended by Jeff Winger's study group?",
+      "options": [
+        "City College",
+        "Greendale Community College",
+        "Faber College",
+        "Sunnydale College"
+      ],
+      "a": "Greendale Community College"
+    },
+    {
+      "q": "In 'The Office' (U.S.), what is the name of Dwight Schrute's beet farm?",
+      "options": [
+        "Schrute Farms",
+        "Dunder Acres",
+        "Scranton Valley",
+        "Mifflin Ranch"
+      ],
+      "a": "Schrute Farms"
+    },
+    {
+      "q": "Which sitcom follows the Rose family after they lose their fortune and move to a small town?",
+      "options": [
+        "Schitt's Creek",
+        "Veep",
+        "Arrested Development",
+        "Ted Lasso"
+      ],
+      "a": "Schitt's Creek"
+    },
+    {
+      "q": "What is the name of the motel owned by Johnny Rose in 'Schitt's Creek'?",
+      "options": [
+        "Bates Motel",
+        "The Continental",
+        "Shady Pines",
+        "Rosebud Motel"
+      ],
+      "a": "Rosebud Motel"
+    },
+    {
+      "q": "Which comedy series stars Quinta Brunson as a teacher at a Philadelphia public school?",
+      "options": [
+        "Superstore",
+        "Abbott Elementary",
+        "Ghosts",
+        "AP Bio"
+      ],
+      "a": "Abbott Elementary"
+    },
+    {
+      "q": "What FX comedy-drama follows chef Carmy Berzatto running a Chicago sandwich shop turned fine-dining spot?",
+      "options": [
+        "The Bear",
+        "Boiling Point",
+        "Chef's Table",
+        "Atlanta"
+      ],
+      "a": "The Bear"
+    },
+    {
+      "q": "What HBO satirical anthology drama is set at luxury resorts in Hawaii, Sicily, and Thailand?",
+      "options": [
+        "Industry",
+        "Big Little Lies",
+        "The White Lotus",
+        "Succession"
+      ],
+      "a": "The White Lotus"
+    },
+    {
+      "q": "Who composed the iconic film scores for 'Star Wars', 'Jaws', and 'Jurassic Park'?",
+      "options": [
+        "Danny Elfman",
+        "Howard Shore",
+        "John Williams",
+        "Hans Zimmer"
+      ],
+      "a": "John Williams"
+    },
+    {
+      "q": "Who composed the scores for 'Inception', 'Interstellar', and 'The Dark Knight'?",
+      "options": [
+        "Hans Zimmer",
+        "John Williams",
+        "Ludwig Goransson",
+        "James Horner"
+      ],
+      "a": "Hans Zimmer"
+    },
+    {
+      "q": "Who composed the Oscar-winning score for 'Oppenheimer' (2023) and 'Sinners' (2025)?",
+      "options": [
+        "Hans Zimmer",
+        "Ludwig Goransson",
+        "Jonny Greenwood",
+        "Alexandre Desplat"
+      ],
+      "a": "Ludwig Goransson"
+    },
+    {
+      "q": "Which iconic actor plays Hannibal Lecter in 'The Silence of the Lambs'?",
+      "options": [
+        "Mads Mikkelsen",
+        "Anthony Hopkins",
+        "Brian Cox",
+        "Gary Oldman"
+      ],
+      "a": "Anthony Hopkins"
+    },
+    {
+      "q": "Who plays Sarah Connor in 'The Terminator' (1984) and 'Terminator 2' (1991)?",
+      "options": [
+        "Sigourney Weaver",
+        "Linda Hamilton",
+        "Carrie Fisher",
+        "Jamie Lee Curtis"
+      ],
+      "a": "Linda Hamilton"
+    },
+    {
+      "q": "Who plays Ellen Ripley in the 'Alien' film series?",
+      "options": [
+        "Sigourney Weaver",
+        "Linda Hamilton",
+        "Jodie Foster",
+        "Milla Jovovich"
+      ],
+      "a": "Sigourney Weaver"
+    },
+    {
+      "q": "Who voiced Darth Vader in the original 'Star Wars' trilogy?",
+      "options": [
+        "David Prowse",
+        "James Earl Jones",
+        "Mark Hamill",
+        "Ian McDiarmid"
+      ],
+      "a": "James Earl Jones"
+    },
+    {
+      "q": "What was the name of the sequel spin-off to 'Happy Days' set in Milwaukee?",
+      "options": [
+        "Laverne & Shirley",
+        "All of these",
+        "Mork & Mindy",
+        "Joanie Loves Chachi"
+      ],
+      "a": "Laverne & Shirley"
+    },
+    {
+      "q": "Which 'Happy Days' spin-off introduced Robin Williams as an alien from Ork?",
+      "options": [
+        "Joanie Loves Chachi",
+        "Laverne & Shirley",
+        "Mork & Mindy",
+        "Three's Company"
+      ],
+      "a": "Mork & Mindy"
+    },
+    {
+      "q": "In 'The Sopranos' era of HBO drama, which series followed six feet under funeral directors?",
+      "options": [
+        "The Wire",
+        "Deadwood",
+        "Six Feet Under",
+        "Oz"
+      ],
+      "a": "Six Feet Under"
+    },
+    {
+      "q": "What sci-fi series created by Joss Whedon lasted one season in 2002 and led to the movie 'Serenity'?",
+      "options": [
+        "Dollhouse",
+        "Farscape",
+        "Dark Angel",
+        "Firefly"
+      ],
+      "a": "Firefly"
+    },
+    {
+      "q": "In 'The Twilight Zone', who served as creator, narrator, and head writer?",
+      "options": [
+        "Orson Welles",
+        "Rod Serling",
+        "Alfred Hitchcock",
+        "Richard Matheson"
+      ],
+      "a": "Rod Serling"
+    },
+    {
+      "q": "Which 1960s sci-fi series featured the Robinson family shouting 'Danger, Will Robinson!'?",
+      "options": [
+        "The Time Tunnel",
+        "The Outer Limits",
+        "Star Trek",
+        "Lost in Space"
+      ],
+      "a": "Lost in Space"
+    },
+    {
+      "q": "What British comedy troupe created 'Monty Python's Flying Circus' and 'The Holy Grail'?",
+      "options": [
+        "Monty Python",
+        "The Goodies",
+        "The Kids in the Hall",
+        "Fry and Laurie"
+      ],
+      "a": "Monty Python"
+    },
+    {
+      "q": "Which actress starred as detective Olivia Benson on 'Law & Order: Special Victims Unit'?",
+      "options": [
+        "Mariska Hargitay",
+        "Gillian Anderson",
+        "Julianna Margulies",
+        "Ellen Pompeo"
+      ],
+      "a": "Mariska Hargitay"
+    },
+    {
+      "q": "What 1990s drama starred David Duchovny and Gillian Anderson as FBI agents Mulder and Scully?",
+      "options": [
+        "The X-Files",
+        "Fringe",
+        "Law & Order",
+        "Millennium"
+      ],
+      "a": "The X-Files"
+    },
+    {
+      "q": "What is the name of the high-concept island drama created by J.J. Abrams, Damon Lindelof, and Jeffrey Lieber?",
+      "options": [
+        "Westworld",
+        "Lost",
+        "Alias",
+        "Fringe"
+      ],
+      "a": "Lost"
+    },
+    {
+      "q": "In 'The Golden Girls', what Florida city do the four women live in?",
+      "options": [
+        "Boca Raton",
+        "Tampa",
+        "Orlando",
+        "Miami"
+      ],
+      "a": "Miami"
+    },
+    {
+      "q": "Who directed 'The Lord of the Rings' film trilogy?",
+      "options": [
+        "Guillermo del Toro",
+        "Peter Jackson",
+        "Ridley Scott",
+        "Sam Raimi"
+      ],
+      "a": "Peter Jackson"
+    }
+  ],
+  "hard": [
+    {
+      "q": "What was the first film ever to win the Academy Award for Best Picture in 1929?",
+      "options": [
+        "All Quiet on the Western Front",
+        "Wings",
+        "The Jazz Singer",
+        "Sunrise"
+      ],
+      "a": "Wings"
+    },
+    {
+      "q": "In 'Citizen Kane', what is 'Rosebud' revealed to be at the end of the film?",
+      "options": [
+        "A snow globe",
+        "A childhood sled",
+        "A secret lover",
+        "A family mansion"
+      ],
+      "a": "A childhood sled"
+    },
+    {
+      "q": "Which 1939 film holds the adjusted-for-inflation all-time domestic box office record?",
+      "options": [
+        "Gone with the Wind",
+        "Titanic",
+        "Star Wars",
+        "The Sound of Music"
+      ],
+      "a": "Gone with the Wind"
+    },
+    {
+      "q": "Who was the first actor to win an Oscar posthumously?",
+      "options": [
+        "Peter Finch",
+        "James Dean",
+        "Heath Ledger",
+        "Spencer Tracy"
+      ],
+      "a": "Peter Finch"
+    },
+    {
+      "q": "Who was the first woman to win the Academy Award for Best Director?",
+      "options": [
+        "Sofia Coppola",
+        "Kathryn Bigelow",
+        "Jane Campion",
+        "Chloé Zhao"
+      ],
+      "a": "Kathryn Bigelow"
+    },
+    {
+      "q": "Which 1950 film about an aging silent-film star opens with the narrator floating dead in a swimming pool?",
+      "options": [
+        "All About Eve",
+        "Sunset Boulevard",
+        "The Third Man",
+        "Double Indemnity"
+      ],
+      "a": "Sunset Boulevard"
+    },
+    {
+      "q": "What is the name of the private detective played by Humphrey Bogart in 'The Maltese Falcon' (1941)?",
+      "options": [
+        "Sam Spade",
+        "Jake Gittes",
+        "Philip Marlowe",
+        "Rick Blaine"
+      ],
+      "a": "Sam Spade"
+    },
+    {
+      "q": "What is the name of the real-life Hollywood mogul who inspired 'Citizen Kane'?",
+      "options": [
+        "Louis B. Mayer",
+        "William Randolph Hearst",
+        "Jack Warner",
+        "Howard Hughes"
+      ],
+      "a": "William Randolph Hearst"
+    },
+    {
+      "q": "Which Alfred Hitchcock film features a famous spiral staircase and the fictional condition of acrophobia?",
+      "options": [
+        "Rope",
+        "Vertigo",
+        "North by Northwest",
+        "Dial M for Murder"
+      ],
+      "a": "Vertigo"
+    },
+    {
+      "q": "What classic 1962 film stars Peter O'Toole as a British officer in the Arabian Peninsula?",
+      "options": [
+        "Lawrence of Arabia",
+        "Ben-Hur",
+        "Doctor Zhivago",
+        "The Bridge on the River Kwai"
+      ],
+      "a": "Lawrence of Arabia"
+    },
+    {
+      "q": "Who played detective Jake Gittes in Roman Polanski's 1974 neo-noir 'Chinatown'?",
+      "options": [
+        "Al Pacino",
+        "Warren Beatty",
+        "Dustin Hoffman",
+        "Jack Nicholson"
+      ],
+      "a": "Jack Nicholson"
+    },
+    {
+      "q": "Which 1966 Ingmar Bergman psychological drama stars Bibi Andersson and Liv Ullmann on a remote island?",
+      "options": [
+        "Persona",
+        "The Seventh Seal",
+        "Cries and Whispers",
+        "Wild Strawberries"
+      ],
+      "a": "Persona"
+    },
+    {
+      "q": "Which 1927 German expressionist sci-fi film was directed by Fritz Lang?",
+      "options": [
+        "Nosferatu",
+        "The Cabinet of Dr. Caligari",
+        "M",
+        "Metropolis"
+      ],
+      "a": "Metropolis"
+    },
+    {
+      "q": "Which actor refused his 1973 Academy Award for Best Actor in protest of Hollywood's portrayal of Native Americans?",
+      "options": [
+        "George C. Scott",
+        "Marlon Brando",
+        "Robert De Niro",
+        "Al Pacino"
+      ],
+      "a": "Marlon Brando"
+    },
+    {
+      "q": "What was the first animated feature film ever nominated for the Academy Award for Best Picture?",
+      "options": [
+        "Snow White and the Seven Dwarfs",
+        "The Lion King",
+        "Toy Story",
+        "Beauty and the Beast"
+      ],
+      "a": "Beauty and the Beast"
+    },
+    {
+      "q": "Who directed 'Double Indemnity' (1944), 'Some Like It Hot' (1959), and 'The Apartment' (1960)?",
+      "options": [
+        "Billy Wilder",
+        "John Huston",
+        "Howard Hawks",
+        "Frank Capra"
+      ],
+      "a": "Billy Wilder"
+    },
+    {
+      "q": "Which actress holds the record for the most Best Actress Academy Award wins, with four?",
+      "options": [
+        "Bette Davis",
+        "Ingrid Bergman",
+        "Meryl Streep",
+        "Katharine Hepburn"
+      ],
+      "a": "Katharine Hepburn"
+    },
+    {
+      "q": "In 'Casablanca', what is the exact wording of Rick's famous misquoted line to Sam?",
+      "options": [
+        "Play our song, Sam.",
+        "Play it, Sam. Play 'As Time Goes By.'",
+        "One more time, Sam.",
+        "Play it again, Sam."
+      ],
+      "a": "Play it, Sam. Play 'As Time Goes By.'"
+    },
+    {
+      "q": "What film technique did Alfred Hitchcock famously pioneer with 'Vertigo' to simulate dizziness?",
+      "options": [
+        "Dolly zoom",
+        "Whip pan",
+        "Jump cut",
+        "Dutch angle"
+      ],
+      "a": "Dolly zoom"
+    },
+    {
+      "q": "Who wrote the screenplay for 'Taxi Driver' (1976) and 'Raging Bull' (1980)?",
+      "options": [
+        "William Goldman",
+        "Paddy Chayefsky",
+        "Robert Towne",
+        "Paul Schrader"
+      ],
+      "a": "Paul Schrader"
+    },
+    {
+      "q": "What classic stock sound effect, first recorded for 'Distant Drums' (1951), is heard in over 400 films including 'Star Wars'?",
+      "options": [
+        "The Shepard tone",
+        "The Tarzan yell",
+        "The Wilhelm scream",
+        "The Castle Thunder"
+      ],
+      "a": "The Wilhelm scream"
+    },
+    {
+      "q": "Which filmmaker directed the 1966 spaghetti Western 'The Good, the Bad and the Ugly'?",
+      "options": [
+        "Sergio Leone",
+        "Clint Eastwood",
+        "John Ford",
+        "Sam Peckinpah"
+      ],
+      "a": "Sergio Leone"
+    },
+    {
+      "q": "Who composed the iconic score for 'The Good, the Bad and the Ugly' and 'Cinema Paradiso'?",
+      "options": [
+        "Bernard Herrmann",
+        "Nino Rota",
+        "Ennio Morricone",
+        "Jerry Goldsmith"
+      ],
+      "a": "Ennio Morricone"
+    },
+    {
+      "q": "Who composed the piercing string score for Alfred Hitchcock's 'Psycho'?",
+      "options": [
+        "Bernard Herrmann",
+        "Max Steiner",
+        "Miklos Rozsa",
+        "Elmer Bernstein"
+      ],
+      "a": "Bernard Herrmann"
+    },
+    {
+      "q": "What film editing technique cuts back and forth between two or more scenes to show simultaneous action?",
+      "options": [
+        "Jump cut",
+        "Continuity fade",
+        "Parallel editing (cross-cutting)",
+        "Match cut"
+      ],
+      "a": "Parallel editing (cross-cutting)"
+    },
+    {
+      "q": "Which 1960 French New Wave film directed by Jean-Luc Godard popularized the jump cut?",
+      "options": [
+        "Cléo from 5 to 7",
+        "The 400 Blows",
+        "Breathless",
+        "Jules and Jim"
+      ],
+      "a": "Breathless"
+    },
+    {
+      "q": "Which cinematographer won Oscars for 'Blade Runner 2049' and '1917'?",
+      "options": [
+        "Greig Fraser",
+        "Hoyte van Hoytema",
+        "Emmanuel Lubezki",
+        "Roger Deakins"
+      ],
+      "a": "Roger Deakins"
+    },
+    {
+      "q": "Who was the first person to win three consecutive Academy Awards for Best Cinematography?",
+      "options": [
+        "Robert Richardson",
+        "Roger Deakins",
+        "Janusz Kaminski",
+        "Emmanuel Lubezki"
+      ],
+      "a": "Emmanuel Lubezki"
+    },
+    {
+      "q": "In '2001: A Space Odyssey', what classical piece plays during the docking sequence of the space shuttle?",
+      "options": [
+        "Bolero",
+        "The Blue Danube",
+        "Ride of the Valkyries",
+        "Also sprach Zarathustra"
+      ],
+      "a": "The Blue Danube"
+    },
+    {
+      "q": "Which 1974 crime drama was the first sequel ever to win the Academy Award for Best Picture?",
+      "options": [
+        "The Godfather Part II",
+        "Rocky II",
+        "Aliens",
+        "The French Connection II"
+      ],
+      "a": "The Godfather Part II"
+    },
+    {
+      "q": "Who is the only actor to win three Academy Awards specifically in the Best Actor (leading role) category?",
+      "options": [
+        "Daniel Day-Lewis",
+        "Spencer Tracy",
+        "Jack Nicholson",
+        "Tom Hanks"
+      ],
+      "a": "Daniel Day-Lewis"
+    },
+    {
+      "q": "What 1975 drama directed by Milos Forman won the 'Big Five' Oscars and takes place in an Oregon psychiatric hospital?",
+      "options": [
+        "Taxi Driver",
+        "Network",
+        "One Flew Over the Cuckoo's Nest",
+        "Chinatown"
+      ],
+      "a": "One Flew Over the Cuckoo's Nest"
+    },
+    {
+      "q": "Which 1957 courtroom drama directed by Sidney Lumet takes place almost entirely inside a single jury room?",
+      "options": [
+        "Witness for the Prosecution",
+        "To Kill a Mockingbird",
+        "Inherit the Wind",
+        "12 Angry Men"
+      ],
+      "a": "12 Angry Men"
+    },
+    {
+      "q": "Which film by Christopher Nolan is told in reverse chronological order in its color sequences?",
+      "options": [
+        "Tenet",
+        "Memento",
+        "The Prestige",
+        "Following"
+      ],
+      "a": "Memento"
+    },
+    {
+      "q": "What was the title of Quentin Tarantino's 1992 feature directorial debut?",
+      "options": [
+        "Reservoir Dogs",
+        "Pulp Fiction",
+        "Jackie Brown",
+        "True Romance"
+      ],
+      "a": "Reservoir Dogs"
+    },
+    {
+      "q": "Which 1998 film starred Jim Carrey and ended with him walking up a staircase into a painted sky?",
+      "options": [
+        "The Majestic",
+        "Eternal Sunshine of the Spotless Mind",
+        "The Truman Show",
+        "Man on the Moon"
+      ],
+      "a": "The Truman Show"
+    },
+    {
+      "q": "In 'Blade Runner', what is the name of the test used to distinguish replicants from humans?",
+      "options": [
+        "Asimov test",
+        "Rorschach test",
+        "Voight-Kampff test",
+        "Turing test"
+      ],
+      "a": "Voight-Kampff test"
+    },
+    {
+      "q": "What fictional corporation built the replicants in 'Blade Runner'?",
+      "options": [
+        "Cyberdyne Systems",
+        "Tyrell Corporation",
+        "Omni Consumer Products",
+        "Weyland-Yutani"
+      ],
+      "a": "Tyrell Corporation"
+    },
+    {
+      "q": "In 'Alien', what is the name of the mega-corporation that owns the Nostromo?",
+      "options": [
+        "Weyland-Yutani",
+        "Tyrell Corporation",
+        "Soylent Corporation",
+        "Aperture Science"
+      ],
+      "a": "Weyland-Yutani"
+    },
+    {
+      "q": "In 'The Terminator', what is the name of the AI defense network that becomes self-aware?",
+      "options": [
+        "VIKI",
+        "WOPR",
+        "HAL 9000",
+        "Skynet"
+      ],
+      "a": "Skynet"
+    },
+    {
+      "q": "In 'The Matrix', what is the name of Morpheus's hovercraft?",
+      "options": [
+        "Nebuchadnezzar",
+        "Serenity",
+        "Rocinante",
+        "Nostromo"
+      ],
+      "a": "Nebuchadnezzar"
+    },
+    {
+      "q": "What is the name of the rogue bounty hunter played by Rutger Hauer in 'Blade Runner'?",
+      "options": [
+        "Leon Kowalski",
+        "Gaff",
+        "Roy Batty",
+        "Rick Deckard"
+      ],
+      "a": "Roy Batty"
+    },
+    {
+      "q": "In 'Pulp Fiction', what is the mysterious restaurant name where Vincent and Mia dance?",
+      "options": [
+        "Bob's Big Boy",
+        "Big Kahuna Burger",
+        "Jack Rabbit Slim's",
+        "Hawthorne Grill"
+      ],
+      "a": "Jack Rabbit Slim's"
+    },
+    {
+      "q": "In 'The Big Lebowski', what is the Dude's real name?",
+      "options": [
+        "Arthur Digby Sellers",
+        "Walter Sobchak",
+        "Donny Kerabatsos",
+        "Jeffrey Lebowski"
+      ],
+      "a": "Jeffrey Lebowski"
+    },
+    {
+      "q": "In 'Die Hard', what is the name of the European villain played by Alan Rickman?",
+      "options": [
+        "Theo",
+        "Karl Vreski",
+        "Hans Gruber",
+        "Simon Gruber"
+      ],
+      "a": "Hans Gruber"
+    },
+    {
+      "q": "In 'Star Wars: A New Hope', what planet is destroyed by the Death Star as a demonstration?",
+      "options": [
+        "Dantooine",
+        "Alderaan",
+        "Coruscant",
+        "Naboo"
+      ],
+      "a": "Alderaan"
+    },
+    {
+      "q": "In 'The Godfather', what is the name of the movie producer who wakes up to find a horse's head in his bed?",
+      "options": [
+        "Sollozzo",
+        "Jack Woltz",
+        "Moe Greene",
+        "Hyman Roth"
+      ],
+      "a": "Jack Woltz"
+    },
+    {
+      "q": "In 'Apocalypse Now', what Joseph Conrad novella does the film loosely adapt?",
+      "options": [
+        "Heart of Darkness",
+        "Nostromo",
+        "The Secret Agent",
+        "Lord Jim"
+      ],
+      "a": "Heart of Darkness"
+    },
+    {
+      "q": "Which 1982 John Carpenter horror film takes place at an Antarctic research station?",
+      "options": [
+        "They Live",
+        "In the Mouth of Madness",
+        "Prince of Darkness",
+        "The Thing"
+      ],
+      "a": "The Thing"
+    },
+    {
+      "q": "In 'Jurassic Park', what fictional DNA extraction source allows scientists to clone dinosaurs?",
+      "options": [
+        "Mosquitoes trapped in amber",
+        "Deep-sea vents",
+        "Frozen wooly mammoths",
+        "Subterranean bone marrow"
+      ],
+      "a": "Mosquitoes trapped in amber"
+    },
+    {
+      "q": "Which 1979 Ridley Scott film's tagline was 'In space no one can hear you scream'?",
+      "options": [
+        "Event Horizon",
+        "Outland",
+        "Alien",
+        "Dark Star"
+      ],
+      "a": "Alien"
+    },
+    {
+      "q": "In 'The Shawshank Redemption', which poster does Andy use first to hide his escape tunnel?",
+      "options": [
+        "Audrey Hepburn",
+        "Marilyn Monroe",
+        "Rita Hayworth",
+        "Raquel Welch"
+      ],
+      "a": "Rita Hayworth"
+    },
+    {
+      "q": "Which ABC sitcom tied 'Frasier' with five consecutive Emmy wins for Outstanding Comedy Series (2010-2014)?",
+      "options": [
+        "30 Rock",
+        "The Office",
+        "Veep",
+        "Modern Family"
+      ],
+      "a": "Modern Family"
+    },
+    {
+      "q": "Which classic comedy actress famously hosted a variety show from 1967 to 1978 and ended each episode by tugging her ear?",
+      "options": [
+        "Carol Burnett",
+        "Lucille Ball",
+        "Mary Tyler Moore",
+        "Bea Arthur"
+      ],
+      "a": "Carol Burnett"
+    },
+    {
+      "q": "Which comedy actress won six consecutive Emmys for playing Selina Meyer on 'Veep'?",
+      "options": [
+        "Amy Poehler",
+        "Edie Falco",
+        "Julia Louis-Dreyfus",
+        "Tina Fey"
+      ],
+      "a": "Julia Louis-Dreyfus"
+    },
+    {
+      "q": "What was the first animated series ever nominated for the Primetime Emmy Award for Outstanding Comedy Series?",
+      "options": [
+        "The Simpsons",
+        "South Park",
+        "Family Guy",
+        "The Flintstones"
+      ],
+      "a": "The Flintstones"
+    },
+    {
+      "q": "Which NBC drama aired from 1994 to 2009 and launched George Clooney to stardom as Dr. Doug Ross?",
+      "options": [
+        "Third Watch",
+        "Chicago Hope",
+        "ER",
+        "St. Elsewhere"
+      ],
+      "a": "ER"
+    },
+    {
+      "q": "In 'The Wire', what is the name of the stick-up man who famously whistles 'The Farmer in the Dell'?",
+      "options": [
+        "Bunk Moreland",
+        "Avon Barksdale",
+        "Stringer Bell",
+        "Omar Little"
+      ],
+      "a": "Omar Little"
+    },
+    {
+      "q": "What is the name of the fictional Maine town where 'Murder, She Wrote' takes place?",
+      "options": [
+        "Castle Rock",
+        "Cabot Cove",
+        "Derry",
+        "Mystic Falls"
+      ],
+      "a": "Cabot Cove"
+    },
+    {
+      "q": "Which iconic sci-fi author wrote the novel and co-wrote the screenplay for '2001: A Space Odyssey'?",
+      "options": [
+        "Ray Bradbury",
+        "Arthur C. Clarke",
+        "Philip K. Dick",
+        "Isaac Asimov"
+      ],
+      "a": "Arthur C. Clarke"
+    },
+    {
+      "q": "Who was the original creator of the British version of 'The Office'?",
+      "options": [
+        "Armando Iannucci",
+        "Jesse Armstrong",
+        "Ricky Gervais and Stephen Merchant",
+        "Graham Linehan"
+      ],
+      "a": "Ricky Gervais and Stephen Merchant"
+    },
+    {
+      "q": "In 'The Sopranos', what is the name of Tony Soprano's psychiatrist?",
+      "options": [
+        "Dr. Jennifer Melfi",
+        "Dr. Elliot Kupferberg",
+        "Dr. Wendy Rhoades",
+        "Dr. Frasier Crane"
+      ],
+      "a": "Dr. Jennifer Melfi"
+    },
+    {
+      "q": "In 'Mad Men', what real-life agency name is merged into Sterling Cooper Draper Pryce later in the series?",
+      "options": [
+        "Ogilvy & Mather",
+        "DDB",
+        "Cutler Gleason and Chaough",
+        "Leo Burnett"
+      ],
+      "a": "Cutler Gleason and Chaough"
+    },
+    {
+      "q": "What 1977 television miniseries adapted Alex Haley's novel and shattered U.S. viewership records?",
+      "options": [
+        "Rich Man, Poor Man",
+        "Holocaust",
+        "Roots",
+        "Shogun"
+      ],
+      "a": "Roots"
+    },
+    {
+      "q": "In 'Seinfeld', what fictional holiday was invented by George Costanza's father Frank?",
+      "options": [
+        "Chrismukkah",
+        "Festivus",
+        "Life Day",
+        "Human Fund Day"
+      ],
+      "a": "Festivus"
+    },
+    {
+      "q": "What is the name of the British village where 'Downton Abbey' is set?",
+      "options": [
+        "Highclere",
+        "Downton",
+        "Ambridge",
+        "Midsomer"
+      ],
+      "a": "Downton"
+    },
+    {
+      "q": "In 'Twin Peaks', what is the name of the FBI Special Agent investigating Laura Palmer's murder?",
+      "options": [
+        "Rust Cohle",
+        "Will Graham",
+        "Fox Mulder",
+        "Dale Cooper"
+      ],
+      "a": "Dale Cooper"
+    },
+    {
+      "q": "Which HBO fantasy drama won the 2019 Emmy for Outstanding Drama Series in its eighth and final season?",
+      "options": [
+        "Better Call Saul",
+        "Ozark",
+        "Succession",
+        "Game of Thrones"
+      ],
+      "a": "Game of Thrones"
+    },
+    {
+      "q": "What was the title of the final episode of 'M*A*S*H', which drew over 105 million U.S. viewers in 1983?",
+      "options": [
+        "Going Home",
+        "Abyssinia, Henry",
+        "The Finale",
+        "Goodbye, Farewell and Amen"
+      ],
+      "a": "Goodbye, Farewell and Amen"
+    }
+  ]
+}

@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "How many players from one team are on the court during a standard basketball game?",
+      "options": [
+        "7",
+        "6",
+        "4",
+        "5"
+      ],
+      "a": "5"
+    },
+    {
+      "q": "How many points is a touchdown worth in American football before the extra point attempt?",
+      "options": [
+        "5",
+        "7",
+        "6",
+        "3"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "How many innings make up a regulation Major League Baseball game?",
+      "options": [
+        "8",
+        "10",
+        "9",
+        "7"
+      ],
+      "a": "9"
+    },
+    {
+      "q": "How many periods are played in a regulation NHL hockey game?",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "2"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "How many players from each team are on the field at once in standard soccer?",
+      "options": [
+        "11",
+        "9",
+        "12",
+        "10"
+      ],
+      "a": "11"
+    },
+    {
+      "q": "In basketball, how many points is a free throw worth?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "a": "1"
+    },
+    {
+      "q": "In American football, how many points is a standard field goal worth?",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "2"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In American football, how many points is a safety worth?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "In baseball, how many strikes equal one out?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In baseball, how many balls result in a batter being awarded a walk?",
+      "options": [
+        "6",
+        "3",
+        "5",
+        "4"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "In baseball, how many outs end a team's half-inning?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In soccer, what color card is shown to eject a player from the match?",
+      "options": [
+        "Blue",
+        "Yellow",
+        "Red",
+        "White"
+      ],
+      "a": "Red"
+    },
+    {
+      "q": "In soccer, what color card serves as an official caution to a player?",
+      "options": [
+        "Green",
+        "Yellow",
+        "Orange",
+        "Red"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "In soccer, how long is a standard match excluding stoppage time?",
+      "options": [
+        "100 minutes",
+        "80 minutes",
+        "60 minutes",
+        "90 minutes"
+      ],
+      "a": "90 minutes"
+    },
+    {
+      "q": "In ice hockey, how many goals does one player score to earn a hat trick?",
+      "options": [
+        "2",
+        "5",
+        "4",
+        "3"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In tennis, what term means a score of zero?",
+      "options": [
+        "Ace",
+        "Deuce",
+        "Love",
+        "Fault"
+      ],
+      "a": "Love"
+    },
+    {
+      "q": "In tennis, what term is used when both players reach 40-40?",
+      "options": [
+        "Match point",
+        "Deuce",
+        "Let",
+        "Advantage"
+      ],
+      "a": "Deuce"
+    },
+    {
+      "q": "In golf, what is it called when a player completes a hole in one stroke under par?",
+      "options": [
+        "Eagle",
+        "Albatross",
+        "Birdie",
+        "Bogey"
+      ],
+      "a": "Birdie"
+    },
+    {
+      "q": "In golf, what is the term for completing a hole in one stroke over par?",
+      "options": [
+        "Par",
+        "Bogey",
+        "Birdie",
+        "Eagle"
+      ],
+      "a": "Bogey"
+    },
+    {
+      "q": "In golf, what is a score of two strokes under par on a single hole called?",
+      "options": [
+        "Eagle",
+        "Condor",
+        "Birdie",
+        "Bogey"
+      ],
+      "a": "Eagle"
+    },
+    {
+      "q": "In bowling, what is the maximum possible score in a single standard game?",
+      "options": [
+        "300",
+        "400",
+        "250",
+        "200"
+      ],
+      "a": "300"
+    },
+    {
+      "q": "In bowling, how many pins are arranged at the end of a lane?",
+      "options": [
+        "10",
+        "12",
+        "9",
+        "8"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "In volleyball, how many players from one team are on the court at a time?",
+      "options": [
+        "7",
+        "4",
+        "5",
+        "6"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "In boxing, how long is a standard professional round?",
+      "options": [
+        "5 minutes",
+        "4 minutes",
+        "3 minutes",
+        "2 minutes"
+      ],
+      "a": "3 minutes"
+    },
+    {
+      "q": "In basketball, how many seconds does a team have on the NBA shot clock?",
+      "options": [
+        "24 seconds",
+        "30 seconds",
+        "35 seconds",
+        "14 seconds"
+      ],
+      "a": "24 seconds"
+    },
+    {
+      "q": "In American football, how many yards must an offense gain to earn a new set of downs?",
+      "options": [
+        "15 yards",
+        "5 yards",
+        "10 yards",
+        "20 yards"
+      ],
+      "a": "10 yards"
+    },
+    {
+      "q": "In American football, how many downs does an offense get to advance the ball 10 yards?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "3"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "In baseball, what is a home run hit with the bases loaded called?",
+      "options": [
+        "Grand slam",
+        "Walk-off",
+        "No-hitter",
+        "Triple play"
+      ],
+      "a": "Grand slam"
+    },
+    {
+      "q": "In standard golf, how many holes are played in a full regulation round?",
+      "options": [
+        "9",
+        "24",
+        "18",
+        "12"
+      ],
+      "a": "18"
+    },
+    {
+      "q": "In tennis, what is a serve that lands in play without being touched by the opponent called?",
+      "options": [
+        "Volley",
+        "Ace",
+        "Smash",
+        "Fault"
+      ],
+      "a": "Ace"
+    },
+    {
+      "q": "What piece of sports equipment is struck with a stick in ice hockey?",
+      "options": [
+        "Puck",
+        "Shuttlecock",
+        "Quoit",
+        "Ball"
+      ],
+      "a": "Puck"
+    },
+    {
+      "q": "What is the feathered object hit back and forth in badminton called?",
+      "options": [
+        "Wicket",
+        "Shuttlecock",
+        "Discus",
+        "Baton"
+      ],
+      "a": "Shuttlecock"
+    },
+    {
+      "q": "In baseball, what object does the pitcher stand on to deliver the ball?",
+      "options": [
+        "Tee",
+        "Crease",
+        "Mound",
+        "Block"
+      ],
+      "a": "Mound"
+    },
+    {
+      "q": "In golf, what is the maximum number of clubs a player may carry in their bag during a round?",
+      "options": [
+        "14",
+        "10",
+        "16",
+        "12"
+      ],
+      "a": "14"
+    },
+    {
+      "q": "What is the height of a regulation basketball hoop rim from the floor?",
+      "options": [
+        "10 feet",
+        "9 feet",
+        "11 feet",
+        "12 feet"
+      ],
+      "a": "10 feet"
+    },
+    {
+      "q": "In soccer, which player is allowed to use their hands inside their own penalty area?",
+      "options": [
+        "Striker",
+        "Goalkeeper",
+        "Sweeper",
+        "Winger"
+      ],
+      "a": "Goalkeeper"
+    },
+    {
+      "q": "In baseball, how many bases are on the infield diamond including home plate?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "3"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "What shape is a standard American football field excluding the end zones?",
+      "options": [
+        "Oval",
+        "Square",
+        "Diamond",
+        "Rectangle"
+      ],
+      "a": "Rectangle"
+    },
+    {
+      "q": "How long is the playing field between the two goal lines in American football?",
+      "options": [
+        "80 yards",
+        "100 yards",
+        "110 yards",
+        "120 yards"
+      ],
+      "a": "100 yards"
+    },
+    {
+      "q": "In tennis, what are the three main Grand Slam court surfaces: grass, clay, and what else?",
+      "options": [
+        "Carpet",
+        "Ice",
+        "Wood",
+        "Hard court"
+      ],
+      "a": "Hard court"
+    },
+    {
+      "q": "In table tennis, what is the lightweight hollow ball usually made of today?",
+      "options": [
+        "Plastic",
+        "Leather",
+        "Rubber",
+        "Cork"
+      ],
+      "a": "Plastic"
+    },
+    {
+      "q": "In American football, what protective item is worn inside the pants above the knees and thighs?",
+      "options": [
+        "Cups",
+        "Cleats",
+        "Shin guards",
+        "Pads"
+      ],
+      "a": "Pads"
+    },
+    {
+      "q": "In swimming, what do competitors commonly wear over their eyes to see underwater?",
+      "options": [
+        "Goggles",
+        "Mask",
+        "Shield",
+        "Visor"
+      ],
+      "a": "Goggles"
+    },
+    {
+      "q": "In baseball, what protective gear covers the catcher's face during play?",
+      "options": [
+        "Balaclava",
+        "Mask",
+        "Visor",
+        "Goggles"
+      ],
+      "a": "Mask"
+    },
+    {
+      "q": "In golf, what small peg holds the ball above the ground on the first shot of a hole?",
+      "options": [
+        "Tee",
+        "Pin",
+        "Marker",
+        "Divot"
+      ],
+      "a": "Tee"
+    },
+    {
+      "q": "What is the annual championship game of the NFL called?",
+      "options": [
+        "Super Bowl",
+        "Stanley Cup",
+        "World Series",
+        "Gray Cup"
+      ],
+      "a": "Super Bowl"
+    },
+    {
+      "q": "What is the annual championship series of Major League Baseball called?",
+      "options": [
+        "Pennant",
+        "NBA Finals",
+        "World Series",
+        "Super Bowl"
+      ],
+      "a": "World Series"
+    },
+    {
+      "q": "What trophy is awarded to the champion of the National Hockey League?",
+      "options": [
+        "Stanley Cup",
+        "Larry O'Brien Trophy",
+        "Vince Lombardi Trophy",
+        "Commissioner's Trophy"
+      ],
+      "a": "Stanley Cup"
+    },
+    {
+      "q": "What trophy is awarded to the winner of the NFL Super Bowl?",
+      "options": [
+        "Claret Jug",
+        "Vince Lombardi Trophy",
+        "Stanley Cup",
+        "Heisman Trophy"
+      ],
+      "a": "Vince Lombardi Trophy"
+    },
+    {
+      "q": "What major international soccer tournament is held every four years?",
+      "options": [
+        "Copa Libertadores",
+        "FIFA World Cup",
+        "Super Bowl",
+        "UEFA Champions League"
+      ],
+      "a": "FIFA World Cup"
+    },
+    {
+      "q": "How often are the Summer Olympic Games normally held?",
+      "options": [
+        "Every 2 years",
+        "Every 4 years",
+        "Every 5 years",
+        "Every 3 years"
+      ],
+      "a": "Every 4 years"
+    },
+    {
+      "q": "What does the acronym NBA stand for?",
+      "options": [
+        "National Ballers Association",
+        "North Basketball Alliance",
+        "National Basketball Association",
+        "New Basketball Assembly"
+      ],
+      "a": "National Basketball Association"
+    },
+    {
+      "q": "What does the acronym MLB stand for?",
+      "options": [
+        "Metro League Baseball",
+        "Minor League Baseball",
+        "Main League Ball",
+        "Major League Baseball"
+      ],
+      "a": "Major League Baseball"
+    },
+    {
+      "q": "What does the acronym NHL stand for?",
+      "options": [
+        "National Ice League",
+        "National Hockey League",
+        "North Hockey League",
+        "New Hockey League"
+      ],
+      "a": "National Hockey League"
+    },
+    {
+      "q": "What does the acronym NFL stand for?",
+      "options": [
+        "National Field League",
+        "New Football League",
+        "North Football League",
+        "National Football League"
+      ],
+      "a": "National Football League"
+    },
+    {
+      "q": "Which major golf tournament awards a Green Jacket to its champion?",
+      "options": [
+        "The Open Championship",
+        "U.S. Open",
+        "The Masters",
+        "PGA Championship"
+      ],
+      "a": "The Masters"
+    },
+    {
+      "q": "Which Grand Slam tennis tournament is played on grass courts in London?",
+      "options": [
+        "Australian Open",
+        "Wimbledon",
+        "French Open",
+        "US Open"
+      ],
+      "a": "Wimbledon"
+    },
+    {
+      "q": "Which Grand Slam tennis tournament is played on red clay in Paris?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "Australian Open",
+        "US Open"
+      ],
+      "a": "French Open"
+    },
+    {
+      "q": "What famous annual cycling race takes place primarily in France?",
+      "options": [
+        "Vuelta a Espana",
+        "Giro d'Italia",
+        "Tour de France",
+        "Tour of California"
+      ],
+      "a": "Tour de France"
+    },
+    {
+      "q": "What is the championship prize awarded to college football's most outstanding player each year?",
+      "options": [
+        "Heisman Trophy",
+        "Cy Young Award",
+        "Hart Trophy",
+        "Vezina Trophy"
+      ],
+      "a": "Heisman Trophy"
+    },
+    {
+      "q": "What MLB award honors the best pitcher in each league?",
+      "options": [
+        "Gold Glove Award",
+        "Cy Young Award",
+        "Hank Aaron Award",
+        "Silver Slugger"
+      ],
+      "a": "Cy Young Award"
+    },
+    {
+      "q": "What colors are the five interlocking Olympic rings?",
+      "options": [
+        "Blue, orange, black, green, and red",
+        "Blue, yellow, purple, green, and red",
+        "Blue, white, black, green, and red",
+        "Blue, yellow, black, green, and red"
+      ],
+      "a": "Blue, yellow, black, green, and red"
+    },
+    {
+      "q": "Which sport crowns its top professional driver in Formula 1?",
+      "options": [
+        "Cycling",
+        "Motorcycle racing",
+        "Auto racing",
+        "Boat racing"
+      ],
+      "a": "Auto racing"
+    },
+    {
+      "q": "What does UFC stand for in mixed martial arts?",
+      "options": [
+        "Ultimate Fighting Championship",
+        "Ultimate Fitness Coalition",
+        "Universal Fight Cup",
+        "United Fighting Club"
+      ],
+      "a": "Ultimate Fighting Championship"
+    },
+    {
+      "q": "What major event features the Kentucky Derby, Preakness Stakes, and Belmont Stakes?",
+      "options": [
+        "World Tour",
+        "Derby Cup",
+        "Grand Slam",
+        "Triple Crown"
+      ],
+      "a": "Triple Crown"
+    },
+    {
+      "q": "In which country are the Summer Olympic Games scheduled to be hosted in 2028?",
+      "options": [
+        "United States",
+        "Australia",
+        "France",
+        "Japan"
+      ],
+      "a": "United States"
+    },
+    {
+      "q": "Which city hosted the 2024 Summer Olympic Games?",
+      "options": [
+        "Tokyo",
+        "Paris",
+        "Los Angeles",
+        "London"
+      ],
+      "a": "Paris"
+    },
+    {
+      "q": "Which country won the 2026 FIFA Men's World Cup?",
+      "options": [
+        "Argentina",
+        "Spain",
+        "France",
+        "Brazil"
+      ],
+      "a": "Spain"
+    },
+    {
+      "q": "Which team defeated the New England Patriots in Super Bowl LX in February 2026?",
+      "options": [
+        "Kansas City Chiefs",
+        "San Francisco 49ers",
+        "Philadelphia Eagles",
+        "Seattle Seahawks"
+      ],
+      "a": "Seattle Seahawks"
+    },
+    {
+      "q": "Which team defeated the San Antonio Spurs to win the 2026 NBA Finals?",
+      "options": [
+        "Oklahoma City Thunder",
+        "Boston Celtics",
+        "New York Knicks",
+        "Denver Nuggets"
+      ],
+      "a": "New York Knicks"
+    },
+    {
+      "q": "Which basketball legend wore number 23 for the Chicago Bulls?",
+      "options": [
+        "Michael Jordan",
+        "Larry Bird",
+        "LeBron James",
+        "Kobe Bryant"
+      ],
+      "a": "Michael Jordan"
+    },
+    {
+      "q": "Which Argentine soccer star won his first FIFA World Cup in 2022?",
+      "options": [
+        "Diego Maradona",
+        "Cristiano Ronaldo",
+        "Lionel Messi",
+        "Neymar"
+      ],
+      "a": "Lionel Messi"
+    },
+    {
+      "q": "Which Portuguese soccer superstar is famous for the nickname CR7?",
+      "options": [
+        "Luka Modric",
+        "Cristiano Ronaldo",
+        "Lionel Messi",
+        "Kylian Mbappe"
+      ],
+      "a": "Cristiano Ronaldo"
+    },
+    {
+      "q": "Which Jamaican sprinter holds the men's 100-meter world record?",
+      "options": [
+        "Usain Bolt",
+        "Jesse Owens",
+        "Justin Gatlin",
+        "Carl Lewis"
+      ],
+      "a": "Usain Bolt"
+    },
+    {
+      "q": "Which American swimmer has won more Olympic medals than any other athlete?",
+      "options": [
+        "Katie Ledecky",
+        "Mark Spitz",
+        "Ryan Lochte",
+        "Michael Phelps"
+      ],
+      "a": "Michael Phelps"
+    },
+    {
+      "q": "Which NFL quarterback won a record seven Super Bowl titles?",
+      "options": [
+        "Peyton Manning",
+        "Joe Montana",
+        "Tom Brady",
+        "Patrick Mahomes"
+      ],
+      "a": "Tom Brady"
+    },
+    {
+      "q": "Which baseball legend was known as the 'Sultan of Swat' and 'The Bambino'?",
+      "options": [
+        "Lou Gehrig",
+        "Hank Aaron",
+        "Babe Ruth",
+        "Ted Williams"
+      ],
+      "a": "Babe Ruth"
+    },
+    {
+      "q": "Which boxer was famously known as 'The Greatest' and 'The Louisville Lip'?",
+      "options": [
+        "Joe Frazier",
+        "Mike Tyson",
+        "Muhammad Ali",
+        "George Foreman"
+      ],
+      "a": "Muhammad Ali"
+    },
+    {
+      "q": "Which American gymnast won four gold medals at the 2016 Rio Olympics and returned to win three more in 2024?",
+      "options": [
+        "Suni Lee",
+        "Simone Biles",
+        "Gabby Douglas",
+        "Nadia Comaneci"
+      ],
+      "a": "Simone Biles"
+    },
+    {
+      "q": "Which golfer won 15 major championships and dominated the sport in the late 1990s and 2000s?",
+      "options": [
+        "Jack Nicklaus",
+        "Rory McIlroy",
+        "Phil Mickelson",
+        "Tiger Woods"
+      ],
+      "a": "Tiger Woods"
+    },
+    {
+      "q": "Which tennis star won 23 Grand Slam singles titles in the Open Era?",
+      "options": [
+        "Maria Sharapova",
+        "Venus Williams",
+        "Serena Williams",
+        "Steffi Graf"
+      ],
+      "a": "Serena Williams"
+    },
+    {
+      "q": "Which hockey legend is known as 'The Great One'?",
+      "options": [
+        "Mario Lemieux",
+        "Gordie Howe",
+        "Sidney Crosby",
+        "Wayne Gretzky"
+      ],
+      "a": "Wayne Gretzky"
+    },
+    {
+      "q": "Which Los Angeles Lakers legend was nicknamed 'Black Mamba'?",
+      "options": [
+        "Shaquille O'Neal",
+        "Kobe Bryant",
+        "Magic Johnson",
+        "Kareem Abdul-Jabbar"
+      ],
+      "a": "Kobe Bryant"
+    },
+    {
+      "q": "Which NBA superstar became the league's all-time leading scorer in 2023?",
+      "options": [
+        "LeBron James",
+        "Stephen Curry",
+        "Kevin Durant",
+        "Michael Jordan"
+      ],
+      "a": "LeBron James"
+    },
+    {
+      "q": "Which Golden State Warriors guard is widely regarded as the greatest three-point shooter ever?",
+      "options": [
+        "Klay Thompson",
+        "Reggie Miller",
+        "Ray Allen",
+        "Stephen Curry"
+      ],
+      "a": "Stephen Curry"
+    },
+    {
+      "q": "Which baseball player broke MLB's color barrier in 1947 with the Brooklyn Dodgers?",
+      "options": [
+        "Larry Doby",
+        "Jackie Robinson",
+        "Satchel Paige",
+        "Willie Mays"
+      ],
+      "a": "Jackie Robinson"
+    },
+    {
+      "q": "Which Brazilian soccer icon won three FIFA World Cups with Brazil?",
+      "options": [
+        "Ronaldo Nazario",
+        "Zico",
+        "Pele",
+        "Ronaldinho"
+      ],
+      "a": "Pele"
+    },
+    {
+      "q": "Which British Formula 1 driver has won seven World Drivers' Championships alongside Michael Schumacher?",
+      "options": [
+        "Sebastian Vettel",
+        "Lewis Hamilton",
+        "Lando Norris",
+        "Max Verstappen"
+      ],
+      "a": "Lewis Hamilton"
+    },
+    {
+      "q": "Which Swiss tennis legend won eight Wimbledon men's singles titles?",
+      "options": [
+        "Roger Federer",
+        "Andy Murray",
+        "Rafael Nadal",
+        "Novak Djokovic"
+      ],
+      "a": "Roger Federer"
+    },
+    {
+      "q": "Which Spanish tennis star is nicknamed the 'King of Clay'?",
+      "options": [
+        "Novak Djokovic",
+        "Rafael Nadal",
+        "Roger Federer",
+        "Carlos Alcaraz"
+      ],
+      "a": "Rafael Nadal"
+    },
+    {
+      "q": "Which NFL quarterback led the Kansas City Chiefs to back-to-back Super Bowl wins in LVII and LVIII?",
+      "options": [
+        "Patrick Mahomes",
+        "Joe Burrow",
+        "Josh Allen",
+        "Lamar Jackson"
+      ],
+      "a": "Patrick Mahomes"
+    },
+    {
+      "q": "Which Los Angeles Dodgers star became the first MLB player with 50 home runs and 50 stolen bases in a season?",
+      "options": [
+        "Shohei Ohtani",
+        "Aaron Judge",
+        "Mookie Betts",
+        "Freddie Freeman"
+      ],
+      "a": "Shohei Ohtani"
+    },
+    {
+      "q": "Which Irish UFC fighter became the promotion's first simultaneous two-division champion?",
+      "options": [
+        "Khabib Nurmagomedov",
+        "Conor McGregor",
+        "Israel Adesanya",
+        "Jon Jones"
+      ],
+      "a": "Conor McGregor"
+    },
+    {
+      "q": "Which heavyweight boxer became the youngest heavyweight champion in history at age 20?",
+      "options": [
+        "Evander Holyfield",
+        "Muhammad Ali",
+        "Mike Tyson",
+        "Lennox Lewis"
+      ],
+      "a": "Mike Tyson"
+    },
+    {
+      "q": "Which legendary track star won four gold medals at the 1936 Berlin Olympics?",
+      "options": [
+        "Carl Lewis",
+        "Jesse Owens",
+        "Paavo Nurmi",
+        "Jim Thorpe"
+      ],
+      "a": "Jesse Owens"
+    },
+    {
+      "q": "Which retired Boston Celtics forward was nicknamed 'Larry Legend'?",
+      "options": [
+        "Paul Pierce",
+        "Bill Russell",
+        "Kevin McHale",
+        "Larry Bird"
+      ],
+      "a": "Larry Bird"
+    },
+    {
+      "q": "Which dominant center won three straight Finals MVPs with the Los Angeles Lakers from 2000 to 2002?",
+      "options": [
+        "Hakeem Olajuwon",
+        "Shaquille O'Neal",
+        "Patrick Ewing",
+        "Tim Duncan"
+      ],
+      "a": "Shaquille O'Neal"
+    },
+    {
+      "q": "Which French soccer forward won the 2018 World Cup and scored a hat trick in the 2022 final?",
+      "options": [
+        "Antoine Griezmann",
+        "Kylian Mbappe",
+        "Olivier Giroud",
+        "Karim Benzema"
+      ],
+      "a": "Kylian Mbappe"
+    },
+    {
+      "q": "Which American basketball player won the 2026 NBA Finals MVP with the New York Knicks?",
+      "options": [
+        "Nikola Jokic",
+        "Shai Gilgeous-Alexander",
+        "Jaylen Brown",
+        "Jalen Brunson"
+      ],
+      "a": "Jalen Brunson"
+    },
+    {
+      "q": "Which tennis player holds the men's all-time record for the most Grand Slam singles titles?",
+      "options": [
+        "Pete Sampras",
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic"
+      ],
+      "a": "Novak Djokovic"
+    },
+    {
+      "q": "Which American woman is the all-time Olympic medal leader among female swimmers?",
+      "options": [
+        "Missy Franklin",
+        "Dara Torres",
+        "Katie Ledecky",
+        "Jenny Thompson"
+      ],
+      "a": "Katie Ledecky"
+    },
+    {
+      "q": "Which hockey player broke Wayne Gretzky's all-time NHL regular-season goals record?",
+      "options": [
+        "Sidney Crosby",
+        "Alex Ovechkin",
+        "Auston Matthews",
+        "Connor McDavid"
+      ],
+      "a": "Alex Ovechkin"
+    },
+    {
+      "q": "Which NFL running back and wide receiver legend starred for the San Francisco 49ers, catching passes from Joe Montana?",
+      "options": [
+        "Jerry Rice",
+        "Terrell Owens",
+        "Randy Moss",
+        "Larry Fitzgerald"
+      ],
+      "a": "Jerry Rice"
+    },
+    {
+      "q": "Which legendary baseball center fielder made 'The Catch' in the 1954 World Series?",
+      "options": [
+        "Joe DiMaggio",
+        "Hank Aaron",
+        "Mickey Mantle",
+        "Willie Mays"
+      ],
+      "a": "Willie Mays"
+    },
+    {
+      "q": "Which quarterback led the Philadelphia Eagles to victory in Super Bowl LIX?",
+      "options": [
+        "Dak Prescott",
+        "Jalen Hurts",
+        "Brock Purdy",
+        "Patrick Mahomes"
+      ],
+      "a": "Jalen Hurts"
+    },
+    {
+      "q": "In which city do the NFL's Cowboys play?",
+      "options": [
+        "Dallas",
+        "Houston",
+        "Austin",
+        "San Antonio"
+      ],
+      "a": "Dallas"
+    },
+    {
+      "q": "In which city do the MLB's Yankees play?",
+      "options": [
+        "Chicago",
+        "Boston",
+        "New York City",
+        "Philadelphia"
+      ],
+      "a": "New York City"
+    },
+    {
+      "q": "In which city do the NBA's Lakers play?",
+      "options": [
+        "Sacramento",
+        "San Francisco",
+        "Los Angeles",
+        "Phoenix"
+      ],
+      "a": "Los Angeles"
+    },
+    {
+      "q": "In which city do the NBA's Celtics play?",
+      "options": [
+        "Boston",
+        "New York City",
+        "Detroit",
+        "Chicago"
+      ],
+      "a": "Boston"
+    },
+    {
+      "q": "What is the nickname of the NFL team based in Green Bay, Wisconsin?",
+      "options": [
+        "Lions",
+        "Packers",
+        "Vikings",
+        "Bears"
+      ],
+      "a": "Packers"
+    },
+    {
+      "q": "What is the nickname of the MLB team based in Boston?",
+      "options": [
+        "Orioles",
+        "Blue Jays",
+        "White Sox",
+        "Red Sox"
+      ],
+      "a": "Red Sox"
+    },
+    {
+      "q": "What is the nickname of the NHL team based in Toronto?",
+      "options": [
+        "Canadiens",
+        "Maple Leafs",
+        "Senators",
+        "Oilers"
+      ],
+      "a": "Maple Leafs"
+    },
+    {
+      "q": "Which English city is home to Manchester United and Manchester City?",
+      "options": [
+        "London",
+        "Manchester",
+        "Birmingham",
+        "Liverpool"
+      ],
+      "a": "Manchester"
+    },
+    {
+      "q": "Which famous Spanish soccer club plays its home matches at Camp Nou?",
+      "options": [
+        "Atletico Madrid",
+        "Real Madrid",
+        "Sevilla",
+        "FC Barcelona"
+      ],
+      "a": "FC Barcelona"
+    },
+    {
+      "q": "Which Spanish soccer club is nicknamed 'Los Blancos'?",
+      "options": [
+        "Athletic Bilbao",
+        "Real Madrid",
+        "FC Barcelona",
+        "Valencia"
+      ],
+      "a": "Real Madrid"
+    },
+    {
+      "q": "What is the name of the annual college basketball tournament held in March?",
+      "options": [
+        "Final Rumble",
+        "March Madness",
+        "Hoops Bowl",
+        "Spring Classic"
+      ],
+      "a": "March Madness"
+    },
+    {
+      "q": "How many teams compete in the men's March Madness main bracket after the First Four?",
+      "options": [
+        "32",
+        "128",
+        "64",
+        "48"
+      ],
+      "a": "64"
+    },
+    {
+      "q": "In American football, what is the line called where the ball is placed before each play?",
+      "options": [
+        "Goal line",
+        "Line of scrimmage",
+        "Hash mark",
+        "Sideline"
+      ],
+      "a": "Line of scrimmage"
+    },
+    {
+      "q": "In soccer, what is a kickoff from the corner flag awarded after a defender knocks the ball over their own goal line?",
+      "options": [
+        "Corner kick",
+        "Goal kick",
+        "Free kick",
+        "Throw-in"
+      ],
+      "a": "Corner kick"
+    },
+    {
+      "q": "In soccer, what is awarded when a defender commits a foul inside their own penalty box?",
+      "options": [
+        "Indirect kick",
+        "Drop ball",
+        "Corner kick",
+        "Penalty kick"
+      ],
+      "a": "Penalty kick"
+    },
+    {
+      "q": "In baseball, what happens when a batter hits the ball into the stands in fair territory?",
+      "options": [
+        "Ground-rule double",
+        "Home run",
+        "Bunt",
+        "Foul ball"
+      ],
+      "a": "Home run"
+    },
+    {
+      "q": "In baseball, what is the area where relief pitchers warm up?",
+      "options": [
+        "Dugout",
+        "On-deck circle",
+        "Batter's box",
+        "Bullpen"
+      ],
+      "a": "Bullpen"
+    },
+    {
+      "q": "In basketball, what is it called when a player takes too many steps without dribbling?",
+      "options": [
+        "Goaltending",
+        "Double dribble",
+        "Traveling",
+        "Charging"
+      ],
+      "a": "Traveling"
+    },
+    {
+      "q": "In basketball, what is it called when a player scores 10 or more in three statistical categories in a single game?",
+      "options": [
+        "Quadruple",
+        "Double-double",
+        "Triple-double",
+        "Grand slam"
+      ],
+      "a": "Triple-double"
+    },
+    {
+      "q": "In ice hockey, what is the area directly in front of each net where the goaltender stands?",
+      "options": [
+        "Crease",
+        "Penalty box",
+        "Neutral zone",
+        "Blue line"
+      ],
+      "a": "Crease"
+    },
+    {
+      "q": "In ice hockey, what is a penalty where a player leaves the ice for two minutes?",
+      "options": [
+        "Icing",
+        "Major penalty",
+        "Offside",
+        "Minor penalty"
+      ],
+      "a": "Minor penalty"
+    },
+    {
+      "q": "In boxing, what does KO stand for?",
+      "options": [
+        "Knee off",
+        "Key offense",
+        "Kick out",
+        "Knockout"
+      ],
+      "a": "Knockout"
+    },
+    {
+      "q": "In baseball, what is a game in which a pitcher allows no hits called?",
+      "options": [
+        "No-hitter",
+        "Shutout",
+        "Save",
+        "Cycle"
+      ],
+      "a": "No-hitter"
+    },
+    {
+      "q": "What is the nickname of the NFL team based in Pittsburgh?",
+      "options": [
+        "Bengals",
+        "Ravens",
+        "Browns",
+        "Steelers"
+      ],
+      "a": "Steelers"
+    },
+    {
+      "q": "What is the nickname of the NBA team based in Chicago?",
+      "options": [
+        "Bucks",
+        "Pacers",
+        "Bulls",
+        "Cavaliers"
+      ],
+      "a": "Bulls"
+    },
+    {
+      "q": "In which country was the sport of basketball invented?",
+      "options": [
+        "United States",
+        "Canada",
+        "England",
+        "France"
+      ],
+      "a": "United States"
+    },
+    {
+      "q": "In which country is the Wimbledon tennis tournament held?",
+      "options": [
+        "France",
+        "United States",
+        "United Kingdom",
+        "Australia"
+      ],
+      "a": "United Kingdom"
+    },
+    {
+      "q": "In golf, what is the term for the short-grass area surrounding the hole?",
+      "options": [
+        "Rough",
+        "Fairway",
+        "Bunker",
+        "Putting green"
+      ],
+      "a": "Putting green"
+    },
+    {
+      "q": "In golf, what is a sand-filled hazard on the course called?",
+      "options": [
+        "Fairway",
+        "Rough",
+        "Hazard wall",
+        "Bunker"
+      ],
+      "a": "Bunker"
+    },
+    {
+      "q": "Which sport is featured in the World Series of Poker?",
+      "options": [
+        "Chess",
+        "Poker",
+        "Bridge",
+        "Backgammon"
+      ],
+      "a": "Poker"
+    }
+  ],
+  "medium": [
+    {
+      "q": "What is the oldest active ballpark in Major League Baseball?",
+      "options": [
+        "Dodger Stadium",
+        "Fenway Park",
+        "Yankee Stadium",
+        "Wrigley Field"
+      ],
+      "a": "Fenway Park"
+    },
+    {
+      "q": "What is the name of the famous green left-field wall at Fenway Park?",
+      "options": [
+        "Ivy Wall",
+        "Fenway Shield",
+        "Green Monster",
+        "Big Green"
+      ],
+      "a": "Green Monster"
+    },
+    {
+      "q": "Which MLB stadium is famous for the ivy growing on its outfield brick wall?",
+      "options": [
+        "Kauffman Stadium",
+        "Busch Stadium",
+        "Wrigley Field",
+        "Fenway Park"
+      ],
+      "a": "Wrigley Field"
+    },
+    {
+      "q": "What is the historic home stadium of the Green Bay Packers?",
+      "options": [
+        "Ford Field",
+        "Lambeau Field",
+        "Soldier Field",
+        "U.S. Bank Stadium"
+      ],
+      "a": "Lambeau Field"
+    },
+    {
+      "q": "Which iconic soccer stadium in London is known as 'The Home of Football'?",
+      "options": [
+        "Old Trafford",
+        "Anfield",
+        "Wembley Stadium",
+        "Stamford Bridge"
+      ],
+      "a": "Wembley Stadium"
+    },
+    {
+      "q": "Which famous English club plays its home games at Anfield?",
+      "options": [
+        "Chelsea",
+        "Arsenal",
+        "Everton",
+        "Liverpool"
+      ],
+      "a": "Liverpool"
+    },
+    {
+      "q": "What is the nickname of Manchester United's stadium, Old Trafford?",
+      "options": [
+        "The Cathedral",
+        "The Cauldron",
+        "The Theatre of Dreams",
+        "The Fortress"
+      ],
+      "a": "The Theatre of Dreams"
+    },
+    {
+      "q": "Which historic arena in New York City is known as 'The World's Most Famous Arena'?",
+      "options": [
+        "Madison Square Garden",
+        "United Center",
+        "TD Garden",
+        "Barclays Center"
+      ],
+      "a": "Madison Square Garden"
+    },
+    {
+      "q": "What iconic stadium in Rio de Janeiro hosted the 1950 and 2014 FIFA World Cup finals?",
+      "options": [
+        "Mineirao",
+        "Arena Corinthians",
+        "Beira-Rio",
+        "Maracana Stadium"
+      ],
+      "a": "Maracana Stadium"
+    },
+    {
+      "q": "Which venue hosts the annual Indianapolis 500 auto race?",
+      "options": [
+        "Circuit of the Americas",
+        "Talladega Superspeedway",
+        "Daytona International Speedway",
+        "Indianapolis Motor Speedway"
+      ],
+      "a": "Indianapolis Motor Speedway"
+    },
+    {
+      "q": "What is the name of the main tennis stadium at the US Open in Queens, New York?",
+      "options": [
+        "Rod Laver Arena",
+        "Centre Court",
+        "Arthur Ashe Stadium",
+        "Court Philippe-Chatrier"
+      ],
+      "a": "Arthur Ashe Stadium"
+    },
+    {
+      "q": "Which historic golf course in Augusta, Georgia hosts The Masters every year?",
+      "options": [
+        "Oakmont Country Club",
+        "Pinehurst No. 2",
+        "Pebble Beach Golf Links",
+        "Augusta National Golf Club"
+      ],
+      "a": "Augusta National Golf Club"
+    },
+    {
+      "q": "Which Scottish golf course is widely known as the 'Home of Golf'?",
+      "options": [
+        "Royal Troon",
+        "Carnoustie",
+        "Muirfield",
+        "Old Course at St Andrews"
+      ],
+      "a": "Old Course at St Andrews"
+    },
+    {
+      "q": "Which iconic Formula 1 Grand Prix takes place on city streets along the Mediterranean?",
+      "options": [
+        "Miami Grand Prix",
+        "Singapore Grand Prix",
+        "Las Vegas Grand Prix",
+        "Monaco Grand Prix"
+      ],
+      "a": "Monaco Grand Prix"
+    },
+    {
+      "q": "Which MLB team plays its home games at Coors Field, known for thin air and high scoring?",
+      "options": [
+        "Colorado Rockies",
+        "Minnesota Twins",
+        "San Diego Padres",
+        "Arizona Diamondbacks"
+      ],
+      "a": "Colorado Rockies"
+    },
+    {
+      "q": "What is the name of the legendary baseball stadium where the Los Angeles Dodgers play?",
+      "options": [
+        "Oracle Park",
+        "Dodger Stadium",
+        "Angel Stadium",
+        "Petco Park"
+      ],
+      "a": "Dodger Stadium"
+    },
+    {
+      "q": "Which NFL stadium in East Rutherford, New Jersey hosted the 2026 FIFA World Cup final?",
+      "options": [
+        "Hard Rock Stadium",
+        "SoFi Stadium",
+        "MetLife Stadium",
+        "AT&T Stadium"
+      ],
+      "a": "MetLife Stadium"
+    },
+    {
+      "q": "Which iconic sports venue in Melbourne hosts the Australian Open tennis finals?",
+      "options": [
+        "Margaret Court Arena",
+        "John Cain Arena",
+        "Rod Laver Arena",
+        "SCG"
+      ],
+      "a": "Rod Laver Arena"
+    },
+    {
+      "q": "Which famous street circuit in Canada hosts Formula 1's Canadian Grand Prix?",
+      "options": [
+        "Circuit Mont-Tremblant",
+        "Mosport",
+        "Toronto Exhibition Place",
+        "Circuit Gilles Villeneuve"
+      ],
+      "a": "Circuit Gilles Villeneuve"
+    },
+    {
+      "q": "What famous racetrack hosts the Kentucky Derby every May?",
+      "options": [
+        "Pimlico Race Course",
+        "Belmont Park",
+        "Churchill Downs",
+        "Santa Anita Park"
+      ],
+      "a": "Churchill Downs"
+    },
+    {
+      "q": "What trophy is awarded to the winner of the NBA Finals?",
+      "options": [
+        "Larry O'Brien Trophy",
+        "Vince Lombardi Trophy",
+        "Naismith Trophy",
+        "Bill Russell Trophy"
+      ],
+      "a": "Larry O'Brien Trophy"
+    },
+    {
+      "q": "What trophy is awarded to the NBA Finals Most Valuable Player?",
+      "options": [
+        "Bill Russell Trophy",
+        "Larry O'Brien Trophy",
+        "Jerry West Trophy",
+        "Michael Jordan Trophy"
+      ],
+      "a": "Bill Russell Trophy"
+    },
+    {
+      "q": "What trophy is awarded to the champion of the Open Championship in golf?",
+      "options": [
+        "U.S. Open Cup",
+        "Wanamaker Trophy",
+        "Claret Jug",
+        "Green Jacket"
+      ],
+      "a": "Claret Jug"
+    },
+    {
+      "q": "What trophy is awarded to the winner of the PGA Championship?",
+      "options": [
+        "Wanamaker Trophy",
+        "Claret Jug",
+        "Vardon Trophy",
+        "FedEx Cup"
+      ],
+      "a": "Wanamaker Trophy"
+    },
+    {
+      "q": "What trophy is awarded to the winner of the NHL Stanley Cup Playoffs MVP?",
+      "options": [
+        "Hart Trophy",
+        "Vezina Trophy",
+        "Conn Smythe Trophy",
+        "Norris Trophy"
+      ],
+      "a": "Conn Smythe Trophy"
+    },
+    {
+      "q": "Which NHL award is presented annually to the league's top goaltender?",
+      "options": [
+        "Vezina Trophy",
+        "Art Ross Trophy",
+        "Calder Trophy",
+        "Conn Smythe Trophy"
+      ],
+      "a": "Vezina Trophy"
+    },
+    {
+      "q": "What NHL award goes to the league's Rookie of the Year?",
+      "options": [
+        "Lady Byng Trophy",
+        "Calder Memorial Trophy",
+        "Richard Trophy",
+        "Selke Trophy"
+      ],
+      "a": "Calder Memorial Trophy"
+    },
+    {
+      "q": "What prestigious annual soccer award is presented by France Football to the world's best player?",
+      "options": [
+        "Puskas Award",
+        "Yashin Trophy",
+        "Golden Boot",
+        "Ballon d'Or"
+      ],
+      "a": "Ballon d'Or"
+    },
+    {
+      "q": "What annual FIFA award honors the most aesthetically significant goal of the year?",
+      "options": [
+        "Yashin Trophy",
+        "Fair Play Award",
+        "Golden Ball",
+        "Puskas Award"
+      ],
+      "a": "Puskas Award"
+    },
+    {
+      "q": "What trophy is awarded to the winner of the MLB World Series?",
+      "options": [
+        "World Series Cup",
+        "Commissioner's Trophy",
+        "Babe Ruth Trophy",
+        "Pennant Shield"
+      ],
+      "a": "Commissioner's Trophy"
+    },
+    {
+      "q": "Which MLB award recognizes the best defensive player at each position?",
+      "options": [
+        "Rookie of the Year",
+        "Silver Slugger",
+        "Hank Aaron Award",
+        "Gold Glove Award"
+      ],
+      "a": "Gold Glove Award"
+    },
+    {
+      "q": "What trophy is awarded to the winner of the UEFA Champions League?",
+      "options": [
+        "Jules Rimet Trophy",
+        "Premier League Shield",
+        "European Champion Clubs' Cup",
+        "Copa America"
+      ],
+      "a": "European Champion Clubs' Cup"
+    },
+    {
+      "q": "What award honors the NFL's top regular-season quarterback or overall player each year?",
+      "options": [
+        "Pro Bowl Shield",
+        "AP NFL MVP",
+        "Vince Lombardi Trophy",
+        "Walter Payton Award"
+      ],
+      "a": "AP NFL MVP"
+    },
+    {
+      "q": "What is the NFL's annual award honoring a player's charitable work and community impact?",
+      "options": [
+        "Walter Payton NFL Man of the Year",
+        "Bart Starr Award",
+        "Ed Block Courage Award",
+        "Lombardi Humanitarian"
+      ],
+      "a": "Walter Payton NFL Man of the Year"
+    },
+    {
+      "q": "What trophy is awarded to the champion of the Canadian Football League?",
+      "options": [
+        "Grey Cup",
+        "Vanier Cup",
+        "Memorial Cup",
+        "Stanley Cup"
+      ],
+      "a": "Grey Cup"
+    },
+    {
+      "q": "What is the prestigious award given to the champion of the NCAA Division I Men's Basketball Tournament's best player?",
+      "options": [
+        "Naismith Award",
+        "John Wooden Award",
+        "Most Outstanding Player",
+        "Heisman Trophy"
+      ],
+      "a": "Most Outstanding Player"
+    },
+    {
+      "q": "Which award is given to the MLB pitcher who leads their league in saves or top relief pitching?",
+      "options": [
+        "Cy Young Award",
+        "Silver Slugger",
+        "Rolaids Fireman Award",
+        "Reliever of the Year Award"
+      ],
+      "a": "Reliever of the Year Award"
+    },
+    {
+      "q": "What is the name of the trophy presented to the winner of the Australian Open men's singles title?",
+      "options": [
+        "Norman Brookes Challenge Cup",
+        "Venus Rosewater Dish",
+        "Coupe des Mousquetaires",
+        "Championship Plate"
+      ],
+      "a": "Norman Brookes Challenge Cup"
+    },
+    {
+      "q": "Which NBA team moved from Seattle to Oklahoma City in 2008?",
+      "options": [
+        "Thunder",
+        "Grizzlies",
+        "Nuggets",
+        "Jazz"
+      ],
+      "a": "Thunder"
+    },
+    {
+      "q": "Which NBA franchise holds the record for the most championships following its 2024 title?",
+      "options": [
+        "Golden State Warriors",
+        "Chicago Bulls",
+        "Los Angeles Lakers",
+        "Boston Celtics"
+      ],
+      "a": "Boston Celtics"
+    },
+    {
+      "q": "Which NFL franchise is the only one owned publicly by its fans rather than a private owner?",
+      "options": [
+        "Chicago Bears",
+        "Green Bay Packers",
+        "Buffalo Bills",
+        "Pittsburgh Steelers"
+      ],
+      "a": "Green Bay Packers"
+    },
+    {
+      "q": "Which NFL team is the only one that plays its home games within the state of New York?",
+      "options": [
+        "New England Patriots",
+        "Detroit Lions",
+        "Cleveland Browns",
+        "Buffalo Bills"
+      ],
+      "a": "Buffalo Bills"
+    },
+    {
+      "q": "Which MLB team relocated from Montreal to Washington, D.C. before the 2005 season?",
+      "options": [
+        "Baltimore Orioles",
+        "Miami Marlins",
+        "Washington Nationals",
+        "Tampa Bay Rays"
+      ],
+      "a": "Washington Nationals"
+    },
+    {
+      "q": "Which NFL franchise originally played in Cleveland before moving to Baltimore in 1996?",
+      "options": [
+        "Baltimore Ravens",
+        "Cincinnati Bengals",
+        "Indianapolis Colts",
+        "Tennessee Titans"
+      ],
+      "a": "Baltimore Ravens"
+    },
+    {
+      "q": "Which NHL team is one of the Original Six and holds the record for most Stanley Cups?",
+      "options": [
+        "Toronto Maple Leafs",
+        "Montreal Canadiens",
+        "Boston Bruins",
+        "Detroit Red Wings"
+      ],
+      "a": "Montreal Canadiens"
+    },
+    {
+      "q": "Which English Premier League club is nicknamed 'The Gunners'?",
+      "options": [
+        "Chelsea",
+        "Tottenham Hotspur",
+        "Arsenal",
+        "West Ham United"
+      ],
+      "a": "Arsenal"
+    },
+    {
+      "q": "Which Italian soccer club is nicknamed 'The Old Lady' (La Vecchia Signora)?",
+      "options": [
+        "Juventus",
+        "AS Roma",
+        "AC Milan",
+        "Inter Milan"
+      ],
+      "a": "Juventus"
+    },
+    {
+      "q": "Which German soccer giant plays its home matches at the Allianz Arena in Munich?",
+      "options": [
+        "Bayer Leverkusen",
+        "Bayern Munich",
+        "RB Leipzig",
+        "Borussia Dortmund"
+      ],
+      "a": "Bayern Munich"
+    },
+    {
+      "q": "Which NBA team's name pays tribute to New Orleans' musical heritage, even though the team now plays in Utah?",
+      "options": [
+        "Memphis Grizzlies",
+        "Sacramento Kings",
+        "Utah Jazz",
+        "Utah Mammoth"
+      ],
+      "a": "Utah Jazz"
+    },
+    {
+      "q": "Which MLB franchise has won the most World Series championships?",
+      "options": [
+        "Boston Red Sox",
+        "New York Yankees",
+        "St. Louis Cardinals",
+        "Los Angeles Dodgers"
+      ],
+      "a": "New York Yankees"
+    },
+    {
+      "q": "Which NFL team completed the only undefeated regular season and postseason in league history in 1972?",
+      "options": [
+        "New England Patriots",
+        "Pittsburgh Steelers",
+        "Chicago Bears",
+        "Miami Dolphins"
+      ],
+      "a": "Miami Dolphins"
+    },
+    {
+      "q": "What is the nickname of the MLB franchise that played in Oakland from 1968 to 2024?",
+      "options": [
+        "Angels",
+        "Mariners",
+        "Padres",
+        "Athletics"
+      ],
+      "a": "Athletics"
+    },
+    {
+      "q": "Which soccer club is nicknamed 'The Blues' and plays at Stamford Bridge in London?",
+      "options": [
+        "Manchester City",
+        "Chelsea",
+        "Leicester City",
+        "Everton"
+      ],
+      "a": "Chelsea"
+    },
+    {
+      "q": "Which NHL team defeated the Vegas Golden Knights to win the 2026 Stanley Cup?",
+      "options": [
+        "Colorado Avalanche",
+        "Florida Panthers",
+        "Carolina Hurricanes",
+        "Edmonton Oilers"
+      ],
+      "a": "Carolina Hurricanes"
+    },
+    {
+      "q": "Which MLB team defeated the Tampa Bay Rays to win the 2026 World Series?",
+      "options": [
+        "Atlanta Braves",
+        "Los Angeles Dodgers",
+        "Milwaukee Brewers",
+        "Philadelphia Phillies"
+      ],
+      "a": "Milwaukee Brewers"
+    },
+    {
+      "q": "Which club won the 2024-25 UEFA Champions League final 5-0 over Inter Milan?",
+      "options": [
+        "Arsenal",
+        "FC Barcelona",
+        "Real Madrid",
+        "Paris Saint-Germain"
+      ],
+      "a": "Paris Saint-Germain"
+    },
+    {
+      "q": "Which NFL team won Super Bowl LIX over the Kansas City Chiefs in February 2025?",
+      "options": [
+        "Buffalo Bills",
+        "Philadelphia Eagles",
+        "Seattle Seahawks",
+        "Detroit Lions"
+      ],
+      "a": "Philadelphia Eagles"
+    },
+    {
+      "q": "Which NHL team won back-to-back Stanley Cups in 2024 and 2025?",
+      "options": [
+        "Edmonton Oilers",
+        "Colorado Avalanche",
+        "Vegas Golden Knights",
+        "Florida Panthers"
+      ],
+      "a": "Florida Panthers"
+    },
+    {
+      "q": "Who holds the NFL single-season passing touchdown record with 55 in 2013?",
+      "options": [
+        "Tom Brady",
+        "Peyton Manning",
+        "Drew Brees",
+        "Patrick Mahomes"
+      ],
+      "a": "Peyton Manning"
+    },
+    {
+      "q": "Who scored an NBA-record 100 points in a single game in 1962?",
+      "options": [
+        "Kareem Abdul-Jabbar",
+        "Michael Jordan",
+        "Wilt Chamberlain",
+        "Kobe Bryant"
+      ],
+      "a": "Wilt Chamberlain"
+    },
+    {
+      "q": "Who holds MLB's single-season home run record of 73?",
+      "options": [
+        "Mark McGwire",
+        "Sammy Sosa",
+        "Barry Bonds",
+        "Aaron Judge"
+      ],
+      "a": "Barry Bonds"
+    },
+    {
+      "q": "Who holds MLB's all-time career hits record with 4,256?",
+      "options": [
+        "Pete Rose",
+        "Ty Cobb",
+        "Derek Jeter",
+        "Hank Aaron"
+      ],
+      "a": "Pete Rose"
+    },
+    {
+      "q": "Which MLB player holds the record for the longest hitting streak at 56 consecutive games?",
+      "options": [
+        "Pete Rose",
+        "Ichiro Suzuki",
+        "Joe DiMaggio",
+        "Ted Williams"
+      ],
+      "a": "Joe DiMaggio"
+    },
+    {
+      "q": "Who holds the MLB career stolen base record with 1,406?",
+      "options": [
+        "Vince Coleman",
+        "Rickey Henderson",
+        "Lou Brock",
+        "Ty Cobb"
+      ],
+      "a": "Rickey Henderson"
+    },
+    {
+      "q": "Which NBA franchise holds the regular-season record with 73 wins?",
+      "options": [
+        "Golden State Warriors",
+        "Boston Celtics",
+        "Los Angeles Lakers",
+        "Chicago Bulls"
+      ],
+      "a": "Golden State Warriors"
+    },
+    {
+      "q": "Which country has won the most FIFA Men's World Cup titles with five?",
+      "options": [
+        "Italy",
+        "Germany",
+        "Brazil",
+        "Argentina"
+      ],
+      "a": "Brazil"
+    },
+    {
+      "q": "Who is the all-time leading scorer in FIFA Men's World Cup history with 16 goals?",
+      "options": [
+        "Miroslav Klose",
+        "Pele",
+        "Lionel Messi",
+        "Ronaldo Nazario"
+      ],
+      "a": "Miroslav Klose"
+    },
+    {
+      "q": "Who holds the women's 100-meter world record of 10.49 seconds?",
+      "options": [
+        "Marion Jones",
+        "Shelly-Ann Fraser-Pryce",
+        "Florence Griffith-Joyner",
+        "Elaine Thompson-Herah"
+      ],
+      "a": "Florence Griffith-Joyner"
+    },
+    {
+      "q": "Which cyclist was stripped of seven Tour de France titles due to doping violations?",
+      "options": [
+        "Miguel Indurain",
+        "Lance Armstrong",
+        "Alberto Contador",
+        "Jan Ullrich"
+      ],
+      "a": "Lance Armstrong"
+    },
+    {
+      "q": "Who holds the men's long jump world record of 8.95 meters, set in 1991?",
+      "options": [
+        "Bob Beamon",
+        "Jesse Owens",
+        "Carl Lewis",
+        "Mike Powell"
+      ],
+      "a": "Mike Powell"
+    },
+    {
+      "q": "Which boxer retired with a 50-0 professional record across five weight classes?",
+      "options": [
+        "Floyd Mayweather Jr.",
+        "Joe Calzaghe",
+        "Andre Ward",
+        "Rocky Marciano"
+      ],
+      "a": "Floyd Mayweather Jr."
+    },
+    {
+      "q": "Who holds the NFL career rushing yards record with 18,355 yards?",
+      "options": [
+        "Frank Gore",
+        "Emmitt Smith",
+        "Walter Payton",
+        "Barry Sanders"
+      ],
+      "a": "Emmitt Smith"
+    },
+    {
+      "q": "Which golfer holds the record for the most men's major championship victories with 18?",
+      "options": [
+        "Sam Snead",
+        "Tiger Woods",
+        "Ben Hogan",
+        "Jack Nicklaus"
+      ],
+      "a": "Jack Nicklaus"
+    },
+    {
+      "q": "Which MLB pitcher threw a record seven career no-hitters?",
+      "options": [
+        "Nolan Ryan",
+        "Randy Johnson",
+        "Bob Feller",
+        "Sandy Koufax"
+      ],
+      "a": "Nolan Ryan"
+    },
+    {
+      "q": "Which NBA player holds the all-time career assists record with 15,806?",
+      "options": [
+        "Magic Johnson",
+        "Jason Kidd",
+        "John Stockton",
+        "Chris Paul"
+      ],
+      "a": "John Stockton"
+    },
+    {
+      "q": "Which Olympic sprinter held the 200m and 400m world records simultaneously after the 1996 Atlanta Games?",
+      "options": [
+        "Michael Johnson",
+        "Carl Lewis",
+        "Wayde van Niekerk",
+        "Usain Bolt"
+      ],
+      "a": "Michael Johnson"
+    },
+    {
+      "q": "Who became the first MLB player to hit 62 home runs in an American League season in 2022?",
+      "options": [
+        "Shohei Ohtani",
+        "Aaron Judge",
+        "Babe Ruth",
+        "Roger Maris"
+      ],
+      "a": "Aaron Judge"
+    },
+    {
+      "q": "Which country won the most total medals at the 2024 Paris Summer Olympics?",
+      "options": [
+        "France",
+        "China",
+        "United States",
+        "Great Britain"
+      ],
+      "a": "United States"
+    },
+    {
+      "q": "In Olympic decathlon, how many individual track and field events do athletes compete in?",
+      "options": [
+        "12",
+        "8",
+        "10",
+        "7"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "In Olympic heptathlon, how many events do athletes compete in?",
+      "options": [
+        "7",
+        "8",
+        "10",
+        "5"
+      ],
+      "a": "7"
+    },
+    {
+      "q": "Which winter Olympic sport combines cross-country skiing and rifle shooting?",
+      "options": [
+        "Nordic combined",
+        "Luge",
+        "Biathlon",
+        "Curling"
+      ],
+      "a": "Biathlon"
+    },
+    {
+      "q": "Which winter Olympic sport involves athletes sliding feet-first down an ice track on a small sled?",
+      "options": [
+        "Skeleton",
+        "Bobsleigh",
+        "Luge",
+        "Speed skating"
+      ],
+      "a": "Luge"
+    },
+    {
+      "q": "Which winter Olympic sport involves athletes sliding head-first down an ice track?",
+      "options": [
+        "Bobsleigh",
+        "Skeleton",
+        "Luge",
+        "Short track"
+      ],
+      "a": "Skeleton"
+    },
+    {
+      "q": "What is the round granite object pushed down the ice sheet in curling called?",
+      "options": [
+        "Slider",
+        "Block",
+        "Puck",
+        "Stone"
+      ],
+      "a": "Stone"
+    },
+    {
+      "q": "In Olympic swimming, what are the four strokes performed in an individual medley?",
+      "options": [
+        "Freestyle, butterfly, sidestroke, backstroke",
+        "Butterfly, sidestroke, breaststroke, freestyle",
+        "Breaststroke, backstroke, dog paddle, freestyle",
+        "Butterfly, backstroke, breaststroke, freestyle"
+      ],
+      "a": "Butterfly, backstroke, breaststroke, freestyle"
+    },
+    {
+      "q": "How long is an Olympic marathon race?",
+      "options": [
+        "25.0 miles",
+        "24.5 miles",
+        "26.2 miles",
+        "28.0 miles"
+      ],
+      "a": "26.2 miles"
+    },
+    {
+      "q": "Which combat sport made its Olympic debut at Tokyo 2020 alongside skateboarding and surfing?",
+      "options": [
+        "Karate",
+        "Judo",
+        "Muay Thai",
+        "Taekwondo"
+      ],
+      "a": "Karate"
+    },
+    {
+      "q": "Which sport returned to the Summer Olympics in 2016 after a 112-year absence?",
+      "options": [
+        "Rugby union",
+        "Golf",
+        "Lacrosse",
+        "Tennis"
+      ],
+      "a": "Golf"
+    },
+    {
+      "q": "In track and field, what is the standard length of one lap around an outdoor Olympic track?",
+      "options": [
+        "200 meters",
+        "300 meters",
+        "400 meters",
+        "500 meters"
+      ],
+      "a": "400 meters"
+    },
+    {
+      "q": "In baseball, what is the distance between consecutive bases on a standard MLB diamond?",
+      "options": [
+        "80 feet",
+        "100 feet",
+        "90 feet",
+        "60 feet"
+      ],
+      "a": "90 feet"
+    },
+    {
+      "q": "In baseball, how far is the pitcher's rubber from home plate?",
+      "options": [
+        "55 feet",
+        "62 feet",
+        "65 feet",
+        "60 feet 6 inches"
+      ],
+      "a": "60 feet 6 inches"
+    },
+    {
+      "q": "In ice hockey, what infraction is called when a player shoots the puck from behind the center red line across the opponent's goal line untouched?",
+      "options": [
+        "Delay of game",
+        "Icing",
+        "Offside",
+        "High-sticking"
+      ],
+      "a": "Icing"
+    },
+    {
+      "q": "In basketball, what is it called when a defensive player illegally interferes with a shot on its downward flight toward the hoop?",
+      "options": [
+        "Flagrant foul",
+        "Goaltending",
+        "Carrying",
+        "Traveling"
+      ],
+      "a": "Goaltending"
+    },
+    {
+      "q": "What is the famous rivalry between FC Barcelona and Real Madrid called?",
+      "options": [
+        "El Clasico",
+        "Superclasico",
+        "Der Klassiker",
+        "Derby della Madonnina"
+      ],
+      "a": "El Clasico"
+    },
+    {
+      "q": "What is the intense Argentine club soccer rivalry between Boca Juniors and River Plate called?",
+      "options": [
+        "Old Firm",
+        "Derby d'Italia",
+        "Superclasico",
+        "El Clasico"
+      ],
+      "a": "Superclasico"
+    },
+    {
+      "q": "What is the classic Scottish soccer rivalry between Celtic and Rangers called?",
+      "options": [
+        "Auld Enemy",
+        "Celtic Clash",
+        "Old Firm",
+        "Highland Derby"
+      ],
+      "a": "Old Firm"
+    },
+    {
+      "q": "What is the storied MLB rivalry between the New York Yankees and Boston Red Sox's most famous playoff comeback year?",
+      "options": [
+        "2001",
+        "2013",
+        "2007",
+        "2004"
+      ],
+      "a": "2004"
+    },
+    {
+      "q": "Which two NBA franchises faced off in the Finals three times in the 1980s behind Magic Johnson and Larry Bird?",
+      "options": [
+        "Rockets and Celtics",
+        "Lakers and Celtics",
+        "Sixers and Lakers",
+        "Bulls and Pistons"
+      ],
+      "a": "Lakers and Celtics"
+    },
+    {
+      "q": "What was the name of the 1980 U.S. Olympic men's hockey upset victory over the Soviet Union?",
+      "options": [
+        "Ice Storm",
+        "Lake Placid Shock",
+        "Cold War Classic",
+        "Miracle on Ice"
+      ],
+      "a": "Miracle on Ice"
+    },
+    {
+      "q": "Which two boxers fought in the famous 'Rumble in the Jungle' in 1974?",
+      "options": [
+        "Muhammad Ali and Joe Frazier",
+        "Mike Tyson and Evander Holyfield",
+        "Joe Frazier and George Foreman",
+        "Muhammad Ali and George Foreman"
+      ],
+      "a": "Muhammad Ali and George Foreman"
+    },
+    {
+      "q": "In which country was the 1974 'Rumble in the Jungle' boxing match staged?",
+      "options": [
+        "United States",
+        "Philippines",
+        "Nigeria",
+        "Zaire"
+      ],
+      "a": "Zaire"
+    },
+    {
+      "q": "What was the famous 1975 third boxing bout between Muhammad Ali and Joe Frazier called?",
+      "options": [
+        "Rumble in the Jungle",
+        "Fight of the Century",
+        "Brawl in Vegas",
+        "Thrilla in Manila"
+      ],
+      "a": "Thrilla in Manila"
+    },
+    {
+      "q": "Which famous NFL play in 1972 saw Pittsburgh Steelers RB Franco Harris catch a deflected pass to beat Oakland?",
+      "options": [
+        "The Catch",
+        "Music City Miracle",
+        "Hail Mary",
+        "Immaculate Reception"
+      ],
+      "a": "Immaculate Reception"
+    },
+    {
+      "q": "Which 1982 NFC Championship game play saw Dwight Clark leap to catch a Joe Montana touchdown pass?",
+      "options": [
+        "Helmet Catch",
+        "The Catch",
+        "Immaculate Reception",
+        "Minneapolis Miracle"
+      ],
+      "a": "The Catch"
+    },
+    {
+      "q": "Which annual college football rivalry game is played between Army and Navy?",
+      "options": [
+        "Red River Rivalry",
+        "Iron Bowl",
+        "The Game",
+        "Army-Navy Game"
+      ],
+      "a": "Army-Navy Game"
+    },
+    {
+      "q": "Which college football rivalry is famously known as the 'Iron Bowl'?",
+      "options": [
+        "Michigan vs. Ohio State",
+        "Florida vs. Georgia",
+        "Texas vs. Oklahoma",
+        "Alabama vs. Auburn"
+      ],
+      "a": "Alabama vs. Auburn"
+    },
+    {
+      "q": "Which college football rivalry is simply called 'The Game'?",
+      "options": [
+        "Notre Dame vs. USC",
+        "Georgia vs. Florida",
+        "Michigan vs. Ohio State",
+        "Clemson vs. South Carolina"
+      ],
+      "a": "Michigan vs. Ohio State"
+    },
+    {
+      "q": "Which baseball player ended a 19-year drought for the Red Sox in 2004 with his walk-off hits in the ALCS?",
+      "options": [
+        "David Ortiz",
+        "Pedro Martinez",
+        "Manny Ramirez",
+        "Derek Jeter"
+      ],
+      "a": "David Ortiz"
+    },
+    {
+      "q": "Which coach led the UCLA men's basketball team to 10 NCAA titles in 12 seasons?",
+      "options": [
+        "Bob Knight",
+        "John Wooden",
+        "Dean Smith",
+        "Mike Krzyzewski"
+      ],
+      "a": "John Wooden"
+    },
+    {
+      "q": "Which NFL team beat the New England Patriots twice in the Super Bowl led by quarterback Eli Manning?",
+      "options": [
+        "Baltimore Ravens",
+        "Green Bay Packers",
+        "Philadelphia Eagles",
+        "New York Giants"
+      ],
+      "a": "New York Giants"
+    },
+    {
+      "q": "Which country hosted the first modern Olympic Games in 1896?",
+      "options": [
+        "France",
+        "United Kingdom",
+        "United States",
+        "Greece"
+      ],
+      "a": "Greece"
+    }
+  ],
+  "hard": [
+    {
+      "q": "Who is the only pitcher to throw a perfect game in the World Series?",
+      "options": [
+        "Don Larsen",
+        "Sandy Koufax",
+        "Nolan Ryan",
+        "Whitey Ford"
+      ],
+      "a": "Don Larsen"
+    },
+    {
+      "q": "Who was the last MLB player to win the Triple Crown in hitting?",
+      "options": [
+        "Mike Trout",
+        "Albert Pujols",
+        "Miguel Cabrera",
+        "Ted Williams"
+      ],
+      "a": "Miguel Cabrera"
+    },
+    {
+      "q": "Which MLB player was the last to bat .400 or better over a full season?",
+      "options": [
+        "Ted Williams",
+        "Stan Musial",
+        "Tony Gwynn",
+        "Rod Carew"
+      ],
+      "a": "Ted Williams"
+    },
+    {
+      "q": "Who is the only player elected to the Baseball Hall of Fame on a unanimous vote?",
+      "options": [
+        "Mariano Rivera",
+        "Babe Ruth",
+        "Ken Griffey Jr.",
+        "Derek Jeter"
+      ],
+      "a": "Mariano Rivera"
+    },
+    {
+      "q": "What was the infamous curse associated with the Chicago Cubs' 108-year World Series drought?",
+      "options": [
+        "Curse of the Billy Goat",
+        "Black Sox Curse",
+        "Curse of the Bambino",
+        "Curse of Coogan's Bluff"
+      ],
+      "a": "Curse of the Billy Goat"
+    },
+    {
+      "q": "Which pitcher holds the MLB single-season record for strikeouts in the modern era (post-1900)?",
+      "options": [
+        "Nolan Ryan",
+        "Sandy Koufax",
+        "Pedro Martinez",
+        "Randy Johnson"
+      ],
+      "a": "Nolan Ryan"
+    },
+    {
+      "q": "Which dual-sport star is the only athlete to play in both a World Series and a Super Bowl?",
+      "options": [
+        "Brian Jordan",
+        "Danny Ainge",
+        "Bo Jackson",
+        "Deion Sanders"
+      ],
+      "a": "Deion Sanders"
+    },
+    {
+      "q": "Which player broke Babe Ruth's single-season home run record by hitting 61 in 1961?",
+      "options": [
+        "Hank Aaron",
+        "Willie Mays",
+        "Mickey Mantle",
+        "Roger Maris"
+      ],
+      "a": "Roger Maris"
+    },
+    {
+      "q": "Who was the first MLB player to have his jersey number retired?",
+      "options": [
+        "Lou Gehrig",
+        "Ty Cobb",
+        "Babe Ruth",
+        "Jackie Robinson"
+      ],
+      "a": "Lou Gehrig"
+    },
+    {
+      "q": "Which relief pitcher threw the famous 105.8 mph fastball recorded by PITCHf/x in 2010?",
+      "options": [
+        "Aroldis Chapman",
+        "Nolan Ryan",
+        "Jacob deGrom",
+        "Randy Johnson"
+      ],
+      "a": "Aroldis Chapman"
+    },
+    {
+      "q": "Which MLB franchise broke the curse of the Bambino in 2004 after overcoming a 3-0 deficit in the ALCS?",
+      "options": [
+        "Chicago Cubs",
+        "Chicago White Sox",
+        "Boston Red Sox",
+        "Cleveland Guardians"
+      ],
+      "a": "Boston Red Sox"
+    },
+    {
+      "q": "Who hit the dramatic 'Shot Heard 'Round the World' home run in 1951?",
+      "options": [
+        "Kirk Gibson",
+        "Bobby Thomson",
+        "Bill Mazeroski",
+        "Carlton Fisk"
+      ],
+      "a": "Bobby Thomson"
+    },
+    {
+      "q": "Who hit the only Game 7 walk-off home run in World Series history?",
+      "options": [
+        "Bill Mazeroski",
+        "Kirk Gibson",
+        "Joe Carter",
+        "David Freese"
+      ],
+      "a": "Bill Mazeroski"
+    },
+    {
+      "q": "Which Hall of Fame catcher served as an OSS spy during World War II?",
+      "options": [
+        "Roy Campanella",
+        "Johnny Bench",
+        "Yogi Berra",
+        "Moe Berg"
+      ],
+      "a": "Moe Berg"
+    },
+    {
+      "q": "Who was the first African American head coach to win a Super Bowl?",
+      "options": [
+        "Lovie Smith",
+        "Mike Tomlin",
+        "Art Shell",
+        "Tony Dungy"
+      ],
+      "a": "Tony Dungy"
+    },
+    {
+      "q": "Which coach has won the most Super Bowls as a head coach?",
+      "options": [
+        "Chuck Noll",
+        "Bill Belichick",
+        "Andy Reid",
+        "Bill Walsh"
+      ],
+      "a": "Bill Belichick"
+    },
+    {
+      "q": "Who is the only NFL player to win Super Bowl MVP while playing for the losing team?",
+      "options": [
+        "Kurt Warner",
+        "Joe Namath",
+        "Randy White",
+        "Chuck Howley"
+      ],
+      "a": "Chuck Howley"
+    },
+    {
+      "q": "Which NFL quarterback threw the original 'Hail Mary' pass in a 1975 playoff game?",
+      "options": [
+        "Terry Bradshaw",
+        "Dan Marino",
+        "Roger Staubach",
+        "Fran Tarkenton"
+      ],
+      "a": "Roger Staubach"
+    },
+    {
+      "q": "Who was the first defensive player to win the AP NFL MVP award?",
+      "options": [
+        "Lawrence Taylor",
+        "Alan Page",
+        "Reggie White",
+        "Dick Butkus"
+      ],
+      "a": "Alan Page"
+    },
+    {
+      "q": "Which NFL franchise lost four consecutive Super Bowls from Super Bowl XXV through XXVIII?",
+      "options": [
+        "Minnesota Vikings",
+        "Denver Broncos",
+        "Buffalo Bills",
+        "New England Patriots"
+      ],
+      "a": "Buffalo Bills"
+    },
+    {
+      "q": "Which quarterback led the New York Jets to their famous upset in Super Bowl III?",
+      "options": [
+        "Joe Namath",
+        "Len Dawson",
+        "Bart Starr",
+        "Johnny Unitas"
+      ],
+      "a": "Joe Namath"
+    },
+    {
+      "q": "Which NFL city hosted the 'Ice Bowl' 1967 NFL Championship Game?",
+      "options": [
+        "Chicago",
+        "Cleveland",
+        "Buffalo",
+        "Green Bay"
+      ],
+      "a": "Green Bay"
+    },
+    {
+      "q": "Who holds the NFL record for the longest field goal made in a regular-season game at 66 yards?",
+      "options": [
+        "Tom Dempsey",
+        "Justin Tucker",
+        "Harrison Butker",
+        "Matt Prater"
+      ],
+      "a": "Justin Tucker"
+    },
+    {
+      "q": "Which wide receiver was drafted first overall in the NFL Draft in 1996?",
+      "options": [
+        "Marvin Harrison",
+        "Keyshawn Johnson",
+        "Randy Moss",
+        "Terrell Owens"
+      ],
+      "a": "Keyshawn Johnson"
+    },
+    {
+      "q": "Which NFL team became the first wild-card team to win the Super Bowl in Super Bowl XV?",
+      "options": [
+        "Oakland Raiders",
+        "Pittsburgh Steelers",
+        "New York Giants",
+        "Denver Broncos"
+      ],
+      "a": "Oakland Raiders"
+    },
+    {
+      "q": "Which coach pioneered the 'West Coast Offense' with the San Francisco 49ers in the 1980s?",
+      "options": [
+        "Vince Lombardi",
+        "Tom Landry",
+        "Don Coryell",
+        "Bill Walsh"
+      ],
+      "a": "Bill Walsh"
+    },
+    {
+      "q": "Who was the first NFL running back to rush for over 2,000 yards in a single season?",
+      "options": [
+        "Walter Payton",
+        "Eric Dickerson",
+        "O.J. Simpson",
+        "Jim Brown"
+      ],
+      "a": "O.J. Simpson"
+    },
+    {
+      "q": "Which Hall of Fame NFL player won both a Heisman Trophy and a Super Bowl MVP as a defensive back/returner?",
+      "options": [
+        "Marcus Allen",
+        "Desmond Howard",
+        "Charles Woodson",
+        "Reggie Bush"
+      ],
+      "a": "Desmond Howard"
+    },
+    {
+      "q": "Who is the only player to win NBA MVP, Finals MVP, and Defensive Player of the Year in the same season?",
+      "options": [
+        "Hakeem Olajuwon",
+        "Giannis Antetokounmpo",
+        "Michael Jordan",
+        "LeBron James"
+      ],
+      "a": "Hakeem Olajuwon"
+    },
+    {
+      "q": "Which NBA player is depicted in silhouette on the league's official logo?",
+      "options": [
+        "Bill Russell",
+        "Michael Jordan",
+        "Magic Johnson",
+        "Jerry West"
+      ],
+      "a": "Jerry West"
+    },
+    {
+      "q": "Who was the first international player drafted first overall in the NBA Draft who never played U.S. college basketball?",
+      "options": [
+        "Hakeem Olajuwon",
+        "Dirk Nowitzki",
+        "Andrea Bargnani",
+        "Yao Ming"
+      ],
+      "a": "Yao Ming"
+    },
+    {
+      "q": "Who is the only player to win NBA Finals MVP with three different franchises?",
+      "options": [
+        "LeBron James",
+        "Kevin Durant",
+        "Kawhi Leonard",
+        "Shaquille O'Neal"
+      ],
+      "a": "LeBron James"
+    },
+    {
+      "q": "Who holds the record for the most NBA championships won as a player with 11?",
+      "options": [
+        "Sam Jones",
+        "Michael Jordan",
+        "Robert Horry",
+        "Bill Russell"
+      ],
+      "a": "Bill Russell"
+    },
+    {
+      "q": "Which team defeated the 73-9 Golden State Warriors in the 2016 NBA Finals after trailing 3-1?",
+      "options": [
+        "Toronto Raptors",
+        "San Antonio Spurs",
+        "Oklahoma City Thunder",
+        "Cleveland Cavaliers"
+      ],
+      "a": "Cleveland Cavaliers"
+    },
+    {
+      "q": "Who is the youngest player to ever win the NBA regular-season MVP award?",
+      "options": [
+        "Giannis Antetokounmpo",
+        "Derrick Rose",
+        "LeBron James",
+        "Wes Unseld"
+      ],
+      "a": "Derrick Rose"
+    },
+    {
+      "q": "Which NBA franchise holds the record for the longest winning streak in a single season at 33 games?",
+      "options": [
+        "Golden State Warriors",
+        "Chicago Bulls",
+        "Los Angeles Lakers",
+        "Miami Heat"
+      ],
+      "a": "Los Angeles Lakers"
+    },
+    {
+      "q": "Who hit the iconic 'Flu Game' performance in Game 5 of the 1997 NBA Finals?",
+      "options": [
+        "Karl Malone",
+        "John Stockton",
+        "Michael Jordan",
+        "Scottie Pippen"
+      ],
+      "a": "Michael Jordan"
+    },
+    {
+      "q": "Which coach holds the record for the most NBA championships won as a head coach with 11?",
+      "options": [
+        "Phil Jackson",
+        "Gregg Popovich",
+        "Red Auerbach",
+        "Pat Riley"
+      ],
+      "a": "Phil Jackson"
+    },
+    {
+      "q": "Which player won the NBA's very first Defensive Player of the Year award in 1983?",
+      "options": [
+        "Michael Cooper",
+        "Sidney Moncrief",
+        "Dennis Rodman",
+        "Mark Eaton"
+      ],
+      "a": "Sidney Moncrief"
+    },
+    {
+      "q": "Who was the first player to record a quadruple-double in an official NBA game?",
+      "options": [
+        "Alvin Robertson",
+        "Hakeem Olajuwon",
+        "Nate Thurmond",
+        "David Robinson"
+      ],
+      "a": "Nate Thurmond"
+    },
+    {
+      "q": "Which country won the very first FIFA World Cup in 1930?",
+      "options": [
+        "Uruguay",
+        "Italy",
+        "Argentina",
+        "Brazil"
+      ],
+      "a": "Uruguay"
+    },
+    {
+      "q": "What was the name of the original FIFA World Cup trophy used from 1930 to 1970?",
+      "options": [
+        "Jules Rimet Trophy",
+        "Golden Nike",
+        "Copa Mundial",
+        "Henri Delaunay Trophy"
+      ],
+      "a": "Jules Rimet Trophy"
+    },
+    {
+      "q": "Which club is the only one to go unbeaten through an entire 38-game English Premier League season in 2003-04?",
+      "options": [
+        "Arsenal",
+        "Chelsea",
+        "Manchester United",
+        "Liverpool"
+      ],
+      "a": "Arsenal"
+    },
+    {
+      "q": "Which goalkeeper scored the most career goals in professional soccer history?",
+      "options": [
+        "Rogerio Ceni",
+        "Jose Luis Chilavert",
+        "Rene Higuita",
+        "Manuel Neuer"
+      ],
+      "a": "Rogerio Ceni"
+    },
+    {
+      "q": "Who was the first African country to reach the semifinals of a FIFA Men's World Cup?",
+      "options": [
+        "Cameroon",
+        "Morocco",
+        "Senegal",
+        "Ghana"
+      ],
+      "a": "Morocco"
+    },
+    {
+      "q": "Which Spanish forward scored the 106th-minute extra-time winner in the 2026 FIFA World Cup final?",
+      "options": [
+        "Pedro Porro",
+        "Mikel Oyarzabal",
+        "Ferran Torres",
+        "Lamine Yamal"
+      ],
+      "a": "Ferran Torres"
+    },
+    {
+      "q": "Which manager led Real Madrid to three consecutive UEFA Champions League titles from 2016 to 2018?",
+      "options": [
+        "Carlo Ancelotti",
+        "Pep Guardiola",
+        "Zinedine Zidane",
+        "Jose Mourinho"
+      ],
+      "a": "Zinedine Zidane"
+    },
+    {
+      "q": "Which country won the very first FIFA Women's World Cup in 1991?",
+      "options": [
+        "United States",
+        "Norway",
+        "Sweden",
+        "Germany"
+      ],
+      "a": "United States"
+    },
+    {
+      "q": "Who scored the infamous 'Hand of God' goal in the 1986 World Cup quarterfinal?",
+      "options": [
+        "Gabriel Batistuta",
+        "Jorge Valdano",
+        "Diego Maradona",
+        "Mario Kempes"
+      ],
+      "a": "Diego Maradona"
+    },
+    {
+      "q": "Which Scottish club became the first British team to win the European Cup in 1967?",
+      "options": [
+        "Rangers",
+        "Liverpool",
+        "Manchester United",
+        "Celtic"
+      ],
+      "a": "Celtic"
+    },
+    {
+      "q": "Which player scored the fastest goal in FIFA Men's World Cup history at 11 seconds in 2002?",
+      "options": [
+        "Clint Dempsey",
+        "Bryan Robson",
+        "Hakan Sukur",
+        "Kylian Mbappe"
+      ],
+      "a": "Hakan Sukur"
+    },
+    {
+      "q": "Who was the last NHL goaltender to win the Hart Memorial Trophy as league MVP?",
+      "options": [
+        "Jose Theodore",
+        "Dominik Hasek",
+        "Martin Brodeur",
+        "Carey Price"
+      ],
+      "a": "Carey Price"
+    },
+    {
+      "q": "Which NHL team won four consecutive Stanley Cups from 1980 to 1983?",
+      "options": [
+        "New York Islanders",
+        "Montreal Canadiens",
+        "Pittsburgh Penguins",
+        "Edmonton Oilers"
+      ],
+      "a": "New York Islanders"
+    },
+    {
+      "q": "Who holds the NHL record for most career points by a defenseman?",
+      "options": [
+        "Bobby Orr",
+        "Paul Coffey",
+        "Ray Bourque",
+        "Nicklas Lidstrom"
+      ],
+      "a": "Ray Bourque"
+    },
+    {
+      "q": "Who is the only male tennis player to complete the calendar-year Grand Slam twice?",
+      "options": [
+        "Don Budge",
+        "Roger Federer",
+        "Novak Djokovic",
+        "Rod Laver"
+      ],
+      "a": "Rod Laver"
+    },
+    {
+      "q": "Who won the longest match in Wimbledon history, an 11-hour, 5-minute contest in 2010?",
+      "options": [
+        "Nicolas Mahut",
+        "John Isner",
+        "Andy Roddick",
+        "Roger Federer"
+      ],
+      "a": "John Isner"
+    },
+    {
+      "q": "Who was the first woman to complete a 'Golden Slam' (all four majors and Olympic singles gold in one year)?",
+      "options": [
+        "Serena Williams",
+        "Martina Navratilova",
+        "Chris Evert",
+        "Steffi Graf"
+      ],
+      "a": "Steffi Graf"
+    },
+    {
+      "q": "Which golfer won the 'Tiger Slam' by holding all four major championship trophies simultaneously in 2001?",
+      "options": [
+        "Bobby Jones",
+        "Jack Nicklaus",
+        "Ben Hogan",
+        "Tiger Woods"
+      ],
+      "a": "Tiger Woods"
+    },
+    {
+      "q": "Which golfer won the Grand Slam of amateur golf in 1930 and later co-founded Augusta National?",
+      "options": [
+        "Byron Nelson",
+        "Ben Hogan",
+        "Bobby Jones",
+        "Gene Sarazen"
+      ],
+      "a": "Bobby Jones"
+    },
+    {
+      "q": "In what year did Formula 1 hold its very first World Championship season?",
+      "options": [
+        "1950",
+        "1960",
+        "1946",
+        "1955"
+      ],
+      "a": "1950"
+    },
+    {
+      "q": "Which Brazilian Formula 1 legend won three world championships with McLaren before dying at Imola in 1994?",
+      "options": [
+        "Rubens Barrichello",
+        "Emerson Fittipaldi",
+        "Ayrton Senna",
+        "Nelson Piquet"
+      ],
+      "a": "Ayrton Senna"
+    },
+    {
+      "q": "Who holds the record for winning the most consecutive Formula 1 Grands Prix in a single season with 10 in 2023?",
+      "options": [
+        "Max Verstappen",
+        "Lewis Hamilton",
+        "Sebastian Vettel",
+        "Michael Schumacher"
+      ],
+      "a": "Max Verstappen"
+    },
+    {
+      "q": "Which Brazilian MMA legend became the first woman to hold two UFC titles simultaneously?",
+      "options": [
+        "Valentina Shevchenko",
+        "Amanda Nunes",
+        "Ronda Rousey",
+        "Cris Cyborg"
+      ],
+      "a": "Amanda Nunes"
+    },
+    {
+      "q": "Who was the only heavyweight boxing champion in history to retire undefeated without a single loss or draw?",
+      "options": [
+        "Lennox Lewis",
+        "Floyd Mayweather Jr.",
+        "Rocky Marciano",
+        "Gene Tunney"
+      ],
+      "a": "Rocky Marciano"
+    },
+    {
+      "q": "Who was the first gymnast to earn a perfect 10.0 score in Olympic competition?",
+      "options": [
+        "Mary Lou Retton",
+        "Nadia Comaneci",
+        "Simone Biles",
+        "Olga Korbut"
+      ],
+      "a": "Nadia Comaneci"
+    },
+    {
+      "q": "Which city became the first to host the Summer Olympic Games three times?",
+      "options": [
+        "Los Angeles",
+        "London",
+        "Athens",
+        "Paris"
+      ],
+      "a": "London"
+    },
+    {
+      "q": "In what year did the modern Winter Olympic Games debut in Chamonix, France?",
+      "options": [
+        "1924",
+        "1920",
+        "1908",
+        "1932"
+      ],
+      "a": "1924"
+    },
+    {
+      "q": "Which marathon runner ran a sub-2-hour marathon in an unofficial pace-assisted trial in Vienna in 2019?",
+      "options": [
+        "Eliud Kipchoge",
+        "Kenenisa Bekele",
+        "Haile Gebrselassie",
+        "Kelvin Kiptum"
+      ],
+      "a": "Eliud Kipchoge"
+    },
+    {
+      "q": "Which country won the first-ever Olympic gold medal in men's basketball in 1936?",
+      "options": [
+        "Soviet Union",
+        "United States",
+        "Mexico",
+        "Canada"
+      ],
+      "a": "United States"
+    }
+  ]
+}

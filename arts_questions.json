@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "Who painted the Mona Lisa?",
+      "options": [
+        "Michelangelo",
+        "Leonardo da Vinci",
+        "Raphael",
+        "Donatello"
+      ],
+      "a": "Leonardo da Vinci"
+    },
+    {
+      "q": "Which Dutch painter created The Starry Night?",
+      "options": [
+        "Piet Mondrian",
+        "Vincent van Gogh",
+        "Johannes Vermeer",
+        "Rembrandt"
+      ],
+      "a": "Vincent van Gogh"
+    },
+    {
+      "q": "Who painted the famous expressionist work The Scream?",
+      "options": [
+        "Paul Gauguin",
+        "Gustav Klimt",
+        "Edvard Munch",
+        "Wassily Kandinsky"
+      ],
+      "a": "Edvard Munch"
+    },
+    {
+      "q": "Which painting by Johannes Vermeer features a young woman wearing a blue and yellow turban?",
+      "options": [
+        "The Art of Painting",
+        "Girl with a Pearl Earring",
+        "The Milkmaid",
+        "The Astronomer"
+      ],
+      "a": "Girl with a Pearl Earring"
+    },
+    {
+      "q": "Which Renaissance mural by Leonardo da Vinci depicts Jesus dining with his twelve apostles?",
+      "options": [
+        "The School of Athens",
+        "The Wedding at Cana",
+        "The Calling of Saint Matthew",
+        "The Last Supper"
+      ],
+      "a": "The Last Supper"
+    },
+    {
+      "q": "Whose surrealist painting The Persistence of Memory is famous for its melting pocket watches?",
+      "options": [
+        "Max Ernst",
+        "Rene Magritte",
+        "Salvador Dali",
+        "Joan Miro"
+      ],
+      "a": "Salvador Dali"
+    },
+    {
+      "q": "Which American Pop artist became famous for paintings of Campbell's Soup Cans?",
+      "options": [
+        "Keith Haring",
+        "Jasper Johns",
+        "Roy Lichtenstein",
+        "Andy Warhol"
+      ],
+      "a": "Andy Warhol"
+    },
+    {
+      "q": "Claude Monet is widely known for his peaceful paintings of what floating flowers?",
+      "options": [
+        "Tulips",
+        "Sunflowers",
+        "Roses",
+        "Water lilies"
+      ],
+      "a": "Water lilies"
+    },
+    {
+      "q": "Grant Wood's painting American Gothic shows a stern farmer holding what tool?",
+      "options": [
+        "A shovel",
+        "An axe",
+        "A pitchfork",
+        "A scythe"
+      ],
+      "a": "A pitchfork"
+    },
+    {
+      "q": "Sandro Botticelli's The Birth of Venus shows the Roman goddess emerging from the sea inside what?",
+      "options": [
+        "A giant scallop shell",
+        "A lotus blossom",
+        "A golden chariot",
+        "A wooden boat"
+      ],
+      "a": "A giant scallop shell"
+    },
+    {
+      "q": "Who painted the ceiling of the Sistine Chapel in Vatican City?",
+      "options": [
+        "Leonardo da Vinci",
+        "Michelangelo",
+        "Titian",
+        "Caravaggio"
+      ],
+      "a": "Michelangelo"
+    },
+    {
+      "q": "Which Austrian painter created the shimmering gold-leaf painting The Kiss?",
+      "options": [
+        "Gustav Klimt",
+        "Oskar Kokoschka",
+        "Albrecht Durer",
+        "Egon Schiele"
+      ],
+      "a": "Gustav Klimt"
+    },
+    {
+      "q": "In Rene Magritte's The Son of Man, what object floats in front of the bowler-hatted man's face?",
+      "options": [
+        "A pocket watch",
+        "A red rose",
+        "A green apple",
+        "A white dove"
+      ],
+      "a": "A green apple"
+    },
+    {
+      "q": "Which style of painting uses tiny dots of color that blend in the viewer's eye, famously used in A Sunday Afternoon on the Island of La Grande Jatte?",
+      "options": [
+        "Pointillism",
+        "Cubism",
+        "Fauvism",
+        "Surrealism"
+      ],
+      "a": "Pointillism"
+    },
+    {
+      "q": "Which American painter created the iconic late-night diner scene Nighthawks?",
+      "options": [
+        "Andrew Wyeth",
+        "Edward Hopper",
+        "Georgia O'Keeffe",
+        "Norman Rockwell"
+      ],
+      "a": "Edward Hopper"
+    },
+    {
+      "q": "Pablo Picasso's massive black-and-white anti-war painting Guernica protests the bombing of a town in which country?",
+      "options": [
+        "Spain",
+        "Italy",
+        "Germany",
+        "France"
+      ],
+      "a": "Spain"
+    },
+    {
+      "q": "Which Japanese woodblock print by Hokusai shows a towering blue ocean wave threatening small boats?",
+      "options": [
+        "Sudden Shower over Shin-Ohashi",
+        "Plum Park in Kameido",
+        "Red Fuji",
+        "The Great Wave off Kanagawa"
+      ],
+      "a": "The Great Wave off Kanagawa"
+    },
+    {
+      "q": "Which Rembrandt masterpiece depicts a civic militia group stepping out of the shadows?",
+      "options": [
+        "The Syndics",
+        "The Anatomy Lesson",
+        "Self-Portrait with Two Circles",
+        "The Night Watch"
+      ],
+      "a": "The Night Watch"
+    },
+    {
+      "q": "James McNeill Whistler's famous grey-toned portrait Arrangement in Grey and Black No. 1 is commonly known as what?",
+      "options": [
+        "The Blue Boy",
+        "Whistler's Mother",
+        "American Gothic",
+        "Christina's World"
+      ],
+      "a": "Whistler's Mother"
+    },
+    {
+      "q": "Which French artist is especially famous for paintings and pastels of ballet dancers?",
+      "options": [
+        "Camille Pissarro",
+        "Henri Matisse",
+        "Edgar Degas",
+        "Paul Cezanne"
+      ],
+      "a": "Edgar Degas"
+    },
+    {
+      "q": "During his early 'Blue Period,' which Spanish artist painted somber scenes mostly in shades of blue?",
+      "options": [
+        "El Greco",
+        "Pablo Picasso",
+        "Diego Velazquez",
+        "Francisco Goya"
+      ],
+      "a": "Pablo Picasso"
+    },
+    {
+      "q": "Which American illustrator was beloved for his warm, humorous Saturday Evening Post magazine covers?",
+      "options": [
+        "Edward Hopper",
+        "John Singer Sargent",
+        "Norman Rockwell",
+        "Winslow Homer"
+      ],
+      "a": "Norman Rockwell"
+    },
+    {
+      "q": "Which Mexican artist is renowned for vivid self-portraits featuring flowers, animals, and bold traditional clothing?",
+      "options": [
+        "Diego Rivera",
+        "Frida Kahlo",
+        "Remedios Varo",
+        "Tamara de Lempicka"
+      ],
+      "a": "Frida Kahlo"
+    },
+    {
+      "q": "Which artist painted huge, colorful close-ups of desert flowers and bleached cow skulls?",
+      "options": [
+        "Helen Frankenthaler",
+        "Mary Cassatt",
+        "Agnes Martin",
+        "Georgia O'Keeffe"
+      ],
+      "a": "Georgia O'Keeffe"
+    },
+    {
+      "q": "Which artist became famous for splashing and dripping paint across large canvases laid on the floor?",
+      "options": [
+        "Robert Rauschenberg",
+        "Jackson Pollock",
+        "Willem de Kooning",
+        "Mark Rothko"
+      ],
+      "a": "Jackson Pollock"
+    },
+    {
+      "q": "Which towering marble sculpture by Michelangelo depicts a biblical hero before fighting Goliath?",
+      "options": [
+        "Perseus",
+        "David",
+        "Pieta",
+        "Moses"
+      ],
+      "a": "David"
+    },
+    {
+      "q": "Who sculpted the famous bronze figure of a seated man deep in thought, known as The Thinker?",
+      "options": [
+        "Alberto Giacometti",
+        "Gian Lorenzo Bernini",
+        "Auguste Rodin",
+        "Donatello"
+      ],
+      "a": "Auguste Rodin"
+    },
+    {
+      "q": "Which ancient Greek marble statue of Aphrodite, displayed in the Louvre, is famously missing both arms?",
+      "options": [
+        "Winged Victory of Samothrace",
+        "Discobolus",
+        "Venus de Milo",
+        "Laocoon"
+      ],
+      "a": "Venus de Milo"
+    },
+    {
+      "q": "Which massive granite sculpture in South Dakota features the faces of four U.S. presidents?",
+      "options": [
+        "The Alamo",
+        "Stone Mountain",
+        "Crazy Horse Memorial",
+        "Mount Rushmore"
+      ],
+      "a": "Mount Rushmore"
+    },
+    {
+      "q": "Which ancient collection of thousands of life-sized clay soldiers was discovered guarding China's first emperor's tomb?",
+      "options": [
+        "The Jade Legion",
+        "The Han Dynasty Warriors",
+        "The Terracotta Army",
+        "The Forbidden Guard"
+      ],
+      "a": "The Terracotta Army"
+    },
+    {
+      "q": "Which French sculptor designed the Statue of Liberty?",
+      "options": [
+        "Auguste Rodin",
+        "Camille Claudel",
+        "Edgar Degas",
+        "Frederic Auguste Bartholdi"
+      ],
+      "a": "Frederic Auguste Bartholdi"
+    },
+    {
+      "q": "In which European city is the Louvre Museum located?",
+      "options": [
+        "Madrid",
+        "Rome",
+        "London",
+        "Paris"
+      ],
+      "a": "Paris"
+    },
+    {
+      "q": "Which major New York City museum sits on Fifth Avenue along Museum Mile and is nicknamed 'The Met'?",
+      "options": [
+        "Metropolitan Museum of Art",
+        "Museum of Modern Art",
+        "Whitney Museum",
+        "Frick Collection"
+      ],
+      "a": "Metropolitan Museum of Art"
+    },
+    {
+      "q": "Which famous London museum houses the Rosetta Stone and the Elgin Marbles?",
+      "options": [
+        "The National Gallery",
+        "Victoria and Albert Museum",
+        "Tate Modern",
+        "The British Museum"
+      ],
+      "a": "The British Museum"
+    },
+    {
+      "q": "Which renowned art museum is the premier national gallery in Madrid, Spain?",
+      "options": [
+        "Museo del Prado",
+        "Uffizi Gallery",
+        "Rijksmuseum",
+        "Hermitage Museum"
+      ],
+      "a": "Museo del Prado"
+    },
+    {
+      "q": "Which historic gallery in Florence, Italy, houses Botticelli's finest Renaissance paintings?",
+      "options": [
+        "Uffizi Gallery",
+        "Galleria Borghese",
+        "Vatican Museums",
+        "Museo Egizio"
+      ],
+      "a": "Uffizi Gallery"
+    },
+    {
+      "q": "Which Frank Lloyd Wright-designed New York museum is famous for its white spiral ramp?",
+      "options": [
+        "Solomon R. Guggenheim Museum",
+        "New Museum",
+        "Brooklyn Museum",
+        "Metropolitan Museum of Art"
+      ],
+      "a": "Solomon R. Guggenheim Museum"
+    },
+    {
+      "q": "What is the traditional Japanese art of folding paper into decorative shapes without cutting?",
+      "options": [
+        "Origami",
+        "Kintsugi",
+        "Sumi-e",
+        "Ikebana"
+      ],
+      "a": "Origami"
+    },
+    {
+      "q": "What high-temperature oven is used to fire clay pottery and harden ceramics?",
+      "options": [
+        "Kiln",
+        "Forge",
+        "Foundry",
+        "Loom"
+      ],
+      "a": "Kiln"
+    },
+    {
+      "q": "Which art form involves gluing together different materials like paper, photos, and fabric onto a flat surface?",
+      "options": [
+        "Engraving",
+        "Collage",
+        "Fresco",
+        "Etching"
+      ],
+      "a": "Collage"
+    },
+    {
+      "q": "In traditional painting theory, what are the three primary colors?",
+      "options": [
+        "Red, green, and blue",
+        "Red, yellow, and blue",
+        "Cyan, magenta, and black",
+        "Orange, green, and purple"
+      ],
+      "a": "Red, yellow, and blue"
+    },
+    {
+      "q": "Mixing equal parts of blue and yellow paint produces which secondary color?",
+      "options": [
+        "Brown",
+        "Purple",
+        "Green",
+        "Orange"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "Mixing red and blue paint creates which secondary color?",
+      "options": [
+        "Orange",
+        "Green",
+        "Teal",
+        "Purple"
+      ],
+      "a": "Purple"
+    },
+    {
+      "q": "Mixing red and yellow paint produces which secondary color?",
+      "options": [
+        "Green",
+        "Orange",
+        "Pink",
+        "Purple"
+      ],
+      "a": "Orange"
+    },
+    {
+      "q": "In color theory, what is a lighter version of a hue created by adding white called?",
+      "options": [
+        "Shade",
+        "Tint",
+        "Pigment",
+        "Tone"
+      ],
+      "a": "Tint"
+    },
+    {
+      "q": "Which colors are generally grouped together as 'warm colors' in visual art?",
+      "options": [
+        "Red, orange, and yellow",
+        "Black, grey, and white",
+        "Brown, slate, and navy",
+        "Blue, green, and purple"
+      ],
+      "a": "Red, orange, and yellow"
+    },
+    {
+      "q": "What flat wooden or plastic board do painters use to hold and mix their paints?",
+      "options": [
+        "Easel",
+        "Chisel",
+        "Palette",
+        "Trowel"
+      ],
+      "a": "Palette"
+    },
+    {
+      "q": "What upright wooden frame holds a canvas steady while an artist paints?",
+      "options": [
+        "Easel",
+        "Loom",
+        "Plinth",
+        "Kiln"
+      ],
+      "a": "Easel"
+    },
+    {
+      "q": "What woven fabric, usually stretched over a wooden frame, is the most common surface for oil paintings?",
+      "options": [
+        "Plaster",
+        "Parchment",
+        "Canvas",
+        "Vellum"
+      ],
+      "a": "Canvas"
+    },
+    {
+      "q": "Which dry, black drawing medium is made from charred sticks of wood?",
+      "options": [
+        "Graphite",
+        "Ink",
+        "Pastel",
+        "Charcoal"
+      ],
+      "a": "Charcoal"
+    },
+    {
+      "q": "Which painting medium uses pigments dissolved in water to create soft, transparent washes?",
+      "options": [
+        "Oil paint",
+        "Encaustic",
+        "Impasto",
+        "Watercolor"
+      ],
+      "a": "Watercolor"
+    },
+    {
+      "q": "Which slow-drying paint uses pigments suspended in linseed or another drying oil?",
+      "options": [
+        "Gouache",
+        "Watercolor",
+        "Oil paint",
+        "Acrylic"
+      ],
+      "a": "Oil paint"
+    },
+    {
+      "q": "What ancient painting technique involves applying pigments directly onto freshly laid wet plaster?",
+      "options": [
+        "Fresco",
+        "Mosaic",
+        "Sculpture",
+        "Lithography"
+      ],
+      "a": "Fresco"
+    },
+    {
+      "q": "What decorative artwork is formed by arranging small pieces of colored glass, stone, or tile?",
+      "options": [
+        "Tapestry",
+        "Relief",
+        "Mosaic",
+        "Etching"
+      ],
+      "a": "Mosaic"
+    },
+    {
+      "q": "What do you call a painting, drawing, or photograph whose main subject is a person's face or likeness?",
+      "options": [
+        "Seascape",
+        "Portrait",
+        "Still life",
+        "Landscape"
+      ],
+      "a": "Portrait"
+    },
+    {
+      "q": "What is a painting or photograph depicting inanimate objects like fruit, flowers, or glassware called?",
+      "options": [
+        "Landscape",
+        "Mural",
+        "Still life",
+        "Genre scene"
+      ],
+      "a": "Still life"
+    },
+    {
+      "q": "What term describes a rectangular artwork that is wider than it is tall?",
+      "options": [
+        "Panoramic relief",
+        "Isometric orientation",
+        "Portrait orientation",
+        "Landscape orientation"
+      ],
+      "a": "Landscape orientation"
+    },
+    {
+      "q": "What do you call a portrait that an artist creates of themselves?",
+      "options": [
+        "Caricature",
+        "Autobiography",
+        "Self-portrait",
+        "Silhouette"
+      ],
+      "a": "Self-portrait"
+    },
+    {
+      "q": "What term describes art that does not attempt to represent recognizable real-world objects, relying instead on shapes, colors, and lines?",
+      "options": [
+        "Realism",
+        "Photorealism",
+        "Classical art",
+        "Abstract art"
+      ],
+      "a": "Abstract art"
+    },
+    {
+      "q": "What is the practice of capturing a quick, loose drawing to plan out a larger artwork?",
+      "options": [
+        "Relief",
+        "Varnish",
+        "Sketch",
+        "Glaze"
+      ],
+      "a": "Sketch"
+    },
+    {
+      "q": "Which iron lattice tower in Paris was built as the entrance arch for the 1889 World's Fair?",
+      "options": [
+        "Eiffel Tower",
+        "Big Ben",
+        "Tour Montparnasse",
+        "Arc de Triomphe"
+      ],
+      "a": "Eiffel Tower"
+    },
+    {
+      "q": "Which ancient Roman amphitheater could hold tens of thousands of spectators for gladiator contests?",
+      "options": [
+        "The Pantheon",
+        "Baths of Caracalla",
+        "Circus Maximus",
+        "The Colosseum"
+      ],
+      "a": "The Colosseum"
+    },
+    {
+      "q": "Which white marble mausoleum in Agra, India, was commissioned by Emperor Shah Jahan?",
+      "options": [
+        "Hawa Mahal",
+        "Qutub Minar",
+        "Taj Mahal",
+        "Red Fort"
+      ],
+      "a": "Taj Mahal"
+    },
+    {
+      "q": "Which ancient temple dedicated to Athena stands atop the Acropolis in Athens, Greece?",
+      "options": [
+        "The Oracle of Delphi",
+        "The Colosseum",
+        "The Erechtheion",
+        "The Parthenon"
+      ],
+      "a": "The Parthenon"
+    },
+    {
+      "q": "Which medieval cathedral in Paris is famous for its Gothic flying buttresses and stained-glass rose windows?",
+      "options": [
+        "Chartres Cathedral",
+        "Notre-Dame Cathedral",
+        "St. Peter's Basilica",
+        "Westminster Abbey"
+      ],
+      "a": "Notre-Dame Cathedral"
+    },
+    {
+      "q": "Which iconic bell tower in Italy is famous worldwide for its unintended tilt?",
+      "options": [
+        "Giotto's Campanile",
+        "Leaning Tower of Pisa",
+        "Torre del Mangia",
+        "St. Mark's Campanile"
+      ],
+      "a": "Leaning Tower of Pisa"
+    },
+    {
+      "q": "Which famous Frank Lloyd Wright house in Pennsylvania is cantilevered dramatically over a waterfall?",
+      "options": [
+        "Villa Savoye",
+        "Taliesin West",
+        "Fallingwater",
+        "Robie House"
+      ],
+      "a": "Fallingwater"
+    },
+    {
+      "q": "What technical drawing or plan shows the layout and dimensions of a building before construction?",
+      "options": [
+        "Blueprint",
+        "Storyboard",
+        "Silhouette",
+        "Fresco"
+      ],
+      "a": "Blueprint"
+    },
+    {
+      "q": "Which colorful decorative window style became a signature feature of Gothic cathedrals?",
+      "options": [
+        "Terra cotta lattice",
+        "Clerestory shutters",
+        "Wrought ironwork",
+        "Stained glass"
+      ],
+      "a": "Stained glass"
+    },
+    {
+      "q": "Which massive ancient Egyptian monuments served as royal tombs for pharaohs?",
+      "options": [
+        "The Pyramids of Giza",
+        "The Hanging Gardens",
+        "The Karnak Pillars",
+        "The Valley of the Temples"
+      ],
+      "a": "The Pyramids of Giza"
+    },
+    {
+      "q": "Who wrote the Pulitzer Prize-winning novel To Kill a Mockingbird?",
+      "options": [
+        "William Faulkner",
+        "Harper Lee",
+        "Truman Capote",
+        "Carson McCullers"
+      ],
+      "a": "Harper Lee"
+    },
+    {
+      "q": "Who authored the Jazz Age novel The Great Gatsby?",
+      "options": [
+        "F. Scott Fitzgerald",
+        "John Steinbeck",
+        "Ernest Hemingway",
+        "Sinclair Lewis"
+      ],
+      "a": "F. Scott Fitzgerald"
+    },
+    {
+      "q": "Who wrote the dystopian novel 1984?",
+      "options": [
+        "George Orwell",
+        "William Golding",
+        "Aldous Huxley",
+        "Ray Bradbury"
+      ],
+      "a": "George Orwell"
+    },
+    {
+      "q": "Which English novelist wrote Pride and Prejudice?",
+      "options": [
+        "Charlotte Bronte",
+        "Emily Bronte",
+        "Jane Austen",
+        "Mary Shelley"
+      ],
+      "a": "Jane Austen"
+    },
+    {
+      "q": "Who wrote The Catcher in the Rye, narrated by teenager Holden Caulfield?",
+      "options": [
+        "Kurt Vonnegut",
+        "J. D. Salinger",
+        "John Updike",
+        "Jack Kerouac"
+      ],
+      "a": "J. D. Salinger"
+    },
+    {
+      "q": "Which British author created the Harry Potter book series?",
+      "options": [
+        "J. K. Rowling",
+        "Philip Pullman",
+        "C. S. Lewis",
+        "Roald Dahl"
+      ],
+      "a": "J. K. Rowling"
+    },
+    {
+      "q": "Who wrote The Lord of the Rings and The Hobbit?",
+      "options": [
+        "J. R. R. Tolkien",
+        "George R. R. Martin",
+        "C. S. Lewis",
+        "Terry Pratchett"
+      ],
+      "a": "J. R. R. Tolkien"
+    },
+    {
+      "q": "In E. B. White's Charlotte's Web, what kind of animal is Charlotte?",
+      "options": [
+        "A spider",
+        "A pig",
+        "A goose",
+        "A rat"
+      ],
+      "a": "A spider"
+    },
+    {
+      "q": "Which children's author created Green Eggs and Ham and The Cat in the Hat?",
+      "options": [
+        "Beverly Cleary",
+        "Dr. Seuss",
+        "Shel Silverstein",
+        "Roald Dahl"
+      ],
+      "a": "Dr. Seuss"
+    },
+    {
+      "q": "Who wrote and illustrated the classic picture book Where the Wild Things Are?",
+      "options": [
+        "Beatrix Potter",
+        "Maurice Sendak",
+        "Chris Van Allsburg",
+        "Eric Carle"
+      ],
+      "a": "Maurice Sendak"
+    },
+    {
+      "q": "In Eric Carle's famous picture book, what does the very hungry caterpillar eventually turn into?",
+      "options": [
+        "A dragonfly",
+        "A moth",
+        "A butterfly",
+        "A ladybug"
+      ],
+      "a": "A butterfly"
+    },
+    {
+      "q": "Who created the beloved bear Winnie-the-Pooh?",
+      "options": [
+        "Roald Dahl",
+        "Beatrix Potter",
+        "A. A. Milne",
+        "Kenneth Grahame"
+      ],
+      "a": "A. A. Milne"
+    },
+    {
+      "q": "In C. S. Lewis's The Lion, the Witch and the Wardrobe, what piece of furniture leads to the land of Narnia?",
+      "options": [
+        "A grandfather clock",
+        "A bookshelf",
+        "A trapdoor",
+        "A wardrobe"
+      ],
+      "a": "A wardrobe"
+    },
+    {
+      "q": "Who wrote Charlie and the Chocolate Factory and Matilda?",
+      "options": [
+        "C. S. Lewis",
+        "J. M. Barrie",
+        "Roald Dahl",
+        "Lewis Carroll"
+      ],
+      "a": "Roald Dahl"
+    },
+    {
+      "q": "Who wrote Alice's Adventures in Wonderland?",
+      "options": [
+        "Edward Lear",
+        "L. Frank Baum",
+        "Lewis Carroll",
+        "J. M. Barrie"
+      ],
+      "a": "Lewis Carroll"
+    },
+    {
+      "q": "Which Scottish author created the boy who refused to grow up, Peter Pan?",
+      "options": [
+        "Kenneth Grahame",
+        "Arthur Conan Doyle",
+        "Robert Louis Stevenson",
+        "J. M. Barrie"
+      ],
+      "a": "J. M. Barrie"
+    },
+    {
+      "q": "Who wrote The Wonderful Wizard of Oz?",
+      "options": [
+        "H. G. Wells",
+        "Lewis Carroll",
+        "L. Frank Baum",
+        "Frances Hodgson Burnett"
+      ],
+      "a": "L. Frank Baum"
+    },
+    {
+      "q": "Who wrote the pirate adventure classic Treasure Island?",
+      "options": [
+        "Herman Melville",
+        "Jules Verne",
+        "Daniel Defoe",
+        "Robert Louis Stevenson"
+      ],
+      "a": "Robert Louis Stevenson"
+    },
+    {
+      "q": "Which Irish author wrote the 1897 gothic horror novel Dracula?",
+      "options": [
+        "Oscar Wilde",
+        "Mary Shelley",
+        "Edgar Allan Poe",
+        "Bram Stoker"
+      ],
+      "a": "Bram Stoker"
+    },
+    {
+      "q": "Who wrote the 1818 gothic novel Frankenstein?",
+      "options": [
+        "Mary Shelley",
+        "Emily Bronte",
+        "Bram Stoker",
+        "Ann Radcliffe"
+      ],
+      "a": "Mary Shelley"
+    },
+    {
+      "q": "Who wrote the epic sea novel Moby-Dick?",
+      "options": [
+        "Jack London",
+        "Mark Twain",
+        "Nathaniel Hawthorne",
+        "Herman Melville"
+      ],
+      "a": "Herman Melville"
+    },
+    {
+      "q": "Which ancient Greek poet is traditionally credited with composing The Odyssey?",
+      "options": [
+        "Homer",
+        "Euripides",
+        "Sophocles",
+        "Virgil"
+      ],
+      "a": "Homer"
+    },
+    {
+      "q": "Which British author created the fictional detective Sherlock Holmes?",
+      "options": [
+        "Agatha Christie",
+        "Arthur Conan Doyle",
+        "Wilkie Collins",
+        "G. K. Chesterton"
+      ],
+      "a": "Arthur Conan Doyle"
+    },
+    {
+      "q": "Who wrote Oliver Twist and A Christmas Carol?",
+      "options": [
+        "William Makepeace Thackeray",
+        "Thomas Hardy",
+        "Charles Dickens",
+        "George Eliot"
+      ],
+      "a": "Charles Dickens"
+    },
+    {
+      "q": "Which American humorist wrote The Adventures of Huckleberry Finn?",
+      "options": [
+        "Mark Twain",
+        "O. Henry",
+        "Washington Irving",
+        "Nathaniel Hawthorne"
+      ],
+      "a": "Mark Twain"
+    },
+    {
+      "q": "Who wrote the classic Canadian novel Anne of Green Gables?",
+      "options": [
+        "Louisa May Alcott",
+        "Laura Ingalls Wilder",
+        "L. M. Montgomery",
+        "Frances Hodgson Burnett"
+      ],
+      "a": "L. M. Montgomery"
+    },
+    {
+      "q": "Who wrote and illustrated the poetic French novella The Little Prince?",
+      "options": [
+        "Antoine de Saint-Exupery",
+        "Victor Hugo",
+        "Jules Verne",
+        "Albert Camus"
+      ],
+      "a": "Antoine de Saint-Exupery"
+    },
+    {
+      "q": "Who wrote the classic American novel Little Women about the four March sisters?",
+      "options": [
+        "Willa Cather",
+        "Laura Ingalls Wilder",
+        "Louisa May Alcott",
+        "Harriet Beecher Stowe"
+      ],
+      "a": "Louisa May Alcott"
+    },
+    {
+      "q": "Who wrote the fantasy classic The Jungle Book featuring Mowgli?",
+      "options": [
+        "Jack London",
+        "Rudyard Kipling",
+        "H. Rider Haggard",
+        "E. M. Forster"
+      ],
+      "a": "Rudyard Kipling"
+    },
+    {
+      "q": "Which animal rights novel by Anna Sewell is told from the perspective of a horse?",
+      "options": [
+        "Black Beauty",
+        "White Fang",
+        "The Call of the Wild",
+        "War Horse"
+      ],
+      "a": "Black Beauty"
+    },
+    {
+      "q": "Which William Shakespeare tragedy features the young star-crossed lovers of Verona?",
+      "options": [
+        "Romeo and Juliet",
+        "Twelfth Night",
+        "Othello",
+        "King Lear"
+      ],
+      "a": "Romeo and Juliet"
+    },
+    {
+      "q": "In which Shakespeare play does the prince of Denmark speak the line 'To be, or not to be'?",
+      "options": [
+        "Julius Caesar",
+        "Othello",
+        "Hamlet",
+        "Macbeth"
+      ],
+      "a": "Hamlet"
+    },
+    {
+      "q": "Which Shakespeare tragedy centers on a Scottish nobleman driven to murder by ambition and three witches?",
+      "options": [
+        "Richard III",
+        "Coriolanus",
+        "Hamlet",
+        "Macbeth"
+      ],
+      "a": "Macbeth"
+    },
+    {
+      "q": "Which Shakespeare comedy takes place in an enchanted forest filled with fairies and mixed-up lovers?",
+      "options": [
+        "A Midsummer Night's Dream",
+        "As You Like It",
+        "The Tempest",
+        "Much Ado About Nothing"
+      ],
+      "a": "A Midsummer Night's Dream"
+    },
+    {
+      "q": "Who wrote the haunting narrative poem The Raven?",
+      "options": [
+        "Henry Wadsworth Longfellow",
+        "Walt Whitman",
+        "Edgar Allan Poe",
+        "Robert Frost"
+      ],
+      "a": "Edgar Allan Poe"
+    },
+    {
+      "q": "What traditional Japanese poetic form consists of three lines with a 5-7-5 syllable pattern?",
+      "options": [
+        "Limerick",
+        "Haiku",
+        "Ballad",
+        "Sonnet"
+      ],
+      "a": "Haiku"
+    },
+    {
+      "q": "How many lines are in a traditional sonnet?",
+      "options": [
+        "12",
+        "10",
+        "16",
+        "14"
+      ],
+      "a": "14"
+    },
+    {
+      "q": "What light, humorous five-line poem typically follows an AABBA rhyme scheme?",
+      "options": [
+        "Elegy",
+        "Ode",
+        "Haiku",
+        "Limerick"
+      ],
+      "a": "Limerick"
+    },
+    {
+      "q": "In the classic fairy tale Cinderella, what is Cinderella's slipper made of in the famous version?",
+      "options": [
+        "Velvet",
+        "Silver",
+        "Glass",
+        "Gold"
+      ],
+      "a": "Glass"
+    },
+    {
+      "q": "In Snow White, what poisoned fruit puts the princess into a deep sleep?",
+      "options": [
+        "A plum",
+        "A pear",
+        "A cherry",
+        "An apple"
+      ],
+      "a": "An apple"
+    },
+    {
+      "q": "In Little Red Riding Hood, which relative is the title character walking through the woods to visit?",
+      "options": [
+        "Her grandmother",
+        "Her sister",
+        "Her aunt",
+        "Her cousin"
+      ],
+      "a": "Her grandmother"
+    },
+    {
+      "q": "In Hansel and Gretel, what edible material is the witch's cottage made of?",
+      "options": [
+        "Gingerbread and candy",
+        "Cheese and bread",
+        "Honey and biscuits",
+        "Chocolate and nuts"
+      ],
+      "a": "Gingerbread and candy"
+    },
+    {
+      "q": "In The Three Little Pigs, which building material withstands the Big Bad Wolf's huffing and puffing?",
+      "options": [
+        "Sticks",
+        "Bricks",
+        "Straw",
+        "Mud"
+      ],
+      "a": "Bricks"
+    },
+    {
+      "q": "Which fairy-tale princess lets down her extraordinarily long hair so someone can climb her tower?",
+      "options": [
+        "Sleeping Beauty",
+        "Rapunzel",
+        "Snow White",
+        "Cinderella"
+      ],
+      "a": "Rapunzel"
+    },
+    {
+      "q": "In the story of Pinocchio, what happens to his wooden nose whenever he tells a lie?",
+      "options": [
+        "It falls off",
+        "It squeaks",
+        "It turns red",
+        "It grows longer"
+      ],
+      "a": "It grows longer"
+    },
+    {
+      "q": "In Hans Christian Andersen's The Ugly Duckling, what graceful bird does the duckling grow up to be?",
+      "options": [
+        "A goose",
+        "A swan",
+        "A crane",
+        "A flamingo"
+      ],
+      "a": "A swan"
+    },
+    {
+      "q": "What magical item does Jack trade his family's cow for in Jack and the Beanstalk?",
+      "options": [
+        "A golden harp",
+        "A silver flute",
+        "A bag of seeds",
+        "Magic beans"
+      ],
+      "a": "Magic beans"
+    },
+    {
+      "q": "Whose porridge does Goldilocks eat and find 'just right'?",
+      "options": [
+        "Mama Bear's",
+        "Baby Bear's",
+        "Papa Bear's",
+        "Little Wolf's"
+      ],
+      "a": "Baby Bear's"
+    },
+    {
+      "q": "What is the name of the little imp in the fairy tale who spins straw into gold?",
+      "options": [
+        "Puck",
+        "Oberon",
+        "Grumpel",
+        "Rumpelstiltskin"
+      ],
+      "a": "Rumpelstiltskin"
+    },
+    {
+      "q": "In Beauty and the Beast, what enchanted flower loses its petals as a countdown for the Beast's curse?",
+      "options": [
+        "A tulip",
+        "A rose",
+        "An orchid",
+        "A lily"
+      ],
+      "a": "A rose"
+    },
+    {
+      "q": "In photography, what part of a camera briefly opens to let light reach the sensor or film?",
+      "options": [
+        "Viewfinder",
+        "Shutter",
+        "Flash",
+        "Tripod"
+      ],
+      "a": "Shutter"
+    },
+    {
+      "q": "What brownish-toned photographic style gives pictures an antique, vintage appearance?",
+      "options": [
+        "Cyanotype",
+        "Monochrome",
+        "Sepia",
+        "HDR"
+      ],
+      "a": "Sepia"
+    },
+    {
+      "q": "What is a book written about a person's life by that very person called?",
+      "options": [
+        "Biography",
+        "Autobiography",
+        "Chronicle",
+        "Anthology"
+      ],
+      "a": "Autobiography"
+    },
+    {
+      "q": "What broad category of literature consists of made-up stories rather than factual accounts?",
+      "options": [
+        "Journalism",
+        "Nonfiction",
+        "Reference",
+        "Fiction"
+      ],
+      "a": "Fiction"
+    },
+    {
+      "q": "What literary term refers to the main character or hero of a story?",
+      "options": [
+        "Foil",
+        "Narrator",
+        "Antagonist",
+        "Protagonist"
+      ],
+      "a": "Protagonist"
+    },
+    {
+      "q": "What is the character or force that opposes the main hero in a story called?",
+      "options": [
+        "Sidekick",
+        "Protagonist",
+        "Antagonist",
+        "Muse"
+      ],
+      "a": "Antagonist"
+    },
+    {
+      "q": "What do you call the artist who draws or paints the pictures inside a book?",
+      "options": [
+        "Illustrator",
+        "Calligrapher",
+        "Editor",
+        "Publisher"
+      ],
+      "a": "Illustrator"
+    },
+    {
+      "q": "What is a fake or alternate name used by an author when publishing a book?",
+      "options": [
+        "Anagram",
+        "Pen name (pseudonym)",
+        "Byline",
+        "Epitaph"
+      ],
+      "a": "Pen name (pseudonym)"
+    },
+    {
+      "q": "What short introductory section comes before Chapter 1 to set the scene for a novel?",
+      "options": [
+        "Epilogue",
+        "Glossary",
+        "Appendix",
+        "Prologue"
+      ],
+      "a": "Prologue"
+    },
+    {
+      "q": "What concluding section appears at the end of a book to wrap up characters' fates after the main plot?",
+      "options": [
+        "Epilogue",
+        "Preface",
+        "Prologue",
+        "Foreword"
+      ],
+      "a": "Epilogue"
+    },
+    {
+      "q": "What do you call a series of three closely connected books, plays, or films?",
+      "options": [
+        "Anthology",
+        "Trilogy",
+        "Duology",
+        "Quartet"
+      ],
+      "a": "Trilogy"
+    },
+    {
+      "q": "What is a published collection of poems or short stories by various authors called?",
+      "options": [
+        "Anthology",
+        "Memoir",
+        "Monograph",
+        "Novella"
+      ],
+      "a": "Anthology"
+    },
+    {
+      "q": "What figure of speech compares two things directly using the words 'like' or 'as'?",
+      "options": [
+        "Alliteration",
+        "Simile",
+        "Onomatopoeia",
+        "Metaphor"
+      ],
+      "a": "Simile"
+    },
+    {
+      "q": "What figure of speech compares two unrelated things without using 'like' or 'as'?",
+      "options": [
+        "Hyperbole",
+        "Simile",
+        "Metaphor",
+        "Oxymoron"
+      ],
+      "a": "Metaphor"
+    },
+    {
+      "q": "In a book, what is the front-page text written by someone other than the author to introduce the work?",
+      "options": [
+        "Foreword",
+        "Colophon",
+        "Afterword",
+        "Index"
+      ],
+      "a": "Foreword"
+    }
+  ],
+  "medium": [
+    {
+      "q": "Which 19th-century painting by Claude Monet gave the Impressionist art movement its name?",
+      "options": [
+        "Haystacks",
+        "Impression, Sunrise",
+        "Rouen Cathedral",
+        "Woman with a Parasol"
+      ],
+      "a": "Impression, Sunrise"
+    },
+    {
+      "q": "Which two artists pioneered the geometric, multi-perspective art movement known as Cubism?",
+      "options": [
+        "Andy Warhol and Keith Haring",
+        "Pablo Picasso and Georges Braque",
+        "Claude Monet and Edgar Degas",
+        "Salvador Dali and Rene Magritte"
+      ],
+      "a": "Pablo Picasso and Georges Braque"
+    },
+    {
+      "q": "Which 20th-century art movement sought to unlock the unconscious mind through dreamlike, bizarre imagery?",
+      "options": [
+        "Surrealism",
+        "Realism",
+        "Neoclassicism",
+        "Minimalism"
+      ],
+      "a": "Surrealism"
+    },
+    {
+      "q": "Which vibrant mid-20th-century art movement celebrated everyday mass culture, comic books, and consumer advertising?",
+      "options": [
+        "Constructivism",
+        "Dadaism",
+        "Abstract Expressionism",
+        "Pop Art"
+      ],
+      "a": "Pop Art"
+    },
+    {
+      "q": "Which 17th-century European art style is known for grandeur, emotional intensity, and dramatic contrasts of light and shadow?",
+      "options": [
+        "Minimalism",
+        "Rococo",
+        "Baroque",
+        "Art Deco"
+      ],
+      "a": "Baroque"
+    },
+    {
+      "q": "What does the French word 'Renaissance' literally mean?",
+      "options": [
+        "Harmony",
+        "Rebirth",
+        "Enlightenment",
+        "Golden Age"
+      ],
+      "a": "Rebirth"
+    },
+    {
+      "q": "Which ornate, pastel-colored 18th-century French art style followed the heavier Baroque period?",
+      "options": [
+        "Neoclassicism",
+        "Rococo",
+        "Brutalism",
+        "Romanticism"
+      ],
+      "a": "Rococo"
+    },
+    {
+      "q": "Which late-19th-century decorative style is characterized by sweeping curves, floral motifs, and organic shapes?",
+      "options": [
+        "Art Deco",
+        "De Stijl",
+        "Bauhaus",
+        "Art Nouveau"
+      ],
+      "a": "Art Nouveau"
+    },
+    {
+      "q": "Which sleek 1920s and 1930s design style features bold geometry, symmetry, and luxurious metallic accents?",
+      "options": [
+        "Art Deco",
+        "Art Nouveau",
+        "Baroque",
+        "Gothic"
+      ],
+      "a": "Art Deco"
+    },
+    {
+      "q": "Which art movement stripped painting and sculpture down to their barest geometric forms and fewest elements?",
+      "options": [
+        "Rococo",
+        "Minimalism",
+        "Expressionism",
+        "Maximalism"
+      ],
+      "a": "Minimalism"
+    },
+    {
+      "q": "What Italian art term refers to the strong contrast between light and dark to create three-dimensional depth?",
+      "options": [
+        "Fresco",
+        "Impasto",
+        "Chiaroscuro",
+        "Sfumato"
+      ],
+      "a": "Chiaroscuro"
+    },
+    {
+      "q": "What French term literally means 'deceive the eye' and refers to hyper-realistic optical-illusion painting?",
+      "options": [
+        "En plein air",
+        "Avant-garde",
+        "Trompe-l'oeil",
+        "Mise-en-scene"
+      ],
+      "a": "Trompe-l'oeil"
+    },
+    {
+      "q": "What painting technique involves laying paint on very thickly so that brushstroke or palette-knife marks stand out from the canvas?",
+      "options": [
+        "Impasto",
+        "Glazing",
+        "Stippling",
+        "Wash"
+      ],
+      "a": "Impasto"
+    },
+    {
+      "q": "What printmaking technique draws images with a greasy crayon on a flat stone or metal plate treated with acid?",
+      "options": [
+        "Engraving",
+        "Woodcut",
+        "Screenprinting",
+        "Lithography"
+      ],
+      "a": "Lithography"
+    },
+    {
+      "q": "What traditional Japanese woodblock print genre translates roughly as 'pictures of the floating world'?",
+      "options": [
+        "Kintsugi",
+        "Sumi-e",
+        "Ukiyo-e",
+        "Wabi-sabi"
+      ],
+      "a": "Ukiyo-e"
+    },
+    {
+      "q": "What opaque water-based paint dries to a velvety matte finish and is often favored by illustrators?",
+      "options": [
+        "Tempera",
+        "Encaustic",
+        "Oil paint",
+        "Gouache"
+      ],
+      "a": "Gouache"
+    },
+    {
+      "q": "What fast-drying Renaissance painting medium mixes color pigments with egg yolk as a binder?",
+      "options": [
+        "Tempera",
+        "Acrylic",
+        "Gouache",
+        "Pastel"
+      ],
+      "a": "Tempera"
+    },
+    {
+      "q": "In linear perspective, what is the imaginary spot on the horizon line where parallel lines appear to converge?",
+      "options": [
+        "Center axis",
+        "Golden ratio",
+        "Focal plane",
+        "Vanishing point"
+      ],
+      "a": "Vanishing point"
+    },
+    {
+      "q": "What French phrase describes the practice of painting outdoors directly in front of the subject?",
+      "options": [
+        "Trompe-l'oeil",
+        "En plein air",
+        "Vernissage",
+        "Atelier"
+      ],
+      "a": "En plein air"
+    },
+    {
+      "q": "Which early-20th-century French movement earned its name—meaning 'wild beasts'—for its bold, non-naturalistic colors?",
+      "options": [
+        "Pointillism",
+        "Cubism",
+        "Futurism",
+        "Fauvism"
+      ],
+      "a": "Fauvism"
+    },
+    {
+      "q": "What is the art of creating raised figures on a flat background so they project out from the surface?",
+      "options": [
+        "Fresco",
+        "Intaglio",
+        "Relief sculpture",
+        "Caricature"
+      ],
+      "a": "Relief sculpture"
+    },
+    {
+      "q": "What decorative painting technique uses soft, wispy brushstrokes applied over a smooth, dry underlayer?",
+      "options": [
+        "Scumbling",
+        "Crosshatching",
+        "Glazing",
+        "Impasto"
+      ],
+      "a": "Glazing"
+    },
+    {
+      "q": "Which French artist, famous in his later years for brightly colored paper cut-outs, painted The Dance?",
+      "options": [
+        "Paul Gauguin",
+        "Henri Matisse",
+        "Georges Seurat",
+        "Fernand Leger"
+      ],
+      "a": "Henri Matisse"
+    },
+    {
+      "q": "Which fiery Italian Baroque painter pioneered dramatic tenebrism in works like The Calling of Saint Matthew?",
+      "options": [
+        "Caravaggio",
+        "Titian",
+        "Botticelli",
+        "Bellini"
+      ],
+      "a": "Caravaggio"
+    },
+    {
+      "q": "Which American Impressionist painter spent much of her career in Paris painting tender scenes of mothers and children?",
+      "options": [
+        "Mary Cassatt",
+        "Frida Kahlo",
+        "Berthe Morisot",
+        "Georgia O'Keeffe"
+      ],
+      "a": "Mary Cassatt"
+    },
+    {
+      "q": "Which Brooklyn-born neo-expressionist artist rose from graffiti tagger SAMO to gallery star using a three-pointed crown motif?",
+      "options": [
+        "Jean-Michel Basquiat",
+        "Keith Haring",
+        "Banksy",
+        "Kenny Scharf"
+      ],
+      "a": "Jean-Michel Basquiat"
+    },
+    {
+      "q": "Which anonymous England-based street artist is famous for satirical stencil graffiti such as Girl with Balloon?",
+      "options": [
+        "Invader",
+        "Kaws",
+        "Shepard Fairey",
+        "Banksy"
+      ],
+      "a": "Banksy"
+    },
+    {
+      "q": "Which contemporary Japanese artist is celebrated globally for polka-dot pumpkins and mirrored Infinity Rooms?",
+      "options": [
+        "Takashi Murakami",
+        "Yayoi Kusama",
+        "Yoshitomo Nara",
+        "Yoko Ono"
+      ],
+      "a": "Yayoi Kusama"
+    },
+    {
+      "q": "Which Italian Baroque sculptor carved the remarkably lifelike marble Apollo and Daphne?",
+      "options": [
+        "Antonio Canova",
+        "Gian Lorenzo Bernini",
+        "Benvenuto Cellini",
+        "Donatello"
+      ],
+      "a": "Gian Lorenzo Bernini"
+    },
+    {
+      "q": "Which American sculptor invented the 'mobile,' a kinetic sculpture whose suspended shapes move with air currents?",
+      "options": [
+        "Constantin Brancusi",
+        "Henry Moore",
+        "Alexander Calder",
+        "Richard Serra"
+      ],
+      "a": "Alexander Calder"
+    },
+    {
+      "q": "Which celebrated museum in Midtown Manhattan is commonly referred to as MoMA?",
+      "options": [
+        "Museum of Modern Art",
+        "Morgan Library",
+        "Metropolitan Museum of Art",
+        "Museum of the Moving Image"
+      ],
+      "a": "Museum of Modern Art"
+    },
+    {
+      "q": "Which massive museum in Saint Petersburg, Russia, is housed inside the former Winter Palace of the tsars?",
+      "options": [
+        "The Pushkin Museum",
+        "The Tretyakov Gallery",
+        "The Kremlin Armory",
+        "The Hermitage"
+      ],
+      "a": "The Hermitage"
+    },
+    {
+      "q": "Which renowned contemporary art museum in London was built inside the former Bankside Power Station?",
+      "options": [
+        "Serpentine Gallery",
+        "Saatchi Gallery",
+        "The National Gallery",
+        "Tate Modern"
+      ],
+      "a": "Tate Modern"
+    },
+    {
+      "q": "Which French Post-Impressionist painter is famous for geometric studies of Mont Sainte-Victoire and still lifes of apples?",
+      "options": [
+        "Pierre-Auguste Renoir",
+        "Edgar Degas",
+        "Paul Cezanne",
+        "Claude Monet"
+      ],
+      "a": "Paul Cezanne"
+    },
+    {
+      "q": "Which Dutch museum in Amsterdam is home to the largest collection of paintings by Rembrandt and Golden Age masters?",
+      "options": [
+        "Stedelijk Museum",
+        "Rijksmuseum",
+        "Mauritshuis",
+        "Boijmans Van Beuningen"
+      ],
+      "a": "Rijksmuseum"
+    },
+    {
+      "q": "Which 19th-century French painter captured sunlit social gatherings like Dance at Le Moulin de la Galette?",
+      "options": [
+        "Pierre-Auguste Renoir",
+        "Jean-Francois Millet",
+        "Gustave Courbet",
+        "Edouard Manet"
+      ],
+      "a": "Pierre-Auguste Renoir"
+    },
+    {
+      "q": "Which Spanish Romantic painter created the haunting Black Paintings late in life, including Saturn Devouring His Son?",
+      "options": [
+        "Francisco Goya",
+        "Diego Velazquez",
+        "El Greco",
+        "Bartolome Esteban Murillo"
+      ],
+      "a": "Francisco Goya"
+    },
+    {
+      "q": "Which 19th-century French artist painted the revolutionary crowd scene Liberty Leading the People?",
+      "options": [
+        "Eugene Delacroix",
+        "Theodore Gericault",
+        "Jean-Auguste-Dominique Ingres",
+        "Jacques-Louis David"
+      ],
+      "a": "Eugene Delacroix"
+    },
+    {
+      "q": "Which Italian Renaissance master painted the grand fresco The School of Athens inside the Vatican?",
+      "options": [
+        "Botticelli",
+        "Michelangelo",
+        "Tintoretto",
+        "Raphael"
+      ],
+      "a": "Raphael"
+    },
+    {
+      "q": "Which playful early-20th-century art movement mocked traditional logic and art, famous for absurd 'anti-art' works?",
+      "options": [
+        "Symbolism",
+        "Cubism",
+        "Mannerism",
+        "Dada"
+      ],
+      "a": "Dada"
+    },
+    {
+      "q": "What external stone arch supports the heavy roof vaults of a Gothic cathedral, allowing taller walls and larger windows?",
+      "options": [
+        "Pediment",
+        "Flying buttress",
+        "Barrel vault",
+        "Corbel arch"
+      ],
+      "a": "Flying buttress"
+    },
+    {
+      "q": "Which ancient Greek architectural column order is easily recognized by the scroll-like volutes on its capital?",
+      "options": [
+        "Tuscan",
+        "Doric",
+        "Corinthian",
+        "Ionic"
+      ],
+      "a": "Ionic"
+    },
+    {
+      "q": "Which ancient Greek column style is the most ornate, topped with carved acanthus leaves?",
+      "options": [
+        "Composite",
+        "Doric",
+        "Ionic",
+        "Corinthian"
+      ],
+      "a": "Corinthian"
+    },
+    {
+      "q": "Which architectural style from the mid-20th century emphasizes massive, unadorned raw concrete forms?",
+      "options": [
+        "Rococo",
+        "Art Nouveau",
+        "Gothic Revival",
+        "Brutalism"
+      ],
+      "a": "Brutalism"
+    },
+    {
+      "q": "Which influential German art and design school, founded by Walter Gropius in 1919, united craft with industrial design?",
+      "options": [
+        "De Stijl",
+        "Art Deco",
+        "Beaux-Arts",
+        "Bauhaus"
+      ],
+      "a": "Bauhaus"
+    },
+    {
+      "q": "Who engineered the enormous self-supporting masonry dome of Florence Cathedral in the 15th century?",
+      "options": [
+        "Filippo Brunelleschi",
+        "Leon Battista Alberti",
+        "Andrea Palladio",
+        "Donato Bramante"
+      ],
+      "a": "Filippo Brunelleschi"
+    },
+    {
+      "q": "What tall, slender tower beside a mosque is traditionally used to call worshippers to prayer?",
+      "options": [
+        "Obelisk",
+        "Steeple",
+        "Campanile",
+        "Minaret"
+      ],
+      "a": "Minaret"
+    },
+    {
+      "q": "Which American landscape photographer is famous for crisp black-and-white images of Yosemite National Park?",
+      "options": [
+        "Robert Capa",
+        "Ansel Adams",
+        "Richard Avedon",
+        "Walker Evans"
+      ],
+      "a": "Ansel Adams"
+    },
+    {
+      "q": "Which documentary photographer captured the iconic Great Depression portrait Migrant Mother?",
+      "options": [
+        "Dorothea Lange",
+        "Annie Leibovitz",
+        "Margaret Bourke-White",
+        "Diane Arbus"
+      ],
+      "a": "Dorothea Lange"
+    },
+    {
+      "q": "Which famed American portrait photographer is known for dramatic magazine covers, including John Lennon and Yoko Ono's last photo together?",
+      "options": [
+        "Cindy Sherman",
+        "Yousuf Karsh",
+        "Annie Leibovitz",
+        "Helmut Newton"
+      ],
+      "a": "Annie Leibovitz"
+    },
+    {
+      "q": "Which French street-photography pioneer coined the concept of capturing the 'decisive moment'?",
+      "options": [
+        "Henri Cartier-Bresson",
+        "Robert Doisneau",
+        "Brassai",
+        "Man Ray"
+      ],
+      "a": "Henri Cartier-Bresson"
+    },
+    {
+      "q": "In photography, what is the adjustable lens opening that controls light intake and depth of field?",
+      "options": [
+        "Aperture",
+        "Focal length",
+        "White balance",
+        "ISO"
+      ],
+      "a": "Aperture"
+    },
+    {
+      "q": "Which early photographic process, introduced in 1839, produced a one-of-a-kind image on a polished silver-plated copper sheet?",
+      "options": [
+        "Polaroid",
+        "Daguerreotype",
+        "Tintype",
+        "Kodachrome"
+      ],
+      "a": "Daguerreotype"
+    },
+    {
+      "q": "What simple lensless camera consists of a light-tight box with a tiny hole on one side that projects an inverted image?",
+      "options": [
+        "Twin-lens reflex",
+        "Mirrorless camera",
+        "Pinhole camera",
+        "Rangefinder"
+      ],
+      "a": "Pinhole camera"
+    },
+    {
+      "q": "In F. Scott Fitzgerald's classic jazz-age novel, what colored light shines at the end of Daisy Buchanan's dock?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Green",
+        "Blue"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "Who is the principled small-town lawyer defending Tom Robinson in To Kill a Mockingbird?",
+      "options": [
+        "Boo Radley",
+        "Bob Ewell",
+        "Jem Finch",
+        "Atticus Finch"
+      ],
+      "a": "Atticus Finch"
+    },
+    {
+      "q": "What is the iconic opening three-word sentence of Herman Melville's Moby-Dick?",
+      "options": [
+        "It was dawn",
+        "I am Ahab",
+        "Call me Ishmael",
+        "To the sea"
+      ],
+      "a": "Call me Ishmael"
+    },
+    {
+      "q": "In Charles Dickens's A Christmas Carol, how many spirits visit Ebenezer Scrooge in total, including Jacob Marley?",
+      "options": [
+        "Four",
+        "Three",
+        "Two",
+        "Five"
+      ],
+      "a": "Four"
+    },
+    {
+      "q": "What are the names of the prideful gentleman and witty heroine whose romance anchors Pride and Prejudice?",
+      "options": [
+        "Mr. Knightley and Emma",
+        "Mr. Darcy and Elizabeth Bennet",
+        "Heathcliff and Catherine",
+        "Mr. Rochester and Jane Eyre"
+      ],
+      "a": "Mr. Darcy and Elizabeth Bennet"
+    },
+    {
+      "q": "In Charlotte Bronte's Jane Eyre, what dark secret does Mr. Rochester keep locked in the attic of Thornfield Hall?",
+      "options": [
+        "A hidden diary",
+        "A stolen fortune",
+        "A forged will",
+        "His first wife, Bertha Mason"
+      ],
+      "a": "His first wife, Bertha Mason"
+    },
+    {
+      "q": "Who is the brooding, vengeful orphan at the center of Emily Bronte's Wuthering Heights?",
+      "options": [
+        "Edgar Linton",
+        "Lockwood",
+        "Heathcliff",
+        "Hindley"
+      ],
+      "a": "Heathcliff"
+    },
+    {
+      "q": "In Alexandre Dumas's The Count of Monte Cristo, what is the hero's real name before he is wrongly imprisoned?",
+      "options": [
+        "Raoul de Chagny",
+        "Jean Valjean",
+        "Edmond Dantes",
+        "D'Artagnan"
+      ],
+      "a": "Edmond Dantes"
+    },
+    {
+      "q": "Who is the former convict hunted tirelessly by Inspector Javert in Victor Hugo's Les Miserables?",
+      "options": [
+        "Marius Pontmercy",
+        "Quasimodo",
+        "Edmond Dantes",
+        "Jean Valjean"
+      ],
+      "a": "Jean Valjean"
+    },
+    {
+      "q": "In Oscar Wilde's gothic novel, what happens to Dorian Gray's painted portrait while Dorian remains young?",
+      "options": [
+        "It bleeds ink",
+        "It fades completely blank",
+        "It ages and grows hideous",
+        "It catches fire"
+      ],
+      "a": "It ages and grows hideous"
+    },
+    {
+      "q": "In Charles Dickens's Great Expectations, what is the nickname of the young orphan protagonist Philip Pirrip?",
+      "options": [
+        "Oliver",
+        "Artful",
+        "Pip",
+        "Boz"
+      ],
+      "a": "Pip"
+    },
+    {
+      "q": "Who is the enigmatic submarine captain commanding the Nautilus in Jules Verne's Twenty Thousand Leagues Under the Seas?",
+      "options": [
+        "Captain Flint",
+        "Captain Hatteras",
+        "Captain Nemo",
+        "Captain Ahab"
+      ],
+      "a": "Captain Nemo"
+    },
+    {
+      "q": "In Miguel de Cervantes's Don Quixote, what does the delusional knight mistake for ferocious giants?",
+      "options": [
+        "Boulders",
+        "Windmills",
+        "Watchtowers",
+        "Stone castles"
+      ],
+      "a": "Windmills"
+    },
+    {
+      "q": "In Franz Kafka's novella The Metamorphosis, what does traveling salesman Gregor Samsa wake up transformed into?",
+      "options": [
+        "A giant insect",
+        "A black dog",
+        "A crow",
+        "A stone statue"
+      ],
+      "a": "A giant insect"
+    },
+    {
+      "q": "Who is the low-level Ministry of Truth worker who rebels against Big Brother in George Orwell's 1984?",
+      "options": [
+        "Guy Montag",
+        "John Savage",
+        "Winston Smith",
+        "Bernard Marx"
+      ],
+      "a": "Winston Smith"
+    },
+    {
+      "q": "In Ray Bradbury's Fahrenheit 451, what is protagonist Guy Montag's unusual job as a 'fireman'?",
+      "options": [
+        "Guard duty",
+        "Rescuing paintings",
+        "Burning books",
+        "Printing leaflets"
+      ],
+      "a": "Burning books"
+    },
+    {
+      "q": "In Nathaniel Hawthorne's The Scarlet Letter, what letter is Hester Prynne forced to wear embroidered on her chest?",
+      "options": [
+        "S",
+        "A",
+        "H",
+        "G"
+      ],
+      "a": "A"
+    },
+    {
+      "q": "In Ernest Hemingway's The Old Man and the Sea, what giant fish does the aging fisherman Santiago battle for days?",
+      "options": [
+        "A swordfish",
+        "A bluefin tuna",
+        "A great white shark",
+        "A marlin"
+      ],
+      "a": "A marlin"
+    },
+    {
+      "q": "In William Golding's Lord of the Flies, what object do the stranded boys blow to call assemblies?",
+      "options": [
+        "A silver bell",
+        "A brass whistle",
+        "A cow horn",
+        "A conch shell"
+      ],
+      "a": "A conch shell"
+    },
+    {
+      "q": "In Fyodor Dostoevsky's Crime and Punishment, what is the surname of the impoverished student who commits murder?",
+      "options": [
+        "Raskolnikov",
+        "Bazarov",
+        "Myshkin",
+        "Karamazov"
+      ],
+      "a": "Raskolnikov"
+    },
+    {
+      "q": "What is the faithful, sensible squire's name who accompanies Don Quixote on his adventures?",
+      "options": [
+        "Samson",
+        "Dulcinea",
+        "Sancho Panza",
+        "Rosinante"
+      ],
+      "a": "Sancho Panza"
+    },
+    {
+      "q": "Which island home does Odysseus struggle for ten years to return to in Homer's epic?",
+      "options": [
+        "Troy",
+        "Crete",
+        "Cyprus",
+        "Ithaca"
+      ],
+      "a": "Ithaca"
+    },
+    {
+      "q": "Which Virginia Woolf novel follows a high-society London hostess preparing for an evening party over a single day?",
+      "options": [
+        "To the Lighthouse",
+        "A Room of One's Own",
+        "Orlando",
+        "Mrs. Dalloway"
+      ],
+      "a": "Mrs. Dalloway"
+    },
+    {
+      "q": "Who serves as the narrator who rents a cottage next door to Jay Gatsby in The Great Gatsby?",
+      "options": [
+        "Jordan Baker",
+        "Tom Buchanan",
+        "Meyer Wolfsheim",
+        "Nick Carraway"
+      ],
+      "a": "Nick Carraway"
+    },
+    {
+      "q": "Which Nobel-winning novel by Hermann Hesse follows a young Brahmin's spiritual journey in ancient India?",
+      "options": [
+        "Steppenwolf",
+        "The Glass Bead Game",
+        "Demian",
+        "Siddhartha"
+      ],
+      "a": "Siddhartha"
+    },
+    {
+      "q": "In Mark Twain's classic novel, what is the name of the enslaved man who travels down the Mississippi River with Huck Finn?",
+      "options": [
+        "Jim",
+        "Tom",
+        "Joe",
+        "Ben"
+      ],
+      "a": "Jim"
+    },
+    {
+      "q": "Which Aldous Huxley dystopian novel features a society divided into castes like Alphas and Epsilons using a pleasure drug called soma?",
+      "options": [
+        "Brave New World",
+        "We",
+        "Fahrenheit 451",
+        "The Giver"
+      ],
+      "a": "Brave New World"
+    },
+    {
+      "q": "Which Colombian Nobel laureate popularized 'magical realism' in One Hundred Years of Solitude?",
+      "options": [
+        "Gabriel Garcia Marquez",
+        "Mario Vargas Llosa",
+        "Isabel Allende",
+        "Jorge Luis Borges"
+      ],
+      "a": "Gabriel Garcia Marquez"
+    },
+    {
+      "q": "Which American author won the Pulitzer Prize for Beloved and the Nobel Prize in Literature in 1993?",
+      "options": [
+        "Maya Angelou",
+        "Alice Walker",
+        "Zora Neale Hurston",
+        "Toni Morrison"
+      ],
+      "a": "Toni Morrison"
+    },
+    {
+      "q": "Which prolific British mystery novelist created both Belgian sleuth Hercule Poirot and Miss Marple?",
+      "options": [
+        "Agatha Christie",
+        "Dorothy L. Sayers",
+        "Daphne du Maurier",
+        "P. D. James"
+      ],
+      "a": "Agatha Christie"
+    },
+    {
+      "q": "Which Canadian author wrote the dystopian classic The Handmaid's Tale?",
+      "options": [
+        "Alice Munro",
+        "Margaret Atwood",
+        "Ursula K. Le Guin",
+        "Shirley Jackson"
+      ],
+      "a": "Margaret Atwood"
+    },
+    {
+      "q": "Which Nigerian novelist wrote the acclaimed 1958 classic Things Fall Apart?",
+      "options": [
+        "Chinua Achebe",
+        "Ben Okri",
+        "Ngugi wa Thiong'o",
+        "Wole Soyinka"
+      ],
+      "a": "Chinua Achebe"
+    },
+    {
+      "q": "Which Japanese author is known for surreal contemporary novels like Norwegian Wood and Kafka on the Shore?",
+      "options": [
+        "Yukio Mishima",
+        "Haruki Murakami",
+        "Kazuo Ishiguro",
+        "Banana Yoshimoto"
+      ],
+      "a": "Haruki Murakami"
+    },
+    {
+      "q": "Which minimalist American author advocated the 'Iceberg Theory,' letting deeper meaning sit beneath sparse prose?",
+      "options": [
+        "William Faulkner",
+        "Ernest Hemingway",
+        "Thomas Wolfe",
+        "F. Scott Fitzgerald"
+      ],
+      "a": "Ernest Hemingway"
+    },
+    {
+      "q": "What literary device repeats the same initial consonant sound in nearby words, such as 'wild and woolly'?",
+      "options": [
+        "Assonance",
+        "Onomatopoeia",
+        "Alliteration",
+        "Anaphora"
+      ],
+      "a": "Alliteration"
+    },
+    {
+      "q": "What term refers to words like 'buzz,' 'hiss,' and 'crash' that phonetically imitate the sound they describe?",
+      "options": [
+        "Onomatopoeia",
+        "Pun",
+        "Oxymoron",
+        "Alliteration"
+      ],
+      "a": "Onomatopoeia"
+    },
+    {
+      "q": "What literary device gives human qualities, feelings, or actions to non-human objects or ideas?",
+      "options": [
+        "Metonymy",
+        "Allegory",
+        "Personification",
+        "Hyperbole"
+      ],
+      "a": "Personification"
+    },
+    {
+      "q": "What figure of speech combines two contradictory words together, such as 'deafening silence' or 'bittersweet'?",
+      "options": [
+        "Simile",
+        "Paradox",
+        "Oxymoron",
+        "Euphemism"
+      ],
+      "a": "Oxymoron"
+    },
+    {
+      "q": "What narrative technique drops subtle hints early in a story about events that will happen later?",
+      "options": [
+        "Catharsis",
+        "Epiphany",
+        "Foreshadowing",
+        "Flashback"
+      ],
+      "a": "Foreshadowing"
+    },
+    {
+      "q": "What figure of speech uses extreme, deliberate exaggeration for emphasis or comic effect?",
+      "options": [
+        "Hyperbole",
+        "Litotes",
+        "Understatement",
+        "Irony"
+      ],
+      "a": "Hyperbole"
+    },
+    {
+      "q": "What type of irony occurs when the audience knows a crucial fact that a character on stage does not?",
+      "options": [
+        "Cosmic irony",
+        "Situational irony",
+        "Dramatic irony",
+        "Verbal irony"
+      ],
+      "a": "Dramatic irony"
+    },
+    {
+      "q": "Which acclaimed American horror novelist sets many of his books—including IT and Carrie—in fictional towns in Maine?",
+      "options": [
+        "Dean Koontz",
+        "Peter Straub",
+        "Stephen King",
+        "Clive Barker"
+      ],
+      "a": "Stephen King"
+    },
+    {
+      "q": "Which science fiction master wrote The Martian Chronicles and Fahrenheit 451?",
+      "options": [
+        "Philip K. Dick",
+        "Arthur C. Clarke",
+        "Ray Bradbury",
+        "Isaac Asimov"
+      ],
+      "a": "Ray Bradbury"
+    },
+    {
+      "q": "Which American satirist wrote the anti-war sci-fi novel Slaughterhouse-Five featuring Billy Pilgrim?",
+      "options": [
+        "Kurt Vonnegut",
+        "John Irving",
+        "Joseph Heller",
+        "Thomas Pynchon"
+      ],
+      "a": "Kurt Vonnegut"
+    },
+    {
+      "q": "What Latin phrase describes an improbable plot device or character suddenly introduced to resolve a hopeless conflict?",
+      "options": [
+        "Memento mori",
+        "Deus ex machina",
+        "In medias res",
+        "Carpe diem"
+      ],
+      "a": "Deus ex machina"
+    },
+    {
+      "q": "In theater, what is a speech delivered by a character alone on stage to reveal inner thoughts to the audience?",
+      "options": [
+        "Aside",
+        "Soliloquy",
+        "Prologue",
+        "Dialogue"
+      ],
+      "a": "Soliloquy"
+    },
+    {
+      "q": "What imaginary barrier separates the actors on stage from the audience watching them?",
+      "options": [
+        "The wings",
+        "The fourth wall",
+        "The proscenium",
+        "The apron"
+      ],
+      "a": "The fourth wall"
+    },
+    {
+      "q": "In traditional stage directions, 'stage left' and 'stage right' are determined from whose perspective?",
+      "options": [
+        "The lighting booth above",
+        "An actor facing the audience",
+        "The backstage manager",
+        "An audience member facing the stage"
+      ],
+      "a": "An actor facing the audience"
+    },
+    {
+      "q": "What is the name of the performer who learns a lead actor's role so they can step in during an emergency?",
+      "options": [
+        "Dramaturg",
+        "Understudy",
+        "Prompter",
+        "Stagehand"
+      ],
+      "a": "Understudy"
+    },
+    {
+      "q": "Which classic American play by Arthur Miller follows traveling salesman Willy Loman?",
+      "options": [
+        "All My Sons",
+        "The Crucible",
+        "Death of a Salesman",
+        "A View from the Bridge"
+      ],
+      "a": "Death of a Salesman"
+    },
+    {
+      "q": "Which Tennessee Williams play features Blanche DuBois visiting her sister Stella in New Orleans?",
+      "options": [
+        "Suddenly Last Summer",
+        "Cat on a Hot Tin Roof",
+        "The Glass Menagerie",
+        "A Streetcar Named Desire"
+      ],
+      "a": "A Streetcar Named Desire"
+    },
+    {
+      "q": "Which witty Oscar Wilde comedy revolves around the fictional alter ego named Ernest?",
+      "options": [
+        "The Importance of Being Earnest",
+        "Lady Windermere's Fan",
+        "Salome",
+        "An Ideal Husband"
+      ],
+      "a": "The Importance of Being Earnest"
+    },
+    {
+      "q": "Which Norwegian playwright shocked 19th-century audiences with Nora walking out at the end of A Doll's House?",
+      "options": [
+        "August Strindberg",
+        "Henrik Ibsen",
+        "Bertolt Brecht",
+        "Anton Chekhov"
+      ],
+      "a": "Henrik Ibsen"
+    },
+    {
+      "q": "Which American poet wrote the famous poem 'The Road Not Taken' about two diverging paths in a yellow wood?",
+      "options": [
+        "Walt Whitman",
+        "Robert Frost",
+        "Carl Sandburg",
+        "Langston Hughes"
+      ],
+      "a": "Robert Frost"
+    },
+    {
+      "q": "Which reclusive 19th-century Massachusetts poet opened a famous poem with 'Hope is the thing with feathers'?",
+      "options": [
+        "Emily Dickinson",
+        "Elizabeth Barrett Browning",
+        "Sylvia Plath",
+        "Christina Rossetti"
+      ],
+      "a": "Emily Dickinson"
+    },
+    {
+      "q": "In theater architecture, what is the large vertical frame that surrounds the front of the stage like a picture frame?",
+      "options": [
+        "Amphitheater",
+        "Proscenium arch",
+        "Mezzanine",
+        "Thrust apron"
+      ],
+      "a": "Proscenium arch"
+    },
+    {
+      "q": "What pair of ancient Greek theatrical masks traditionally symbolize drama as a whole?",
+      "options": [
+        "Satire and romance",
+        "Comedy and tragedy",
+        "History and myth",
+        "Hero and villain"
+      ],
+      "a": "Comedy and tragedy"
+    }
+  ],
+  "hard": [
+    {
+      "q": "Which Italian Baroque painter, one of the first celebrated women in Western art history, painted the dramatic Judith Slaying Holofernes?",
+      "options": [
+        "Lavinia Fontana",
+        "Artemisia Gentileschi",
+        "Elisabetta Sirani",
+        "Sofonisba Anguissola"
+      ],
+      "a": "Artemisia Gentileschi"
+    },
+    {
+      "q": "Which Spanish court painter included himself standing beside a giant canvas in the complex royal portrait Las Meninas?",
+      "options": [
+        "Bartolome Esteban Murillo",
+        "El Greco",
+        "Diego Velazquez",
+        "Francisco Goya"
+      ],
+      "a": "Diego Velazquez"
+    },
+    {
+      "q": "Which Northern Renaissance master is celebrated for bustling village scenes like The Peasant Wedding and The Tower of Babel?",
+      "options": [
+        "Pieter Bruegel the Elder",
+        "Albrecht Durer",
+        "Hans Holbein",
+        "Jan van Eyck"
+      ],
+      "a": "Pieter Bruegel the Elder"
+    },
+    {
+      "q": "Which early Netherlandish painter filled the bizarre three-panel altarpiece The Garden of Earthly Delights with surreal creatures?",
+      "options": [
+        "Lucas Cranach",
+        "Pieter Bruegel the Elder",
+        "Rogier van der Weyden",
+        "Hieronymus Bosch"
+      ],
+      "a": "Hieronymus Bosch"
+    },
+    {
+      "q": "Which German Romantic painter created Wanderer above the Sea of Fog?",
+      "options": [
+        "J. M. W. Turner",
+        "Arnold Bocklin",
+        "John Constable",
+        "Caspar David Friedrich"
+      ],
+      "a": "Caspar David Friedrich"
+    },
+    {
+      "q": "Which massive 1819 Romantic painting by Theodore Gericault depicts shipwreck survivors desperately signaling a distant vessel?",
+      "options": [
+        "The Third of May 1808",
+        "The Death of Sardanapalus",
+        "The Oath of the Horatii",
+        "The Raft of the Medusa"
+      ],
+      "a": "The Raft of the Medusa"
+    },
+    {
+      "q": "Which 19th-century French artist painted The Stone Breakers and became a champion of the Realism movement?",
+      "options": [
+        "Honore Daumier",
+        "Jean-Francois Millet",
+        "Edouard Manet",
+        "Gustave Courbet"
+      ],
+      "a": "Gustave Courbet"
+    },
+    {
+      "q": "Which pioneering Russian avant-garde artist painted the stark geometric icon Black Square and founded Suprematism?",
+      "options": [
+        "Kazimir Malevich",
+        "Marc Chagall",
+        "Wassily Kandinsky",
+        "El Lissitzky"
+      ],
+      "a": "Kazimir Malevich"
+    },
+    {
+      "q": "Which Dutch painter co-founded De Stijl and became famous for grids of black lines filled with red, yellow, and blue?",
+      "options": [
+        "Gerrit Rietveld",
+        "Karel Appel",
+        "Piet Mondrian",
+        "Theo van Doesburg"
+      ],
+      "a": "Piet Mondrian"
+    },
+    {
+      "q": "What French caption appears beneath the painted pipe in Rene Magritte's The Treachery of Images?",
+      "options": [
+        "Tout est illusion",
+        "Voila une pipe",
+        "Ceci n'est pas une pipe",
+        "Ne pas fumer"
+      ],
+      "a": "Ceci n'est pas une pipe"
+    },
+    {
+      "q": "Which Dada pioneer scandalized a 1917 New York art exhibition by submitting a signed porcelain urinal titled Fountain?",
+      "options": [
+        "Marcel Duchamp",
+        "Man Ray",
+        "Francis Picabia",
+        "Kurt Schwitters"
+      ],
+      "a": "Marcel Duchamp"
+    },
+    {
+      "q": "Which Russian-born painter is widely credited with creating some of the earliest purely abstract artworks in Western art?",
+      "options": [
+        "Wassily Kandinsky",
+        "Sonia Delaunay",
+        "Paul Klee",
+        "Marc Chagall"
+      ],
+      "a": "Wassily Kandinsky"
+    },
+    {
+      "q": "Which Czech artist became the defining poster designer of Art Nouveau with flowing theatrical prints for Sarah Bernhardt?",
+      "options": [
+        "Gustav Klimt",
+        "Alphonse Mucha",
+        "Henri de Toulouse-Lautrec",
+        "Aubrey Beardsley"
+      ],
+      "a": "Alphonse Mucha"
+    },
+    {
+      "q": "Which Greek-born painter working in Toledo, Spain, is known for his elongated, luminous figures in works like View of Toledo?",
+      "options": [
+        "Diego Velazquez",
+        "El Greco",
+        "Francisco Zurbaran",
+        "Jusepe de Ribera"
+      ],
+      "a": "El Greco"
+    },
+    {
+      "q": "Which Polish-born painter became famous for sleek, glamorous Art Deco portraits of Jazz Age aristocrats?",
+      "options": [
+        "Sonia Delaunay",
+        "Leonora Carrington",
+        "Tamara de Lempicka",
+        "Remedios Varo"
+      ],
+      "a": "Tamara de Lempicka"
+    },
+    {
+      "q": "Which American Color Field painter is best known for towering canvases of softly glowing stacked rectangles of color?",
+      "options": [
+        "Mark Rothko",
+        "Barnett Newman",
+        "Franz Kline",
+        "Jackson Pollock"
+      ],
+      "a": "Mark Rothko"
+    },
+    {
+      "q": "Which Leonardo da Vinci shading technique creates soft, smoky transitions between colors without harsh outlines?",
+      "options": [
+        "Sfumato",
+        "Chiaroscuro",
+        "Pointillism",
+        "Impasto"
+      ],
+      "a": "Sfumato"
+    },
+    {
+      "q": "Which British Romantic painter is famed for turbulent, light-filled seascapes like Rain, Steam and Speed?",
+      "options": [
+        "J. M. W. Turner",
+        "William Hogarth",
+        "Thomas Gainsborough",
+        "John Constable"
+      ],
+      "a": "J. M. W. Turner"
+    },
+    {
+      "q": "Which Romanian-born sculptor distilled animal and human forms into sleek polished forms like Bird in Space?",
+      "options": [
+        "Henry Moore",
+        "Alberto Giacometti",
+        "Constantin Brancusi",
+        "Jean Arp"
+      ],
+      "a": "Constantin Brancusi"
+    },
+    {
+      "q": "Which Swiss sculptor is instantly recognizable for his thin, elongated bronze figures that look stretched across space?",
+      "options": [
+        "Auguste Rodin",
+        "Alberto Giacometti",
+        "Umberto Boccioni",
+        "Amedeo Modigliani"
+      ],
+      "a": "Alberto Giacometti"
+    },
+    {
+      "q": "Which dramatic headless marble statue of the winged Greek goddess of victory stands atop the Daru staircase in the Louvre?",
+      "options": [
+        "Winged Victory of Samothrace",
+        "Artemis of Versailles",
+        "Nike of Paionios",
+        "Venus de Milo"
+      ],
+      "a": "Winged Victory of Samothrace"
+    },
+    {
+      "q": "Which Catalan architect designed Barcelona's towering, still-incomplete basilica La Sagrada Familia?",
+      "options": [
+        "Antoni Gaudi",
+        "Lluis Domenech i Montaner",
+        "Santiago Calatrava",
+        "Rafael Moneo"
+      ],
+      "a": "Antoni Gaudi"
+    },
+    {
+      "q": "Which Swiss-French modernist architect designed the white Villa Savoye and famously called a house 'a machine for living in'?",
+      "options": [
+        "Walter Gropius",
+        "Ludwig Mies van der Rohe",
+        "Alvar Aalto",
+        "Le Corbusier"
+      ],
+      "a": "Le Corbusier"
+    },
+    {
+      "q": "Which Iraqi-British architect became the first woman to win the Pritzker Architecture Prize individually?",
+      "options": [
+        "Maya Lin",
+        "Kazuyo Sejima",
+        "Jeanne Gang",
+        "Zaha Hadid"
+      ],
+      "a": "Zaha Hadid"
+    },
+    {
+      "q": "Which Chinese-American architect designed the modern glass-and-steel pyramid entrance outside the Louvre?",
+      "options": [
+        "Kenzo Tange",
+        "Maya Lin",
+        "Tadao Ando",
+        "I. M. Pei"
+      ],
+      "a": "I. M. Pei"
+    },
+    {
+      "q": "What prestigious annual international award is widely regarded as the Nobel Prize of architecture?",
+      "options": [
+        "The Aga Khan Award",
+        "The RIBA Gold Medal",
+        "The Pritzker Prize",
+        "The Turner Prize"
+      ],
+      "a": "The Pritzker Prize"
+    },
+    {
+      "q": "In classical Greek architecture, what is the subtle convex swelling in the shaft of a column designed to correct an optical illusion?",
+      "options": [
+        "Entasis",
+        "Triglyph",
+        "Fluting",
+        "Cornice"
+      ],
+      "a": "Entasis"
+    },
+    {
+      "q": "What curved triangular architectural structure transitions smoothly from a square base to support a circular dome?",
+      "options": [
+        "Flying buttress",
+        "Pendentive",
+        "Pediment",
+        "Portico"
+      ],
+      "a": "Pendentive"
+    },
+    {
+      "q": "What optical phenomenon, known to artists for centuries, projects an upside-down image onto a wall inside a darkened room through a small hole?",
+      "options": [
+        "Camera obscura",
+        "Diorama",
+        "Zoetrope",
+        "Stereoscope"
+      ],
+      "a": "Camera obscura"
+    },
+    {
+      "q": "Which early iron-based photographic printing process produces deep Prussian-blue images and inspired engineering blueprints?",
+      "options": [
+        "Albumen print",
+        "Daguerreotype",
+        "Calotype",
+        "Cyanotype"
+      ],
+      "a": "Cyanotype"
+    },
+    {
+      "q": "Which secretive Chicago nanny's vast trove of extraordinary mid-century street photographs was discovered only after her death?",
+      "options": [
+        "Vivian Maier",
+        "Francesca Woodman",
+        "Diane Arbus",
+        "Helen Levitt"
+      ],
+      "a": "Vivian Maier"
+    },
+    {
+      "q": "Which English sculptor became renowned for monumental, smoothly curved bronze figures often pierced with circular openings?",
+      "options": [
+        "Anthony Caro",
+        "Isamu Noguchi",
+        "Henry Moore",
+        "Barbara Hepworth"
+      ],
+      "a": "Henry Moore"
+    },
+    {
+      "q": "On what single calendar date in 1904 does all the action of James Joyce's Ulysses take place, now celebrated as Bloomsday?",
+      "options": [
+        "July 4",
+        "April 23",
+        "June 16",
+        "September 22"
+      ],
+      "a": "June 16"
+    },
+    {
+      "q": "In Marcel Proust's In Search of Lost Time, dipping what shell-shaped French pastry into tea triggers the narrator's flood of memories?",
+      "options": [
+        "A croissant",
+        "A madeleine",
+        "A macaron",
+        "A brioche"
+      ],
+      "a": "A madeleine"
+    },
+    {
+      "q": "Which Argentine author explored infinite labyrinths and mirrors in stories like The Library of Babel?",
+      "options": [
+        "Julio Cortazar",
+        "Gabriel Garcia Marquez",
+        "Jorge Luis Borges",
+        "Octavio Paz"
+      ],
+      "a": "Jorge Luis Borges"
+    },
+    {
+      "q": "Which classic Russian novel opens with the line, 'Happy families are all alike; every unhappy family is unhappy in its own way'?",
+      "options": [
+        "Dead Souls",
+        "War and Peace",
+        "Anna Karenina",
+        "Crime and Punishment"
+      ],
+      "a": "Anna Karenina"
+    },
+    {
+      "q": "What dramatic storytelling principle holds that if a firearm is introduced in Act One, it must be fired by a later act?",
+      "options": [
+        "Red herring",
+        "Deus ex machina",
+        "Chekhov's gun",
+        "MacGuffin"
+      ],
+      "a": "Chekhov's gun"
+    },
+    {
+      "q": "Which French realist author faced an obscenity trial over his 1856 novel Madame Bovary?",
+      "options": [
+        "Stendhal",
+        "Honore de Balzac",
+        "Gustave Flaubert",
+        "Emile Zola"
+      ],
+      "a": "Gustave Flaubert"
+    },
+    {
+      "q": "Which French-Algerian author explored Absurdism through the emotionally detached narrator Meursault in The Stranger?",
+      "options": [
+        "Jean-Paul Sartre",
+        "Andre Gide",
+        "Francois Mauriac",
+        "Albert Camus"
+      ],
+      "a": "Albert Camus"
+    },
+    {
+      "q": "What literary term describes a novel told entirely through a sequence of documents such as letters, diary entries, or emails?",
+      "options": [
+        "Epistolary novel",
+        "Bildungsroman",
+        "Picaresque novel",
+        "Allegorical novel"
+      ],
+      "a": "Epistolary novel"
+    },
+    {
+      "q": "Which haunting 1938 gothic novel by Daphne du Maurier opens with the unforgettable line, 'Last night I dreamt I went to Manderley again'?",
+      "options": [
+        "Wuthering Heights",
+        "Rebecca",
+        "The Birds",
+        "Jamaica Inn"
+      ],
+      "a": "Rebecca"
+    },
+    {
+      "q": "In Herman Melville's novella Bartleby, the Scrivener, what polite phrase does the clerk repeat when refusing every task?",
+      "options": [
+        "I would prefer not to",
+        "It is not my place",
+        "I decline humbly",
+        "I have no time"
+      ],
+      "a": "I would prefer not to"
+    },
+    {
+      "q": "Under what playful one-syllable pen name did Charles Dickens publish his earliest journalistic sketches?",
+      "options": [
+        "Pip",
+        "Sam",
+        "Boz",
+        "Ned"
+      ],
+      "a": "Boz"
+    },
+    {
+      "q": "What was the real birth name of the English Victorian novelist who wrote Middlemarch as George Eliot?",
+      "options": [
+        "Elizabeth Gaskell",
+        "Charlotte Bronte",
+        "Mary Ann Evans",
+        "Harriet Martineau"
+      ],
+      "a": "Mary Ann Evans"
+    },
+    {
+      "q": "Under what gender-neutral pseudonym did Charlotte Bronte initially publish Jane Eyre?",
+      "options": [
+        "Ellis Bell",
+        "George Sand",
+        "Currer Bell",
+        "Acton Bell"
+      ],
+      "a": "Currer Bell"
+    },
+    {
+      "q": "In Dante Alighieri's Divine Comedy, which ancient Roman poet guides Dante through Hell and Purgatory?",
+      "options": [
+        "Ovid",
+        "Virgil",
+        "Homer",
+        "Horace"
+      ],
+      "a": "Virgil"
+    },
+    {
+      "q": "Which 14th-century Italian masterpiece by Giovanni Boccaccio features ten young people telling 100 stories while fleeing the Black Death?",
+      "options": [
+        "The Prince",
+        "The Divine Comedy",
+        "Orlando Furioso",
+        "The Decameron"
+      ],
+      "a": "The Decameron"
+    },
+    {
+      "q": "Which iconic 19th-century novel by Fyodor Dostoevsky centers on three very different brothers—Dmitri, Ivan, and Alyosha?",
+      "options": [
+        "The Brothers Karamazov",
+        "Notes from Underground",
+        "Demons",
+        "The Idiot"
+      ],
+      "a": "The Brothers Karamazov"
+    },
+    {
+      "q": "What German literary term describes a 'coming-of-age' novel focusing on a protagonist's moral and psychological growth?",
+      "options": [
+        "Picaresque",
+        "Kunstlerroman",
+        "Roman a clef",
+        "Bildungsroman"
+      ],
+      "a": "Bildungsroman"
+    },
+    {
+      "q": "What modernist narrative technique flows continuously through a character's thoughts, sensations, and associations without rigid punctuation?",
+      "options": [
+        "Free indirect discourse",
+        "Frame story",
+        "Unreliable narration",
+        "Stream of consciousness"
+      ],
+      "a": "Stream of consciousness"
+    },
+    {
+      "q": "In Samuel Taylor Coleridge's The Rime of the Ancient Mariner, which large seabird does the sailor shoot down, bringing a curse?",
+      "options": [
+        "A pelican",
+        "A gull",
+        "An albatross",
+        "An osprey"
+      ],
+      "a": "An albatross"
+    },
+    {
+      "q": "Which landmark 1922 modernist poem by T. S. Eliot begins with 'April is the cruellest month'?",
+      "options": [
+        "The Love Song of J. Alfred Prufrock",
+        "Four Quartets",
+        "The Hollow Men",
+        "The Waste Land"
+      ],
+      "a": "The Waste Land"
+    },
+    {
+      "q": "Which English Romantic poet coined the idea of 'Negative Capability' and wrote 'Ode on a Grecian Urn'?",
+      "options": [
+        "William Wordsworth",
+        "John Keats",
+        "Percy Bysshe Shelley",
+        "Lord Byron"
+      ],
+      "a": "John Keats"
+    },
+    {
+      "q": "Which visionary English poet and printmaker paired illuminated etchings with Songs of Innocence and of Experience?",
+      "options": [
+        "Samuel Taylor Coleridge",
+        "William Blake",
+        "John Milton",
+        "Alexander Pope"
+      ],
+      "a": "William Blake"
+    },
+    {
+      "q": "Which Chilean Nobel laureate is famed for lyrical love poems and celebratory odes to everyday objects like onions and salt?",
+      "options": [
+        "Cesar Vallejo",
+        "Gabriela Mistral",
+        "Octavio Paz",
+        "Pablo Neruda"
+      ],
+      "a": "Pablo Neruda"
+    },
+    {
+      "q": "Which American confessional poet published the semi-autobiographical novel The Bell Jar shortly before her death in 1963?",
+      "options": [
+        "Adrienne Rich",
+        "Sylvia Plath",
+        "Elizabeth Bishop",
+        "Anne Sexton"
+      ],
+      "a": "Sylvia Plath"
+    },
+    {
+      "q": "Which early-20th-century poetic movement, championed by Ezra Pound, favored crisp, precise imagery and free verse?",
+      "options": [
+        "Futurism",
+        "Vorticism",
+        "Symbolism",
+        "Imagism"
+      ],
+      "a": "Imagism"
+    },
+    {
+      "q": "What is the title of Walt Whitman's lifelong poetry collection, first self-published in 1855?",
+      "options": [
+        "Drum-Taps",
+        "Leaves of Grass",
+        "Song of America",
+        "Specimen Days"
+      ],
+      "a": "Leaves of Grass"
+    },
+    {
+      "q": "What 19-line French poetic form, famously used in Dylan Thomas's 'Do not go gentle into that good night,' relies on two repeating refrains?",
+      "options": [
+        "Sonnet",
+        "Villanelle",
+        "Sestina",
+        "Pantoum"
+      ],
+      "a": "Villanelle"
+    },
+    {
+      "q": "What complex 39-line poetic form repeats the same six end-words in a rotating pattern across six stanzas?",
+      "options": [
+        "Ghazal",
+        "Ballade",
+        "Villanelle",
+        "Sestina"
+      ],
+      "a": "Sestina"
+    },
+    {
+      "q": "What term describes unrhymed verse written in iambic pentameter, the dominant meter of Shakespeare's plays?",
+      "options": [
+        "Blank verse",
+        "Alexandrine",
+        "Heroic couplet",
+        "Free verse"
+      ],
+      "a": "Blank verse"
+    },
+    {
+      "q": "Which tragicomic Samuel Beckett play, a cornerstone of Theater of the Absurd, features Vladimir and Estragon waiting endlessly by a tree?",
+      "options": [
+        "Waiting for Godot",
+        "Krapp's Last Tape",
+        "Endgame",
+        "Happy Days"
+      ],
+      "a": "Waiting for Godot"
+    },
+    {
+      "q": "Which clever Tom Stoppard play retells Hamlet from the bewildered perspective of two minor courtiers?",
+      "options": [
+        "The Real Thing",
+        "Rosencrantz and Guildenstern Are Dead",
+        "Travesties",
+        "Arcadia"
+      ],
+      "a": "Rosencrantz and Guildenstern Are Dead"
+    },
+    {
+      "q": "Which German playwright developed 'Epic Theater' and the alienation effect to keep audiences critically detached rather than swept away?",
+      "options": [
+        "Georg Buchner",
+        "Bertolt Brecht",
+        "Heiner Muller",
+        "Peter Weiss"
+      ],
+      "a": "Bertolt Brecht"
+    },
+    {
+      "q": "Which acclaimed American playwright won a posthumous Pulitzer Prize for the autobiographical drama Long Day's Journey into Night?",
+      "options": [
+        "Arthur Miller",
+        "Edward Albee",
+        "Eugene O'Neill",
+        "Clifford Odets"
+      ],
+      "a": "Eugene O'Neill"
+    },
+    {
+      "q": "Who wrote the landmark 1959 Broadway play A Raisin in the Sun, the first by a Black woman to be produced on Broadway?",
+      "options": [
+        "Suzan-Lori Parks",
+        "Lorraine Hansberry",
+        "August Wilson",
+        "Ntozake Shange"
+      ],
+      "a": "Lorraine Hansberry"
+    },
+    {
+      "q": "Which 19th-century French poet shocked critics with Les Fleurs du mal (The Flowers of Evil)?",
+      "options": [
+        "Charles Baudelaire",
+        "Arthur Rimbaud",
+        "Stephane Mallarme",
+        "Paul Verlaine"
+      ],
+      "a": "Charles Baudelaire"
+    },
+    {
+      "q": "What term in theater refers to a short remark spoken by a character directly to the audience that other characters on stage supposedly cannot hear?",
+      "options": [
+        "Monologue",
+        "Cue",
+        "Soliloquy",
+        "Aside"
+      ],
+      "a": "Aside"
+    },
+    {
+      "q": "Which influential Polish-born writer's Heart of Darkness inspired the 1979 film Apocalypse Now?",
+      "options": [
+        "Graham Greene",
+        "Joseph Conrad",
+        "E. M. Forster",
+        "Henry James"
+      ],
+      "a": "Joseph Conrad"
+    }
+  ]
+}

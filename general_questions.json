@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "Which direction does the sun rise from each morning?",
+      "options": [
+        "West",
+        "East",
+        "North",
+        "South"
+      ],
+      "a": "East"
+    },
+    {
+      "q": "How many sides does a standard wooden pencil usually have?",
+      "options": [
+        "Eight",
+        "Six",
+        "Five",
+        "Four"
+      ],
+      "a": "Six"
+    },
+    {
+      "q": "What color are the stars on the flag of the United States?",
+      "options": [
+        "Red",
+        "Gold",
+        "White",
+        "Silver"
+      ],
+      "a": "White"
+    },
+    {
+      "q": "Which material is a traditional window pane made from?",
+      "options": [
+        "Acrylic",
+        "Glass",
+        "Plastic",
+        "Marble"
+      ],
+      "a": "Glass"
+    },
+    {
+      "q": "What is the standard shape of a stop sign in the United States?",
+      "options": [
+        "Hexagon",
+        "Triangle",
+        "Pentagon",
+        "Octagon"
+      ],
+      "a": "Octagon"
+    },
+    {
+      "q": "On a standard QWERTY keyboard, which letter sits directly between F and H?",
+      "options": [
+        "V",
+        "D",
+        "G",
+        "J"
+      ],
+      "a": "G"
+    },
+    {
+      "q": "What color is the bottom light on a standard vertical traffic signal?",
+      "options": [
+        "Yellow",
+        "Blue",
+        "Red",
+        "Green"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "How many pockets does a standard American pool table have?",
+      "options": [
+        "Eight",
+        "Four",
+        "Ten",
+        "Six"
+      ],
+      "a": "Six"
+    },
+    {
+      "q": "On a single standard six-sided die, what do the dots on any two opposite faces always add up to?",
+      "options": [
+        "Six",
+        "Eight",
+        "Seven",
+        "Nine"
+      ],
+      "a": "Seven"
+    },
+    {
+      "q": "Which hand is traditionally used to shake hands in most English-speaking countries?",
+      "options": [
+        "Right hand",
+        "Either hand",
+        "Left hand",
+        "Both hands"
+      ],
+      "a": "Right hand"
+    },
+    {
+      "q": "What is the standard paper size commonly used in U.S. offices?",
+      "options": [
+        "A4",
+        "Letter (8.5 x 11 inches)",
+        "Legal (8.5 x 14 inches)",
+        "Tabloid"
+      ],
+      "a": "Letter (8.5 x 11 inches)"
+    },
+    {
+      "q": "How many keys are on a standard full-size acoustic piano?",
+      "options": [
+        "88",
+        "61",
+        "96",
+        "76"
+      ],
+      "a": "88"
+    },
+    {
+      "q": "Which side of a standard coin typically features a person's head or portrait?",
+      "options": [
+        "Rim",
+        "Edge",
+        "Obverse (heads)",
+        "Reverse (tails)"
+      ],
+      "a": "Obverse (heads)"
+    },
+    {
+      "q": "What metal is traditionally used to make a penny's outer coating in the United States?",
+      "options": [
+        "Copper",
+        "Silver",
+        "Aluminum",
+        "Nickel"
+      ],
+      "a": "Copper"
+    },
+    {
+      "q": "Which animal is commonly known as the 'king of the jungle'?",
+      "options": [
+        "Elephant",
+        "Lion",
+        "Leopard",
+        "Tiger"
+      ],
+      "a": "Lion"
+    },
+    {
+      "q": "How many legs does a spider have?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Twelve",
+        "Six"
+      ],
+      "a": "Eight"
+    },
+    {
+      "q": "What is a baby kangaroo called?",
+      "options": [
+        "Kit",
+        "Calf",
+        "Cub",
+        "Joey"
+      ],
+      "a": "Joey"
+    },
+    {
+      "q": "Which bird is known for its ability to mimic human speech and bright green feathers in many species?",
+      "options": [
+        "Penguin",
+        "Flamingo",
+        "Ostrich",
+        "Parrot"
+      ],
+      "a": "Parrot"
+    },
+    {
+      "q": "What is the largest living land animal on Earth?",
+      "options": [
+        "White rhinoceros",
+        "African elephant",
+        "Hippopotamus",
+        "Giraffe"
+      ],
+      "a": "African elephant"
+    },
+    {
+      "q": "Which insect is famous for making honey in hives?",
+      "options": [
+        "Dragonfly",
+        "Wasp",
+        "Honeybee",
+        "Termite"
+      ],
+      "a": "Honeybee"
+    },
+    {
+      "q": "What is a group of lions called?",
+      "options": [
+        "Flock",
+        "Pride",
+        "Pack",
+        "Herd"
+      ],
+      "a": "Pride"
+    },
+    {
+      "q": "Which animal carries its spiral shell on its back as a protective home?",
+      "options": [
+        "Worm",
+        "Centipede",
+        "Snail",
+        "Caterpillar"
+      ],
+      "a": "Snail"
+    },
+    {
+      "q": "Which tall mammal has the longest neck in the animal kingdom?",
+      "options": [
+        "Llama",
+        "Giraffe",
+        "Ostrich",
+        "Camel"
+      ],
+      "a": "Giraffe"
+    },
+    {
+      "q": "What is the young of a cat called?",
+      "options": [
+        "Cub",
+        "Puppy",
+        "Foal",
+        "Kitten"
+      ],
+      "a": "Kitten"
+    },
+    {
+      "q": "Which flightless black-and-white bird lives mostly in the Southern Hemisphere and swims underwater?",
+      "options": [
+        "Stork",
+        "Penguin",
+        "Toucan",
+        "Puffin"
+      ],
+      "a": "Penguin"
+    },
+    {
+      "q": "What do caterpillars transform into after forming a chrysalis?",
+      "options": [
+        "Grasshopper",
+        "Butterfly",
+        "Beetle",
+        "Dragonfly"
+      ],
+      "a": "Butterfly"
+    },
+    {
+      "q": "Which farm animal gives us wool?",
+      "options": [
+        "Chicken",
+        "Horse",
+        "Sheep",
+        "Pig"
+      ],
+      "a": "Sheep"
+    },
+    {
+      "q": "Which animal is known for storing acorns and having a bushy tail?",
+      "options": [
+        "Rabbit",
+        "Hedgehog",
+        "Squirrel",
+        "Mole"
+      ],
+      "a": "Squirrel"
+    },
+    {
+      "q": "How many letters are in the modern English alphabet?",
+      "options": [
+        "28",
+        "25",
+        "24",
+        "26"
+      ],
+      "a": "26"
+    },
+    {
+      "q": "Which punctuation mark is placed at the end of a direct question?",
+      "options": [
+        "Semicolon",
+        "Colon",
+        "Question mark",
+        "Exclamation point"
+      ],
+      "a": "Question mark"
+    },
+    {
+      "q": "What is the opposite (antonym) of the word 'ancient'?",
+      "options": [
+        "Old",
+        "Classic",
+        "Historic",
+        "Modern"
+      ],
+      "a": "Modern"
+    },
+    {
+      "q": "In English, what are the five standard vowels?",
+      "options": [
+        "B, C, D, F, G",
+        "A, E, I, O, Y",
+        "A, E, U, W, Y",
+        "A, E, I, O, U"
+      ],
+      "a": "A, E, I, O, U"
+    },
+    {
+      "q": "What do you call a word that reads the same forwards and backwards, like 'level'?",
+      "options": [
+        "Palindrome",
+        "Anagram",
+        "Synonym",
+        "Homophone"
+      ],
+      "a": "Palindrome"
+    },
+    {
+      "q": "Which word is a synonym for 'begin'?",
+      "options": [
+        "Finish",
+        "Forget",
+        "Pause",
+        "Start"
+      ],
+      "a": "Start"
+    },
+    {
+      "q": "What punctuation mark is used to show possession, as in 'Sara's book'?",
+      "options": [
+        "Apostrophe",
+        "Comma",
+        "Hyphen",
+        "Quotation mark"
+      ],
+      "a": "Apostrophe"
+    },
+    {
+      "q": "What is the plural form of the English word 'child'?",
+      "options": [
+        "Children",
+        "Childes",
+        "Childs",
+        "Childrens"
+      ],
+      "a": "Children"
+    },
+    {
+      "q": "What do you call two words that sound the same but have different spellings and meanings, like 'pair' and 'pear'?",
+      "options": [
+        "Homophones",
+        "Acronyms",
+        "Prefixes",
+        "Antonyms"
+      ],
+      "a": "Homophones"
+    },
+    {
+      "q": "In grammar, what part of speech names a person, place, thing, or idea?",
+      "options": [
+        "Noun",
+        "Adjective",
+        "Adverb",
+        "Verb"
+      ],
+      "a": "Noun"
+    },
+    {
+      "q": "What is a short phrase made by combining two words with an apostrophe, like 'don't'?",
+      "options": [
+        "Contraction",
+        "Conjunction",
+        "Metaphor",
+        "Syllable"
+      ],
+      "a": "Contraction"
+    },
+    {
+      "q": "Which word means the exact opposite of 'expand'?",
+      "options": [
+        "Widen",
+        "Contract",
+        "Grow",
+        "Stretch"
+      ],
+      "a": "Contract"
+    },
+    {
+      "q": "What do you call a word formed from the initial letters of other words, like 'NASA'?",
+      "options": [
+        "Idiom",
+        "Acronym",
+        "Suffix",
+        "Prefix"
+      ],
+      "a": "Acronym"
+    },
+    {
+      "q": "What punctuation mark separates items in a simple list inside a sentence?",
+      "options": [
+        "Slash",
+        "Period",
+        "Comma",
+        "Apostrophe"
+      ],
+      "a": "Comma"
+    },
+    {
+      "q": "Which company is famous for its golden arches logo?",
+      "options": [
+        "Burger King",
+        "Wendy's",
+        "Subway",
+        "McDonald's"
+      ],
+      "a": "McDonald's"
+    },
+    {
+      "q": "What fruit is pictured on the Apple Inc. logo?",
+      "options": [
+        "Pear",
+        "Apple",
+        "Orange",
+        "Cherry"
+      ],
+      "a": "Apple"
+    },
+    {
+      "q": "Which Swedish company is famous worldwide for flat-pack furniture and blue-and-yellow stores?",
+      "options": [
+        "Target",
+        "IKEA",
+        "Costco",
+        "Wayfair"
+      ],
+      "a": "IKEA"
+    },
+    {
+      "q": "Which athletic brand uses the slogan 'Just Do It'?",
+      "options": [
+        "Nike",
+        "Puma",
+        "Reebok",
+        "Adidas"
+      ],
+      "a": "Nike"
+    },
+    {
+      "q": "Which company created the colorful interlocking plastic toy bricks known as LEGO?",
+      "options": [
+        "Mega Bloks",
+        "Playmobil",
+        "LEGO",
+        "K'NEX"
+      ],
+      "a": "LEGO"
+    },
+    {
+      "q": "What household item uses hook-and-loop fasteners commonly known by what trademarked brand name?",
+      "options": [
+        "Velcro",
+        "Snap",
+        "Buckle",
+        "Zipper"
+      ],
+      "a": "Velcro"
+    },
+    {
+      "q": "Which adhesive bandage brand name is widely used generically in the U.S. for small sticky bandages?",
+      "options": [
+        "Kleenex",
+        "Neosporin",
+        "Band-Aid",
+        "Ace"
+      ],
+      "a": "Band-Aid"
+    },
+    {
+      "q": "Which streaming service uses a bold red 'N' emblem on a dark background?",
+      "options": [
+        "Max",
+        "Disney+",
+        "Hulu",
+        "Netflix"
+      ],
+      "a": "Netflix"
+    },
+    {
+      "q": "Which delivery company uses a purple and orange logo with a hidden arrow between the E and X?",
+      "options": [
+        "UPS",
+        "DHL",
+        "USPS",
+        "FedEx"
+      ],
+      "a": "FedEx"
+    },
+    {
+      "q": "Which search engine uses the primary colors blue, red, yellow, and green in its name logo?",
+      "options": [
+        "DuckDuckGo",
+        "Yahoo",
+        "Google",
+        "Bing"
+      ],
+      "a": "Google"
+    },
+    {
+      "q": "What everyday fastener consists of two strips of teeth joined by a sliding pull tab?",
+      "options": [
+        "Zipper",
+        "Button",
+        "Safety pin",
+        "Clasp"
+      ],
+      "a": "Zipper"
+    },
+    {
+      "q": "Which famous soft drink brand has a red-and-white script logo and originated in Atlanta?",
+      "options": [
+        "Pepsi",
+        "Sprite",
+        "Coca-Cola",
+        "Dr Pepper"
+      ],
+      "a": "Coca-Cola"
+    },
+    {
+      "q": "Which coffeehouse chain features a green circular logo with a twin-tailed siren?",
+      "options": [
+        "Tim Hortons",
+        "Starbucks",
+        "Peet's Coffee",
+        "Dunkin'"
+      ],
+      "a": "Starbucks"
+    },
+    {
+      "q": "What brand name is most associated with facial tissues in everyday American speech?",
+      "options": [
+        "Bounty",
+        "Scott",
+        "Kleenex",
+        "Charmin"
+      ],
+      "a": "Kleenex"
+    },
+    {
+      "q": "How many days are in a standard non-leap year?",
+      "options": [
+        "366",
+        "364",
+        "360",
+        "365"
+      ],
+      "a": "365"
+    },
+    {
+      "q": "How many minutes are in one hour?",
+      "options": [
+        "100",
+        "45",
+        "60",
+        "50"
+      ],
+      "a": "60"
+    },
+    {
+      "q": "Which month is the shortest month of the year?",
+      "options": [
+        "April",
+        "June",
+        "November",
+        "February"
+      ],
+      "a": "February"
+    },
+    {
+      "q": "How many inches are in one foot?",
+      "options": [
+        "16",
+        "14",
+        "12",
+        "10"
+      ],
+      "a": "12"
+    },
+    {
+      "q": "How many seconds are in one minute?",
+      "options": [
+        "60",
+        "100",
+        "90",
+        "30"
+      ],
+      "a": "60"
+    },
+    {
+      "q": "How many months in a calendar year have exactly 31 days?",
+      "options": [
+        "Six",
+        "Five",
+        "Eight",
+        "Seven"
+      ],
+      "a": "Seven"
+    },
+    {
+      "q": "How many feet are in one yard?",
+      "options": [
+        "Two",
+        "Four",
+        "Three",
+        "Five"
+      ],
+      "a": "Three"
+    },
+    {
+      "q": "How many hours are in a full day?",
+      "options": [
+        "30",
+        "20",
+        "12",
+        "24"
+      ],
+      "a": "24"
+    },
+    {
+      "q": "What does 'a.m.' generally refer to on a 12-hour clock?",
+      "options": [
+        "Afternoon",
+        "Morning (before noon)",
+        "Evening",
+        "Midnight only"
+      ],
+      "a": "Morning (before noon)"
+    },
+    {
+      "q": "How many years are in a decade?",
+      "options": [
+        "20",
+        "10",
+        "100",
+        "5"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "How many years are in a century?",
+      "options": [
+        "1,000",
+        "10",
+        "100",
+        "50"
+      ],
+      "a": "100"
+    },
+    {
+      "q": "How many ounces are in one pound (avoirdupois) in the United States?",
+      "options": [
+        "16",
+        "14",
+        "20",
+        "12"
+      ],
+      "a": "16"
+    },
+    {
+      "q": "How many centimeters are in one meter?",
+      "options": [
+        "1,000",
+        "10",
+        "50",
+        "100"
+      ],
+      "a": "100"
+    },
+    {
+      "q": "Which day of the week is named after the sun?",
+      "options": [
+        "Sunday",
+        "Friday",
+        "Saturday",
+        "Monday"
+      ],
+      "a": "Sunday"
+    },
+    {
+      "q": "How many squares are on a standard chessboard?",
+      "options": [
+        "81",
+        "64",
+        "48",
+        "56"
+      ],
+      "a": "64"
+    },
+    {
+      "q": "How many cards are in a standard deck of playing cards, excluding jokers?",
+      "options": [
+        "52",
+        "50",
+        "48",
+        "54"
+      ],
+      "a": "52"
+    },
+    {
+      "q": "What are the four suits in a standard deck of playing cards?",
+      "options": [
+        "Hearts, diamonds, clubs, spades",
+        "Swords, cups, coins, spades",
+        "Hearts, stars, clubs, spades",
+        "Crowns, diamonds, clubs, hearts"
+      ],
+      "a": "Hearts, diamonds, clubs, spades"
+    },
+    {
+      "q": "In the board game Monopoly, what square do players pass to collect $200?",
+      "options": [
+        "Free Parking",
+        "Just Visiting",
+        "GO",
+        "Reading Railroad"
+      ],
+      "a": "GO"
+    },
+    {
+      "q": "Which toy is a spring that can 'walk' down a staircase?",
+      "options": [
+        "Spinning top",
+        "Slinky",
+        "Yo-yo",
+        "Frisbee"
+      ],
+      "a": "Slinky"
+    },
+    {
+      "q": "In chess, which piece can move only one square in any direction?",
+      "options": [
+        "King",
+        "Queen",
+        "Rook",
+        "Knight"
+      ],
+      "a": "King"
+    },
+    {
+      "q": "What classic word game uses letter tiles placed on a 15x15 grid to score points?",
+      "options": [
+        "Scrabble",
+        "Yahtzee",
+        "Boggle",
+        "Clue"
+      ],
+      "a": "Scrabble"
+    },
+    {
+      "q": "In the game of UNO, what card reverses the direction of play?",
+      "options": [
+        "Reverse",
+        "Skip",
+        "Wild",
+        "Draw Two"
+      ],
+      "a": "Reverse"
+    },
+    {
+      "q": "Which classic toy is a spinning disk attached to a string that goes up and down?",
+      "options": [
+        "Jack-in-the-box",
+        "Yo-yo",
+        "Slinky",
+        "Hula hoop"
+      ],
+      "a": "Yo-yo"
+    },
+    {
+      "q": "How many dice are used in a standard game of Yahtzee?",
+      "options": [
+        "Six",
+        "Five",
+        "Four",
+        "Two"
+      ],
+      "a": "Five"
+    },
+    {
+      "q": "What classic wooden block-stacking game asks players to pull blocks out without toppling the tower?",
+      "options": [
+        "Battleship",
+        "Checkers",
+        "Jenga",
+        "Connect Four"
+      ],
+      "a": "Jenga"
+    },
+    {
+      "q": "In Checkers, what color squares are the pieces placed on?",
+      "options": [
+        "Every square",
+        "Alternating colors",
+        "Only one color (usually dark)",
+        "Only white squares"
+      ],
+      "a": "Only one color (usually dark)"
+    },
+    {
+      "q": "Which classic mystery board game challenges players to identify a suspect, weapon, and room?",
+      "options": [
+        "Risk",
+        "Candy Land",
+        "Sorry!",
+        "Clue (Cluedo)"
+      ],
+      "a": "Clue (Cluedo)"
+    },
+    {
+      "q": "Which plastic hoop toy is twirled around the waist?",
+      "options": [
+        "Jump rope",
+        "Slinky",
+        "Hula hoop",
+        "Frisbee"
+      ],
+      "a": "Hula hoop"
+    },
+    {
+      "q": "Complete the proverb: 'Actions speak louder than...'",
+      "options": [
+        "Plans",
+        "Promises",
+        "Words",
+        "Thoughts"
+      ],
+      "a": "Words"
+    },
+    {
+      "q": "What does the idiom 'break a leg' mean?",
+      "options": [
+        "Be careful",
+        "Slow down",
+        "Watch your step",
+        "Good luck"
+      ],
+      "a": "Good luck"
+    },
+    {
+      "q": "Complete the saying: 'A stitch in time saves...'",
+      "options": [
+        "Ten",
+        "Five",
+        "Nine",
+        "Two"
+      ],
+      "a": "Nine"
+    },
+    {
+      "q": "If someone says 'it's raining cats and dogs,' what do they mean?",
+      "options": [
+        "It is lightly drizzling",
+        "Pets are outside",
+        "A storm is ending",
+        "It is raining very heavily"
+      ],
+      "a": "It is raining very heavily"
+    },
+    {
+      "q": "Complete the proverb: 'Don't judge a book by its...'",
+      "options": [
+        "Ending",
+        "Title",
+        "Author",
+        "Cover"
+      ],
+      "a": "Cover"
+    },
+    {
+      "q": "What does it mean to 'hit the hay'?",
+      "options": [
+        "Go to sleep",
+        "Eat dinner",
+        "Start working",
+        "Go outside"
+      ],
+      "a": "Go to sleep"
+    },
+    {
+      "q": "Complete the saying: 'The early bird catches the...'",
+      "options": [
+        "Seed",
+        "Bug",
+        "Fish",
+        "Worm"
+      ],
+      "a": "Worm"
+    },
+    {
+      "q": "If something is 'a piece of cake,' what is it?",
+      "options": [
+        "Very easy",
+        "Very rare",
+        "Very expensive",
+        "Very sweet"
+      ],
+      "a": "Very easy"
+    },
+    {
+      "q": "Complete the proverb: 'Better late than...'",
+      "options": [
+        "Early",
+        "Never",
+        "Fast",
+        "Sorry"
+      ],
+      "a": "Never"
+    },
+    {
+      "q": "What does the idiom 'spill the beans' mean?",
+      "options": [
+        "Start cooking",
+        "Make a mess",
+        "Reveal a secret",
+        "Change the topic"
+      ],
+      "a": "Reveal a secret"
+    },
+    {
+      "q": "Complete the saying: 'Practice makes...'",
+      "options": [
+        "Perfect",
+        "Sense",
+        "Better",
+        "Progress"
+      ],
+      "a": "Perfect"
+    },
+    {
+      "q": "What does 'under the weather' mean?",
+      "options": [
+        "Standing in the rain",
+        "Watching a forecast",
+        "Feeling slightly sick or unwell",
+        "Feeling very cold"
+      ],
+      "a": "Feeling slightly sick or unwell"
+    },
+    {
+      "q": "Complete the proverb: 'Look before you...'",
+      "options": [
+        "Leap",
+        "Speak",
+        "Run",
+        "Climb"
+      ],
+      "a": "Leap"
+    },
+    {
+      "q": "How many strings does a standard acoustic guitar have?",
+      "options": [
+        "Eight",
+        "Four",
+        "Six",
+        "Five"
+      ],
+      "a": "Six"
+    },
+    {
+      "q": "Which instrument is played with a bow and has four strings tuned in fifths, often the highest-pitched in the string family?",
+      "options": [
+        "Harp",
+        "Violin",
+        "Double bass",
+        "Cello"
+      ],
+      "a": "Violin"
+    },
+    {
+      "q": "What do you call the curved wooden sticks used to play a drum kit?",
+      "options": [
+        "Drumsticks",
+        "Picks",
+        "Bows",
+        "Mallets"
+      ],
+      "a": "Drumsticks"
+    },
+    {
+      "q": "Which black-and-white keyboard instrument creates sound when hammers strike strings inside?",
+      "options": [
+        "Piano",
+        "Synthesizer",
+        "Organ",
+        "Accordion"
+      ],
+      "a": "Piano"
+    },
+    {
+      "q": "In basic music reading, how many horizontal lines make up a standard musical staff?",
+      "options": [
+        "Seven",
+        "Six",
+        "Five",
+        "Four"
+      ],
+      "a": "Five"
+    },
+    {
+      "q": "What small four-stringed Hawaiian instrument is related to the guitar?",
+      "options": [
+        "Mandolin",
+        "Lute",
+        "Banjo",
+        "Ukulele"
+      ],
+      "a": "Ukulele"
+    },
+    {
+      "q": "Which brass instrument is famously played by extending and retracting a long slide?",
+      "options": [
+        "Trombone",
+        "Tuba",
+        "Trumpet",
+        "French horn"
+      ],
+      "a": "Trombone"
+    },
+    {
+      "q": "What is a group of four musicians or singers called?",
+      "options": [
+        "Octet",
+        "Quintet",
+        "Quartet",
+        "Trio"
+      ],
+      "a": "Quartet"
+    },
+    {
+      "q": "Which instrument keeps a steady ticking beat for musicians during practice?",
+      "options": [
+        "Capo",
+        "Metronome",
+        "Amplifier",
+        "Tuning fork"
+      ],
+      "a": "Metronome"
+    },
+    {
+      "q": "What do you call the text or words sung in a song?",
+      "options": [
+        "Tempo",
+        "Melody",
+        "Harmony",
+        "Lyrics"
+      ],
+      "a": "Lyrics"
+    },
+    {
+      "q": "Which wind instrument is commonly learned in elementary school and made of plastic or wood with finger holes?",
+      "options": [
+        "Tuba",
+        "Oboe",
+        "Bassoon",
+        "Recorder"
+      ],
+      "a": "Recorder"
+    },
+    {
+      "q": "What is the speed or pace of a piece of music called?",
+      "options": [
+        "Volume",
+        "Key",
+        "Tempo",
+        "Pitch"
+      ],
+      "a": "Tempo"
+    },
+    {
+      "q": "What musical term describes two or more notes played together to create a richer sound?",
+      "options": [
+        "Tempo",
+        "Rhythm",
+        "Lyrics",
+        "Harmony"
+      ],
+      "a": "Harmony"
+    },
+    {
+      "q": "What color are New York City's famous licensed medallion taxicabs?",
+      "options": [
+        "Yellow",
+        "Blue",
+        "Red",
+        "Black"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "What is the name of the front glass window of a car?",
+      "options": [
+        "Windshield",
+        "Sunroof",
+        "Grille",
+        "Bumper"
+      ],
+      "a": "Windshield"
+    },
+    {
+      "q": "Which iconic red double-decker buses are associated with London?",
+      "options": [
+        "Metro buses",
+        "London buses (Routemasters)",
+        "Trams",
+        "Shuttles"
+      ],
+      "a": "London buses (Routemasters)"
+    },
+    {
+      "q": "In which country do drivers travel on the left side of the road?",
+      "options": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "France"
+      ],
+      "a": "United Kingdom"
+    },
+    {
+      "q": "What part of a bicycle is used to steer the front wheel?",
+      "options": [
+        "Chain",
+        "Saddle",
+        "Pedals",
+        "Handlebars"
+      ],
+      "a": "Handlebars"
+    },
+    {
+      "q": "What is the term for a boat with two parallel hulls?",
+      "options": [
+        "Gondola",
+        "Catamaran",
+        "Canoe",
+        "Submarine"
+      ],
+      "a": "Catamaran"
+    },
+    {
+      "q": "What is the document used by travelers to prove identity and nationality when crossing international borders?",
+      "options": [
+        "Library card",
+        "Driver's permit",
+        "Boarding pass",
+        "Passport"
+      ],
+      "a": "Passport"
+    },
+    {
+      "q": "What are the two pedals on a standard automatic-transmission car?",
+      "options": [
+        "Gas and clutch",
+        "Accelerator (gas) and brake",
+        "Clutch and brake",
+        "Brake and reverse"
+      ],
+      "a": "Accelerator (gas) and brake"
+    },
+    {
+      "q": "Which airport code stands for Los Angeles International Airport?",
+      "options": [
+        "LGA",
+        "LAI",
+        "LAS",
+        "LAX"
+      ],
+      "a": "LAX"
+    },
+    {
+      "q": "What is the flat deck on a ship where passengers walk outdoors called?",
+      "options": [
+        "Mast",
+        "Deck",
+        "Keel",
+        "Hull"
+      ],
+      "a": "Deck"
+    },
+    {
+      "q": "Which famous train service runs beneath the English Channel connecting London and Paris?",
+      "options": [
+        "Amtrak",
+        "Eurostar",
+        "Shinkansen",
+        "Orient Express"
+      ],
+      "a": "Eurostar"
+    },
+    {
+      "q": "What is the small device in a car that turns on the turn signals?",
+      "options": [
+        "Ignition",
+        "Gearshift",
+        "Turn signal stalk (lever)",
+        "Horn"
+      ],
+      "a": "Turn signal stalk (lever)"
+    },
+    {
+      "q": "What is a vehicle designed to travel on both land and water called?",
+      "options": [
+        "Convertible",
+        "Amphibious vehicle",
+        "Glider",
+        "Monorail"
+      ],
+      "a": "Amphibious vehicle"
+    },
+    {
+      "q": "What are the three primary colors in traditional paint mixing?",
+      "options": [
+        "Cyan, magenta, and yellow",
+        "Red, green, and blue",
+        "Orange, purple, and green",
+        "Red, yellow, and blue"
+      ],
+      "a": "Red, yellow, and blue"
+    },
+    {
+      "q": "What is the hardest naturally occurring substance commonly used in engagement rings?",
+      "options": [
+        "Emerald",
+        "Sapphire",
+        "Ruby",
+        "Diamond"
+      ],
+      "a": "Diamond"
+    },
+    {
+      "q": "Which ancient landmark in Egypt is a giant limestone statue with a lion's body and a human head?",
+      "options": [
+        "Parthenon",
+        "Colossus of Rhodes",
+        "Great Sphinx of Giza",
+        "Petra"
+      ],
+      "a": "Great Sphinx of Giza"
+    },
+    {
+      "q": "Which planet in our solar system is known as the Red Planet?",
+      "options": [
+        "Mars",
+        "Mercury",
+        "Venus",
+        "Jupiter"
+      ],
+      "a": "Mars"
+    },
+    {
+      "q": "What is the largest ocean on Earth?",
+      "options": [
+        "Arctic Ocean",
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean"
+      ],
+      "a": "Pacific Ocean"
+    },
+    {
+      "q": "Which country is home to the Great Barrier Reef?",
+      "options": [
+        "Brazil",
+        "Mexico",
+        "Thailand",
+        "Australia"
+      ],
+      "a": "Australia"
+    },
+    {
+      "q": "How many continents are conventionally recognized in English-speaking countries?",
+      "options": [
+        "Seven",
+        "Six",
+        "Five",
+        "Eight"
+      ],
+      "a": "Seven"
+    },
+    {
+      "q": "Which famous statue stands in New York Harbor holding a torch?",
+      "options": [
+        "Statue of Unity",
+        "Statue of Liberty",
+        "Christ the Redeemer",
+        "Colossus of Rhodes"
+      ],
+      "a": "Statue of Liberty"
+    },
+    {
+      "q": "What color do you get when you mix blue and yellow paint?",
+      "options": [
+        "Green",
+        "Orange",
+        "Purple",
+        "Brown"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "What is the capital city of Italy?",
+      "options": [
+        "Venice",
+        "Rome",
+        "Naples",
+        "Milan"
+      ],
+      "a": "Rome"
+    },
+    {
+      "q": "Which U.S. state is nicknamed the 'Sunshine State'?",
+      "options": [
+        "Arizona",
+        "California",
+        "Florida",
+        "Hawaii"
+      ],
+      "a": "Florida"
+    },
+    {
+      "q": "What is the traditional birthstone for the month of June?",
+      "options": [
+        "Pearl",
+        "Garnet",
+        "Ruby",
+        "Sapphire"
+      ],
+      "a": "Pearl"
+    }
+  ],
+  "medium": [
+    {
+      "q": "What is the plastic or metal tip at the end of a shoelace called?",
+      "options": [
+        "Ferrule",
+        "Aglet",
+        "Grommet",
+        "Eyelet"
+      ],
+      "a": "Aglet"
+    },
+    {
+      "q": "What is the metal band around the end of a pencil that holds the eraser called?",
+      "options": [
+        "Collar",
+        "Ferrule",
+        "Casing",
+        "Aglet"
+      ],
+      "a": "Ferrule"
+    },
+    {
+      "q": "What is the name of the tiny cardboard or wooden notched peg that holds a golf ball above the ground?",
+      "options": [
+        "Tee",
+        "Divot",
+        "Marker",
+        "Pin"
+      ],
+      "a": "Tee"
+    },
+    {
+      "q": "On a standard American roulette wheel, how many total pockets are there, including 0 and 00?",
+      "options": [
+        "37",
+        "40",
+        "36",
+        "38"
+      ],
+      "a": "38"
+    },
+    {
+      "q": "What is the dot over a lowercase letter 'i' or 'j' officially called?",
+      "options": [
+        "Glyph",
+        "Serif",
+        "Tittle",
+        "Cedilla"
+      ],
+      "a": "Tittle"
+    },
+    {
+      "q": "What everyday item's standard width-to-height ratio is roughly 1.59 to 1 under ISO/IEC 7810 ID-1?",
+      "options": [
+        "Business envelope",
+        "Standard credit card",
+        "U.S. dollar bill",
+        "Postcard"
+      ],
+      "a": "Standard credit card"
+    },
+    {
+      "q": "Which side of a boat is known as 'port'?",
+      "options": [
+        "Right side when facing forward",
+        "Left side when facing forward",
+        "Front of the boat",
+        "Rear of the boat"
+      ],
+      "a": "Left side when facing forward"
+    },
+    {
+      "q": "What is the term for the smell of rain falling on dry soil?",
+      "options": [
+        "Mildew",
+        "Humidity",
+        "Ozone",
+        "Petrichor"
+      ],
+      "a": "Petrichor"
+    },
+    {
+      "q": "What everyday name is given to the small metal tab used to open an aluminum beverage can?",
+      "options": [
+        "Stay-tab (or pull-tab)",
+        "Crown cork",
+        "Bung",
+        "Gasket"
+      ],
+      "a": "Stay-tab (or pull-tab)"
+    },
+    {
+      "q": "On a standard analog clock, what angle do the hour and minute hands form at exactly 3:00?",
+      "options": [
+        "180 degrees",
+        "90 degrees",
+        "120 degrees",
+        "60 degrees"
+      ],
+      "a": "90 degrees"
+    },
+    {
+      "q": "What is the small dimpled indentation at the bottom of many wine bottles called?",
+      "options": [
+        "Neck",
+        "Zarf",
+        "Punt",
+        "Ferrule"
+      ],
+      "a": "Punt"
+    },
+    {
+      "q": "What is a group of crows commonly called?",
+      "options": [
+        "Parliament",
+        "Crash",
+        "Murder",
+        "Flock"
+      ],
+      "a": "Murder"
+    },
+    {
+      "q": "What is a group of owls called?",
+      "options": [
+        "Parliament",
+        "Murder",
+        "Troop",
+        "Pack"
+      ],
+      "a": "Parliament"
+    },
+    {
+      "q": "What is a group of flamingos called?",
+      "options": [
+        "School",
+        "Pride",
+        "Pod",
+        "Flamboyance"
+      ],
+      "a": "Flamboyance"
+    },
+    {
+      "q": "What is a group of rhinoceroses called?",
+      "options": [
+        "Pod",
+        "Stampede",
+        "Crash",
+        "Herd"
+      ],
+      "a": "Crash"
+    },
+    {
+      "q": "What is a group of jellyfish called?",
+      "options": [
+        "Colony",
+        "Swarm",
+        "School",
+        "Smack"
+      ],
+      "a": "Smack"
+    },
+    {
+      "q": "Which mammal is known for being the only one capable of sustained, true flight?",
+      "options": [
+        "Bat",
+        "Sugar glider",
+        "Flying squirrel",
+        "Colugo"
+      ],
+      "a": "Bat"
+    },
+    {
+      "q": "How many hearts does an octopus have?",
+      "options": [
+        "Four",
+        "Two",
+        "One",
+        "Three"
+      ],
+      "a": "Three"
+    },
+    {
+      "q": "What is a group of whales or dolphins called?",
+      "options": [
+        "Pack",
+        "Pod",
+        "Pride",
+        "Flock"
+      ],
+      "a": "Pod"
+    },
+    {
+      "q": "Which animal has the longest gestation period of any land mammal, lasting about 22 months?",
+      "options": [
+        "Hippopotamus",
+        "Giraffe",
+        "Rhinoceros",
+        "Elephant"
+      ],
+      "a": "Elephant"
+    },
+    {
+      "q": "What is a male swan called?",
+      "options": [
+        "Pen",
+        "Drake",
+        "Cob",
+        "Gander"
+      ],
+      "a": "Cob"
+    },
+    {
+      "q": "What is a female deer called?",
+      "options": [
+        "Buck",
+        "Ewe",
+        "Doe",
+        "Mare"
+      ],
+      "a": "Doe"
+    },
+    {
+      "q": "Which bird is famous for being the only one that can fly backward for sustained periods?",
+      "options": [
+        "Kingfisher",
+        "Hummingbird",
+        "Falcon",
+        "Swallow"
+      ],
+      "a": "Hummingbird"
+    },
+    {
+      "q": "What is a sentence that contains every single letter of the alphabet at least once called?",
+      "options": [
+        "Pangram",
+        "Anagram",
+        "Palindrome",
+        "Acrostic"
+      ],
+      "a": "Pangram"
+    },
+    {
+      "q": "What is the name for the symbol '&', which represents the word 'and'?",
+      "options": [
+        "Ampersand",
+        "Caret",
+        "Tilde",
+        "Asterisk"
+      ],
+      "a": "Ampersand"
+    },
+    {
+      "q": "What punctuation mark is the wavy symbol '~' commonly used in URLs and mathematics?",
+      "options": [
+        "Tilde",
+        "Caret",
+        "Slash",
+        "Pip"
+      ],
+      "a": "Tilde"
+    },
+    {
+      "q": "What is the term for a word like 'uncopyrightable' that uses no letter more than once?",
+      "options": [
+        "Pangram",
+        "Homophone",
+        "Palindrome",
+        "Isogram"
+      ],
+      "a": "Isogram"
+    },
+    {
+      "q": "What is the name for the '#' symbol, used on phones and social media?",
+      "options": [
+        "Ampersand",
+        "Octothorpe",
+        "Obelus",
+        "Pilcrow"
+      ],
+      "a": "Octothorpe"
+    },
+    {
+      "q": "What is the term for a word formed by rearranging the letters of another word, like 'listen' and 'silent'?",
+      "options": [
+        "Oxymoron",
+        "Anagram",
+        "Onomatopoeia",
+        "Homonym"
+      ],
+      "a": "Anagram"
+    },
+    {
+      "q": "Which figure of speech combines two contradictory terms side by side, like 'jumbo shrimp'?",
+      "options": [
+        "Metaphor",
+        "Hyperbole",
+        "Oxymoron",
+        "Simile"
+      ],
+      "a": "Oxymoron"
+    },
+    {
+      "q": "What is the small upward-pointing mark '^' often used on keyboards called?",
+      "options": [
+        "Caret",
+        "Pipe",
+        "Tilde",
+        "Grave"
+      ],
+      "a": "Caret"
+    },
+    {
+      "q": "What do you call a word that imitates a natural sound, such as 'buzz' or 'sizzle'?",
+      "options": [
+        "Irony",
+        "Alliteration",
+        "Personification",
+        "Onomatopoeia"
+      ],
+      "a": "Onomatopoeia"
+    },
+    {
+      "q": "What is the word for a paragraph symbol '¶' used in editing and publishing?",
+      "options": [
+        "Interrobang",
+        "Dagger",
+        "Octothorpe",
+        "Pilcrow"
+      ],
+      "a": "Pilcrow"
+    },
+    {
+      "q": "What English word contains three consecutive double letters?",
+      "options": [
+        "Coffee",
+        "Committee",
+        "Bookkeeper",
+        "Balloon"
+      ],
+      "a": "Bookkeeper"
+    },
+    {
+      "q": "What company originally created the 'Magic 8-Ball' toy?",
+      "options": [
+        "Milton Bradley",
+        "Alabe Crafts (later acquired by Mattel)",
+        "Hasbro",
+        "Parker Brothers"
+      ],
+      "a": "Alabe Crafts (later acquired by Mattel)"
+    },
+    {
+      "q": "Which car brand's four interlocking rings represent the 1932 merger of four German automakers?",
+      "options": [
+        "Audi",
+        "Volkswagen",
+        "Mercedes-Benz",
+        "BMW"
+      ],
+      "a": "Audi"
+    },
+    {
+      "q": "Which clear adhesive tape product was introduced by 3M in 1930 to seal cellophane packaging?",
+      "options": [
+        "Scotch Tape",
+        "Gaffer tape",
+        "Electrical tape",
+        "Painter's tape"
+      ],
+      "a": "Scotch Tape"
+    },
+    {
+      "q": "What does the 'BMW' acronym translate to in English?",
+      "options": [
+        "Bavarian Motor Works",
+        "British Motor Works",
+        "Bavarian Machine Works",
+        "Berlin Motor Works"
+      ],
+      "a": "Bavarian Motor Works"
+    },
+    {
+      "q": "Which popular beverage brand was originally invented by a pharmacist in Waco, Texas, in 1885?",
+      "options": [
+        "Pepsi",
+        "Coca-Cola",
+        "Mountain Dew",
+        "Dr Pepper"
+      ],
+      "a": "Dr Pepper"
+    },
+    {
+      "q": "What was the original name of the e-commerce giant Amazon when Jeff Bezos briefly registered it?",
+      "options": [
+        "ShelfOne",
+        "Relentless",
+        "BookWorld",
+        "Cadabra"
+      ],
+      "a": "Cadabra"
+    },
+    {
+      "q": "Which company manufactures the iconic Swiss Army Knife for the Swiss military?",
+      "options": [
+        "SOG",
+        "Victorinox",
+        "Leatherman",
+        "Gerber"
+      ],
+      "a": "Victorinox"
+    },
+    {
+      "q": "What color is the traditional cardboard box of Tiffany & Co. jewelry?",
+      "options": [
+        "Deep burgundy",
+        "Emerald green",
+        "Ivory cream",
+        "Robin's-egg blue"
+      ],
+      "a": "Robin's-egg blue"
+    },
+    {
+      "q": "Which athletic shoe company takes its name from a shortened version of its founder Adolf Dassler's name?",
+      "options": [
+        "Brooks",
+        "Puma",
+        "Reebok",
+        "Adidas"
+      ],
+      "a": "Adidas"
+    },
+    {
+      "q": "What does the letter 'M' in 'M&M's' stand for?",
+      "options": [
+        "Milk and Malt",
+        "Melt and Mint",
+        "Milky and Maple",
+        "Mars and Murrie"
+      ],
+      "a": "Mars and Murrie"
+    },
+    {
+      "q": "Which brand's logo hides a small bear silhouette inside the mountain on its packaging?",
+      "options": [
+        "Milka",
+        "Lindt",
+        "Ritter Sport",
+        "Toblerone"
+      ],
+      "a": "Toblerone"
+    },
+    {
+      "q": "In the Gregorian calendar, what condition prevents a century year (like 1900) from being a leap year?",
+      "options": [
+        "Not divisible by 400",
+        "Not divisible by 8",
+        "Not divisible by 10",
+        "Not divisible by 25"
+      ],
+      "a": "Not divisible by 400"
+    },
+    {
+      "q": "How many degrees does the Earth rotate on its axis in one hour?",
+      "options": [
+        "30 degrees",
+        "24 degrees",
+        "10 degrees",
+        "15 degrees"
+      ],
+      "a": "15 degrees"
+    },
+    {
+      "q": "What is a period of 1,000 years called?",
+      "options": [
+        "Century",
+        "Millennium",
+        "Epoch",
+        "Decade"
+      ],
+      "a": "Millennium"
+    },
+    {
+      "q": "In nautical measurement, how many feet are in one fathom?",
+      "options": [
+        "Six feet",
+        "Twelve feet",
+        "Three feet",
+        "Ten feet"
+      ],
+      "a": "Six feet"
+    },
+    {
+      "q": "How many inches are in one hand, the unit traditionally used to measure horse height?",
+      "options": [
+        "Three inches",
+        "Six inches",
+        "Four inches",
+        "Five inches"
+      ],
+      "a": "Four inches"
+    },
+    {
+      "q": "What does the 'UTC' abbreviation stand for in international timekeeping?",
+      "options": [
+        "Coordinated Universal Time",
+        "Universal Time Clock",
+        "Unified Time Center",
+        "United Temporal Code"
+      ],
+      "a": "Coordinated Universal Time"
+    },
+    {
+      "q": "How many pounds are in a standard U.S. short ton?",
+      "options": [
+        "2,000 pounds",
+        "2,500 pounds",
+        "2,240 pounds",
+        "1,000 pounds"
+      ],
+      "a": "2,000 pounds"
+    },
+    {
+      "q": "How many weeks are in a standard 365-day year (rounded to the nearest whole week)?",
+      "options": [
+        "50",
+        "52",
+        "54",
+        "51"
+      ],
+      "a": "52"
+    },
+    {
+      "q": "How many sheets of paper are in a standard ream?",
+      "options": [
+        "400",
+        "1,000",
+        "500",
+        "250"
+      ],
+      "a": "500"
+    },
+    {
+      "q": "How many fluid ounces are in one U.S. gallon?",
+      "options": [
+        "96",
+        "100",
+        "128",
+        "64"
+      ],
+      "a": "128"
+    },
+    {
+      "q": "What is a baker's dozen?",
+      "options": [
+        "11",
+        "14",
+        "12",
+        "13"
+      ],
+      "a": "13"
+    },
+    {
+      "q": "In the game of Monopoly, which color group has the two cheapest properties on the board?",
+      "options": [
+        "Pink",
+        "Light blue",
+        "Brown (formerly dark purple)",
+        "Red"
+      ],
+      "a": "Brown (formerly dark purple)"
+    },
+    {
+      "q": "Which standard playing card is often known as the 'one-eyed Jack' alongside the Jack of Spades?",
+      "options": [
+        "Jack of Hearts",
+        "Jack of Diamonds",
+        "Ace of Spades",
+        "Jack of Clubs"
+      ],
+      "a": "Jack of Hearts"
+    },
+    {
+      "q": "In Scrabble, how many points is the letter 'Z' worth in the standard English edition?",
+      "options": [
+        "12",
+        "10",
+        "9",
+        "8"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "Which chess piece is the only one that can jump over other pieces during a move?",
+      "options": [
+        "Rook",
+        "Bishop",
+        "Queen",
+        "Knight"
+      ],
+      "a": "Knight"
+    },
+    {
+      "q": "How many tiles are in a standard double-six domino set?",
+      "options": [
+        "24",
+        "36",
+        "28",
+        "21"
+      ],
+      "a": "28"
+    },
+    {
+      "q": "In the classic board game Risk, what color is the continent of North America on the traditional board?",
+      "options": [
+        "Green",
+        "Blue",
+        "Yellow",
+        "Red"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "What classic puzzle toy was invented in 1974 by a Hungarian architecture professor?",
+      "options": [
+        "Tangram",
+        "Tower of Hanoi",
+        "Soma cube",
+        "Rubik's Cube"
+      ],
+      "a": "Rubik's Cube"
+    },
+    {
+      "q": "In Monopoly, how much money does a player start with in the standard modern edition?",
+      "options": [
+        "$2,000",
+        "$1,000",
+        "$1,500",
+        "$2,500"
+      ],
+      "a": "$1,500"
+    },
+    {
+      "q": "In a standard deck of playing cards, which King is famously depicted without a mustache?",
+      "options": [
+        "King of Clubs",
+        "King of Diamonds",
+        "King of Hearts",
+        "King of Spades"
+      ],
+      "a": "King of Hearts"
+    },
+    {
+      "q": "How many total pips (dots) appear on a single standard six-sided die?",
+      "options": [
+        "24",
+        "20",
+        "21",
+        "18"
+      ],
+      "a": "21"
+    },
+    {
+      "q": "In chess, what is the special move where the king moves two squares toward a rook and the rook jumps over?",
+      "options": [
+        "Promotion",
+        "Castling",
+        "Fork",
+        "En passant"
+      ],
+      "a": "Castling"
+    },
+    {
+      "q": "What does the idiom 'burn the midnight oil' mean?",
+      "options": [
+        "Work or study late into the night",
+        "Waste electricity",
+        "Start a fire",
+        "Cook a late meal"
+      ],
+      "a": "Work or study late into the night"
+    },
+    {
+      "q": "What does it mean to 'bite the bullet'?",
+      "options": [
+        "Get angry quickly",
+        "Speak too fast",
+        "Endure a painful or difficult situation bravely",
+        "Make a risky bet"
+      ],
+      "a": "Endure a painful or difficult situation bravely"
+    },
+    {
+      "q": "If someone says 'once in a blue moon,' what do they mean?",
+      "options": [
+        "During bad weather",
+        "Once every month",
+        "Very rarely",
+        "Every summer"
+      ],
+      "a": "Very rarely"
+    },
+    {
+      "q": "What does the phrase 'let the cat out of the bag' mean?",
+      "options": [
+        "Free a pet",
+        "Accidentally reveal a secret",
+        "Give up early",
+        "Lose your temper"
+      ],
+      "a": "Accidentally reveal a secret"
+    },
+    {
+      "q": "What does it mean to 'cut corners'?",
+      "options": [
+        "Make clean edges",
+        "Drive very carefully",
+        "Take a scenic route",
+        "Do something cheaply or hastily by skipping steps"
+      ],
+      "a": "Do something cheaply or hastily by skipping steps"
+    },
+    {
+      "q": "What does the idiom 'beat around the bush' mean?",
+      "options": [
+        "Delay a trip",
+        "Search carefully",
+        "Work in the garden",
+        "Avoid talking directly about the main topic"
+      ],
+      "a": "Avoid talking directly about the main topic"
+    },
+    {
+      "q": "What does 'bury the hatchet' mean?",
+      "options": [
+        "Make peace and end a disagreement",
+        "Give up a hobby",
+        "Finish hard labor",
+        "Hide a mistake"
+      ],
+      "a": "Make peace and end a disagreement"
+    },
+    {
+      "q": "If you 'throw in the towel,' what are you doing?",
+      "options": [
+        "Sharing a joke",
+        "Accepting a challenge",
+        "Admitting defeat or giving up",
+        "Starting a chore"
+      ],
+      "a": "Admitting defeat or giving up"
+    },
+    {
+      "q": "What does the idiom 'steal someone's thunder' mean?",
+      "options": [
+        "Interrupt a speech",
+        "Make a loud noise",
+        "Copy someone's outfit",
+        "Take attention or credit from someone else"
+      ],
+      "a": "Take attention or credit from someone else"
+    },
+    {
+      "q": "What does 'barking up the wrong tree' mean?",
+      "options": [
+        "Taking a wrong turn",
+        "Training a dog",
+        "Speaking too loudly",
+        "Pursuing a mistaken idea or blaming the wrong person"
+      ],
+      "a": "Pursuing a mistaken idea or blaming the wrong person"
+    },
+    {
+      "q": "What does 'cost an arm and a leg' mean?",
+      "options": [
+        "Require heavy labor",
+        "Cause an injury",
+        "Take a long time",
+        "Be very expensive"
+      ],
+      "a": "Be very expensive"
+    },
+    {
+      "q": "What is the lowest-pitched standard member of the orchestral brass family?",
+      "options": [
+        "Trombone",
+        "Trumpet",
+        "French horn",
+        "Tuba"
+      ],
+      "a": "Tuba"
+    },
+    {
+      "q": "In music, what symbol raises a note by one half step (semitone)?",
+      "options": [
+        "Sharp (#)",
+        "Fermata",
+        "Flat (b)",
+        "Natural"
+      ],
+      "a": "Sharp (#)"
+    },
+    {
+      "q": "What Italian musical term instructs a musician to play softly?",
+      "options": [
+        "Piano",
+        "Allegro",
+        "Forte",
+        "Presto"
+      ],
+      "a": "Piano"
+    },
+    {
+      "q": "What is the largest and lowest-pitched instrument in the orchestral string family?",
+      "options": [
+        "Double bass",
+        "Harp",
+        "Viola",
+        "Cello"
+      ],
+      "a": "Double bass"
+    },
+    {
+      "q": "How many sharps or flats are in the key signature of C major?",
+      "options": [
+        "One flat",
+        "One sharp",
+        "Two sharps",
+        "Zero"
+      ],
+      "a": "Zero"
+    },
+    {
+      "q": "What does a small curved line with a dot under it (fermata) tell a musician to do?",
+      "options": [
+        "Hold the note longer than its written value",
+        "Play the note silently",
+        "Repeat the measure",
+        "Play twice as fast"
+      ],
+      "a": "Hold the note longer than its written value"
+    },
+    {
+      "q": "What Italian tempo marking means 'fast and lively'?",
+      "options": [
+        "Adagio",
+        "Allegro",
+        "Largo",
+        "Andante"
+      ],
+      "a": "Allegro"
+    },
+    {
+      "q": "Which instrument is often called the 'king of instruments' due to its vast size and pipe range?",
+      "options": [
+        "Pipe organ",
+        "Cello",
+        "Harp",
+        "Grand piano"
+      ],
+      "a": "Pipe organ"
+    },
+    {
+      "q": "In standard 4/4 time, how many quarter-note beats are in each measure?",
+      "options": [
+        "Two",
+        "Four",
+        "Three",
+        "Eight"
+      ],
+      "a": "Four"
+    },
+    {
+      "q": "What small device clamps onto a guitar's fretboard to raise the pitch of all strings?",
+      "options": [
+        "Pick",
+        "Capo",
+        "Metronome",
+        "Mute"
+      ],
+      "a": "Capo"
+    },
+    {
+      "q": "Which brass instrument uses a coiled tube and the player's right hand inside the bell to adjust tone?",
+      "options": [
+        "Trumpet",
+        "Baritone",
+        "French horn",
+        "Cornet"
+      ],
+      "a": "French horn"
+    },
+    {
+      "q": "In aviation, what is the nickname for the flight data and cockpit voice recorders?",
+      "options": [
+        "Black box",
+        "Transponder",
+        "Blue tube",
+        "Flight stick"
+      ],
+      "a": "Black box"
+    },
+    {
+      "q": "What international airport code represents Chicago O'Hare International Airport?",
+      "options": [
+        "MDW",
+        "CHR",
+        "ORD",
+        "CHI"
+      ],
+      "a": "ORD"
+    },
+    {
+      "q": "What does the 'knots' unit measure in sailing and aviation?",
+      "options": [
+        "Meters per minute",
+        "Feet per second",
+        "Nautical miles per hour",
+        "Kilometers per day"
+      ],
+      "a": "Nautical miles per hour"
+    },
+    {
+      "q": "Which U.S. interstate highway runs nearly coast-to-coast from Boston to Seattle?",
+      "options": [
+        "Interstate 80",
+        "Interstate 40",
+        "Interstate 90",
+        "Interstate 10"
+      ],
+      "a": "Interstate 90"
+    },
+    {
+      "q": "On a commercial airplane, which side has a red navigation light on the wingtip?",
+      "options": [
+        "Left (port) wing",
+        "Nose cone",
+        "Right (starboard) wing",
+        "Tail fin"
+      ],
+      "a": "Left (port) wing"
+    },
+    {
+      "q": "What is the term for the rear end of a ship or boat?",
+      "options": [
+        "Starboard",
+        "Port",
+        "Stern",
+        "Bow"
+      ],
+      "a": "Stern"
+    },
+    {
+      "q": "What is the standard track gauge width between rails used in North America and most of Europe?",
+      "options": [
+        "4 feet exact",
+        "3 feet 6 inches",
+        "4 feet 8.5 inches",
+        "5 feet 2 inches"
+      ],
+      "a": "4 feet 8.5 inches"
+    },
+    {
+      "q": "What color are the navigation lights on the starboard (right) side of ships and aircraft?",
+      "options": [
+        "Blue",
+        "Yellow",
+        "Green",
+        "Red"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "In nautical terminology, what is the measurement of a ship's width at its widest point called?",
+      "options": [
+        "Beam",
+        "Stern",
+        "Draft",
+        "Keel"
+      ],
+      "a": "Beam"
+    },
+    {
+      "q": "What is the name for a passenger train car equipped with large windows on the roof for sightseeing?",
+      "options": [
+        "Hopper",
+        "Dome car",
+        "Caboose",
+        "Boxcar"
+      ],
+      "a": "Dome car"
+    },
+    {
+      "q": "What is the iconic black-and-white patterned flag used to signal the end of a motor race?",
+      "options": [
+        "Yellow flag",
+        "Checkered flag",
+        "Red flag",
+        "Green flag"
+      ],
+      "a": "Checkered flag"
+    },
+    {
+      "q": "Which famous clock tower nickname actually refers to the great bell inside London's Elizabeth Tower?",
+      "options": [
+        "Little John",
+        "Big Ben",
+        "Westminster Chime",
+        "Great Paul"
+      ],
+      "a": "Big Ben"
+    },
+    {
+      "q": "What is the color of the Olympic ring on the far left of the interlocking five-ring symbol?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Black"
+      ],
+      "a": "Blue"
+    },
+    {
+      "q": "Which famous ancient monument in England consists of massive standing stones arranged in a circle?",
+      "options": [
+        "Carnac",
+        "Stonehenge",
+        "Avebury",
+        "Newgrange"
+      ],
+      "a": "Stonehenge"
+    },
+    {
+      "q": "On the flag of Japan, what does the solid red circle represent?",
+      "options": [
+        "A drum",
+        "The moon",
+        "The sun",
+        "A cherry blossom"
+      ],
+      "a": "The sun"
+    },
+    {
+      "q": "What is the only flag of a sovereign nation that is NOT rectangular or square?",
+      "options": [
+        "Bhutan",
+        "Vatican City",
+        "Switzerland",
+        "Nepal"
+      ],
+      "a": "Nepal"
+    },
+    {
+      "q": "Which two colors make up the flag of Sweden?",
+      "options": [
+        "Blue and yellow",
+        "Red and yellow",
+        "Green and yellow",
+        "Blue and white"
+      ],
+      "a": "Blue and yellow"
+    },
+    {
+      "q": "Which U.S. state flag features a brown bear and a single red star?",
+      "options": [
+        "Texas",
+        "California",
+        "Montana",
+        "Oregon"
+      ],
+      "a": "California"
+    },
+    {
+      "q": "Which peak in Tanzania is the tallest freestanding mountain in the world above sea level?",
+      "options": [
+        "Mount Everest",
+        "Mount Kilimanjaro",
+        "K2",
+        "Denali"
+      ],
+      "a": "Mount Kilimanjaro"
+    },
+    {
+      "q": "Which famous waterfall lies on the border between the United States and Canada?",
+      "options": [
+        "Niagara Falls",
+        "Iguazu Falls",
+        "Victoria Falls",
+        "Yosemite Falls"
+      ],
+      "a": "Niagara Falls"
+    },
+    {
+      "q": "Which country is known as the 'Land of the Rising Sun'?",
+      "options": [
+        "South Korea",
+        "Japan",
+        "Thailand",
+        "China"
+      ],
+      "a": "Japan"
+    },
+    {
+      "q": "Which continent-based symbolism was originally tied to the Olympic flag's five interlocking rings?",
+      "options": [
+        "Only the five largest countries",
+        "At least one color appears in every nation's flag",
+        "Five Olympic founders",
+        "Five ancient Greek cities"
+      ],
+      "a": "At least one color appears in every nation's flag"
+    }
+  ],
+  "hard": [
+    {
+      "q": "What is the traditional name for the decorative sleeve around a hot paper coffee cup (also a historic metal cup holder)?",
+      "options": [
+        "Ferrule",
+        "Zarf",
+        "Cuff",
+        "Collar"
+      ],
+      "a": "Zarf"
+    },
+    {
+      "q": "What is the term for the vertical groove between the bottom of the nose and the upper lip?",
+      "options": [
+        "Tragus",
+        "Frenulum",
+        "Philtrum",
+        "Glabella"
+      ],
+      "a": "Philtrum"
+    },
+    {
+      "q": "On a standard American dollar bill, how many feathers are on the bald eagle's right wing (viewer's left) versus left wing?",
+      "options": [
+        "32 on one wing, 33 on the other",
+        "25 on each wing",
+        "50 on one wing, 13 on the other",
+        "13 on each wing"
+      ],
+      "a": "32 on one wing, 33 on the other"
+    },
+    {
+      "q": "What is the plastic wrapping at the neck of a wine bottle traditionally called?",
+      "options": [
+        "Stopper",
+        "Foil cap",
+        "Mantle",
+        "Capsule"
+      ],
+      "a": "Capsule"
+    },
+    {
+      "q": "What is the small raised bump found on the 'F' and 'J' keys of a standard keyboard used for?",
+      "options": [
+        "Braille spacing only",
+        "Preventing key wear",
+        "Indicating shortcut keys",
+        "Helping typists locate the home row by touch"
+      ],
+      "a": "Helping typists locate the home row by touch"
+    },
+    {
+      "q": "What is the small loop of fabric or leather on a belt that holds down the loose end?",
+      "options": [
+        "Ferrule",
+        "Grommet",
+        "Aglet",
+        "Keeper"
+      ],
+      "a": "Keeper"
+    },
+    {
+      "q": "What is the term for the raised circular notch at the center of a vinyl record turntable?",
+      "options": [
+        "Platter",
+        "Stylus",
+        "Tonearm",
+        "Spindle"
+      ],
+      "a": "Spindle"
+    },
+    {
+      "q": "What is a group of porcupines called?",
+      "options": [
+        "Prickle",
+        "Quill",
+        "Crash",
+        "Pod"
+      ],
+      "a": "Prickle"
+    },
+    {
+      "q": "What is a group of lemurs called?",
+      "options": [
+        "Drift",
+        "Parliament",
+        "Conspiracy",
+        "Troop"
+      ],
+      "a": "Conspiracy"
+    },
+    {
+      "q": "What is a group of ferrets called?",
+      "options": [
+        "Cluster",
+        "Bale",
+        "Business",
+        "Muster"
+      ],
+      "a": "Business"
+    },
+    {
+      "q": "What is a group of hippopotamuses called?",
+      "options": [
+        "Bloat",
+        "Crash",
+        "Herd",
+        "Pod"
+      ],
+      "a": "Bloat"
+    },
+    {
+      "q": "What is the only mammal capable of laying eggs besides the four species of echidna?",
+      "options": [
+        "Platypus",
+        "Aardvark",
+        "Wombat",
+        "Pangolin"
+      ],
+      "a": "Platypus"
+    },
+    {
+      "q": "What is a group of peacocks called?",
+      "options": [
+        "Pride",
+        "Muster",
+        "Flamboyance",
+        "Parliament"
+      ],
+      "a": "Muster"
+    },
+    {
+      "q": "What is a group of ravens called?",
+      "options": [
+        "Murder",
+        "Unkindness",
+        "Conspiracy",
+        "Cloud"
+      ],
+      "a": "Unkindness"
+    },
+    {
+      "q": "What combined punctuation mark merges an exclamation point and a question mark ('‽')?",
+      "options": [
+        "Pilcrow",
+        "Ampersand",
+        "Interrobang",
+        "Semicolon"
+      ],
+      "a": "Interrobang"
+    },
+    {
+      "q": "What is the term for a sentence or word that reads the same upside down or rotated 180 degrees?",
+      "options": [
+        "Ambigram",
+        "Palindrome",
+        "Anamorph",
+        "Pangram"
+      ],
+      "a": "Ambigram"
+    },
+    {
+      "q": "In typography, what is the tiny decorative stroke or foot attached to the end of a letter's main line?",
+      "options": [
+        "Serif",
+        "Kern",
+        "Bowl",
+        "Stem"
+      ],
+      "a": "Serif"
+    },
+    {
+      "q": "What is the process of adjusting the spacing between individual pairs of letters in typesetting?",
+      "options": [
+        "Kerning",
+        "Tracking",
+        "Serifing",
+        "Leading"
+      ],
+      "a": "Kerning"
+    },
+    {
+      "q": "What English word is derived from the Japanese phrase meaning 'empty orchestra'?",
+      "options": [
+        "Bento",
+        "Origami",
+        "Karaoke",
+        "Tsunami"
+      ],
+      "a": "Karaoke"
+    },
+    {
+      "q": "What does the Latin abbreviation 'e.g.' literally stand for?",
+      "options": [
+        "Et cetera ('and the rest')",
+        "Exempli gratia ('for example')",
+        "Ergo ('therefore')",
+        "Id est ('that is')"
+      ],
+      "a": "Exempli gratia ('for example')"
+    },
+    {
+      "q": "What does the Latin phrase 'carpe diem' translate to in English?",
+      "options": [
+        "Seize the day",
+        "In good faith",
+        "Remember you must die",
+        "Beware the dog"
+      ],
+      "a": "Seize the day"
+    },
+    {
+      "q": "Which Swiss tech brand originally derived its name from the French word for software ('logiciel')?",
+      "options": [
+        "Logitech",
+        "Sennheiser",
+        "Garmin",
+        "Sonos"
+      ],
+      "a": "Logitech"
+    },
+    {
+      "q": "What household toy was originally developed in the 1930s as a wallpaper cleaner before being marketed to children?",
+      "options": [
+        "Slime",
+        "Silly Putty",
+        "Kinetic Sand",
+        "Play-Doh"
+      ],
+      "a": "Play-Doh"
+    },
+    {
+      "q": "What color was the very first Coca-Cola syrup formula bottle sold at soda fountains compared to today's red branding?",
+      "options": [
+        "Green tin",
+        "Blue glass",
+        "Amber ceramic",
+        "Brown/caramel syrup in clear glass"
+      ],
+      "a": "Brown/caramel syrup in clear glass"
+    },
+    {
+      "q": "Which company originally owned the '3M' name, standing for Minnesota Mining and Manufacturing?",
+      "options": [
+        "Honeywell",
+        "Dow",
+        "DuPont",
+        "3M"
+      ],
+      "a": "3M"
+    },
+    {
+      "q": "Which iconic brand's name is a portmanteau combining the words 'Sony' (from Latin 'sonus') and 'sonny'?",
+      "options": [
+        "Panasonic",
+        "Sharp",
+        "Sony",
+        "Sanyo"
+      ],
+      "a": "Sony"
+    },
+    {
+      "q": "Which toy company originally marketed the first commercially successful wooden yo-yos in the United States in 1928?",
+      "options": [
+        "Duncan",
+        "Mattel",
+        "Wham-O",
+        "Hasbro"
+      ],
+      "a": "Duncan"
+    },
+    {
+      "q": "Which company created the trademarked term 'Q-tips,' with the 'Q' originally standing for 'Quality'?",
+      "options": [
+        "Johnson & Johnson",
+        "Chesebrough-Ponds (originally Leo Gerstenzang)",
+        "Procter & Gamble",
+        "Colgate"
+      ],
+      "a": "Chesebrough-Ponds (originally Leo Gerstenzang)"
+    },
+    {
+      "q": "How many time zones does Russia span across its territory?",
+      "options": [
+        "11",
+        "13",
+        "9",
+        "7"
+      ],
+      "a": "11"
+    },
+    {
+      "q": "Which U.S. state (except for the Navajo Nation) does NOT observe Daylight Saving Time?",
+      "options": [
+        "Montana",
+        "Nevada",
+        "Alaska",
+        "Arizona"
+      ],
+      "a": "Arizona"
+    },
+    {
+      "q": "In a standard solar day, how many seconds are in 24 hours?",
+      "options": [
+        "86,400",
+        "43,200",
+        "72,000",
+        "90,000"
+      ],
+      "a": "86,400"
+    },
+    {
+      "q": "In measurement, how many teaspoons equal one standard U.S. tablespoon?",
+      "options": [
+        "Four",
+        "Six",
+        "Three",
+        "Two"
+      ],
+      "a": "Three"
+    },
+    {
+      "q": "What is the name of the imaginary line running through Greenwich, England, representing 0 degrees longitude?",
+      "options": [
+        "International Date Line",
+        "Equator",
+        "Prime Meridian",
+        "Tropic of Cancer"
+      ],
+      "a": "Prime Meridian"
+    },
+    {
+      "q": "In the metric system, what prefix represents one billionth (10^-9)?",
+      "options": [
+        "Micro",
+        "Nano",
+        "Milli",
+        "Pico"
+      ],
+      "a": "Nano"
+    },
+    {
+      "q": "In the Imperial/U.S. system, how many furlongs are in one statute mile?",
+      "options": [
+        "Four",
+        "Six",
+        "Eight",
+        "Ten"
+      ],
+      "a": "Eight"
+    },
+    {
+      "q": "In the classic board game Monopoly, what is the single most frequently landed-on property square statistically?",
+      "options": [
+        "St. Charles Place",
+        "Boardwalk",
+        "Illinois Avenue",
+        "Marvin Gardens"
+      ],
+      "a": "Illinois Avenue"
+    },
+    {
+      "q": "In standard Scrabble, how many blank tiles are included in the bag?",
+      "options": [
+        "Four",
+        "Three",
+        "Two",
+        "One"
+      ],
+      "a": "Two"
+    },
+    {
+      "q": "Which card in a standard 52-card deck is nicknamed the 'Death Card' or traditionally features an ornate manufacturer's emblem?",
+      "options": [
+        "Queen of Hearts",
+        "King of Diamonds",
+        "Ace of Spades",
+        "Jack of Clubs"
+      ],
+      "a": "Ace of Spades"
+    },
+    {
+      "q": "What is the minimum number of moves required to achieve checkmate from the starting position in chess ('Fool's Mate')?",
+      "options": [
+        "Three moves per side",
+        "Four moves per side",
+        "Five moves per side",
+        "Two moves per side (4 half-moves)"
+      ],
+      "a": "Two moves per side (4 half-moves)"
+    },
+    {
+      "q": "Which board game, originally called 'The Landlord's Game,' was patented by Elizabeth Magie in 1904?",
+      "options": [
+        "Monopoly",
+        "Life",
+        "Risk",
+        "Payday"
+      ],
+      "a": "Monopoly"
+    },
+    {
+      "q": "In the game of pool (eight-ball), what number is on the solid blue ball?",
+      "options": [
+        "6",
+        "2",
+        "3",
+        "1"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "In standard American nine-ball pool, which ball must be pocketed to win the rack?",
+      "options": [
+        "The 9-ball",
+        "The 8-ball",
+        "The cue ball",
+        "The 1-ball"
+      ],
+      "a": "The 9-ball"
+    },
+    {
+      "q": "What does the phrase 'a red herring' refer to?",
+      "options": [
+        "A rare opportunity",
+        "An urgent warning",
+        "A misleading clue or distraction",
+        "A lucky break"
+      ],
+      "a": "A misleading clue or distraction"
+    },
+    {
+      "q": "What does 'painting the town red' mean?",
+      "options": [
+        "Renovating a house",
+        "Starting a protest",
+        "Going out to celebrate wildly",
+        "Running out of money"
+      ],
+      "a": "Going out to celebrate wildly"
+    },
+    {
+      "q": "What does 'caught red-handed' originally refer to in old Scottish law?",
+      "options": [
+        "Caught stealing apples",
+        "Spilling red wine",
+        "Caught with blood on one's hands from poaching or crime",
+        "Blushing from embarrassment"
+      ],
+      "a": "Caught with blood on one's hands from poaching or crime"
+    },
+    {
+      "q": "Who popularized the English idiom 'wild-goose chase' in a play written around 1592?",
+      "options": [
+        "Geoffrey Chaucer",
+        "William Shakespeare",
+        "Charles Dickens",
+        "Jonathan Swift"
+      ],
+      "a": "William Shakespeare"
+    },
+    {
+      "q": "What does 'saved by the bell' mean in everyday use?",
+      "options": [
+        "Hearing good news",
+        "Woken up on time",
+        "Arriving before a deadline",
+        "Rescued at the last moment from trouble or defeat"
+      ],
+      "a": "Rescued at the last moment from trouble or defeat"
+    },
+    {
+      "q": "What does the phrase 'Achilles' heel' refer to?",
+      "options": [
+        "A single fatal weakness or vulnerability",
+        "An unexpected victory",
+        "A stubborn habit",
+        "A sudden burst of speed"
+      ],
+      "a": "A single fatal weakness or vulnerability"
+    },
+    {
+      "q": "What does 'crossing the Rubicon' mean?",
+      "options": [
+        "Changing your mind",
+        "Traveling to Italy",
+        "Avoiding a conflict",
+        "Making an irreversible decision or passing a point of no return"
+      ],
+      "a": "Making an irreversible decision or passing a point of no return"
+    },
+    {
+      "q": "What is the interval spanning eight diatonic notes (such as from middle C to the next C above it)?",
+      "options": [
+        "Fifth",
+        "Chord",
+        "Seventh",
+        "Octave"
+      ],
+      "a": "Octave"
+    },
+    {
+      "q": "What is the term for gradually getting louder in musical notation?",
+      "options": [
+        "Diminuendo",
+        "Staccato",
+        "Crescendo",
+        "Legato"
+      ],
+      "a": "Crescendo"
+    },
+    {
+      "q": "What musical term means playing notes short, detached, and separated from each other?",
+      "options": [
+        "Legato",
+        "Crescendo",
+        "Rubato",
+        "Staccato"
+      ],
+      "a": "Staccato"
+    },
+    {
+      "q": "How many pedals are typically found on a standard modern grand piano?",
+      "options": [
+        "Five",
+        "Three",
+        "Two",
+        "Four"
+      ],
+      "a": "Three"
+    },
+    {
+      "q": "What is the standard concert pitch frequency (in Hertz) for the note A above middle C?",
+      "options": [
+        "512 Hz",
+        "440 Hz",
+        "432 Hz",
+        "460 Hz"
+      ],
+      "a": "440 Hz"
+    },
+    {
+      "q": "Which orchestral woodwind instrument uses a double reed and sounds an A to tune the rest of the orchestra?",
+      "options": [
+        "Piccolo",
+        "Clarinet",
+        "Flute",
+        "Oboe"
+      ],
+      "a": "Oboe"
+    },
+    {
+      "q": "In the NATO phonetic alphabet, what word represents the letter 'Q'?",
+      "options": [
+        "Quest",
+        "Quebec",
+        "Quarter",
+        "Quincy"
+      ],
+      "a": "Quebec"
+    },
+    {
+      "q": "What does a bright red rectangular flag with a single white diagonal stripe indicate on the water?",
+      "options": [
+        "Shallow sandbar ahead",
+        "Strong rip current",
+        "No wake zone",
+        "Divers are submerged nearby"
+      ],
+      "a": "Divers are submerged nearby"
+    },
+    {
+      "q": "What does the U.S. interstate numbering rule say about odd-numbered primary interstates?",
+      "options": [
+        "They are beltways",
+        "They generally run north-south",
+        "They generally run east-west",
+        "They are toll roads"
+      ],
+      "a": "They generally run north-south"
+    },
+    {
+      "q": "What does a three-digit interstate number starting with an even digit (like I-495) generally indicate?",
+      "options": [
+        "A bridge route",
+        "A loop or beltway around a city",
+        "A dead-end spur",
+        "A rural shortcut"
+      ],
+      "a": "A loop or beltway around a city"
+    },
+    {
+      "q": "In aviation, what is the common term for the nose-up or nose-down rotation of an aircraft?",
+      "options": [
+        "Yaw",
+        "Lift",
+        "Roll",
+        "Pitch"
+      ],
+      "a": "Pitch"
+    },
+    {
+      "q": "In basic flight mechanics, which force directly opposes forward thrust?",
+      "options": [
+        "Drag",
+        "Weight",
+        "Pitch",
+        "Lift"
+      ],
+      "a": "Drag"
+    },
+    {
+      "q": "What is the world's busiest airport by total passenger traffic in recent years?",
+      "options": [
+        "Hartsfield-Jackson Atlanta International Airport",
+        "Los Angeles International",
+        "Chicago O'Hare",
+        "London Heathrow"
+      ],
+      "a": "Hartsfield-Jackson Atlanta International Airport"
+    },
+    {
+      "q": "Which two countries are the only ones whose national flags are square rather than rectangular?",
+      "options": [
+        "Nepal and Vatican City",
+        "Switzerland and Vatican City",
+        "Singapore and Monaco",
+        "Switzerland and Monaco"
+      ],
+      "a": "Switzerland and Vatican City"
+    },
+    {
+      "q": "What is the national animal of Scotland?",
+      "options": [
+        "Golden eagle",
+        "Unicorn",
+        "Stag",
+        "Lion"
+      ],
+      "a": "Unicorn"
+    },
+    {
+      "q": "On a standard QWERTY keyboard, which row of letters contains enough keys to type the word 'typewriter'?",
+      "options": [
+        "Home row",
+        "Two rows combined",
+        "Top letter row",
+        "Bottom row"
+      ],
+      "a": "Top letter row"
+    },
+    {
+      "q": "What symbol appears in the center of the Canadian national flag?",
+      "options": [
+        "Pine tree",
+        "Maple leaf",
+        "Beaver",
+        "Crown"
+      ],
+      "a": "Maple leaf"
+    },
+    {
+      "q": "Which suspension bridge in San Francisco is painted in a shade officially called 'International Orange'?",
+      "options": [
+        "Golden Gate Bridge",
+        "Bay Bridge",
+        "Tower Bridge",
+        "Brooklyn Bridge"
+      ],
+      "a": "Golden Gate Bridge"
+    },
+    {
+      "q": "Which famous stone monument in South Dakota features the carved faces of four U.S. presidents?",
+      "options": [
+        "Stone Mountain",
+        "Devils Tower",
+        "Crazy Horse Memorial",
+        "Mount Rushmore"
+      ],
+      "a": "Mount Rushmore"
+    },
+    {
+      "q": "Which famous monument in Washington, D.C., is an obelisk standing roughly 555 feet tall?",
+      "options": [
+        "Capitol Rotunda",
+        "Washington Monument",
+        "Jefferson Memorial",
+        "Lincoln Memorial"
+      ],
+      "a": "Washington Monument"
+    }
+  ]
+}

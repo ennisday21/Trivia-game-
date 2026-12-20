@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "Which Hindu festival is widely known as the Festival of Lights?",
+      "options": [
+        "Holi",
+        "Diwali",
+        "Navratri",
+        "Raksha Bandhan"
+      ],
+      "a": "Diwali"
+    },
+    {
+      "q": "Which spring festival in India is celebrated by throwing brightly colored powders and water?",
+      "options": [
+        "Baisakhi",
+        "Holi",
+        "Pongal",
+        "Onam"
+      ],
+      "a": "Holi"
+    },
+    {
+      "q": "Which animal-based calendar cycle is used to name each Lunar New Year in Chinese tradition?",
+      "options": [
+        "Bamboo harvest",
+        "Solar constellation",
+        "Chinese zodiac",
+        "Lunar ocean tide"
+      ],
+      "a": "Chinese zodiac"
+    },
+    {
+      "q": "What is the name of the Islamic holy month of fasting from dawn to sunset?",
+      "options": [
+        "Muharram",
+        "Ramadan",
+        "Shawwal",
+        "Dhul Hijjah"
+      ],
+      "a": "Ramadan"
+    },
+    {
+      "q": "Which celebratory festival marks the end of Ramadan in Islam?",
+      "options": [
+        "Eid al-Adha",
+        "Ashura",
+        "Mawlid",
+        "Eid al-Fitr"
+      ],
+      "a": "Eid al-Fitr"
+    },
+    {
+      "q": "How many nights is the Jewish Festival of Lights, Hanukkah, celebrated?",
+      "options": [
+        "Twelve",
+        "Five",
+        "Eight",
+        "Seven"
+      ],
+      "a": "Eight"
+    },
+    {
+      "q": "Which Jewish holiday is observed as the Day of Atonement with fasting and prayer?",
+      "options": [
+        "Rosh Hashanah",
+        "Sukkot",
+        "Passover",
+        "Yom Kippur"
+      ],
+      "a": "Yom Kippur"
+    },
+    {
+      "q": "Which seven-day African American cultural celebration runs from December 26 to January 1?",
+      "options": [
+        "Emancipation Day",
+        "Juneteenth",
+        "Boxing Day",
+        "Kwanzaa"
+      ],
+      "a": "Kwanzaa"
+    },
+    {
+      "q": "Which Mexican holiday honors deceased loved ones with altars, marigolds, and sugar skulls?",
+      "options": [
+        "Cinco de Mayo",
+        "Las Posadas",
+        "Dia de los Muertos",
+        "Grito de Dolores"
+      ],
+      "a": "Dia de los Muertos"
+    },
+    {
+      "q": "Which famous annual pre-Lenten festival in Rio de Janeiro features massive samba parades?",
+      "options": [
+        "Carnival",
+        "Fiesta de San Fermin",
+        "La Tomatina",
+        "Oktoberfest"
+      ],
+      "a": "Carnival"
+    },
+    {
+      "q": "In which German city is the world's largest annual Oktoberfest celebration held?",
+      "options": [
+        "Berlin",
+        "Munich",
+        "Hamburg",
+        "Frankfurt"
+      ],
+      "a": "Munich"
+    },
+    {
+      "q": "On which day of the week is Thanksgiving celebrated in the United States?",
+      "options": [
+        "Thursday",
+        "Wednesday",
+        "Friday",
+        "Tuesday"
+      ],
+      "a": "Thursday"
+    },
+    {
+      "q": "Which holiday is traditionally observed on December 26 in the United Kingdom and many Commonwealth nations?",
+      "options": [
+        "Twelfth Night",
+        "Bank Monday",
+        "Boxing Day",
+        "St. Stephen's Eve"
+      ],
+      "a": "Boxing Day"
+    },
+    {
+      "q": "Which French national holiday is celebrated every year on July 14?",
+      "options": [
+        "Bastille Day",
+        "Armistice Day",
+        "Epiphany",
+        "Fete de la Musique"
+      ],
+      "a": "Bastille Day"
+    },
+    {
+      "q": "Which holiday celebrated on March 17 honors the patron saint of Ireland?",
+      "options": [
+        "St. George's Day",
+        "St. Patrick's Day",
+        "St. Andrew's Day",
+        "St. David's Day"
+      ],
+      "a": "St. Patrick's Day"
+    },
+    {
+      "q": "Which color is traditionally worn on St. Patrick's Day to avoid getting pinched in folklore?",
+      "options": [
+        "Green",
+        "White",
+        "Blue",
+        "Gold"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "What round pastry with a hidden plastic baby inside is traditionally eaten during Mardi Gras in New Orleans?",
+      "options": [
+        "Stollen",
+        "Challah",
+        "Panettone",
+        "King cake"
+      ],
+      "a": "King cake"
+    },
+    {
+      "q": "What round pastry is eaten during the Chinese Mid-Autumn Festival?",
+      "options": [
+        "Mochi",
+        "Baozi",
+        "Egg tart",
+        "Mooncake"
+      ],
+      "a": "Mooncake"
+    },
+    {
+      "q": "Which traditional New Year celebration in Thailand is famous for its massive nationwide water fights?",
+      "options": [
+        "Loy Krathong",
+        "Songkran",
+        "Chuseok",
+        "Obon"
+      ],
+      "a": "Songkran"
+    },
+    {
+      "q": "In Jewish tradition, which holiday features wearing costumes and reading the Book of Esther?",
+      "options": [
+        "Lag BaOmer",
+        "Shavuot",
+        "Purim",
+        "Tu BiShvat"
+      ],
+      "a": "Purim"
+    },
+    {
+      "q": "Which major Buddhist holiday commemorates the birth, enlightenment, and passing of Siddhartha Gautama?",
+      "options": [
+        "Obon",
+        "Vesak",
+        "Uposatha",
+        "Kathina"
+      ],
+      "a": "Vesak"
+    },
+    {
+      "q": "What famous New York City landmark hosts the annual New Year's Eve ball drop?",
+      "options": [
+        "Central Park",
+        "Brooklyn Bridge",
+        "Times Square",
+        "Empire State Building"
+      ],
+      "a": "Times Square"
+    },
+    {
+      "q": "In North American folklore, what animal predicts six more weeks of winter if it sees its shadow on February 2?",
+      "options": [
+        "Badger",
+        "Groundhog",
+        "Fox",
+        "Raccoon"
+      ],
+      "a": "Groundhog"
+    },
+    {
+      "q": "Which holiday is celebrated on May 5 in Mexican heritage, commemorating the 1862 Battle of Puebla?",
+      "options": [
+        "Dia de la Bandera",
+        "Mexican Independence Day",
+        "Dia de Reyes",
+        "Cinco de Mayo"
+      ],
+      "a": "Cinco de Mayo"
+    },
+    {
+      "q": "Which carved vegetable lantern is most closely associated with Halloween?",
+      "options": [
+        "Squash bell",
+        "Pumpkin jack-o'-lantern",
+        "Watermelon rind",
+        "Turnip-top"
+      ],
+      "a": "Pumpkin jack-o'-lantern"
+    },
+    {
+      "q": "Who is the king of the gods in ancient Greek mythology, associated with thunder and lightning?",
+      "options": [
+        "Ares",
+        "Zeus",
+        "Apollo",
+        "Poseidon"
+      ],
+      "a": "Zeus"
+    },
+    {
+      "q": "In Greek mythology, which god rules the seas and carries a trident?",
+      "options": [
+        "Hermes",
+        "Hephaestus",
+        "Poseidon",
+        "Hades"
+      ],
+      "a": "Poseidon"
+    },
+    {
+      "q": "Who is the Greek god of the underworld?",
+      "options": [
+        "Dionysus",
+        "Cronus",
+        "Hades",
+        "Pan"
+      ],
+      "a": "Hades"
+    },
+    {
+      "q": "Which Greek goddess is associated with wisdom, strategy, and warfare, and has the owl as her symbol?",
+      "options": [
+        "Artemis",
+        "Demeter",
+        "Hera",
+        "Athena"
+      ],
+      "a": "Athena"
+    },
+    {
+      "q": "Which Greek god serves as the swift messenger of the gods, wearing winged sandals?",
+      "options": [
+        "Eros",
+        "Helios",
+        "Hermes",
+        "Apollo"
+      ],
+      "a": "Hermes"
+    },
+    {
+      "q": "Who is the Greek goddess of love and beauty?",
+      "options": [
+        "Hestia",
+        "Persephone",
+        "Selene",
+        "Aphrodite"
+      ],
+      "a": "Aphrodite"
+    },
+    {
+      "q": "Which Greek goddess is the wife of Zeus and the goddess of marriage and family?",
+      "options": [
+        "Artemis",
+        "Athena",
+        "Nemesis",
+        "Hera"
+      ],
+      "a": "Hera"
+    },
+    {
+      "q": "Which creature in Greek mythology has living snakes for hair and turns onlookers to stone?",
+      "options": [
+        "Medusa",
+        "Harpy",
+        "Chimera",
+        "Sphinx"
+      ],
+      "a": "Medusa"
+    },
+    {
+      "q": "What is the name of the winged horse in ancient Greek mythology?",
+      "options": [
+        "Sleipnir",
+        "Chiron",
+        "Bucephalus",
+        "Pegasus"
+      ],
+      "a": "Pegasus"
+    },
+    {
+      "q": "In Greek mythology, what is the name of the three-headed dog that guards the gates of the underworld?",
+      "options": [
+        "Cerberus",
+        "Orthrus",
+        "Hydra",
+        "Argos"
+      ],
+      "a": "Cerberus"
+    },
+    {
+      "q": "Which creature in Greek mythology has the body of a man and the head of a bull?",
+      "options": [
+        "Minotaur",
+        "Satyr",
+        "Centaur",
+        "Griffin"
+      ],
+      "a": "Minotaur"
+    },
+    {
+      "q": "What term describes a one-eyed giant from ancient Greek mythology?",
+      "options": [
+        "Cyclops",
+        "Gorgon",
+        "Siren",
+        "Titan"
+      ],
+      "a": "Cyclops"
+    },
+    {
+      "q": "Who is the chief god of Norse mythology, known as the Allfather?",
+      "options": [
+        "Odin",
+        "Tyr",
+        "Freyr",
+        "Thor"
+      ],
+      "a": "Odin"
+    },
+    {
+      "q": "In Norse mythology, what is the name of the hammer wielded by Thor?",
+      "options": [
+        "Mjolnir",
+        "Gungnir",
+        "Gram",
+        "Excalibur"
+      ],
+      "a": "Mjolnir"
+    },
+    {
+      "q": "Which Norse god is famous as a shape-shifting trickster figure?",
+      "options": [
+        "Njord",
+        "Loki",
+        "Baldur",
+        "Heimdall"
+      ],
+      "a": "Loki"
+    },
+    {
+      "q": "In ancient Egyptian mythology, which jackal-headed god oversees embalming and the dead?",
+      "options": [
+        "Horus",
+        "Anubis",
+        "Thoth",
+        "Sobek"
+      ],
+      "a": "Anubis"
+    },
+    {
+      "q": "Who is the ancient Egyptian sun god often depicted with a falcon head and sun disk?",
+      "options": [
+        "Geb",
+        "Set",
+        "Ra",
+        "Ptah"
+      ],
+      "a": "Ra"
+    },
+    {
+      "q": "Which Egyptian goddess is known as the wife of Osiris and a protector of magic and motherhood?",
+      "options": [
+        "Bastet",
+        "Hathor",
+        "Nephthys",
+        "Isis"
+      ],
+      "a": "Isis"
+    },
+    {
+      "q": "Which mythical bird is said to be reborn from its own ashes?",
+      "options": [
+        "Thunderbird",
+        "Phoenix",
+        "Harpy",
+        "Roc"
+      ],
+      "a": "Phoenix"
+    },
+    {
+      "q": "Which legendary creature is traditionally depicted as a horse with a single spiraled horn on its forehead?",
+      "options": [
+        "Pegasus",
+        "Unicorn",
+        "Manticore",
+        "Kelpie"
+      ],
+      "a": "Unicorn"
+    },
+    {
+      "q": "What mythical sea creature has the upper body of a human and the tail of a fish?",
+      "options": [
+        "Mermaid",
+        "Gorgon",
+        "Valkyrie",
+        "Nymph"
+      ],
+      "a": "Mermaid"
+    },
+    {
+      "q": "In East Asian folklore, what do dragons traditionally symbolize?",
+      "options": [
+        "Famine and drought",
+        "Eternal sleep",
+        "Good luck, power, and prosperity",
+        "Winter storms only"
+      ],
+      "a": "Good luck, power, and prosperity"
+    },
+    {
+      "q": "In Irish folklore, what small shoemaking fairy is said to hide a pot of gold at the end of a rainbow?",
+      "options": [
+        "Leprechaun",
+        "Pooka",
+        "Selkie",
+        "Banshee"
+      ],
+      "a": "Leprechaun"
+    },
+    {
+      "q": "What is the nickname of the legendary ape-like creature said to inhabit the Himalayas?",
+      "options": [
+        "Mothman",
+        "Chupacabra",
+        "Yeti",
+        "Wendigo"
+      ],
+      "a": "Yeti"
+    },
+    {
+      "q": "In Arthurian legend, what is the name of the magical sword pulled from a stone or given by the Lady of the Lake?",
+      "options": [
+        "Joyeuse",
+        "Sting",
+        "Durandal",
+        "Excalibur"
+      ],
+      "a": "Excalibur"
+    },
+    {
+      "q": "Which Greek hero is famous for completing twelve difficult labors?",
+      "options": [
+        "Perseus",
+        "Theseus",
+        "Achilles",
+        "Heracles"
+      ],
+      "a": "Heracles"
+    },
+    {
+      "q": "Which mythical beast has the head and wings of an eagle and the body of a lion?",
+      "options": [
+        "Basilisk",
+        "Chimera",
+        "Griffin",
+        "Hippogriff"
+      ],
+      "a": "Griffin"
+    },
+    {
+      "q": "What Scottish lake is famously associated with a legendary aquatic monster nicknamed Nessie?",
+      "options": [
+        "Loch Ness",
+        "Loch Lomond",
+        "Loch Tay",
+        "Loch Katrine"
+      ],
+      "a": "Loch Ness"
+    },
+    {
+      "q": "In ancient Greek myth, which hero had a single vulnerable spot on his heel?",
+      "options": [
+        "Odysseus",
+        "Ajax",
+        "Achilles",
+        "Jason"
+      ],
+      "a": "Achilles"
+    },
+    {
+      "q": "In Greek mythology, what did Pandora accidentally release when she opened a forbidden box or jar?",
+      "options": [
+        "The four winds",
+        "All the world's evils and troubles",
+        "A swarm of bees",
+        "Wild horses"
+      ],
+      "a": "All the world's evils and troubles"
+    },
+    {
+      "q": "Which language has the largest number of native speakers in the world?",
+      "options": [
+        "Spanish",
+        "Hindi",
+        "Mandarin Chinese",
+        "English"
+      ],
+      "a": "Mandarin Chinese"
+    },
+    {
+      "q": "Which major world language is traditionally written from right to left?",
+      "options": [
+        "Thai",
+        "Russian",
+        "Greek",
+        "Arabic"
+      ],
+      "a": "Arabic"
+    },
+    {
+      "q": "Which writing system is named after the Russian-associated alphabet used to write Bulgarian, Serbian, and Russian?",
+      "options": [
+        "Georgian",
+        "Devanagari",
+        "Cyrillic",
+        "Hangul"
+      ],
+      "a": "Cyrillic"
+    },
+    {
+      "q": "What is the name of the ancient Egyptian writing system that used pictorial symbols?",
+      "options": [
+        "Cuneiform",
+        "Runes",
+        "Linear B",
+        "Hieroglyphics"
+      ],
+      "a": "Hieroglyphics"
+    },
+    {
+      "q": "What tactile writing system of raised dots allows blind and visually impaired people to read?",
+      "options": [
+        "Semaphore",
+        "Shorthand",
+        "Braille",
+        "Morse code"
+      ],
+      "a": "Braille"
+    },
+    {
+      "q": "What is the official language of Brazil?",
+      "options": [
+        "Portuguese",
+        "Italian",
+        "French",
+        "Spanish"
+      ],
+      "a": "Portuguese"
+    },
+    {
+      "q": "In Canada, which two languages have official federal status?",
+      "options": [
+        "English and Spanish",
+        "English and Cree",
+        "French and German",
+        "English and French"
+      ],
+      "a": "English and French"
+    },
+    {
+      "q": "What is the name of the native Korean alphabet created in the 15th century?",
+      "options": [
+        "Katakana",
+        "Hiragana",
+        "Hangul",
+        "Kanji"
+      ],
+      "a": "Hangul"
+    },
+    {
+      "q": "What is the name of the widely constructed international auxiliary language created by L. L. Zamenhof in 1887?",
+      "options": [
+        "Volapuk",
+        "Interlingua",
+        "Klingon",
+        "Esperanto"
+      ],
+      "a": "Esperanto"
+    },
+    {
+      "q": "From which ancient language do the Romance languages like Spanish, French, and Italian descend?",
+      "options": [
+        "Ancient Greek",
+        "Latin",
+        "Sanskrit",
+        "Aramaic"
+      ],
+      "a": "Latin"
+    },
+    {
+      "q": "What two Greek letters give the English word 'alphabet' its name?",
+      "options": [
+        "Omega and Beta",
+        "Alpha and Beta",
+        "Alpha and Delta",
+        "Alpha and Gamma"
+      ],
+      "a": "Alpha and Beta"
+    },
+    {
+      "q": "What widely used East African lingua franca has a name derived from an Arabic word meaning 'coastal dwellers'?",
+      "options": [
+        "Yoruba",
+        "Amharic",
+        "Swahili",
+        "Zulu"
+      ],
+      "a": "Swahili"
+    },
+    {
+      "q": "Which Semitic language is traditionally written from right to left and serves as an official language of Israel?",
+      "options": [
+        "Hebrew",
+        "Turkish",
+        "Persian",
+        "Greek"
+      ],
+      "a": "Hebrew"
+    },
+    {
+      "q": "What system of dots and dashes was invented to transmit text messages over telegraph lines?",
+      "options": [
+        "Stenography",
+        "Semaphore",
+        "Pig Latin",
+        "Morse code"
+      ],
+      "a": "Morse code"
+    },
+    {
+      "q": "In Roman numerals, what number does the letter 'X' represent?",
+      "options": [
+        "10",
+        "100",
+        "50",
+        "5"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "What Japanese word literally means 'picture character' and refers to digital icons used in text messages?",
+      "options": [
+        "Haiku",
+        "Emoji",
+        "Manga",
+        "Origami"
+      ],
+      "a": "Emoji"
+    },
+    {
+      "q": "In which country is Spanish the primary official language despite being located in Europe?",
+      "options": [
+        "Spain",
+        "Andorra",
+        "Portugal",
+        "Italy"
+      ],
+      "a": "Spain"
+    },
+    {
+      "q": "Which language uses three scripts together: Hiragana, Katakana, and Kanji?",
+      "options": [
+        "Japanese",
+        "Korean",
+        "Mandarin",
+        "Vietnamese"
+      ],
+      "a": "Japanese"
+    },
+    {
+      "q": "What ancient Mesopotamian writing system used wedge-shaped marks pressed into clay tablets?",
+      "options": [
+        "Hieratic",
+        "Sanskrit",
+        "Cuneiform",
+        "Ogham"
+      ],
+      "a": "Cuneiform"
+    },
+    {
+      "q": "What is the study of the origin and historical development of words called?",
+      "options": [
+        "Calligraphy",
+        "Etymology",
+        "Syntax",
+        "Phonetics"
+      ],
+      "a": "Etymology"
+    },
+    {
+      "q": "Which major language spoken in India is written primarily in the Devanagari script?",
+      "options": [
+        "Hindi",
+        "Tamil",
+        "Kannada",
+        "Malayalam"
+      ],
+      "a": "Hindi"
+    },
+    {
+      "q": "Which sign language is primarily used in the United States and much of English-speaking Canada?",
+      "options": [
+        "ASL",
+        "LSF",
+        "BSL",
+        "Auslan"
+      ],
+      "a": "ASL"
+    },
+    {
+      "q": "What is the term for a person who can speak two languages fluently?",
+      "options": [
+        "Bilingual",
+        "Monolingual",
+        "Lexicographer",
+        "Calligrapher"
+      ],
+      "a": "Bilingual"
+    },
+    {
+      "q": "Which language is spoken in the Swiss canton of Geneva?",
+      "options": [
+        "Romansh",
+        "French",
+        "Italian",
+        "German"
+      ],
+      "a": "French"
+    },
+    {
+      "q": "Which European country is famous for having four official national languages: German, French, Italian, and Romansh?",
+      "options": [
+        "Luxembourg",
+        "Switzerland",
+        "Austria",
+        "Belgium"
+      ],
+      "a": "Switzerland"
+    },
+    {
+      "q": "In Japanese etiquette, what is the traditional gesture used for greeting, thanking, or apologizing?",
+      "options": [
+        "Kissing cheeks",
+        "Winking",
+        "Bowing",
+        "Snapping fingers"
+      ],
+      "a": "Bowing"
+    },
+    {
+      "q": "In many East Asian, Southeast Asian, and Scandinavian homes, what are guests expected to do at the front door?",
+      "options": [
+        "Bring salt",
+        "Clap three times",
+        "Remove their shoes",
+        "Wear a hat"
+      ],
+      "a": "Remove their shoes"
+    },
+    {
+      "q": "What color flag is universally recognized as a symbol of truce or surrender?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Black",
+        "White"
+      ],
+      "a": "White"
+    },
+    {
+      "q": "Which bird carrying an olive branch is an international symbol of peace?",
+      "options": [
+        "Eagle",
+        "Raven",
+        "Dove",
+        "Swan"
+      ],
+      "a": "Dove"
+    },
+    {
+      "q": "Which flower is most commonly given as a traditional symbol of romantic love?",
+      "options": [
+        "Tulip",
+        "Chrysanthemum",
+        "Red rose",
+        "Daffodil"
+      ],
+      "a": "Red rose"
+    },
+    {
+      "q": "Which rare plant variation is traditionally considered a symbol of good luck in Western folklore?",
+      "options": [
+        "Double dandelion",
+        "Five-petal daisy",
+        "Three-leaf ivy",
+        "Four-leaf clover"
+      ],
+      "a": "Four-leaf clover"
+    },
+    {
+      "q": "Which metal object traditionally nailed above a doorway is believed to bring good luck?",
+      "options": [
+        "Anvil",
+        "Bell",
+        "Horseshoe",
+        "Spoon"
+      ],
+      "a": "Horseshoe"
+    },
+    {
+      "q": "What common superstition involves tapping a wooden surface to avoid jinxing good news?",
+      "options": [
+        "Pinching salt",
+        "Breaking bread",
+        "Crossing thumbs",
+        "Knocking on wood"
+      ],
+      "a": "Knocking on wood"
+    },
+    {
+      "q": "On which hand and finger is a wedding ring most commonly worn in the United States and the United Kingdom?",
+      "options": [
+        "Left middle finger",
+        "Right index finger",
+        "Right pinky",
+        "Left ring finger"
+      ],
+      "a": "Left ring finger"
+    },
+    {
+      "q": "During a graduation ceremony, what part of the mortarboard cap is moved from one side to the other to signify graduating?",
+      "options": [
+        "The tassel",
+        "The brim",
+        "The visor",
+        "The button"
+      ],
+      "a": "The tassel"
+    },
+    {
+      "q": "What colorful walkway is famously rolled out for celebrities and dignitaries at film premieres and award shows?",
+      "options": [
+        "Velvet runner",
+        "Gold mat",
+        "Blue carpet",
+        "Red carpet"
+      ],
+      "a": "Red carpet"
+    },
+    {
+      "q": "What ancient Chinese symbol features a black-and-white circle representing complementary opposite forces?",
+      "options": [
+        "Yin and yang",
+        "Endless knot",
+        "Mandala",
+        "Lotus"
+      ],
+      "a": "Yin and yang"
+    },
+    {
+      "q": "What sideways figure-eight symbol represents endlessness or infinity?",
+      "options": [
+        "Ampersand",
+        "Infinity symbol",
+        "Pilcrow",
+        "Delta"
+      ],
+      "a": "Infinity symbol"
+    },
+    {
+      "q": "What three-letter Morse code distress signal is universally recognized as a call for help?",
+      "options": [
+        "HLP",
+        "MAY",
+        "SOS",
+        "911"
+      ],
+      "a": "SOS"
+    },
+    {
+      "q": "In American restaurant etiquette, tipping a server is customary for table service. What approximate percentage is widely considered standard?",
+      "options": [
+        "15% to 20%",
+        "50%",
+        "35% to 40%",
+        "2% to 3%"
+      ],
+      "a": "15% to 20%"
+    },
+    {
+      "q": "What do people traditionally do after making a silent wish over a lit birthday cake?",
+      "options": [
+        "Pour water on it",
+        "Clap four times",
+        "Blow out the candles",
+        "Ring a bell"
+      ],
+      "a": "Blow out the candles"
+    },
+    {
+      "q": "In Western weddings, what phrase lists four traditional items a bride wears for good luck?",
+      "options": [
+        "Old, new, borrowed, blue",
+        "Warm, bright, sweet, white",
+        "Gold, silver, silk, green",
+        "First, last, shared, true"
+      ],
+      "a": "Old, new, borrowed, blue"
+    },
+    {
+      "q": "What animal crossing a person's path is traditionally associated with bad luck in some Western superstitions, yet good luck in parts of the UK and Japan?",
+      "options": [
+        "Gray owl",
+        "White rabbit",
+        "Black cat",
+        "Red fox"
+      ],
+      "a": "Black cat"
+    },
+    {
+      "q": "In France and several other European countries, how do friends and family commonly greet each other?",
+      "options": [
+        "High five",
+        "Air kisses on the cheeks",
+        "Nose tap",
+        "Bow from the waist"
+      ],
+      "a": "Air kisses on the cheeks"
+    },
+    {
+      "q": "What gesture made by touching the thumb and index finger in a circle means 'OK' in the US, though it is offensive in some other countries?",
+      "options": [
+        "OK sign",
+        "Finger snap",
+        "Peace sign",
+        "Thumbs down"
+      ],
+      "a": "OK sign"
+    },
+    {
+      "q": "What color ribbon is widely worn to raise awareness for breast cancer?",
+      "options": [
+        "Pink",
+        "Green",
+        "Purple",
+        "Yellow"
+      ],
+      "a": "Pink"
+    },
+    {
+      "q": "What traditional tossing custom at weddings is said to predict which unmarried guest will marry next?",
+      "options": [
+        "Tossing a shoe",
+        "Tossing a coin",
+        "Tossing the bouquet",
+        "Tossing the veil"
+      ],
+      "a": "Tossing the bouquet"
+    },
+    {
+      "q": "What two-finger hand gesture formed in a 'V' with the palm facing outward commonly represents peace or victory?",
+      "options": [
+        "Salute",
+        "Fist bump",
+        "Shaka sign",
+        "Peace sign"
+      ],
+      "a": "Peace sign"
+    },
+    {
+      "q": "In traditional Western folklore, what tiny creature leaves money under a child's pillow in exchange for a fallen baby tooth?",
+      "options": [
+        "Tooth fairy",
+        "Brownie",
+        "Sandman",
+        "Cupid"
+      ],
+      "a": "Tooth fairy"
+    },
+    {
+      "q": "In Western etiquette, what is the standard polite phrase said immediately after someone sneezes?",
+      "options": [
+        "Thank you",
+        "Farewell",
+        "Bless you",
+        "Good morning"
+      ],
+      "a": "Bless you"
+    },
+    {
+      "q": "What is the sacred text of Islam?",
+      "options": [
+        "Vedas",
+        "Quran",
+        "Tripitaka",
+        "Torah"
+      ],
+      "a": "Quran"
+    },
+    {
+      "q": "What is the name of the house of worship in Judaism?",
+      "options": [
+        "Cathedral",
+        "Gurdwara",
+        "Pagoda",
+        "Synagogue"
+      ],
+      "a": "Synagogue"
+    },
+    {
+      "q": "What is the weekly day of rest in Judaism, observed from Friday evening to Saturday evening?",
+      "options": [
+        "Pesach",
+        "Yom Kippur",
+        "Passover",
+        "Shabbat"
+      ],
+      "a": "Shabbat"
+    },
+    {
+      "q": "Which city in Saudi Arabia is the holiest site in Islam and the destination of the Hajj pilgrimage?",
+      "options": [
+        "Riyadh",
+        "Jeddah",
+        "Mecca",
+        "Medina"
+      ],
+      "a": "Mecca"
+    },
+    {
+      "q": "What is the name of the sacred text of Christianity?",
+      "options": [
+        "Talmud",
+        "Avesta",
+        "Upanishads",
+        "Bible"
+      ],
+      "a": "Bible"
+    },
+    {
+      "q": "Which major world religion is founded on the Four Noble Truths and the Eightfold Path?",
+      "options": [
+        "Buddhism",
+        "Jainism",
+        "Hinduism",
+        "Shinto"
+      ],
+      "a": "Buddhism"
+    },
+    {
+      "q": "In Sikhism, what is the name of the place of worship where all visitors are welcome to share a free meal called langar?",
+      "options": [
+        "Gurdwara",
+        "Stupa",
+        "Shrine",
+        "Basilica"
+      ],
+      "a": "Gurdwara"
+    },
+    {
+      "q": "Which traditional gateway marks the entrance to a Shinto shrine in Japan?",
+      "options": [
+        "Gopuram",
+        "Torii gate",
+        "Archway",
+        "Minaret"
+      ],
+      "a": "Torii gate"
+    },
+    {
+      "q": "Which river in India is considered sacred in Hinduism?",
+      "options": [
+        "Indus",
+        "Ganges",
+        "Brahmaputra",
+        "Godavari"
+      ],
+      "a": "Ganges"
+    },
+    {
+      "q": "What is the smallest independent country in the world, serving as the headquarters of the Roman Catholic Church?",
+      "options": [
+        "San Marino",
+        "Liechtenstein",
+        "Monaco",
+        "Vatican City"
+      ],
+      "a": "Vatican City"
+    },
+    {
+      "q": "Which ancient landmark in Jerusalem is the holiest site where Jews are permitted to pray?",
+      "options": [
+        "Blue Mosque",
+        "Western Wall",
+        "Temple of Zeus",
+        "Golden Gate"
+      ],
+      "a": "Western Wall"
+    },
+    {
+      "q": "What Hindu and Buddhist concept refers to the law of moral cause and effect?",
+      "options": [
+        "Nirvana",
+        "Sabbath",
+        "Hajj",
+        "Karma"
+      ],
+      "a": "Karma"
+    },
+    {
+      "q": "What is the traditional full-length wrapped robe worn in Japan for formal occasions and festivals?",
+      "options": [
+        "Hanbok",
+        "Kimono",
+        "Cheongsam",
+        "Dirndl"
+      ],
+      "a": "Kimono"
+    },
+    {
+      "q": "What knee-length pleated tartan skirt is traditionally worn by Scottish men on formal occasions?",
+      "options": [
+        "Lederhosen",
+        "Sarong",
+        "Dhoti",
+        "Kilt"
+      ],
+      "a": "Kilt"
+    },
+    {
+      "q": "What traditional draped garment of South Asia consists of a long unstitched cloth wrapped around the body?",
+      "options": [
+        "Toga",
+        "Sari",
+        "Kaftan",
+        "Kimono"
+      ],
+      "a": "Sari"
+    },
+    {
+      "q": "What wide-brimmed hat is traditionally associated with Mexico and mariachi performers?",
+      "options": [
+        "Fedora",
+        "Sombrero",
+        "Beret",
+        "Bowler"
+      ],
+      "a": "Sombrero"
+    },
+    {
+      "q": "What soft, round, flat-crowned cap is strongly associated with traditional French fashion?",
+      "options": [
+        "Stetson",
+        "Beanie",
+        "Beret",
+        "Fez"
+      ],
+      "a": "Beret"
+    },
+    {
+      "q": "What leather shorts with suspenders are traditionally worn in Bavaria, Germany, and Austria?",
+      "options": [
+        "Chaps",
+        "Lederhosen",
+        "Kilt",
+        "Breeches"
+      ],
+      "a": "Lederhosen"
+    },
+    {
+      "q": "Which famous white marble mausoleum in Agra, India, was commissioned by Emperor Shah Jahan?",
+      "options": [
+        "Hawa Mahal",
+        "Red Fort",
+        "Qutub Minar",
+        "Taj Mahal"
+      ],
+      "a": "Taj Mahal"
+    },
+    {
+      "q": "Which iconic iron lattice tower stands in Paris, France?",
+      "options": [
+        "Sagrada Familia",
+        "Big Ben",
+        "Arc de Triomphe",
+        "Eiffel Tower"
+      ],
+      "a": "Eiffel Tower"
+    },
+    {
+      "q": "Which giant neoclassical statue stands on Liberty Island in New York Harbor?",
+      "options": [
+        "Statue of Unity",
+        "Christ the Redeemer",
+        "Statue of Liberty",
+        "Motherland Calls"
+      ],
+      "a": "Statue of Liberty"
+    },
+    {
+      "q": "Which ancient amphitheater in Rome, Italy, is famous for having hosted gladiator contests?",
+      "options": [
+        "Colosseum",
+        "Acropolis",
+        "Parthenon",
+        "Pantheon"
+      ],
+      "a": "Colosseum"
+    },
+    {
+      "q": "Which monumental series of walls and fortifications stretches across northern China?",
+      "options": [
+        "Antonine Wall",
+        "Great Wall of China",
+        "Hadrian's Wall",
+        "Wall of Babylon"
+      ],
+      "a": "Great Wall of China"
+    },
+    {
+      "q": "Which famous ancient Inca citadel sits high in the Andes Mountains of Peru?",
+      "options": [
+        "Chichen Itza",
+        "Palenque",
+        "Petra",
+        "Machu Picchu"
+      ],
+      "a": "Machu Picchu"
+    },
+    {
+      "q": "How many interlocking rings appear on the official Olympic flag?",
+      "options": [
+        "Five",
+        "Six",
+        "Four",
+        "Seven"
+      ],
+      "a": "Five"
+    },
+    {
+      "q": "Which international organization headquartered in New York City was founded in 1945 to promote global peace and cooperation?",
+      "options": [
+        "Interpol",
+        "United Nations",
+        "NATO",
+        "World Trade Organization"
+      ],
+      "a": "United Nations"
+    },
+    {
+      "q": "Which ancient Greek monument sits on the Acropolis overlooking Athens?",
+      "options": [
+        "Parthenon",
+        "Stonehenge",
+        "Colosseum",
+        "Luxor Temple"
+      ],
+      "a": "Parthenon"
+    },
+    {
+      "q": "Which humanitarian emblem features a red cross on a white background in many countries?",
+      "options": [
+        "WHO",
+        "Red Cross",
+        "UNESCO",
+        "UNICEF"
+      ],
+      "a": "Red Cross"
+    },
+    {
+      "q": "Which giant prehistoric ring of standing stones is located in Wiltshire, England?",
+      "options": [
+        "Carnac",
+        "Newgrange",
+        "Stonehenge",
+        "Skara Brae"
+      ],
+      "a": "Stonehenge"
+    },
+    {
+      "q": "What colossal statue of Jesus stands atop Corcovado Mountain overlooking Rio de Janeiro?",
+      "options": [
+        "Christ the Redeemer",
+        "Apollo",
+        "The Thinker",
+        "David"
+      ],
+      "a": "Christ the Redeemer"
+    }
+  ],
+  "medium": [
+    {
+      "q": "In which Spanish town does the famous annual tomato-throwing festival La Tomatina take place?",
+      "options": [
+        "Valencia",
+        "Bunol",
+        "Seville",
+        "Pamplona"
+      ],
+      "a": "Bunol"
+    },
+    {
+      "q": "Which Japanese summer festival honors the spirits of ancestors with lanterns and Bon Odori dancing?",
+      "options": [
+        "Golden Week",
+        "Obon",
+        "Setsubun",
+        "Hanami"
+      ],
+      "a": "Obon"
+    },
+    {
+      "q": "What is the traditional Korean autumn harvest festival known as?",
+      "options": [
+        "Chuseok",
+        "Seollal",
+        "Dano",
+        "Pepero Day"
+      ],
+      "a": "Chuseok"
+    },
+    {
+      "q": "In Jewish tradition, what is the eight-day spring festival celebrating the Exodus from Egypt?",
+      "options": [
+        "Sukkot",
+        "Purim",
+        "Shavuot",
+        "Passover"
+      ],
+      "a": "Passover"
+    },
+    {
+      "q": "What is the Iranian and Central Asian New Year celebrated on the spring equinox called?",
+      "options": [
+        "Diwali",
+        "Eid al-Adha",
+        "Nowruz",
+        "Yalda"
+      ],
+      "a": "Nowruz"
+    },
+    {
+      "q": "Which traditional Swedish summer festival centers on dancing around a flower-decorated maypole during the longest days of the year?",
+      "options": [
+        "Vasaloppet",
+        "Midsommar",
+        "Walpurgis Night",
+        "St. Lucia's Day"
+      ],
+      "a": "Midsommar"
+    },
+    {
+      "q": "Which annual festival in Chiang Mai, Thailand, is known for thousands of floating lanterns released into the night sky?",
+      "options": [
+        "Songkran",
+        "Yi Peng",
+        "Thaipusam",
+        "Boun Pi Mai"
+      ],
+      "a": "Yi Peng"
+    },
+    {
+      "q": "Which Scottish New Year's Eve celebration gets its name from a traditional word for the last day of the year?",
+      "options": [
+        "Beltane",
+        "Burns Night",
+        "Samhain",
+        "Hogmanay"
+      ],
+      "a": "Hogmanay"
+    },
+    {
+      "q": "On January 25 each year, Scots hold suppers featuring haggis and poetry to honor which national bard?",
+      "options": [
+        "Robert Burns",
+        "Walter Scott",
+        "Lord Byron",
+        "William Wordsworth"
+      ],
+      "a": "Robert Burns"
+    },
+    {
+      "q": "Which traditional annual event in Venice, Italy, is famous for elaborate porcelain-like masks?",
+      "options": [
+        "Infiorata",
+        "Carnevale di Venezia",
+        "Festa della Repubblica",
+        "Palio di Siena"
+      ],
+      "a": "Carnevale di Venezia"
+    },
+    {
+      "q": "Which Hindu festival celebrates the bond between brothers and sisters, symbolized by tying a protective thread around a brother's wrist?",
+      "options": [
+        "Durga Puja",
+        "Diwali",
+        "Raksha Bandhan",
+        "Maha Shivaratri"
+      ],
+      "a": "Raksha Bandhan"
+    },
+    {
+      "q": "Which Vietnamese New Year celebration is the most important holiday in Vietnam?",
+      "options": [
+        "Chuseok",
+        "Tết Trung Thu",
+        "Tết",
+        "Boun Pi Mai"
+      ],
+      "a": "Tết"
+    },
+    {
+      "q": "Which Japanese spring custom involves gathering under blooming cherry trees for picnics?",
+      "options": [
+        "Hanami",
+        "Momijigari",
+        "Tanabata",
+        "Shogatsu"
+      ],
+      "a": "Hanami"
+    },
+    {
+      "q": "In Sweden and other Nordic countries, which December 13 festival honors a saint depicted with a crown of candles?",
+      "options": [
+        "Walpurgis Night",
+        "Midsommar",
+        "Vasaloppet",
+        "St. Lucia's Day"
+      ],
+      "a": "St. Lucia's Day"
+    },
+    {
+      "q": "Which week-long Jewish harvest festival involves building and dining inside temporary huts?",
+      "options": [
+        "Rosh Hashanah",
+        "Hanukkah",
+        "Sukkot",
+        "Purim"
+      ],
+      "a": "Sukkot"
+    },
+    {
+      "q": "In Japanese tradition, which July 7 'Star Festival' involves writing wishes on paper strips and hanging them on bamboo?",
+      "options": [
+        "Obon",
+        "Kodomo no Hi",
+        "Hina Matsuri",
+        "Tanabata"
+      ],
+      "a": "Tanabata"
+    },
+    {
+      "q": "Which Islamic festival, known as the Festival of Sacrifice, honors Abraham's willingness to sacrifice his son?",
+      "options": [
+        "Eid al-Adha",
+        "Laylat al-Qadr",
+        "Eid al-Fitr",
+        "Isra and Mi'raj"
+      ],
+      "a": "Eid al-Adha"
+    },
+    {
+      "q": "In Mexico, what nine-day pre-Christmas celebration reenacts Mary and Joseph's search for shelter?",
+      "options": [
+        "Guelaguetza",
+        "Cinco de Mayo",
+        "Dia de Reyes",
+        "Las Posadas"
+      ],
+      "a": "Las Posadas"
+    },
+    {
+      "q": "Which major winter festival in Harbin, China, is famous for enormous illuminated sculptures carved from frozen river blocks?",
+      "options": [
+        "Lantern Festival",
+        "Harbin Ice and Snow Festival",
+        "Dragon Boat Festival",
+        "Qingming Festival"
+      ],
+      "a": "Harbin Ice and Snow Festival"
+    },
+    {
+      "q": "Which Chinese festival held on the fifth day of the fifth lunar month honors poet Qu Yuan with paddling races?",
+      "options": [
+        "Qixi Festival",
+        "Double Ninth Festival",
+        "Ghost Festival",
+        "Dragon Boat Festival"
+      ],
+      "a": "Dragon Boat Festival"
+    },
+    {
+      "q": "In Brazil, what traditional June harvest celebration is known for bonfires, plaid clothing, and square dancing?",
+      "options": [
+        "Carnival",
+        "Cirio de Nazare",
+        "Festa Junina",
+        "Bumba Meu Boi"
+      ],
+      "a": "Festa Junina"
+    },
+    {
+      "q": "What annual February/March observance in Christianity begins on Ash Wednesday and lasts roughly 40 days before Easter?",
+      "options": [
+        "Advent",
+        "Pentecost",
+        "Lent",
+        "Epiphany"
+      ],
+      "a": "Lent"
+    },
+    {
+      "q": "In Norse mythology, what is the name of the immense ash tree that connects the Nine Worlds?",
+      "options": [
+        "Bifrost",
+        "Yggdrasil",
+        "Valhalla",
+        "Midgard"
+      ],
+      "a": "Yggdrasil"
+    },
+    {
+      "q": "In Norse mythology, what is the rainbow bridge connecting Earth (Midgard) to Asgard?",
+      "options": [
+        "Bifrost",
+        "Jormungandr",
+        "Sleipnir",
+        "Fenrir"
+      ],
+      "a": "Bifrost"
+    },
+    {
+      "q": "What is the name of Odin's eight-legged horse in Norse mythology?",
+      "options": [
+        "Sleipnir",
+        "Bucephalus",
+        "Huginn",
+        "Pegasus"
+      ],
+      "a": "Sleipnir"
+    },
+    {
+      "q": "In Norse mythology, who are the female warrior spirits who choose slain heroes to bring to Valhalla?",
+      "options": [
+        "Valkyries",
+        "Norns",
+        "Sirens",
+        "Dryads"
+      ],
+      "a": "Valkyries"
+    },
+    {
+      "q": "In Greek mythology, who was cursed to push a heavy boulder up a hill for eternity only to watch it roll back down?",
+      "options": [
+        "Ixion",
+        "Prometheus",
+        "Tantalus",
+        "Sisyphus"
+      ],
+      "a": "Sisyphus"
+    },
+    {
+      "q": "Which Titan in Greek mythology stole fire from the gods to give it to humanity?",
+      "options": [
+        "Atlas",
+        "Prometheus",
+        "Oceanus",
+        "Hyperion"
+      ],
+      "a": "Prometheus"
+    },
+    {
+      "q": "Which Greek mythological figure flew too close to the sun on wings held together with wax?",
+      "options": [
+        "Perseus",
+        "Icarus",
+        "Bellerophon",
+        "Daedalus"
+      ],
+      "a": "Icarus"
+    },
+    {
+      "q": "In Greek mythology, who is the ferryman who carries souls across the River Styx?",
+      "options": [
+        "Morpheus",
+        "Thanatos",
+        "Charon",
+        "Hypnos"
+      ],
+      "a": "Charon"
+    },
+    {
+      "q": "In Greek mythology, who is the goddess of the hunt, wilderness, and the moon, twin sister of Apollo?",
+      "options": [
+        "Artemis",
+        "Demeter",
+        "Hera",
+        "Hecate"
+      ],
+      "a": "Artemis"
+    },
+    {
+      "q": "In Japanese folklore, what is a shape-shifting fox spirit known for its intelligence and multiple tails?",
+      "options": [
+        "Kappa",
+        "Tengu",
+        "Oni",
+        "Kitsune"
+      ],
+      "a": "Kitsune"
+    },
+    {
+      "q": "In Japanese folklore, what mischievous green water spirit has a bowl-like indentation filled with water on its head?",
+      "options": [
+        "Yuki-onna",
+        "Tanuki",
+        "Oni",
+        "Kappa"
+      ],
+      "a": "Kappa"
+    },
+    {
+      "q": "In Aztec mythology, who is the feathered serpent deity associated with wind, wisdom, and learning?",
+      "options": [
+        "Huitzilopochtli",
+        "Tezcatlipoca",
+        "Quetzalcoatl",
+        "Tlaloc"
+      ],
+      "a": "Quetzalcoatl"
+    },
+    {
+      "q": "In Hindu mythology, which elephant-headed deity is widely revered as the remover of obstacles?",
+      "options": [
+        "Shiva",
+        "Ganesha",
+        "Hanuman",
+        "Kartikeya"
+      ],
+      "a": "Ganesha"
+    },
+    {
+      "q": "In Hindu mythology, which devoted monkey deity plays a central role in the epic Ramayana?",
+      "options": [
+        "Hanuman",
+        "Agni",
+        "Vishnu",
+        "Garuda"
+      ],
+      "a": "Hanuman"
+    },
+    {
+      "q": "In Irish folklore, what female spirit is said to wail to foretell a death in a family?",
+      "options": [
+        "Banshee",
+        "Selkie",
+        "Kelpie",
+        "Pooka"
+      ],
+      "a": "Banshee"
+    },
+    {
+      "q": "In Scottish folklore, what mythical creature can transform between a seal in the water and a human on land?",
+      "options": [
+        "Selkie",
+        "Boggart",
+        "Nuckelavee",
+        "Kelpie"
+      ],
+      "a": "Selkie"
+    },
+    {
+      "q": "In ancient Egyptian mythology, which goddess of protection and home is often depicted with the head of a cat?",
+      "options": [
+        "Mut",
+        "Sekhmet",
+        "Hathor",
+        "Bastet"
+      ],
+      "a": "Bastet"
+    },
+    {
+      "q": "In ancient Egyptian mythology, which ibis-headed god is associated with writing, wisdom, and the moon?",
+      "options": [
+        "Khonsu",
+        "Anubis",
+        "Ptah",
+        "Thoth"
+      ],
+      "a": "Thoth"
+    },
+    {
+      "q": "In West African and Caribbean folklore, what clever spider trickster is famous for winning contests through wit?",
+      "options": [
+        "Raven",
+        "Anansi",
+        "Maui",
+        "Coyote"
+      ],
+      "a": "Anansi"
+    },
+    {
+      "q": "In Polynesian mythology, which demigod is credited with slowing the sun and fishing up islands?",
+      "options": [
+        "Pele",
+        "Tangaroa",
+        "Rangi",
+        "Maui"
+      ],
+      "a": "Maui"
+    },
+    {
+      "q": "In Greek mythology, what monster has the body of a lion, a goat's head rising from its back, and a serpent tail?",
+      "options": [
+        "Basilisk",
+        "Hydra",
+        "Manticore",
+        "Chimera"
+      ],
+      "a": "Chimera"
+    },
+    {
+      "q": "Which Greek mythological creature regrows two heads whenever one is cut off?",
+      "options": [
+        "Cerberus",
+        "Orthrus",
+        "Scylla",
+        "Hydra"
+      ],
+      "a": "Hydra"
+    },
+    {
+      "q": "In Slavic folklore, what enigmatic witch lives in a forest hut that stands on giant chicken legs?",
+      "options": [
+        "Koschei",
+        "Rusalka",
+        "Vodyanoy",
+        "Baba Yaga"
+      ],
+      "a": "Baba Yaga"
+    },
+    {
+      "q": "In Jewish folklore, what animated figure is created from clay or mud to protect a community?",
+      "options": [
+        "Golem",
+        "Dybbuk",
+        "Leviathan",
+        "Ziz"
+      ],
+      "a": "Golem"
+    },
+    {
+      "q": "In Roman mythology, which two-faced god presides over doorways, beginnings, and transitions, giving January its name?",
+      "options": [
+        "Vulcan",
+        "Mars",
+        "Saturn",
+        "Janus"
+      ],
+      "a": "Janus"
+    },
+    {
+      "q": "To which major language family do English, Spanish, Hindi, Russian, and Persian all belong?",
+      "options": [
+        "Afroasiatic",
+        "Indo-European",
+        "Uralic",
+        "Sino-Tibetan"
+      ],
+      "a": "Indo-European"
+    },
+    {
+      "q": "Which two major European languages belong to the Uralic language family rather than the Indo-European family?",
+      "options": [
+        "Finnish and Hungarian",
+        "Greek and Albanian",
+        "Polish and Czech",
+        "Dutch and Danish"
+      ],
+      "a": "Finnish and Hungarian"
+    },
+    {
+      "q": "Which ancient language isolate spoken in northern Spain and southwestern France has no known living relatives?",
+      "options": [
+        "Catalan",
+        "Occitan",
+        "Basque",
+        "Galician"
+      ],
+      "a": "Basque"
+    },
+    {
+      "q": "What is the official language of Iran, also widely known as Farsi?",
+      "options": [
+        "Persian",
+        "Arabic",
+        "Kurdish",
+        "Urdu"
+      ],
+      "a": "Persian"
+    },
+    {
+      "q": "Which language spoken in the Philippines is the standardized basis of Filipino?",
+      "options": [
+        "Tagalog",
+        "Bicolano",
+        "Ilocano",
+        "Cebuano"
+      ],
+      "a": "Tagalog"
+    },
+    {
+      "q": "Which tonal language is the most widely spoken native language of Vietnam?",
+      "options": [
+        "Khmer",
+        "Vietnamese",
+        "Burmese",
+        "Lao"
+      ],
+      "a": "Vietnamese"
+    },
+    {
+      "q": "Which major language of South Africa uses click consonants borrowed historically from Khoisan languages?",
+      "options": [
+        "Sesotho",
+        "Tswana",
+        "Zulu",
+        "Afrikaans"
+      ],
+      "a": "Zulu"
+    },
+    {
+      "q": "What is the term for a word that reads the same forward and backward, such as 'level' or 'radar'?",
+      "options": [
+        "Homophone",
+        "Oxymoron",
+        "Palindrome",
+        "Anagram"
+      ],
+      "a": "Palindrome"
+    },
+    {
+      "q": "In linguistics, what is a word borrowed directly from another language without translation, like 'tsunami' or 'ballet'?",
+      "options": [
+        "Cognate",
+        "Acronym",
+        "Idiom",
+        "Loanword"
+      ],
+      "a": "Loanword"
+    },
+    {
+      "q": "What is the name of the script traditionally used to write Tibetan and several Himalayan languages?",
+      "options": [
+        "Khmer",
+        "Burmese",
+        "Tibetan",
+        "Armenian"
+      ],
+      "a": "Tibetan"
+    },
+    {
+      "q": "Which ancient Ethiopian and Eritrean script, called Ge'ez, is used today to write languages such as Amharic and Tigrinya?",
+      "options": [
+        "Ge'ez (Ethiopic)",
+        "Tifinagh",
+        "Thaana",
+        "Syriac"
+      ],
+      "a": "Ge'ez (Ethiopic)"
+    },
+    {
+      "q": "Which country famously transitioned its primary writing system from the Arabic script to a modified Latin alphabet in 1928?",
+      "options": [
+        "Morocco",
+        "Turkey",
+        "Egypt",
+        "Iran"
+      ],
+      "a": "Turkey"
+    },
+    {
+      "q": "Which country is home to the largest number of distinct living languages in the world, with over 800?",
+      "options": [
+        "Nigeria",
+        "India",
+        "Indonesia",
+        "Papua New Guinea"
+      ],
+      "a": "Papua New Guinea"
+    },
+    {
+      "q": "Which Celtic language is spoken natively by tens of thousands of people in Wales?",
+      "options": [
+        "Manx",
+        "Cornish",
+        "Welsh",
+        "Breton"
+      ],
+      "a": "Welsh"
+    },
+    {
+      "q": "Which Romance language is the official language of Romania and Moldova?",
+      "options": [
+        "Hungarian",
+        "Bulgarian",
+        "Romanian",
+        "Serbian"
+      ],
+      "a": "Romanian"
+    },
+    {
+      "q": "Which script, featuring graceful looping characters, is used to write Arabic, Persian, and Urdu?",
+      "options": [
+        "Hebrew",
+        "Ethiopic",
+        "Syriac",
+        "Arabic script"
+      ],
+      "a": "Arabic script"
+    },
+    {
+      "q": "Which Scandinavian language is closely mutually intelligible with Swedish and Danish and spoken primarily in Oslo?",
+      "options": [
+        "Icelandic",
+        "Finnish",
+        "Norwegian",
+        "Faroese"
+      ],
+      "a": "Norwegian"
+    },
+    {
+      "q": "Which term refers to two different words that sound the same but have different meanings and spellings, like 'flour' and 'flower'?",
+      "options": [
+        "Metaphor",
+        "Antonym",
+        "Homophone",
+        "Synonym"
+      ],
+      "a": "Homophone"
+    },
+    {
+      "q": "What is the classical language of ancient India in which the Vedas were composed?",
+      "options": [
+        "Prakrit",
+        "Tamil",
+        "Sanskrit",
+        "Pali"
+      ],
+      "a": "Sanskrit"
+    },
+    {
+      "q": "Which Indigenous North American syllabary was independently created in the early 19th century by Sequoyah?",
+      "options": [
+        "Inuktitut script",
+        "Cherokee syllabary",
+        "Lakota winter count",
+        "Navajo code"
+      ],
+      "a": "Cherokee syllabary"
+    },
+    {
+      "q": "In traditional Chinese and Japanese dining etiquette, why is it considered taboo to stick chopsticks straight up in a bowl of rice?",
+      "options": [
+        "It resembles incense sticks offered at funerals",
+        "It cools the rice too fast",
+        "It signals the bill",
+        "It bends the chopsticks"
+      ],
+      "a": "It resembles incense sticks offered at funerals"
+    },
+    {
+      "q": "In Maori culture of New Zealand, what is the traditional greeting done by pressing noses and foreheads together?",
+      "options": [
+        "Haka",
+        "Kia ora",
+        "Hongi",
+        "Powhiri"
+      ],
+      "a": "Hongi"
+    },
+    {
+      "q": "What traditional Maori ceremonial posture dance is famously performed by New Zealand's All Blacks rugby team?",
+      "options": [
+        "Ta moko",
+        "Waiata",
+        "Haka",
+        "Poi"
+      ],
+      "a": "Haka"
+    },
+    {
+      "q": "In many Middle Eastern and South Asian cultures, which hand is traditionally preferred for eating and passing items?",
+      "options": [
+        "Left hand",
+        "Right hand",
+        "Either hand",
+        "Both hands together"
+      ],
+      "a": "Right hand"
+    },
+    {
+      "q": "In Russian culture, giving an even number of flowers as a gift is traditionally reserved for what occasion?",
+      "options": [
+        "Graduations",
+        "Birthdays",
+        "Weddings",
+        "Funerals"
+      ],
+      "a": "Funerals"
+    },
+    {
+      "q": "In South Korea, what is the polite etiquette rule regarding how to receive a drink or gift from an elder?",
+      "options": [
+        "Stand on tiptoes",
+        "Use one hand behind the back",
+        "Look down without holding it",
+        "Use both hands"
+      ],
+      "a": "Use both hands"
+    },
+    {
+      "q": "In Japanese culture, what is the traditional art of repairing broken pottery with gold-dusted lacquer?",
+      "options": [
+        "Kintsugi",
+        "Bonsai",
+        "Ikebana",
+        "Origami"
+      ],
+      "a": "Kintsugi"
+    },
+    {
+      "q": "What is the traditional Japanese art of flower arrangement?",
+      "options": [
+        "Kendo",
+        "Sumi-e",
+        "Ikebana",
+        "Shodo"
+      ],
+      "a": "Ikebana"
+    },
+    {
+      "q": "What is the traditional practice in India and the Middle East of applying intricate temporary body art made from a plant paste?",
+      "options": [
+        "Kalamkari",
+        "Batik",
+        "Tattoo",
+        "Henna (Mehndi)"
+      ],
+      "a": "Henna (Mehndi)"
+    },
+    {
+      "q": "In traditional Greek weddings, what do guests historically do at celebrations to express joy, though now often done with flowers?",
+      "options": [
+        "Ring bells",
+        "Cut ribbons",
+        "Throw bread",
+        "Smash plates"
+      ],
+      "a": "Smash plates"
+    },
+    {
+      "q": "In Spain, what is the traditional afternoon rest period taken during the hottest part of the day?",
+      "options": [
+        "Tertulia",
+        "Fiesta",
+        "Sobremesa",
+        "Siesta"
+      ],
+      "a": "Siesta"
+    },
+    {
+      "q": "What South Asian greeting involves pressing the palms together in front of the chest and slightly bowing?",
+      "options": [
+        "Salaam",
+        "Aloha",
+        "Wai",
+        "Namaste"
+      ],
+      "a": "Namaste"
+    },
+    {
+      "q": "In Japanese business etiquette, how should a business card (meishi) be handled after receiving it?",
+      "options": [
+        "Examined respectfully and placed neatly on the table",
+        "Returned right away",
+        "Tucked immediately into a back pocket",
+        "Folded in half"
+      ],
+      "a": "Examined respectfully and placed neatly on the table"
+    },
+    {
+      "q": "In Swedish culture, what is the cherished daily pause for coffee, a sweet treat, and conversation called?",
+      "options": [
+        "Fika",
+        "Lagom",
+        "Hygge",
+        "Sisu"
+      ],
+      "a": "Fika"
+    },
+    {
+      "q": "What Danish concept describes a cozy, warm atmosphere and enjoying simple pleasures with loved ones?",
+      "options": [
+        "Hygge",
+        "Friluftsliv",
+        "Fika",
+        "Lagom"
+      ],
+      "a": "Hygge"
+    },
+    {
+      "q": "What Japanese aesthetic concept centers on finding beauty in imperfection and impermanence?",
+      "options": [
+        "Kawaii",
+        "Kaizen",
+        "Omotenashi",
+        "Wabi-sabi"
+      ],
+      "a": "Wabi-sabi"
+    },
+    {
+      "q": "In Thailand, what respectful greeting combines pressing the palms together like a prayer with a slight bow?",
+      "options": [
+        "Wai",
+        "Namaste",
+        "Bow",
+        "Sawadee"
+      ],
+      "a": "Wai"
+    },
+    {
+      "q": "In traditional Moroccan and many North African homes, what beverage is ceremonially poured from a height to create foam when welcoming guests?",
+      "options": [
+        "Black coffee",
+        "Mint tea",
+        "Hibiscus juice",
+        "Barley water"
+      ],
+      "a": "Mint tea"
+    },
+    {
+      "q": "In which Swiss city is the headquarters of the International Olympic Committee located?",
+      "options": [
+        "Lausanne",
+        "Basel",
+        "Bern",
+        "Zurich"
+      ],
+      "a": "Lausanne"
+    },
+    {
+      "q": "Which city in Switzerland is home to the European headquarters of the United Nations and the International Committee of the Red Cross?",
+      "options": [
+        "Zurich",
+        "Geneva",
+        "Bern",
+        "Basel"
+      ],
+      "a": "Geneva"
+    },
+    {
+      "q": "In which Dutch city is the International Court of Justice located?",
+      "options": [
+        "Amsterdam",
+        "The Hague",
+        "Utrecht",
+        "Rotterdam"
+      ],
+      "a": "The Hague"
+    },
+    {
+      "q": "Which ancient city carved directly into rose-red sandstone cliffs is located in southern Jordan?",
+      "options": [
+        "Palmyra",
+        "Luxor",
+        "Petra",
+        "Persepolis"
+      ],
+      "a": "Petra"
+    },
+    {
+      "q": "Which massive Hindu-turned-Buddhist temple complex in Cambodia is the largest religious monument in the world?",
+      "options": [
+        "Angkor Wat",
+        "Bagan",
+        "Borobudur",
+        "Prambanan"
+      ],
+      "a": "Angkor Wat"
+    },
+    {
+      "q": "What classic fitted Chinese dress, featuring a high standing collar and side slits, originated in 1920s Shanghai?",
+      "options": [
+        "Hanbok",
+        "Kebaya",
+        "Cheongsam (Qipao)",
+        "Ao dai"
+      ],
+      "a": "Cheongsam (Qipao)"
+    },
+    {
+      "q": "What traditional Korean dress features a short jacket (jeogori) and a high-waisted full skirt (chima) for women?",
+      "options": [
+        "Kimono",
+        "Cheongsam",
+        "Hanbok",
+        "Sari"
+      ],
+      "a": "Hanbok"
+    },
+    {
+      "q": "What is the traditional Vietnamese fitted silk tunic worn over loose trousers?",
+      "options": [
+        "Baju kurung",
+        "Kebaya",
+        "Ao dai",
+        "Qipao"
+      ],
+      "a": "Ao dai"
+    },
+    {
+      "q": "What traditional woven woolen plaid pattern is uniquely associated with Scottish clans?",
+      "options": [
+        "Tartan",
+        "Paisley",
+        "Houndstooth",
+        "Gingham"
+      ],
+      "a": "Tartan"
+    },
+    {
+      "q": "What traditional conical brimless felt hat, often red, is historically associated with Morocco and parts of the former Ottoman Empire?",
+      "options": [
+        "Beret",
+        "Kippah",
+        "Fez",
+        "Turban"
+      ],
+      "a": "Fez"
+    },
+    {
+      "q": "Which iconic cathedral in Barcelona, Spain, designed by Antoni Gaudi, has been under construction since 1882?",
+      "options": [
+        "Seville Cathedral",
+        "Toledo Cathedral",
+        "Sagrada Familia",
+        "Burgos Cathedral"
+      ],
+      "a": "Sagrada Familia"
+    },
+    {
+      "q": "Which iconic opera house in Australia is famous for its white shell-like roof sails?",
+      "options": [
+        "Teatro Colon",
+        "Royal Albert Hall",
+        "Sydney Opera House",
+        "Melbourne Arts Centre"
+      ],
+      "a": "Sydney Opera House"
+    },
+    {
+      "q": "What is the tallest building in the world as of 2026, located in Dubai?",
+      "options": [
+        "Burj Khalifa",
+        "Merdeka 118",
+        "Shanghai Tower",
+        "One World Trade Center"
+      ],
+      "a": "Burj Khalifa"
+    },
+    {
+      "q": "Which famous mosque in Istanbul, originally built as a Byzantine cathedral in 537 CE, is renowned for its massive central dome?",
+      "options": [
+        "Dome of the Rock",
+        "Hagia Sophia",
+        "Blue Mosque",
+        "Suleymaniye Mosque"
+      ],
+      "a": "Hagia Sophia"
+    },
+    {
+      "q": "Which major global cultural heritage organization maintains the World Heritage List?",
+      "options": [
+        "WHO",
+        "UNESCO",
+        "IMF",
+        "UNICEF"
+      ],
+      "a": "UNESCO"
+    },
+    {
+      "q": "In which country is the famous historic temple of Borobudur, the world's largest Buddhist temple, located?",
+      "options": [
+        "Sri Lanka",
+        "Indonesia",
+        "Thailand",
+        "Myanmar"
+      ],
+      "a": "Indonesia"
+    },
+    {
+      "q": "What are the five basic acts of worship in Islam, including declaration of faith, prayer, charity, fasting, and pilgrimage, collectively called?",
+      "options": [
+        "Five Vows",
+        "Five Pillars of Islam",
+        "Five Noble Truths",
+        "Five Commandments"
+      ],
+      "a": "Five Pillars of Islam"
+    },
+    {
+      "q": "In Buddhism, what is the ultimate state of liberation from suffering and the cycle of rebirth?",
+      "options": [
+        "Samsara",
+        "Nirvana",
+        "Dharma",
+        "Karma"
+      ],
+      "a": "Nirvana"
+    },
+    {
+      "q": "What is the term for the central place of worship in Buddhism that often contains a dome-shaped mound housing relics?",
+      "options": [
+        "Basilica",
+        "Mosque",
+        "Stupa",
+        "Synagogue"
+      ],
+      "a": "Stupa"
+    },
+    {
+      "q": "In Judaism, what is the seven-branched candelabrum that is one of the oldest symbols of the Jewish faith?",
+      "options": [
+        "Shofar",
+        "Mezuzah",
+        "Kiddush cup",
+        "Menorah"
+      ],
+      "a": "Menorah"
+    },
+    {
+      "q": "What ram's horn instrument is blown during Rosh Hashanah and at the end of Yom Kippur in Jewish tradition?",
+      "options": [
+        "Shofar",
+        "Oud",
+        "Lyre",
+        "Lute"
+      ],
+      "a": "Shofar"
+    },
+    {
+      "q": "Which monotheistic religion founded in ancient Persia teaches the balance between truth (Asha) and falsehood (Druj)?",
+      "options": [
+        "Baha'i Faith",
+        "Zoroastrianism",
+        "Sikhism",
+        "Jainism"
+      ],
+      "a": "Zoroastrianism"
+    },
+    {
+      "q": "Which ancient Indian religion emphasizes strict non-violence (ahimsa) toward all living beings?",
+      "options": [
+        "Shinto",
+        "Jainism",
+        "Confucianism",
+        "Taoism"
+      ],
+      "a": "Jainism"
+    },
+    {
+      "q": "Which traditional East Asian philosophy centers on harmony with the Dao ('the Way') and is associated with Laozi?",
+      "options": [
+        "Taoism",
+        "Legalism",
+        "Confucianism",
+        "Zen"
+      ],
+      "a": "Taoism"
+    },
+    {
+      "q": "What is the name of the sacred text of Sikhism, considered the eternal living guru?",
+      "options": [
+        "Avesta",
+        "Guru Granth Sahib",
+        "Bhagavad Gita",
+        "Upanishads"
+      ],
+      "a": "Guru Granth Sahib"
+    },
+    {
+      "q": "Which Islamic architectural feature is a slender tower from which the call to prayer (adhan) is broadcast?",
+      "options": [
+        "Mihrab",
+        "Minaret",
+        "Cloister",
+        "Pulpit"
+      ],
+      "a": "Minaret"
+    }
+  ],
+  "hard": [
+    {
+      "q": "In Ethiopian Christian tradition, which major January festival commemorates the baptism of Jesus with colorful water processions?",
+      "options": [
+        "Enkutatash",
+        "Timkat",
+        "Genna",
+        "Meskel"
+      ],
+      "a": "Timkat"
+    },
+    {
+      "q": "What is the Ethiopian New Year celebrated in September called?",
+      "options": [
+        "Fasika",
+        "Meskel",
+        "Enkutatash",
+        "Timkat"
+      ],
+      "a": "Enkutatash"
+    },
+    {
+      "q": "Which Hindu festival in Kerala, India, features vibrant floral carpets (pookkalam) and grand boat races?",
+      "options": [
+        "Onam",
+        "Bihu",
+        "Makar Sankranti",
+        "Pongal"
+      ],
+      "a": "Onam"
+    },
+    {
+      "q": "In Tamil culture, which multi-day January harvest festival is named after the ceremonial boiling of sweet rice?",
+      "options": [
+        "Ugadi",
+        "Onam",
+        "Diwali",
+        "Pongal"
+      ],
+      "a": "Pongal"
+    },
+    {
+      "q": "In Japan, what February 3 ritual involves throwing roasted soybeans to drive away bad luck and welcome spring?",
+      "options": [
+        "Tanabata",
+        "Shichi-Go-San",
+        "Obon",
+        "Setsubun"
+      ],
+      "a": "Setsubun"
+    },
+    {
+      "q": "Which famous Japanese annual festival in Kyoto takes place in July and features towering wooden floats pulled through the streets?",
+      "options": [
+        "Aoi Matsuri",
+        "Nebuta Matsuri",
+        "Jidai Matsuri",
+        "Gion Matsuri"
+      ],
+      "a": "Gion Matsuri"
+    },
+    {
+      "q": "Which ancient Celtic festival celebrated around November 1 marked the end of harvest and influenced modern Halloween?",
+      "options": [
+        "Lughnasadh",
+        "Beltane",
+        "Imbolc",
+        "Samhain"
+      ],
+      "a": "Samhain"
+    },
+    {
+      "q": "Which Celtic fire festival traditionally observed on May 1 celebrates the arrival of summer?",
+      "options": [
+        "Beltane",
+        "Lughnasadh",
+        "Samhain",
+        "Yule"
+      ],
+      "a": "Beltane"
+    },
+    {
+      "q": "In Spain's Catalonia region, what is the traditional human tower built during major local festivals called?",
+      "options": [
+        "Bailaora",
+        "Flamenco",
+        "Castell",
+        "Sardana"
+      ],
+      "a": "Castell"
+    },
+    {
+      "q": "What is the traditional Welsh cultural festival celebrating music, literature, and performance, featuring competitive poetry and song?",
+      "options": [
+        "Ceilidh",
+        "Hogmanay",
+        "Eisteddfod",
+        "Mod"
+      ],
+      "a": "Eisteddfod"
+    },
+    {
+      "q": "Which traditional Andean festival held every June in Cusco, Peru, reenacts an ancient Inca celebration honoring the sun god Inti?",
+      "options": [
+        "Inti Raymi",
+        "Carnaval de Oruro",
+        "Virgen de la Candelaria",
+        "La Diablada"
+      ],
+      "a": "Inti Raymi"
+    },
+    {
+      "q": "In Bhutan, what vibrant religious festival features masked dances performed by monks in monastery courtyards?",
+      "options": [
+        "Tshechu",
+        "Bisket Jatra",
+        "Losar",
+        "Vesak"
+      ],
+      "a": "Tshechu"
+    },
+    {
+      "q": "Which Tibetan New Year festival is celebrated for several days with prayers, dances, and traditional butter sculptures?",
+      "options": [
+        "Saga Dawa",
+        "Losar",
+        "Ganden Ngamchoe",
+        "Shotön"
+      ],
+      "a": "Losar"
+    },
+    {
+      "q": "What annual Mexican cultural festival in Oaxaca celebrates the state's indigenous dances, costumes, and heritage?",
+      "options": [
+        "Cervantino",
+        "Guelaguetza",
+        "Las Posadas",
+        "Fiesta de la Vendimia"
+      ],
+      "a": "Guelaguetza"
+    },
+    {
+      "q": "In Greek mythology, what is the name of the three goddesses of fate who spin, measure, and cut the thread of life?",
+      "options": [
+        "The Furies",
+        "The Muses",
+        "The Moirai",
+        "The Graces"
+      ],
+      "a": "The Moirai"
+    },
+    {
+      "q": "In Norse mythology, what is the name of the colossal wolf fated to battle Odin during Ragnarok?",
+      "options": [
+        "Fenrir",
+        "Jormungandr",
+        "Skoll",
+        "Garmr"
+      ],
+      "a": "Fenrir"
+    },
+    {
+      "q": "In Norse mythology, what is the name of the massive sea serpent that encircles the world in the ocean?",
+      "options": [
+        "Jormungandr",
+        "Nidhogg",
+        "Sleipnir",
+        "Fafnir"
+      ],
+      "a": "Jormungandr"
+    },
+    {
+      "q": "In Norse mythology, what are the names of Odin's two ravens representing Thought and Memory?",
+      "options": [
+        "Huginn and Muninn",
+        "Geri and Freki",
+        "Tanngrisnir and Tanngnjostr",
+        "Skoll and Hati"
+      ],
+      "a": "Huginn and Muninn"
+    },
+    {
+      "q": "In Greek mythology, who was the ferryman-free king punished in Tartarus by standing in water that receded whenever he tried to drink?",
+      "options": [
+        "Ixion",
+        "Sisyphus",
+        "Tantalus",
+        "Midas"
+      ],
+      "a": "Tantalus"
+    },
+    {
+      "q": "In Hindu mythology, what is the name of the cosmic eagle-like bird who serves as the mount (vahana) of Vishnu?",
+      "options": [
+        "Airavata",
+        "Garuda",
+        "Jatayu",
+        "Nandi"
+      ],
+      "a": "Garuda"
+    },
+    {
+      "q": "In Hindu mythology, what sacred bull serves as the mount and gatekeeper of Shiva?",
+      "options": [
+        "Nandi",
+        "Vahana",
+        "Kamadhenu",
+        "Garuda"
+      ],
+      "a": "Nandi"
+    },
+    {
+      "q": "In Japanese Shinto mythology, who is the goddess of the sun and the universe?",
+      "options": [
+        "Amaterasu",
+        "Susanoo",
+        "Tsukuyomi",
+        "Izanami"
+      ],
+      "a": "Amaterasu"
+    },
+    {
+      "q": "In Mesopotamian mythology, what is the name of the ancient epic hero who was king of Uruk and sought immortality?",
+      "options": [
+        "Enlil",
+        "Marduk",
+        "Tammuz",
+        "Gilgamesh"
+      ],
+      "a": "Gilgamesh"
+    },
+    {
+      "q": "In Aztec mythology, what is the name of the god of rain, lightning, and agriculture?",
+      "options": [
+        "Xipe Totec",
+        "Quetzalcoatl",
+        "Coyolxauhqui",
+        "Tlaloc"
+      ],
+      "a": "Tlaloc"
+    },
+    {
+      "q": "In Egyptian mythology, what is the name of the goddess of truth, justice, and cosmic order, often symbolized by an ostrich feather?",
+      "options": [
+        "Tefnut",
+        "Isis",
+        "Nut",
+        "Maat"
+      ],
+      "a": "Maat"
+    },
+    {
+      "q": "In ancient Greek mythology, what are the nine goddesses who inspire literature, science, and the arts called?",
+      "options": [
+        "The Charities",
+        "The Hesperides",
+        "The Muses",
+        "The Sirens"
+      ],
+      "a": "The Muses"
+    },
+    {
+      "q": "In Finnish mythology, what is the name of the epic poem compiled from oral folklore by Elias Lonnrot in the 19th century?",
+      "options": [
+        "Kalevala",
+        "Nibelungenlied",
+        "Beowulf",
+        "Poetic Edda"
+      ],
+      "a": "Kalevala"
+    },
+    {
+      "q": "In folklore of the British Isles, what is a household spirit that secretly performs chores at night as long as it is not given clothing?",
+      "options": [
+        "Banshee",
+        "Brownie",
+        "Selkie",
+        "Kelpie"
+      ],
+      "a": "Brownie"
+    },
+    {
+      "q": "In Japanese folklore, what mischievous woodland creature with a long red nose is considered both a trickster and a protector of mountains?",
+      "options": [
+        "Tengu",
+        "Kodama",
+        "Tanuki",
+        "Kappa"
+      ],
+      "a": "Tengu"
+    },
+    {
+      "q": "What type of writing system uses symbols primarily for consonants, leaving most vowels optional or unmarked, as in Arabic and Hebrew?",
+      "options": [
+        "Logography",
+        "Syllabary",
+        "Abugida",
+        "Abjad"
+      ],
+      "a": "Abjad"
+    },
+    {
+      "q": "What type of writing system pairs each consonant symbol with an inherent vowel that is modified by diacritics, as in Devanagari and Thai?",
+      "options": [
+        "Abugida",
+        "Alphabet",
+        "Abjad",
+        "Pictograph"
+      ],
+      "a": "Abugida"
+    },
+    {
+      "q": "Which ancient Mediterranean script used by the Mycenaean Greeks was deciphered by Michael Ventris in 1952?",
+      "options": [
+        "Etruscan",
+        "Ogham",
+        "Linear B",
+        "Linear A"
+      ],
+      "a": "Linear B"
+    },
+    {
+      "q": "What is the name of the ancient Irish alphabet consisting of notches carved along the edges of standing stones?",
+      "options": [
+        "Glagolitic",
+        "Runes",
+        "Ogham",
+        "Cuneiform"
+      ],
+      "a": "Ogham"
+    },
+    {
+      "q": "Which South Slavic and early liturgical alphabet is credited to Saint Cyril before being superseded by Cyrillic?",
+      "options": [
+        "Georgian",
+        "Glagolitic",
+        "Gothic",
+        "Armenian"
+      ],
+      "a": "Glagolitic"
+    },
+    {
+      "q": "Which Indo-European language spoken in parts of Pakistan and India is written in a right-to-left Perso-Arabic script and is mutually intelligible in spoken form with Hindi?",
+      "options": [
+        "Bengali",
+        "Punjabi",
+        "Urdu",
+        "Marathi"
+      ],
+      "a": "Urdu"
+    },
+    {
+      "q": "Which language spoken in southern India and Sri Lanka is one of the world's oldest continuously spoken classical languages?",
+      "options": [
+        "Kannada",
+        "Malayalam",
+        "Tamil",
+        "Telugu"
+      ],
+      "a": "Tamil"
+    },
+    {
+      "q": "What term describes a simplified contact language that develops between groups without a common tongue, before becoming anyone's native language?",
+      "options": [
+        "Idiolect",
+        "Dialect",
+        "Pidgin",
+        "Creole"
+      ],
+      "a": "Pidgin"
+    },
+    {
+      "q": "What term describes a stable, full natural language that evolves when children grow up speaking a pidgin as their native tongue?",
+      "options": [
+        "Argot",
+        "Slang",
+        "Creole",
+        "Jargon"
+      ],
+      "a": "Creole"
+    },
+    {
+      "q": "Which language spoken in Madagascar actually belongs to the Austronesian family rather than any African language family?",
+      "options": [
+        "Swahili",
+        "Amharic",
+        "Somali",
+        "Malagasy"
+      ],
+      "a": "Malagasy"
+    },
+    {
+      "q": "What is the term for a word in one language that looks or sounds like a word in another language because they share a common ancestor?",
+      "options": [
+        "Cognate",
+        "Calque",
+        "Loanword",
+        "False friend"
+      ],
+      "a": "Cognate"
+    },
+    {
+      "q": "Which Scandinavian island nation speaks a language so close to Old Norse that modern speakers can still read medieval sagas?",
+      "options": [
+        "Denmark",
+        "Iceland",
+        "Norway",
+        "Sweden"
+      ],
+      "a": "Iceland"
+    },
+    {
+      "q": "In Finnish culture, what word describes stoic determination, grit, and resilience in the face of adversity?",
+      "options": [
+        "Sisu",
+        "Hygge",
+        "Lagom",
+        "Fika"
+      ],
+      "a": "Sisu"
+    },
+    {
+      "q": "In Swedish culture, what word captures the philosophy of 'just the right amount'  -  not too little, not too much?",
+      "options": [
+        "Sisu",
+        "Koselig",
+        "Lagom",
+        "Hygge"
+      ],
+      "a": "Lagom"
+    },
+    {
+      "q": "In Spanish dining culture, what term refers to the relaxed conversation shared around the table after a meal is finished?",
+      "options": [
+        "Tertulia",
+        "Siesta",
+        "Sobremesa",
+        "Merienda"
+      ],
+      "a": "Sobremesa"
+    },
+    {
+      "q": "In Japanese culture, what word describes the spirit of wholehearted, anticipatory hospitality?",
+      "options": [
+        "Wabi-sabi",
+        "Shinrin-yoku",
+        "Omotenashi",
+        "Kintsugi"
+      ],
+      "a": "Omotenashi"
+    },
+    {
+      "q": "In Japanese culture, what is the practice of 'forest bathing'  -  mindfully spending time among trees for well-being?",
+      "options": [
+        "Ikigai",
+        "Shinrin-yoku",
+        "Komorebi",
+        "Hanami"
+      ],
+      "a": "Shinrin-yoku"
+    },
+    {
+      "q": "In South African philosophy, what Zulu/Xhosa term translates roughly to 'I am because we are,' emphasizing shared humanity?",
+      "options": [
+        "Ujamaa",
+        "Harambee",
+        "Sankofa",
+        "Ubuntu"
+      ],
+      "a": "Ubuntu"
+    },
+    {
+      "q": "In Ghanaian Akan culture, what symbol depicting a bird reaching backward for an egg represents learning from the past to build the future?",
+      "options": [
+        "Sankofa",
+        "Adinkrahene",
+        "Akoma",
+        "Gye Nyame"
+      ],
+      "a": "Sankofa"
+    },
+    {
+      "q": "What is the Japanese concept meaning 'a reason for being'  -  where passion, mission, vocation, and profession intersect?",
+      "options": [
+        "Mono no aware",
+        "Kaizen",
+        "Gaman",
+        "Ikigai"
+      ],
+      "a": "Ikigai"
+    },
+    {
+      "q": "In Indonesian traditional craft, what wax-resist dyeing technique is recognized by UNESCO as Intangible Cultural Heritage?",
+      "options": [
+        "Ikat",
+        "Kente",
+        "Shibori",
+        "Batik"
+      ],
+      "a": "Batik"
+    },
+    {
+      "q": "In Japanese craft, what manual tie-dyeing technique creates intricate patterns using folding, twisting, and stitching?",
+      "options": [
+        "Batik",
+        "Kantha",
+        "Shibori",
+        "Zardozi"
+      ],
+      "a": "Shibori"
+    },
+    {
+      "q": "What is the name of the monumental rock-cut church complex in northern Ethiopia carved downward out of solid volcanic rock?",
+      "options": [
+        "Aksum",
+        "Gondar",
+        "Harar",
+        "Lalibela"
+      ],
+      "a": "Lalibela"
+    },
+    {
+      "q": "Which massive ancient Buddhist temple site in central Myanmar is famous for thousands of surviving pagodas and stupas?",
+      "options": [
+        "Ayutthaya",
+        "Bagan",
+        "Angkor Wat",
+        "Borobudur"
+      ],
+      "a": "Bagan"
+    },
+    {
+      "q": "Which iconic sandstone palace in Jaipur, India, known as the 'Palace of Winds,' features 953 tiny lattice windows?",
+      "options": [
+        "Mysore Palace",
+        "Hawa Mahal",
+        "Amber Fort",
+        "City Palace"
+      ],
+      "a": "Hawa Mahal"
+    },
+    {
+      "q": "Which monumental Islamic shrine on the Temple Mount in Jerusalem is famous for its octagonal structure and gilded dome?",
+      "options": [
+        "Great Mosque of Cordoba",
+        "Al-Aqsa Mosque",
+        "Hagia Sophia",
+        "Dome of the Rock"
+      ],
+      "a": "Dome of the Rock"
+    },
+    {
+      "q": "Which famous library in Alexandria, Egypt, opened in 2002 as a modern tribute to the ancient Library of Alexandria?",
+      "options": [
+        "Cairo Archive",
+        "Bibliotheca Alexandrina",
+        "National Library of Egypt",
+        "House of Wisdom"
+      ],
+      "a": "Bibliotheca Alexandrina"
+    },
+    {
+      "q": "What are the five articles of faith worn by initiated Sikhs collectively called?",
+      "options": [
+        "Five Rings",
+        "Five Pillars",
+        "Five Vows",
+        "Five Ks (Panj Kakar)"
+      ],
+      "a": "Five Ks (Panj Kakar)"
+    },
+    {
+      "q": "What is the name of the small skullcap traditionally worn by observant Jewish men?",
+      "options": [
+        "Mitre",
+        "Kippah",
+        "Fez",
+        "Taqiyah"
+      ],
+      "a": "Kippah"
+    },
+    {
+      "q": "What is the name of the ritual meal held on the first night or two of Passover in Jewish tradition?",
+      "options": [
+        "Havdalah",
+        "Seder",
+        "Shabbat",
+        "Kiddush"
+      ],
+      "a": "Seder"
+    },
+    {
+      "q": "In Islam, what is the semicircular niche in the wall of a mosque that indicates the direction of Mecca (qibla)?",
+      "options": [
+        "Minaret",
+        "Sahn",
+        "Minbar",
+        "Mihrab"
+      ],
+      "a": "Mihrab"
+    },
+    {
+      "q": "What is the name of the traditional Japanese garment worn as a casual summer cotton kimono, often seen at fireworks festivals?",
+      "options": [
+        "Yukata",
+        "Haori",
+        "Hakama",
+        "Furisode"
+      ],
+      "a": "Yukata"
+    },
+    {
+      "q": "What colorful handwoven strip-cloth fabric originated with the Ashanti people of Ghana and is often worn for celebrations?",
+      "options": [
+        "Kente",
+        "Kitenge",
+        "Mudcloth",
+        "Shweshwe"
+      ],
+      "a": "Kente"
+    },
+    {
+      "q": "What is the name of the traditional ceremonial tea gathering in Japan centered on preparing and sharing powdered green tea?",
+      "options": [
+        "Renga",
+        "Chanoyu (Chado)",
+        "Noh",
+        "Kaiseki"
+      ],
+      "a": "Chanoyu (Chado)"
+    },
+    {
+      "q": "In which country is the annual Naadam festival held, featuring wrestling, horse racing, and archery?",
+      "options": [
+        "Uzbekistan",
+        "Mongolia",
+        "Kyrgyzstan",
+        "Kazakhstan"
+      ],
+      "a": "Mongolia"
+    },
+    {
+      "q": "Which international organization based in Geneva coordinates global public health policy and emergency response?",
+      "options": [
+        "UNESCO",
+        "ILO",
+        "WHO",
+        "UNICEF"
+      ],
+      "a": "WHO"
+    },
+    {
+      "q": "Which UN agency headquartered in Vienna promotes international cooperation on the peaceful use of nuclear energy?",
+      "options": [
+        "ITU",
+        "IAEA",
+        "ICAO",
+        "WIPO"
+      ],
+      "a": "IAEA"
+    },
+    {
+      "q": "Which architectural style prominent in medieval Europe is characterized by pointed arches, ribbed vaults, and flying buttresses?",
+      "options": [
+        "Gothic",
+        "Romanesque",
+        "Neoclassical",
+        "Baroque"
+      ],
+      "a": "Gothic"
+    },
+    {
+      "q": "Which famous Japanese castle in Hyogo Prefecture is nicknamed the 'White Heron Castle' for its brilliant white exterior?",
+      "options": [
+        "Matsumoto Castle",
+        "Kumamoto Castle",
+        "Osaka Castle",
+        "Himeji Castle"
+      ],
+      "a": "Himeji Castle"
+    },
+    {
+      "q": "In Greek and Roman architecture, which classical order is easily recognized by the ornate carved acanthus leaves atop its columns?",
+      "options": [
+        "Tuscan",
+        "Corinthian",
+        "Ionic",
+        "Doric"
+      ],
+      "a": "Corinthian"
+    }
+  ]
+}

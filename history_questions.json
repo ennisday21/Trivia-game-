@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "What is the capital city of France?",
+      "options": [
+        "Lyon",
+        "Paris",
+        "Marseille",
+        "Nice"
+      ],
+      "a": "Paris"
+    },
+    {
+      "q": "Which is the largest continent on Earth by land area?",
+      "options": [
+        "Europe",
+        "Asia",
+        "North America",
+        "Africa"
+      ],
+      "a": "Asia"
+    },
+    {
+      "q": "Which is the largest ocean on Earth?",
+      "options": [
+        "Arctic Ocean",
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "a": "Pacific Ocean"
+    },
+    {
+      "q": "What is the capital city of Japan?",
+      "options": [
+        "Osaka",
+        "Tokyo",
+        "Kyoto",
+        "Hiroshima"
+      ],
+      "a": "Tokyo"
+    },
+    {
+      "q": "Which imaginary line divides the Earth into the Northern and Southern Hemispheres?",
+      "options": [
+        "Prime Meridian",
+        "International Date Line",
+        "Tropic of Cancer",
+        "Equator"
+      ],
+      "a": "Equator"
+    },
+    {
+      "q": "What is the longest river in South America?",
+      "options": [
+        "Magdalena River",
+        "Parana River",
+        "Amazon River",
+        "Orinoco River"
+      ],
+      "a": "Amazon River"
+    },
+    {
+      "q": "Which desert is the largest hot desert in the world?",
+      "options": [
+        "Arabian Desert",
+        "Kalahari Desert",
+        "Gobi Desert",
+        "Sahara Desert"
+      ],
+      "a": "Sahara Desert"
+    },
+    {
+      "q": "What is the capital city of Italy?",
+      "options": [
+        "Florence",
+        "Venice",
+        "Milan",
+        "Rome"
+      ],
+      "a": "Rome"
+    },
+    {
+      "q": "Which mountain range separates Europe and Asia?",
+      "options": [
+        "Alps",
+        "Pyrenees",
+        "Ural Mountains",
+        "Andes"
+      ],
+      "a": "Ural Mountains"
+    },
+    {
+      "q": "What is the tallest mountain above sea level on Earth?",
+      "options": [
+        "Mount Everest",
+        "Kilimanjaro",
+        "K2",
+        "Denali"
+      ],
+      "a": "Mount Everest"
+    },
+    {
+      "q": "Which African country contains the world-famous Kruger National Park and Table Mountain?",
+      "options": [
+        "Kenya",
+        "South Africa",
+        "Tanzania",
+        "Botswana"
+      ],
+      "a": "South Africa"
+    },
+    {
+      "q": "What is the capital city of the United Kingdom?",
+      "options": [
+        "London",
+        "Manchester",
+        "Dublin",
+        "Edinburgh"
+      ],
+      "a": "London"
+    },
+    {
+      "q": "Which U.S. state is known as the Sunshine State?",
+      "options": [
+        "Hawaii",
+        "Arizona",
+        "Florida",
+        "California"
+      ],
+      "a": "Florida"
+    },
+    {
+      "q": "What is the capital city of Canada?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "a": "Ottawa"
+    },
+    {
+      "q": "Which African country is famous for the Pyramids of Giza?",
+      "options": [
+        "South Africa",
+        "Egypt",
+        "Kenya",
+        "Morocco"
+      ],
+      "a": "Egypt"
+    },
+    {
+      "q": "What is the capital city of Germany?",
+      "options": [
+        "Berlin",
+        "Frankfurt",
+        "Hamburg",
+        "Munich"
+      ],
+      "a": "Berlin"
+    },
+    {
+      "q": "Which country is shaped like a boot?",
+      "options": [
+        "Greece",
+        "Portugal",
+        "Spain",
+        "Italy"
+      ],
+      "a": "Italy"
+    },
+    {
+      "q": "What is the smallest continent by land area?",
+      "options": [
+        "Antarctica",
+        "Europe",
+        "South America",
+        "Australia"
+      ],
+      "a": "Australia"
+    },
+    {
+      "q": "Which river runs through London?",
+      "options": [
+        "River Seine",
+        "River Thames",
+        "River Danube",
+        "River Rhine"
+      ],
+      "a": "River Thames"
+    },
+    {
+      "q": "What is the capital city of Spain?",
+      "options": [
+        "Valencia",
+        "Barcelona",
+        "Madrid",
+        "Seville"
+      ],
+      "a": "Madrid"
+    },
+    {
+      "q": "Which ocean lies between North America and Europe?",
+      "options": [
+        "Southern Ocean",
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "a": "Atlantic Ocean"
+    },
+    {
+      "q": "In which city is the Statue of Liberty located?",
+      "options": [
+        "Boston",
+        "Washington, D.C.",
+        "New York City",
+        "Philadelphia"
+      ],
+      "a": "New York City"
+    },
+    {
+      "q": "What is the capital city of China?",
+      "options": [
+        "Shanghai",
+        "Beijing",
+        "Hong Kong",
+        "Shenzhen"
+      ],
+      "a": "Beijing"
+    },
+    {
+      "q": "Which country is home to the Taj Mahal?",
+      "options": [
+        "Nepal",
+        "Pakistan",
+        "Thailand",
+        "India"
+      ],
+      "a": "India"
+    },
+    {
+      "q": "What is the capital city of Mexico?",
+      "options": [
+        "Cancun",
+        "Mexico City",
+        "Monterrey",
+        "Guadalajara"
+      ],
+      "a": "Mexico City"
+    },
+    {
+      "q": "Which continent is the coldest and mostly covered in ice?",
+      "options": [
+        "Asia",
+        "Antarctica",
+        "North America",
+        "Europe"
+      ],
+      "a": "Antarctica"
+    },
+    {
+      "q": "Which iconic tower leans in Italy?",
+      "options": [
+        "CN Tower",
+        "Big Ben",
+        "Leaning Tower of Pisa",
+        "Eiffel Tower"
+      ],
+      "a": "Leaning Tower of Pisa"
+    },
+    {
+      "q": "What is the capital city of Russia?",
+      "options": [
+        "Saint Petersburg",
+        "Kazan",
+        "Moscow",
+        "Novosibirsk"
+      ],
+      "a": "Moscow"
+    },
+    {
+      "q": "Which country is home to the iconic Christ the Redeemer statue overlooking Rio de Janeiro?",
+      "options": [
+        "Chile",
+        "Portugal",
+        "Argentina",
+        "Brazil"
+      ],
+      "a": "Brazil"
+    },
+    {
+      "q": "What is the capital city of Brazil?",
+      "options": [
+        "Sao Paulo",
+        "Salvador",
+        "Brasilia",
+        "Rio de Janeiro"
+      ],
+      "a": "Brasilia"
+    },
+    {
+      "q": "Which sea lies between Europe and Africa?",
+      "options": [
+        "Red Sea",
+        "Black Sea",
+        "Baltic Sea",
+        "Mediterranean Sea"
+      ],
+      "a": "Mediterranean Sea"
+    },
+    {
+      "q": "What is the capital city of Egypt?",
+      "options": [
+        "Luxor",
+        "Alexandria",
+        "Giza",
+        "Cairo"
+      ],
+      "a": "Cairo"
+    },
+    {
+      "q": "Which U.S. state is an archipelago in the Pacific Ocean?",
+      "options": [
+        "Hawaii",
+        "Alaska",
+        "California",
+        "Oregon"
+      ],
+      "a": "Hawaii"
+    },
+    {
+      "q": "What is the capital city of Greece?",
+      "options": [
+        "Sparta",
+        "Santorini",
+        "Thessaloniki",
+        "Athens"
+      ],
+      "a": "Athens"
+    },
+    {
+      "q": "Which mountain range runs along the western coast of South America?",
+      "options": [
+        "Andes",
+        "Rockies",
+        "Himalayas",
+        "Alps"
+      ],
+      "a": "Andes"
+    },
+    {
+      "q": "What is the capital city of South Korea?",
+      "options": [
+        "Seoul",
+        "Incheon",
+        "Busan",
+        "Tokyo"
+      ],
+      "a": "Seoul"
+    },
+    {
+      "q": "Which country is directly north of the United States?",
+      "options": [
+        "Canada",
+        "Cuba",
+        "Greenland",
+        "Mexico"
+      ],
+      "a": "Canada"
+    },
+    {
+      "q": "What is the capital city of Australia?",
+      "options": [
+        "Canberra",
+        "Melbourne",
+        "Brisbane",
+        "Sydney"
+      ],
+      "a": "Canberra"
+    },
+    {
+      "q": "Which famous waterfall sits on the border between the United States and Canada?",
+      "options": [
+        "Niagara Falls",
+        "Victoria Falls",
+        "Iguazu Falls",
+        "Angel Falls"
+      ],
+      "a": "Niagara Falls"
+    },
+    {
+      "q": "Which prehistoric stone circle monument stands on Salisbury Plain in England?",
+      "options": [
+        "Avebury",
+        "Stonehenge",
+        "Carnac Stones",
+        "Newgrange"
+      ],
+      "a": "Stonehenge"
+    },
+    {
+      "q": "What is the capital city of Argentina?",
+      "options": [
+        "Santiago",
+        "Buenos Aires",
+        "Lima",
+        "Montevideo"
+      ],
+      "a": "Buenos Aires"
+    },
+    {
+      "q": "Which ocean surrounds the North Pole?",
+      "options": [
+        "Indian Ocean",
+        "Southern Ocean",
+        "Arctic Ocean",
+        "Atlantic Ocean"
+      ],
+      "a": "Arctic Ocean"
+    },
+    {
+      "q": "In which city is the Burj Khalifa, the world's tallest skyscraper, located?",
+      "options": [
+        "Abu Dhabi",
+        "Doha",
+        "Riyadh",
+        "Dubai"
+      ],
+      "a": "Dubai"
+    },
+    {
+      "q": "What is the largest country in the world by land area?",
+      "options": [
+        "Canada",
+        "Russia",
+        "United States",
+        "China"
+      ],
+      "a": "Russia"
+    },
+    {
+      "q": "Which U.S. state is the largest by land area?",
+      "options": [
+        "Texas",
+        "Alaska",
+        "Montana",
+        "California"
+      ],
+      "a": "Alaska"
+    },
+    {
+      "q": "What is the capital city of Ireland?",
+      "options": [
+        "Dublin",
+        "Cork",
+        "Galway",
+        "Belfast"
+      ],
+      "a": "Dublin"
+    },
+    {
+      "q": "Which African river is traditionally considered the longest river in the world?",
+      "options": [
+        "Congo River",
+        "Zambezi River",
+        "Nile River",
+        "Niger River"
+      ],
+      "a": "Nile River"
+    },
+    {
+      "q": "What is the capital city of Thailand?",
+      "options": [
+        "Bangkok",
+        "Phuket",
+        "Hanoi",
+        "Chiang Mai"
+      ],
+      "a": "Bangkok"
+    },
+    {
+      "q": "Which country is known for tulips, windmills, and wooden shoes?",
+      "options": [
+        "Norway",
+        "Denmark",
+        "Netherlands",
+        "Belgium"
+      ],
+      "a": "Netherlands"
+    },
+    {
+      "q": "What is the capital city of Portugal?",
+      "options": [
+        "Madrid",
+        "Faro",
+        "Porto",
+        "Lisbon"
+      ],
+      "a": "Lisbon"
+    },
+    {
+      "q": "Which continent contains the Amazon Rainforest?",
+      "options": [
+        "Africa",
+        "Asia",
+        "Central America",
+        "South America"
+      ],
+      "a": "South America"
+    },
+    {
+      "q": "Which monument sits in front of the Lincoln Memorial across the Reflecting Pool in Washington, D.C.?",
+      "options": [
+        "Mount Rushmore",
+        "Statue of Liberty",
+        "Washington Monument",
+        "Jefferson Memorial"
+      ],
+      "a": "Washington Monument"
+    },
+    {
+      "q": "Which Southeast Asian nation is the world's largest archipelago country by number of islands?",
+      "options": [
+        "Indonesia",
+        "Philippines",
+        "Malaysia",
+        "Japan"
+      ],
+      "a": "Indonesia"
+    },
+    {
+      "q": "What is the capital city of India?",
+      "options": [
+        "Mumbai",
+        "Bengaluru",
+        "New Delhi",
+        "Kolkata"
+      ],
+      "a": "New Delhi"
+    },
+    {
+      "q": "Which canal connects the Atlantic and Pacific Oceans in Central America?",
+      "options": [
+        "Kiel Canal",
+        "Panama Canal",
+        "Erie Canal",
+        "Suez Canal"
+      ],
+      "a": "Panama Canal"
+    },
+    {
+      "q": "What is the capital city of Norway?",
+      "options": [
+        "Stockholm",
+        "Helsinki",
+        "Oslo",
+        "Copenhagen"
+      ],
+      "a": "Oslo"
+    },
+    {
+      "q": "Which iconic landmark in China stretches thousands of miles across northern borders?",
+      "options": [
+        "Temple of Heaven",
+        "Terracotta Army",
+        "Forbidden City",
+        "Great Wall of China"
+      ],
+      "a": "Great Wall of China"
+    },
+    {
+      "q": "What is the smallest independent country in the world by area?",
+      "options": [
+        "Malta",
+        "Monaco",
+        "Vatican City",
+        "San Marino"
+      ],
+      "a": "Vatican City"
+    },
+    {
+      "q": "What is the capital city of Sweden?",
+      "options": [
+        "Oslo",
+        "Gothenburg",
+        "Helsinki",
+        "Stockholm"
+      ],
+      "a": "Stockholm"
+    },
+    {
+      "q": "Which continent is home to the Sahara Desert?",
+      "options": [
+        "South America",
+        "Australia",
+        "Africa",
+        "Asia"
+      ],
+      "a": "Africa"
+    },
+    {
+      "q": "Which U.S. city is known as the Windy City?",
+      "options": [
+        "Chicago",
+        "Denver",
+        "Seattle",
+        "Boston"
+      ],
+      "a": "Chicago"
+    },
+    {
+      "q": "What is the capital city of Switzerland?",
+      "options": [
+        "Zurich",
+        "Basel",
+        "Geneva",
+        "Bern"
+      ],
+      "a": "Bern"
+    },
+    {
+      "q": "Which ocean lies to the east of Africa and south of Asia?",
+      "options": [
+        "Pacific Ocean",
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean"
+      ],
+      "a": "Indian Ocean"
+    },
+    {
+      "q": "Which landmark in Jordan is famous for buildings carved into rose-red rock?",
+      "options": [
+        "Persepolis",
+        "Luxor",
+        "Palmyra",
+        "Petra"
+      ],
+      "a": "Petra"
+    },
+    {
+      "q": "What is the capital city of the United States?",
+      "options": [
+        "New York City",
+        "Washington, D.C.",
+        "Philadelphia",
+        "Boston"
+      ],
+      "a": "Washington, D.C."
+    },
+    {
+      "q": "Which country contains the northern part of the island of Great Britain?",
+      "options": [
+        "Iceland",
+        "United Kingdom",
+        "Denmark",
+        "Ireland"
+      ],
+      "a": "United Kingdom"
+    },
+    {
+      "q": "Which city is famous for its canals and gondolas?",
+      "options": [
+        "Bruges",
+        "Amsterdam",
+        "Venice",
+        "Florence"
+      ],
+      "a": "Venice"
+    },
+    {
+      "q": "What is the capital city of Peru?",
+      "options": [
+        "Lima",
+        "Quito",
+        "Bogota",
+        "Cusco"
+      ],
+      "a": "Lima"
+    },
+    {
+      "q": "Who was the first President of the United States?",
+      "options": [
+        "Abraham Lincoln",
+        "Thomas Jefferson",
+        "John Adams",
+        "George Washington"
+      ],
+      "a": "George Washington"
+    },
+    {
+      "q": "In which year did World War II end?",
+      "options": [
+        "1945",
+        "1948",
+        "1943",
+        "1941"
+      ],
+      "a": "1945"
+    },
+    {
+      "q": "Which ancient civilization built the pyramids at Giza?",
+      "options": [
+        "Ancient Rome",
+        "Ancient Egypt",
+        "Ancient Greece",
+        "Mesopotamia"
+      ],
+      "a": "Ancient Egypt"
+    },
+    {
+      "q": "Who wrote the Declaration of Independence primarily?",
+      "options": [
+        "Thomas Jefferson",
+        "George Washington",
+        "Benjamin Franklin",
+        "Alexander Hamilton"
+      ],
+      "a": "Thomas Jefferson"
+    },
+    {
+      "q": "Which famous ship sank on its maiden voyage in 1912?",
+      "options": [
+        "RMS Titanic",
+        "SS Andrea Doria",
+        "RMS Lusitania",
+        "HMS Victory"
+      ],
+      "a": "RMS Titanic"
+    },
+    {
+      "q": "Who was the first human to walk on the Moon in 1969?",
+      "options": [
+        "Buzz Aldrin",
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "Michael Collins"
+      ],
+      "a": "Neil Armstrong"
+    },
+    {
+      "q": "Which war was fought between the North and the South in the United States from 1861 to 1865?",
+      "options": [
+        "Mexican-American War",
+        "American Civil War",
+        "Revolutionary War",
+        "War of 1812"
+      ],
+      "a": "American Civil War"
+    },
+    {
+      "q": "Which leader delivered the 'I Have a Dream' speech in 1963?",
+      "options": [
+        "Martin Luther King Jr.",
+        "Malcolm X",
+        "Nelson Mandela",
+        "John F. Kennedy"
+      ],
+      "a": "Martin Luther King Jr."
+    },
+    {
+      "q": "Who was the famous queen of Egypt known for her relationships with Julius Caesar and Mark Antony?",
+      "options": [
+        "Cleopatra",
+        "Hatshepsut",
+        "Nefertiti",
+        "Boudica"
+      ],
+      "a": "Cleopatra"
+    },
+    {
+      "q": "Which wall divided East and West Berlin from 1961 to 1989?",
+      "options": [
+        "Berlin Wall",
+        "Hadrian's Wall",
+        "Atlantic Wall",
+        "Great Wall"
+      ],
+      "a": "Berlin Wall"
+    },
+    {
+      "q": "Who was the first person to fly solo nonstop across the Atlantic Ocean?",
+      "options": [
+        "Chuck Yeager",
+        "Charles Lindbergh",
+        "Orville Wright",
+        "Amelia Earhart"
+      ],
+      "a": "Charles Lindbergh"
+    },
+    {
+      "q": "Which ancient empire was centered in the city of Rome?",
+      "options": [
+        "Persian Empire",
+        "Roman Empire",
+        "Ottoman Empire",
+        "Byzantine Empire"
+      ],
+      "a": "Roman Empire"
+    },
+    {
+      "q": "In which country did the Industrial Revolution begin?",
+      "options": [
+        "Germany",
+        "France",
+        "Great Britain",
+        "United States"
+      ],
+      "a": "Great Britain"
+    },
+    {
+      "q": "Who was the U.S. President during the American Civil War?",
+      "options": [
+        "James Buchanan",
+        "Ulysses S. Grant",
+        "Abraham Lincoln",
+        "Andrew Johnson"
+      ],
+      "a": "Abraham Lincoln"
+    },
+    {
+      "q": "Which event triggered the U.S. entry into World War II in December 1941?",
+      "options": [
+        "D-Day invasion",
+        "Fall of France",
+        "Battle of Britain",
+        "Attack on Pearl Harbor"
+      ],
+      "a": "Attack on Pearl Harbor"
+    },
+    {
+      "q": "Which French military leader became Emperor of France in 1804?",
+      "options": [
+        "Louis XIV",
+        "Maximilien Robespierre",
+        "Napoleon Bonaparte",
+        "Charles de Gaulle"
+      ],
+      "a": "Napoleon Bonaparte"
+    },
+    {
+      "q": "Which ancient Greek city is famous for its fierce warrior society?",
+      "options": [
+        "Thebes",
+        "Corinth",
+        "Sparta",
+        "Athens"
+      ],
+      "a": "Sparta"
+    },
+    {
+      "q": "Who painted the Mona Lisa during the Italian Renaissance?",
+      "options": [
+        "Donatello",
+        "Raphael",
+        "Michelangelo",
+        "Leonardo da Vinci"
+      ],
+      "a": "Leonardo da Vinci"
+    },
+    {
+      "q": "Which document did King John of England seal in 1215?",
+      "options": [
+        "Bill of Rights",
+        "Treaty of Versailles",
+        "Magna Carta",
+        "Edict of Nantes"
+      ],
+      "a": "Magna Carta"
+    },
+    {
+      "q": "Which explorer's 1492 voyage initiated widespread European contact with the Americas?",
+      "options": [
+        "James Cook",
+        "Ferdinand Magellan",
+        "Vasco da Gama",
+        "Christopher Columbus"
+      ],
+      "a": "Christopher Columbus"
+    },
+    {
+      "q": "Which ancient wonder was located at Alexandria in Egypt?",
+      "options": [
+        "Temple of Artemis",
+        "Colossus of Rhodes",
+        "Hanging Gardens",
+        "Lighthouse of Alexandria"
+      ],
+      "a": "Lighthouse of Alexandria"
+    },
+    {
+      "q": "In which year did the Declaration of Independence get adopted?",
+      "options": [
+        "1776",
+        "1781",
+        "1774",
+        "1789"
+      ],
+      "a": "1776"
+    },
+    {
+      "q": "Which pandemic killed millions across Europe in the 14th century?",
+      "options": [
+        "Cholera",
+        "Smallpox",
+        "Spanish Flu",
+        "Black Death"
+      ],
+      "a": "Black Death"
+    },
+    {
+      "q": "Who was the British Prime Minister during most of World War II?",
+      "options": [
+        "Winston Churchill",
+        "Margaret Thatcher",
+        "Clement Attlee",
+        "Neville Chamberlain"
+      ],
+      "a": "Winston Churchill"
+    },
+    {
+      "q": "Which empire built Machu Picchu in the Andes Mountains?",
+      "options": [
+        "Aztec Empire",
+        "Inca Empire",
+        "Olmec civilization",
+        "Maya civilization"
+      ],
+      "a": "Inca Empire"
+    },
+    {
+      "q": "Who invented the movable-type printing press in Europe around 1440?",
+      "options": [
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Johannes Gutenberg",
+        "Marco Polo"
+      ],
+      "a": "Johannes Gutenberg"
+    },
+    {
+      "q": "Which country gifted the Statue of Liberty to the United States?",
+      "options": [
+        "France",
+        "Italy",
+        "Germany",
+        "United Kingdom"
+      ],
+      "a": "France"
+    },
+    {
+      "q": "What was the name of the first artificial satellite launched into space in 1957?",
+      "options": [
+        "Explorer 1",
+        "Apollo 1",
+        "Sputnik 1",
+        "Vostok 1"
+      ],
+      "a": "Sputnik 1"
+    },
+    {
+      "q": "Which civil rights activist refused to give up her bus seat in Montgomery, Alabama, in 1955?",
+      "options": [
+        "Rosa Parks",
+        "Sojourner Truth",
+        "Harriet Tubman",
+        "Fannie Lou Hamer"
+      ],
+      "a": "Rosa Parks"
+    },
+    {
+      "q": "Which ancient city was buried by the eruption of Mount Vesuvius in 79 CE?",
+      "options": [
+        "Babylon",
+        "Carthage",
+        "Pompeii",
+        "Troy"
+      ],
+      "a": "Pompeii"
+    },
+    {
+      "q": "Who was the first woman to fly solo across the Atlantic Ocean?",
+      "options": [
+        "Valentina Tereshkova",
+        "Amelia Earhart",
+        "Harriet Quimby",
+        "Bessie Coleman"
+      ],
+      "a": "Amelia Earhart"
+    },
+    {
+      "q": "Which Cold War superpower was led by Joseph Stalin during World War II?",
+      "options": [
+        "Soviet Union",
+        "China",
+        "United Kingdom",
+        "United States"
+      ],
+      "a": "Soviet Union"
+    },
+    {
+      "q": "Which famous prison fortress in Paris was stormed on July 14, 1789?",
+      "options": [
+        "Bastille",
+        "Chateau d'If",
+        "Tower of London",
+        "Alcatraz"
+      ],
+      "a": "Bastille"
+    },
+    {
+      "q": "Which empire was ruled by Genghis Khan?",
+      "options": [
+        "Roman Empire",
+        "Ming Dynasty",
+        "Mongol Empire",
+        "Ottoman Empire"
+      ],
+      "a": "Mongol Empire"
+    },
+    {
+      "q": "Who was the leader of the nonviolent independence movement in India?",
+      "options": [
+        "Subhas Chandra Bose",
+        "Sardar Patel",
+        "Jawaharlal Nehru",
+        "Mahatma Gandhi"
+      ],
+      "a": "Mahatma Gandhi"
+    },
+    {
+      "q": "In which year did World War I begin?",
+      "options": [
+        "1914",
+        "1917",
+        "1912",
+        "1919"
+      ],
+      "a": "1914"
+    },
+    {
+      "q": "Which historic period in Europe means 'rebirth' and saw a surge in art and science?",
+      "options": [
+        "Enlightenment",
+        "Bronze Age",
+        "Renaissance",
+        "Middle Ages"
+      ],
+      "a": "Renaissance"
+    },
+    {
+      "q": "Who was the first President of South Africa elected in a fully representative democratic election in 1994?",
+      "options": [
+        "Desmond Tutu",
+        "Nelson Mandela",
+        "Thabo Mbeki",
+        "F. W. de Klerk"
+      ],
+      "a": "Nelson Mandela"
+    },
+    {
+      "q": "Which war began in 1950 on the peninsula divided at the 38th parallel?",
+      "options": [
+        "Vietnam War",
+        "Cold War",
+        "Gulf War",
+        "Korean War"
+      ],
+      "a": "Korean War"
+    },
+    {
+      "q": "Which Greek philosopher taught Alexander the Great?",
+      "options": [
+        "Pythagoras",
+        "Plato",
+        "Socrates",
+        "Aristotle"
+      ],
+      "a": "Aristotle"
+    },
+    {
+      "q": "What were the medieval military expeditions from Europe to reclaim Jerusalem called?",
+      "options": [
+        "Inquisition",
+        "Reconquista",
+        "Crusades",
+        "Reformation"
+      ],
+      "a": "Crusades"
+    },
+    {
+      "q": "Which ship carried the Pilgrims to Plymouth in 1620?",
+      "options": [
+        "Santa Maria",
+        "Nina",
+        "Endeavour",
+        "Mayflower"
+      ],
+      "a": "Mayflower"
+    },
+    {
+      "q": "Which American inventor is widely credited with developing the first practical incandescent light bulb?",
+      "options": [
+        "Thomas Edison",
+        "Alexander Graham Bell",
+        "Nikola Tesla",
+        "Samuel Morse"
+      ],
+      "a": "Thomas Edison"
+    },
+    {
+      "q": "Who led the enslaved people's network known as the Underground Railroad?",
+      "options": [
+        "Harriet Tubman",
+        "Frederick Douglass",
+        "Sojourner Truth",
+        "Rosa Parks"
+      ],
+      "a": "Harriet Tubman"
+    },
+    {
+      "q": "Which U.S. President led the country through most of the Great Depression and World War II?",
+      "options": [
+        "Herbert Hoover",
+        "Franklin D. Roosevelt",
+        "Harry S. Truman",
+        "Woodrow Wilson"
+      ],
+      "a": "Franklin D. Roosevelt"
+    },
+    {
+      "q": "Which ancient city in modern-day Greece hosted the original Olympic Games?",
+      "options": [
+        "Athens",
+        "Olympia",
+        "Delphi",
+        "Mycenae"
+      ],
+      "a": "Olympia"
+    },
+    {
+      "q": "Which nation dropped atomic bombs on Hiroshima and Nagasaki in 1945?",
+      "options": [
+        "United Kingdom",
+        "Germany",
+        "Soviet Union",
+        "United States"
+      ],
+      "a": "United States"
+    },
+    {
+      "q": "Which medieval king of England was nicknamed 'the Lionheart'?",
+      "options": [
+        "Edward I",
+        "Richard I",
+        "Henry VIII",
+        "Alfred the Great"
+      ],
+      "a": "Richard I"
+    },
+    {
+      "q": "Which Italian explorer traveled the Silk Road to China and wrote about Kublai Khan's court?",
+      "options": [
+        "Amerigo Vespucci",
+        "John Cabot",
+        "Bartolomeu Dias",
+        "Marco Polo"
+      ],
+      "a": "Marco Polo"
+    },
+    {
+      "q": "In which year did the Berlin Wall fall?",
+      "options": [
+        "1991",
+        "1989",
+        "1985",
+        "1993"
+      ],
+      "a": "1989"
+    },
+    {
+      "q": "Which revolution in 1917 led to the creation of the Soviet Union?",
+      "options": [
+        "Industrial Revolution",
+        "French Revolution",
+        "Cuban Revolution",
+        "Russian Revolution"
+      ],
+      "a": "Russian Revolution"
+    },
+    {
+      "q": "Who was the first human to journey into outer space in 1961?",
+      "options": [
+        "Alan Shepard",
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "John Glenn"
+      ],
+      "a": "Yuri Gagarin"
+    },
+    {
+      "q": "Which famous ancient temple sits atop the Acropolis in Athens?",
+      "options": [
+        "Colosseum",
+        "Parthenon",
+        "Oracle of Delphi",
+        "Pantheon"
+      ],
+      "a": "Parthenon"
+    },
+    {
+      "q": "Which famous treaty ended World War I in 1919?",
+      "options": [
+        "Treaty of Ghent",
+        "Treaty of Paris",
+        "Treaty of Versailles",
+        "Treaty of Tordesillas"
+      ],
+      "a": "Treaty of Versailles"
+    },
+    {
+      "q": "Who was the ancient Carthaginian general who crossed the Alps with war elephants?",
+      "options": [
+        "Scipio Africanus",
+        "Hannibal",
+        "Pompey",
+        "Julius Caesar"
+      ],
+      "a": "Hannibal"
+    },
+    {
+      "q": "Which U.S. President was assassinated in Dallas in November 1963?",
+      "options": [
+        "Lyndon B. Johnson",
+        "Dwight D. Eisenhower",
+        "Richard Nixon",
+        "John F. Kennedy"
+      ],
+      "a": "John F. Kennedy"
+    },
+    {
+      "q": "Which country was ruled by shoguns and samurai during its feudal era?",
+      "options": [
+        "Vietnam",
+        "Korea",
+        "China",
+        "Japan"
+      ],
+      "a": "Japan"
+    },
+    {
+      "q": "Who nailed the Ninety-five Theses to spark the Protestant Reformation?",
+      "options": [
+        "Erasmus",
+        "John Calvin",
+        "Martin Luther",
+        "Henry VIII"
+      ],
+      "a": "Martin Luther"
+    },
+    {
+      "q": "What was the name of the Allied invasion of Normandy on June 6, 1944?",
+      "options": [
+        "D-Day",
+        "Battle of Midway",
+        "Battle of the Bulge",
+        "Operation Market Garden"
+      ],
+      "a": "D-Day"
+    },
+    {
+      "q": "Which ancient writing system used wedge-shaped marks pressed into clay tablets?",
+      "options": [
+        "Sanskrit",
+        "Cuneiform",
+        "Hieroglyphics",
+        "Runes"
+      ],
+      "a": "Cuneiform"
+    },
+    {
+      "q": "Who was the English monarch known for having six wives?",
+      "options": [
+        "Charles II",
+        "James I",
+        "George III",
+        "Henry VIII"
+      ],
+      "a": "Henry VIII"
+    },
+    {
+      "q": "Which era preceded the Bronze Age in human prehistory?",
+      "options": [
+        "Stone Age",
+        "Classical Era",
+        "Iron Age",
+        "Medieval Era"
+      ],
+      "a": "Stone Age"
+    },
+    {
+      "q": "Which prominent American activist championed women's suffrage in the late 19th century?",
+      "options": [
+        "Dorothea Dix",
+        "Susan B. Anthony",
+        "Clara Barton",
+        "Louisa May Alcott"
+      ],
+      "a": "Susan B. Anthony"
+    },
+    {
+      "q": "Which French heroine led French troops to victory during the Hundred Years' War?",
+      "options": [
+        "Joan of Arc",
+        "Catherine de' Medici",
+        "Marie Antoinette",
+        "Eleanor of Aquitaine"
+      ],
+      "a": "Joan of Arc"
+    },
+    {
+      "q": "Which dynasty built the Terracotta Army to guard China's first emperor?",
+      "options": [
+        "Tang Dynasty",
+        "Qin Dynasty",
+        "Ming Dynasty",
+        "Han Dynasty"
+      ],
+      "a": "Qin Dynasty"
+    },
+    {
+      "q": "Which movement in the 1950s and 1960s fought to end racial segregation in the United States?",
+      "options": [
+        "Women's Suffrage Movement",
+        "Progressive Era",
+        "Civil Rights Movement",
+        "Gilded Age"
+      ],
+      "a": "Civil Rights Movement"
+    },
+    {
+      "q": "What was the name of the massive Roman wall built across northern Britain?",
+      "options": [
+        "Hadrian's Wall",
+        "Limes Germanicus",
+        "Antonine Wall",
+        "Offa's Dyke"
+      ],
+      "a": "Hadrian's Wall"
+    }
+  ],
+  "medium": [
+    {
+      "q": "What is the capital city of Turkey?",
+      "options": [
+        "Antalya",
+        "Ankara",
+        "Izmir",
+        "Istanbul"
+      ],
+      "a": "Ankara"
+    },
+    {
+      "q": "Which strait separates Europe from Africa at the western entrance of the Mediterranean Sea?",
+      "options": [
+        "Strait of Magellan",
+        "Strait of Gibraltar",
+        "Strait of Hormuz",
+        "Bosphorus Strait"
+      ],
+      "a": "Strait of Gibraltar"
+    },
+    {
+      "q": "Which river flows through Vienna, Budapest, and Belgrade?",
+      "options": [
+        "Danube River",
+        "Rhine River",
+        "Elbe River",
+        "Volga River"
+      ],
+      "a": "Danube River"
+    },
+    {
+      "q": "What is the capital city of Morocco?",
+      "options": [
+        "Casablanca",
+        "Fez",
+        "Marrakesh",
+        "Rabat"
+      ],
+      "a": "Rabat"
+    },
+    {
+      "q": "Which desert covers much of southern Mongolia and northern China?",
+      "options": [
+        "Kalahari Desert",
+        "Taklamakan Desert",
+        "Gobi Desert",
+        "Karakum Desert"
+      ],
+      "a": "Gobi Desert"
+    },
+    {
+      "q": "What is the capital city of Vietnam?",
+      "options": [
+        "Hue",
+        "Hanoi",
+        "Ho Chi Minh City",
+        "Da Nang"
+      ],
+      "a": "Hanoi"
+    },
+    {
+      "q": "Which lake in southern Siberia is the deepest freshwater lake in the world?",
+      "options": [
+        "Lake Tanganyika",
+        "Lake Baikal",
+        "Lake Victoria",
+        "Lake Superior"
+      ],
+      "a": "Lake Baikal"
+    },
+    {
+      "q": "What is the capital city of Kenya?",
+      "options": [
+        "Mombasa",
+        "Dar es Salaam",
+        "Kampala",
+        "Nairobi"
+      ],
+      "a": "Nairobi"
+    },
+    {
+      "q": "Which mountain range separates France and Spain?",
+      "options": [
+        "Pyrenees",
+        "Alps",
+        "Apennines",
+        "Carpathians"
+      ],
+      "a": "Pyrenees"
+    },
+    {
+      "q": "What is the capital city of South Africa's administrative branch of government?",
+      "options": [
+        "Johannesburg",
+        "Pretoria",
+        "Bloemfontein",
+        "Cape Town"
+      ],
+      "a": "Pretoria"
+    },
+    {
+      "q": "Which narrow waterway connects the Mediterranean Sea to the Red Sea?",
+      "options": [
+        "Strait of Malacca",
+        "Panama Canal",
+        "Suez Canal",
+        "Strait of Hormuz"
+      ],
+      "a": "Suez Canal"
+    },
+    {
+      "q": "What is the capital city of Poland?",
+      "options": [
+        "Krakow",
+        "Wroclaw",
+        "Warsaw",
+        "Gdansk"
+      ],
+      "a": "Warsaw"
+    },
+    {
+      "q": "Which country is known as the Land of a Thousand Lakes?",
+      "options": [
+        "Finland",
+        "Sweden",
+        "Estonia",
+        "Norway"
+      ],
+      "a": "Finland"
+    },
+    {
+      "q": "What is the capital city of Colombia?",
+      "options": [
+        "Cartagena",
+        "Medellin",
+        "Cali",
+        "Bogota"
+      ],
+      "a": "Bogota"
+    },
+    {
+      "q": "Which island is the largest in the world that is not a continent?",
+      "options": [
+        "Borneo",
+        "New Guinea",
+        "Greenland",
+        "Madagascar"
+      ],
+      "a": "Greenland"
+    },
+    {
+      "q": "What is the capital city of New Zealand?",
+      "options": [
+        "Queenstown",
+        "Christchurch",
+        "Auckland",
+        "Wellington"
+      ],
+      "a": "Wellington"
+    },
+    {
+      "q": "Which river is the longest in Europe?",
+      "options": [
+        "Volga River",
+        "Dnieper River",
+        "Danube River",
+        "Rhine River"
+      ],
+      "a": "Volga River"
+    },
+    {
+      "q": "What is the capital city of Hungary?",
+      "options": [
+        "Sofia",
+        "Prague",
+        "Bucharest",
+        "Budapest"
+      ],
+      "a": "Budapest"
+    },
+    {
+      "q": "Which country is located directly south of Egypt along the Nile River?",
+      "options": [
+        "Libya",
+        "Sudan",
+        "Ethiopia",
+        "Chad"
+      ],
+      "a": "Sudan"
+    },
+    {
+      "q": "What is the capital city of the Czech Republic?",
+      "options": [
+        "Vienna",
+        "Brno",
+        "Bratislava",
+        "Prague"
+      ],
+      "a": "Prague"
+    },
+    {
+      "q": "Which sea is the saltiest major body of water on the surface of Earth?",
+      "options": [
+        "Red Sea",
+        "Black Sea",
+        "Dead Sea",
+        "Caspian Sea"
+      ],
+      "a": "Dead Sea"
+    },
+    {
+      "q": "What is the capital city of Chile?",
+      "options": [
+        "Valparaiso",
+        "Lima",
+        "Santiago",
+        "Buenos Aires"
+      ],
+      "a": "Santiago"
+    },
+    {
+      "q": "Which body of water separates the Arabian Peninsula from the Horn of Africa?",
+      "options": [
+        "Persian Gulf",
+        "Gulf of Aden",
+        "Strait of Hormuz",
+        "Bay of Bengal"
+      ],
+      "a": "Gulf of Aden"
+    },
+    {
+      "q": "What is the capital city of Indonesia?",
+      "options": [
+        "Jakarta",
+        "Surabaya",
+        "Bali",
+        "Bandung"
+      ],
+      "a": "Jakarta"
+    },
+    {
+      "q": "Which mountain in Tanzania is Africa's highest peak?",
+      "options": [
+        "Mount Kilimanjaro",
+        "Mount Elgon",
+        "Mount Meru",
+        "Mount Kenya"
+      ],
+      "a": "Mount Kilimanjaro"
+    },
+    {
+      "q": "What is the capital city of Austria?",
+      "options": [
+        "Vienna",
+        "Salzburg",
+        "Innsbruck",
+        "Graz"
+      ],
+      "a": "Vienna"
+    },
+    {
+      "q": "Which river forms much of the border between the United States and Mexico?",
+      "options": [
+        "Mississippi River",
+        "Columbia River",
+        "Colorado River",
+        "Rio Grande"
+      ],
+      "a": "Rio Grande"
+    },
+    {
+      "q": "What is the capital city of Nigeria?",
+      "options": [
+        "Lagos",
+        "Abuja",
+        "Ibadan",
+        "Kano"
+      ],
+      "a": "Abuja"
+    },
+    {
+      "q": "Which strait connects the Black Sea to the Sea of Marmara in Istanbul?",
+      "options": [
+        "Strait of Messina",
+        "Bosphorus Strait",
+        "Strait of Dover",
+        "Dardanelles"
+      ],
+      "a": "Bosphorus Strait"
+    },
+    {
+      "q": "What is the capital city of Denmark?",
+      "options": [
+        "Oslo",
+        "Aarhus",
+        "Copenhagen",
+        "Malmo"
+      ],
+      "a": "Copenhagen"
+    },
+    {
+      "q": "Which landlocked country lies between India and China in the Himalayas?",
+      "options": [
+        "Nepal",
+        "Bangladesh",
+        "Laos",
+        "Myanmar"
+      ],
+      "a": "Nepal"
+    },
+    {
+      "q": "What is the capital city of Belgium?",
+      "options": [
+        "Ghent",
+        "Antwerp",
+        "Bruges",
+        "Brussels"
+      ],
+      "a": "Brussels"
+    },
+    {
+      "q": "Which river flows through Paris?",
+      "options": [
+        "Garonne River",
+        "Rhone River",
+        "Loire River",
+        "Seine River"
+      ],
+      "a": "Seine River"
+    },
+    {
+      "q": "What is the capital city of the Philippines?",
+      "options": [
+        "Quezon City",
+        "Davao City",
+        "Manila",
+        "Cebu City"
+      ],
+      "a": "Manila"
+    },
+    {
+      "q": "Which large island sits off the southeastern coast of Africa?",
+      "options": [
+        "Tasmania",
+        "Madagascar",
+        "Sri Lanka",
+        "Zanzibar"
+      ],
+      "a": "Madagascar"
+    },
+    {
+      "q": "What is the capital city of Finland?",
+      "options": [
+        "Helsinki",
+        "Stockholm",
+        "Tallinn",
+        "Tampere"
+      ],
+      "a": "Helsinki"
+    },
+    {
+      "q": "Which U.S. national park is famous for Old Faithful geyser?",
+      "options": [
+        "Yellowstone",
+        "Yosemite",
+        "Grand Canyon",
+        "Glacier"
+      ],
+      "a": "Yellowstone"
+    },
+    {
+      "q": "What is the capital city of Ecuador?",
+      "options": [
+        "Quito",
+        "Lima",
+        "Cuenca",
+        "Guayaquil"
+      ],
+      "a": "Quito"
+    },
+    {
+      "q": "Which desert in Chile is considered the driest non-polar desert on Earth?",
+      "options": [
+        "Namib Desert",
+        "Mojave Desert",
+        "Sonoran Desert",
+        "Atacama Desert"
+      ],
+      "a": "Atacama Desert"
+    },
+    {
+      "q": "What is the capital city of Malaysia?",
+      "options": [
+        "Penang",
+        "Singapore",
+        "Johor Bahru",
+        "Kuala Lumpur"
+      ],
+      "a": "Kuala Lumpur"
+    },
+    {
+      "q": "Which European country has Lisbon to its west and the Pyrenees to its northeast?",
+      "options": [
+        "Andorra",
+        "Spain",
+        "Portugal",
+        "France"
+      ],
+      "a": "Spain"
+    },
+    {
+      "q": "What is the capital city of Iran?",
+      "options": [
+        "Baghdad",
+        "Isfahan",
+        "Shiraz",
+        "Tehran"
+      ],
+      "a": "Tehran"
+    },
+    {
+      "q": "Which waterway separates England from France at the narrowest point of the English Channel?",
+      "options": [
+        "St. George's Channel",
+        "Irish Sea",
+        "Bristol Channel",
+        "Strait of Dover"
+      ],
+      "a": "Strait of Dover"
+    },
+    {
+      "q": "What is the capital city of South Africa's legislative branch?",
+      "options": [
+        "Pretoria",
+        "Bloemfontein",
+        "Durban",
+        "Cape Town"
+      ],
+      "a": "Cape Town"
+    },
+    {
+      "q": "Which mountain range runs down the spine of Italy?",
+      "options": [
+        "Alps",
+        "Dolomites",
+        "Carpathians",
+        "Apennines"
+      ],
+      "a": "Apennines"
+    },
+    {
+      "q": "What is the capital city of Romania?",
+      "options": [
+        "Bucharest",
+        "Budapest",
+        "Sofia",
+        "Belgrade"
+      ],
+      "a": "Bucharest"
+    },
+    {
+      "q": "Which river runs through the Grand Canyon?",
+      "options": [
+        "Rio Grande",
+        "Missouri River",
+        "Columbia River",
+        "Colorado River"
+      ],
+      "a": "Colorado River"
+    },
+    {
+      "q": "What is the capital city of Iceland?",
+      "options": [
+        "Akureyri",
+        "Reykjavik",
+        "Nuuk",
+        "Torshavn"
+      ],
+      "a": "Reykjavik"
+    },
+    {
+      "q": "Which country lies directly across the Red Sea from Egypt and Sudan?",
+      "options": [
+        "Saudi Arabia",
+        "Iran",
+        "Oman",
+        "Iraq"
+      ],
+      "a": "Saudi Arabia"
+    },
+    {
+      "q": "What is the capital city of Pakistan?",
+      "options": [
+        "Karachi",
+        "Peshawar",
+        "Islamabad",
+        "Lahore"
+      ],
+      "a": "Islamabad"
+    },
+    {
+      "q": "Which strait links the Persian Gulf to the Gulf of Oman?",
+      "options": [
+        "Strait of Hormuz",
+        "Bab-el-Mandeb",
+        "Strait of Malacca",
+        "Bosphorus Strait"
+      ],
+      "a": "Strait of Hormuz"
+    },
+    {
+      "q": "What is the capital city of Ukraine?",
+      "options": [
+        "Kyiv",
+        "Kharkiv",
+        "Odesa",
+        "Lviv"
+      ],
+      "a": "Kyiv"
+    },
+    {
+      "q": "Which river flows through Baghdad?",
+      "options": [
+        "Euphrates River",
+        "Tigris River",
+        "Nile River",
+        "Jordan River"
+      ],
+      "a": "Tigris River"
+    },
+    {
+      "q": "What is the capital city of Ghana?",
+      "options": [
+        "Lagos",
+        "Dakar",
+        "Accra",
+        "Kumasi"
+      ],
+      "a": "Accra"
+    },
+    {
+      "q": "Which landlocked Himalayan kingdom measures national success using Gross National Happiness?",
+      "options": [
+        "Mongolia",
+        "Laos",
+        "Bhutan",
+        "Nepal"
+      ],
+      "a": "Bhutan"
+    },
+    {
+      "q": "What is the capital city of Bangladesh?",
+      "options": [
+        "Chittagong",
+        "Kathmandu",
+        "Kolkata",
+        "Dhaka"
+      ],
+      "a": "Dhaka"
+    },
+    {
+      "q": "In what year did the fall of Constantinople to the Ottoman Empire occur?",
+      "options": [
+        "1347",
+        "1492",
+        "1453",
+        "1517"
+      ],
+      "a": "1453"
+    },
+    {
+      "q": "Which ancient civilization developed the first known written law code under Hammurabi?",
+      "options": [
+        "Babylonia",
+        "Egypt",
+        "Phoenicia",
+        "Assyria"
+      ],
+      "a": "Babylonia"
+    },
+    {
+      "q": "Who was the commander-in-chief of the Allied forces in Western Europe during D-Day?",
+      "options": [
+        "Omar Bradley",
+        "Dwight D. Eisenhower",
+        "George Patton",
+        "Douglas MacArthur"
+      ],
+      "a": "Dwight D. Eisenhower"
+    },
+    {
+      "q": "Which treaty ended the American Revolutionary War in 1783?",
+      "options": [
+        "Treaty of Versailles",
+        "Treaty of Ghent",
+        "Treaty of Utrecht",
+        "Treaty of Paris"
+      ],
+      "a": "Treaty of Paris"
+    },
+    {
+      "q": "Which empire was based at Tenochtitlan, the site of modern-day Mexico City?",
+      "options": [
+        "Maya civilization",
+        "Toltec Empire",
+        "Aztec Empire",
+        "Inca Empire"
+      ],
+      "a": "Aztec Empire"
+    },
+    {
+      "q": "Who was the first Emperor of a unified China?",
+      "options": [
+        "Emperor Wu of Han",
+        "Kublai Khan",
+        "Qin Shi Huang",
+        "Sun Yat-sen"
+      ],
+      "a": "Qin Shi Huang"
+    },
+    {
+      "q": "Which famous library in Egypt was one of the largest centers of scholarship in the ancient world?",
+      "options": [
+        "Library of Pergamum",
+        "House of Wisdom",
+        "Library of Celsus",
+        "Library of Alexandria"
+      ],
+      "a": "Library of Alexandria"
+    },
+    {
+      "q": "Which battle in 1815 ended Napoleon's rule as Emperor of the French?",
+      "options": [
+        "Battle of Trafalgar",
+        "Battle of Austerlitz",
+        "Battle of Waterloo",
+        "Battle of Leipzig"
+      ],
+      "a": "Battle of Waterloo"
+    },
+    {
+      "q": "Who led the expedition that first circumnavigated the globe, though he died in the Philippines?",
+      "options": [
+        "Bartolomeu Dias",
+        "Francis Drake",
+        "Ferdinand Magellan",
+        "Vasco da Gama"
+      ],
+      "a": "Ferdinand Magellan"
+    },
+    {
+      "q": "Which war between England and France lasted intermittently from 1337 to 1453?",
+      "options": [
+        "Wars of the Roses",
+        "Seven Years' War",
+        "Hundred Years' War",
+        "Thirty Years' War"
+      ],
+      "a": "Hundred Years' War"
+    },
+    {
+      "q": "In which year was the Magna Carta sealed by King John?",
+      "options": [
+        "1314",
+        "1215",
+        "1415",
+        "1066"
+      ],
+      "a": "1215"
+    },
+    {
+      "q": "Which Byzantine Emperor commissioned the Hagia Sophia in Constantinople?",
+      "options": [
+        "Justinian I",
+        "Constantine I",
+        "Basil II",
+        "Heraclius"
+      ],
+      "a": "Justinian I"
+    },
+    {
+      "q": "Which historic land trade route linked East Asia with the Mediterranean world?",
+      "options": [
+        "Royal Road",
+        "Incense Route",
+        "Silk Road",
+        "Amber Road"
+      ],
+      "a": "Silk Road"
+    },
+    {
+      "q": "Who was the first woman to win a Nobel Prize?",
+      "options": [
+        "Clara Barton",
+        "Rosalind Franklin",
+        "Marie Curie",
+        "Florence Nightingale"
+      ],
+      "a": "Marie Curie"
+    },
+    {
+      "q": "Which Cuban leader came to power in 1959 after overthrowing Fulgencio Batista?",
+      "options": [
+        "Che Guevara",
+        "Fidel Castro",
+        "Jose Marti",
+        "Raul Castro"
+      ],
+      "a": "Fidel Castro"
+    },
+    {
+      "q": "Which ancient city in modern-day Tunisia was Rome's great rival in the Punic Wars?",
+      "options": [
+        "Pergamum",
+        "Alexandria",
+        "Syracuse",
+        "Carthage"
+      ],
+      "a": "Carthage"
+    },
+    {
+      "q": "What was the name of the U.S. initiative that provided economic aid to rebuild Western Europe after World War II?",
+      "options": [
+        "Lend-Lease Act",
+        "New Deal",
+        "Truman Doctrine",
+        "Marshall Plan"
+      ],
+      "a": "Marshall Plan"
+    },
+    {
+      "q": "Which Norman duke defeated King Harold II at the Battle of Hastings in 1066?",
+      "options": [
+        "William the Conqueror",
+        "Edward the Confessor",
+        "Henry II",
+        "Richard the Lionheart"
+      ],
+      "a": "William the Conqueror"
+    },
+    {
+      "q": "Which empire reached its peak under Suleiman the Magnificent in the 16th century?",
+      "options": [
+        "Habsburg Empire",
+        "Mughal Empire",
+        "Ottoman Empire",
+        "Safavid Empire"
+      ],
+      "a": "Ottoman Empire"
+    },
+    {
+      "q": "Which ancient Greek historian is often called the 'Father of History'?",
+      "options": [
+        "Plutarch",
+        "Thucydides",
+        "Xenophon",
+        "Herodotus"
+      ],
+      "a": "Herodotus"
+    },
+    {
+      "q": "In which year did the Soviet Union formally dissolve?",
+      "options": [
+        "1989",
+        "1993",
+        "1990",
+        "1991"
+      ],
+      "a": "1991"
+    },
+    {
+      "q": "Who was the Prime Minister of India who succeeded Mahatma Gandhi's leadership as the country's first PM?",
+      "options": [
+        "Sardar Patel",
+        "Indira Gandhi",
+        "Rajiv Gandhi",
+        "Jawaharlal Nehru"
+      ],
+      "a": "Jawaharlal Nehru"
+    },
+    {
+      "q": "Which conflict of 1962 brought the United States and the Soviet Union closest to nuclear war?",
+      "options": [
+        "Berlin Airlift",
+        "Bay of Pigs Invasion",
+        "Korean War",
+        "Cuban Missile Crisis"
+      ],
+      "a": "Cuban Missile Crisis"
+    },
+    {
+      "q": "Which dynasty ruled China from 1368 to 1644 and restored Han rule after the Mongols?",
+      "options": [
+        "Ming Dynasty",
+        "Song Dynasty",
+        "Qing Dynasty",
+        "Tang Dynasty"
+      ],
+      "a": "Ming Dynasty"
+    },
+    {
+      "q": "Who was the famous nurse who pioneered modern nursing practices during the Crimean War?",
+      "options": [
+        "Florence Nightingale",
+        "Mary Seacole",
+        "Clara Barton",
+        "Dorothea Dix"
+      ],
+      "a": "Florence Nightingale"
+    },
+    {
+      "q": "Which naval battle in 1805 established British naval supremacy during the Napoleonic Wars?",
+      "options": [
+        "Battle of Trafalgar",
+        "Battle of Midway",
+        "Battle of Lepanto",
+        "Battle of Jutland"
+      ],
+      "a": "Battle of Trafalgar"
+    },
+    {
+      "q": "Which 1898 conflict led the United States to gain control of Puerto Rico, Guam, and the Philippines?",
+      "options": [
+        "War of 1812",
+        "Mexican-American War",
+        "Philippine-American War",
+        "Spanish-American War"
+      ],
+      "a": "Spanish-American War"
+    },
+    {
+      "q": "Which medieval English philosopher and monk championed empirical observation?",
+      "options": [
+        "Roger Bacon",
+        "Thomas Aquinas",
+        "John Duns Scotus",
+        "William of Ockham"
+      ],
+      "a": "Roger Bacon"
+    },
+    {
+      "q": "Which city served as the capital of the Byzantine Empire for over a thousand years?",
+      "options": [
+        "Rome",
+        "Constantinople",
+        "Athens",
+        "Alexandria"
+      ],
+      "a": "Constantinople"
+    },
+    {
+      "q": "Who was the founder of the Mali Empire famous for his wealth, or whose successor Mansa Musa made the famous pilgrimage?",
+      "options": [
+        "Sundiata Keita",
+        "Haile Selassie",
+        "Shaka Zulu",
+        "Askia Muhammad"
+      ],
+      "a": "Sundiata Keita"
+    },
+    {
+      "q": "Which historic agreement in 1998 helped bring peace to Northern Ireland?",
+      "options": [
+        "Camp David Accords",
+        "Good Friday Agreement",
+        "Oslo Accords",
+        "Dayton Agreement"
+      ],
+      "a": "Good Friday Agreement"
+    },
+    {
+      "q": "Which revolution in 1688 replaced King James II of England with William and Mary?",
+      "options": [
+        "English Civil War",
+        "Glorious Revolution",
+        "American Revolution",
+        "French Revolution"
+      ],
+      "a": "Glorious Revolution"
+    },
+    {
+      "q": "Which ancient civilization constructed the stone-carved city of Machu Picchu?",
+      "options": [
+        "Aztec",
+        "Maya",
+        "Inca",
+        "Nazca"
+      ],
+      "a": "Inca"
+    },
+    {
+      "q": "In which year did the Titanic sink in the North Atlantic?",
+      "options": [
+        "1912",
+        "1918",
+        "1909",
+        "1914"
+      ],
+      "a": "1912"
+    },
+    {
+      "q": "Which explorer reached India by sea around the southern tip of Africa in 1498?",
+      "options": [
+        "Ferdinand Magellan",
+        "Hernan Cortes",
+        "Vasco da Gama",
+        "Christopher Columbus"
+      ],
+      "a": "Vasco da Gama"
+    },
+    {
+      "q": "Which major turning-point battle in World War II took place in the Pacific in June 1942?",
+      "options": [
+        "Battle of Iwo Jima",
+        "Battle of Okinawa",
+        "Battle of Midway",
+        "Battle of Guadalcanal"
+      ],
+      "a": "Battle of Midway"
+    },
+    {
+      "q": "Which Russian ruler founded Saint Petersburg in 1703?",
+      "options": [
+        "Nicholas II",
+        "Ivan the Terrible",
+        "Peter the Great",
+        "Catherine the Great"
+      ],
+      "a": "Peter the Great"
+    },
+    {
+      "q": "Which dynasty built the Taj Mahal under Emperor Shah Jahan?",
+      "options": [
+        "Mughal Empire",
+        "Maurya Empire",
+        "Ottoman Empire",
+        "Safavid Empire"
+      ],
+      "a": "Mughal Empire"
+    },
+    {
+      "q": "What was the name of the 1945 conference where Roosevelt, Churchill, and Stalin planned postwar Europe?",
+      "options": [
+        "Versailles Conference",
+        "Munich Conference",
+        "Yalta Conference",
+        "Tehran Conference"
+      ],
+      "a": "Yalta Conference"
+    },
+    {
+      "q": "Who was the leader of the Haitian Revolution who helped end slavery in Saint-Domingue?",
+      "options": [
+        "Simon Bolivar",
+        "Jose de San Martin",
+        "Toussaint Louverture",
+        "Jean-Jacques Dessalines"
+      ],
+      "a": "Toussaint Louverture"
+    },
+    {
+      "q": "Which English queen ruled during the defeat of the Spanish Armada in 1588?",
+      "options": [
+        "Anne",
+        "Victoria",
+        "Elizabeth I",
+        "Mary I"
+      ],
+      "a": "Elizabeth I"
+    },
+    {
+      "q": "Which ancient Mesopotamian epic is one of the oldest surviving works of literature?",
+      "options": [
+        "Epic of Gilgamesh",
+        "Mahabharata",
+        "Iliad",
+        "Odyssey"
+      ],
+      "a": "Epic of Gilgamesh"
+    },
+    {
+      "q": "Which U.S. purchase in 1803 roughly doubled the size of the young nation?",
+      "options": [
+        "Oregon Treaty",
+        "Louisiana Purchase",
+        "Gadsden Purchase",
+        "Alaska Purchase"
+      ],
+      "a": "Louisiana Purchase"
+    },
+    {
+      "q": "Which war between 1899 and 1902 pitted the British Empire against Dutch-speaking settlers in South Africa?",
+      "options": [
+        "Crimean War",
+        "Second Boer War",
+        "Opium War",
+        "Zulu War"
+      ],
+      "a": "Second Boer War"
+    },
+    {
+      "q": "Which French king built the lavish Palace of Versailles?",
+      "options": [
+        "Francis I",
+        "Louis XIV",
+        "Louis XVI",
+        "Henry IV"
+      ],
+      "a": "Louis XIV"
+    },
+    {
+      "q": "Who was the South American liberator after whom Bolivia is named?",
+      "options": [
+        "Bernardo O'Higgins",
+        "Simon Bolivar",
+        "Antonio Jose de Sucre",
+        "Jose de San Martin"
+      ],
+      "a": "Simon Bolivar"
+    },
+    {
+      "q": "Which Indian emperor of the Maurya Dynasty famously converted to Buddhism after the Kalinga War?",
+      "options": [
+        "Harsha",
+        "Ashoka",
+        "Akbar",
+        "Chandragupta Maurya"
+      ],
+      "a": "Ashoka"
+    },
+    {
+      "q": "Which event in 1929 triggered the Great Depression?",
+      "options": [
+        "Gold Standard collapse",
+        "Smoot-Hawley Tariff",
+        "Wall Street Crash",
+        "Dust Bowl"
+      ],
+      "a": "Wall Street Crash"
+    },
+    {
+      "q": "Which decisive naval battle in 480 BCE saw Greek city-states defeat the Persian fleet?",
+      "options": [
+        "Battle of Actium",
+        "Battle of Plataea",
+        "Battle of Thermopylae",
+        "Battle of Salamis"
+      ],
+      "a": "Battle of Salamis"
+    },
+    {
+      "q": "Who was the first female Prime Minister of the United Kingdom?",
+      "options": [
+        "Margaret Thatcher",
+        "Liz Truss",
+        "Queen Victoria",
+        "Theresa May"
+      ],
+      "a": "Margaret Thatcher"
+    },
+    {
+      "q": "Which famous code-breaking center in England cracked the German Enigma cipher during WWII?",
+      "options": [
+        "Whitehall",
+        "Bletchley Park",
+        "RAF Northolt",
+        "MI6 Headquarters"
+      ],
+      "a": "Bletchley Park"
+    },
+    {
+      "q": "Which 1947 event partitioned British India into two independent nations?",
+      "options": [
+        "Quit India Movement",
+        "Partition of India",
+        "Salt March",
+        "Battle of Plassey"
+      ],
+      "a": "Partition of India"
+    },
+    {
+      "q": "Which medieval Italian city-state was ruled by the wealthy Medici banking family?",
+      "options": [
+        "Florence",
+        "Milan",
+        "Venice",
+        "Genoa"
+      ],
+      "a": "Florence"
+    },
+    {
+      "q": "Which empire did Cyrus the Great found in the 6th century BCE?",
+      "options": [
+        "Babylonian Empire",
+        "Achaemenid Persian Empire",
+        "Seleucid Empire",
+        "Assyrian Empire"
+      ],
+      "a": "Achaemenid Persian Empire"
+    },
+    {
+      "q": "Which ancient Roman general crossed the Rubicon in 49 BCE, sparking civil war?",
+      "options": [
+        "Pompey",
+        "Julius Caesar",
+        "Octavian",
+        "Mark Antony"
+      ],
+      "a": "Julius Caesar"
+    }
+  ],
+  "hard": [
+    {
+      "q": "What is the capital city of Kazakhstan, renamed back to its earlier name in 2022?",
+      "options": [
+        "Tashkent",
+        "Astana",
+        "Bishkek",
+        "Almaty"
+      ],
+      "a": "Astana"
+    },
+    {
+      "q": "Which major Southeast Asian river flows through China, Myanmar, Laos, Thailand, Cambodia, and Vietnam?",
+      "options": [
+        "Salween River",
+        "Red River",
+        "Mekong River",
+        "Irrawaddy River"
+      ],
+      "a": "Mekong River"
+    },
+    {
+      "q": "What is the capital city of Myanmar?",
+      "options": [
+        "Naypyidaw",
+        "Mandalay",
+        "Vientiane",
+        "Yangon"
+      ],
+      "a": "Naypyidaw"
+    },
+    {
+      "q": "Which strait separates the Malay Peninsula from the Indonesian island of Sumatra?",
+      "options": [
+        "Lombok Strait",
+        "Sunda Strait",
+        "Makassar Strait",
+        "Strait of Malacca"
+      ],
+      "a": "Strait of Malacca"
+    },
+    {
+      "q": "What is the capital city of Slovenia?",
+      "options": [
+        "Zagreb",
+        "Sarajevo",
+        "Bratislava",
+        "Ljubljana"
+      ],
+      "a": "Ljubljana"
+    },
+    {
+      "q": "Which African country is completely surrounded by South Africa?",
+      "options": [
+        "Eswatini",
+        "Namibia",
+        "Botswana",
+        "Lesotho"
+      ],
+      "a": "Lesotho"
+    },
+    {
+      "q": "What is the capital city of Bolivia where the seat of government is located (though Sucre is the constitutional capital)?",
+      "options": [
+        "Oruro",
+        "Santa Cruz",
+        "Cochabamba",
+        "La Paz"
+      ],
+      "a": "La Paz"
+    },
+    {
+      "q": "Which mountain range stretches across Morocco, Algeria, and Tunisia in northwestern Africa?",
+      "options": [
+        "Atlas Mountains",
+        "Ahaggar Mountains",
+        "Drakensberg",
+        "Rwenzori Mountains"
+      ],
+      "a": "Atlas Mountains"
+    },
+    {
+      "q": "What is the capital city of Estonia?",
+      "options": [
+        "Helsinki",
+        "Vilnius",
+        "Tallinn",
+        "Riga"
+      ],
+      "a": "Tallinn"
+    },
+    {
+      "q": "Which country is the world's largest landlocked country by area?",
+      "options": [
+        "Mongolia",
+        "Chad",
+        "Kazakhstan",
+        "Niger"
+      ],
+      "a": "Kazakhstan"
+    },
+    {
+      "q": "What is the capital city of Mongolia?",
+      "options": [
+        "Ulaanbaatar",
+        "Astana",
+        "Bishkek",
+        "Lhasa"
+      ],
+      "a": "Ulaanbaatar"
+    },
+    {
+      "q": "Which narrow strait separates Alaska from Russia's Chukchi Peninsula?",
+      "options": [
+        "Bering Strait",
+        "Magellan Strait",
+        "Cook Strait",
+        "Davis Strait"
+      ],
+      "a": "Bering Strait"
+    },
+    {
+      "q": "What is the capital city of Ethiopia?",
+      "options": [
+        "Nairobi",
+        "Addis Ababa",
+        "Asmara",
+        "Khartoum"
+      ],
+      "a": "Addis Ababa"
+    },
+    {
+      "q": "Which desert runs along the Atlantic coast of Namibia and southern Angola?",
+      "options": [
+        "Kalahari Desert",
+        "Namib Desert",
+        "Atacama Desert",
+        "Sahara Desert"
+      ],
+      "a": "Namib Desert"
+    },
+    {
+      "q": "What is the capital city of Oman?",
+      "options": [
+        "Doha",
+        "Manama",
+        "Muscat",
+        "Sanaa"
+      ],
+      "a": "Muscat"
+    },
+    {
+      "q": "Which enclosed inland body of water between Europe and Asia is the largest lake in the world by surface area?",
+      "options": [
+        "Caspian Sea",
+        "Aral Sea",
+        "Lake Superior",
+        "Black Sea"
+      ],
+      "a": "Caspian Sea"
+    },
+    {
+      "q": "What is the capital city of Uruguay?",
+      "options": [
+        "Montevideo",
+        "Asuncion",
+        "Santiago",
+        "Buenos Aires"
+      ],
+      "a": "Montevideo"
+    },
+    {
+      "q": "Which sea separates the Italian Peninsula from the Balkan Peninsula?",
+      "options": [
+        "Adriatic Sea",
+        "Aegean Sea",
+        "Ionian Sea",
+        "Tyrrhenian Sea"
+      ],
+      "a": "Adriatic Sea"
+    },
+    {
+      "q": "What is the capital city of Sri Lanka's executive and judicial branches (often called the commercial capital)?",
+      "options": [
+        "Galle",
+        "Kandy",
+        "Colombo",
+        "Jaffna"
+      ],
+      "a": "Colombo"
+    },
+    {
+      "q": "Which navigable sea route separates mainland South America from Tierra del Fuego?",
+      "options": [
+        "Beagle Channel",
+        "Strait of Magellan",
+        "Strait of Hormuz",
+        "Drake Passage"
+      ],
+      "a": "Strait of Magellan"
+    },
+    {
+      "q": "What is the capital city of Armenia?",
+      "options": [
+        "Yerevan",
+        "Tehran",
+        "Baku",
+        "Tbilisi"
+      ],
+      "a": "Yerevan"
+    },
+    {
+      "q": "Which large island in the Mediterranean belongs to Italy and is separated from the mainland by the Strait of Messina?",
+      "options": [
+        "Sicily",
+        "Corsica",
+        "Sardinia",
+        "Crete"
+      ],
+      "a": "Sicily"
+    },
+    {
+      "q": "What is the capital city of Latvia?",
+      "options": [
+        "Vilnius",
+        "Tallinn",
+        "Minsk",
+        "Riga"
+      ],
+      "a": "Riga"
+    },
+    {
+      "q": "Which African river is the deepest river in the world?",
+      "options": [
+        "Niger River",
+        "Zambezi River",
+        "Orange River",
+        "Congo River"
+      ],
+      "a": "Congo River"
+    },
+    {
+      "q": "What is the capital city of Jordan?",
+      "options": [
+        "Jerusalem",
+        "Damascus",
+        "Beirut",
+        "Amman"
+      ],
+      "a": "Amman"
+    },
+    {
+      "q": "Which mountain range forms a natural border between India and the Tibetan Plateau?",
+      "options": [
+        "Karakoram",
+        "Zagros Mountains",
+        "Himalayas",
+        "Hindu Kush"
+      ],
+      "a": "Himalayas"
+    },
+    {
+      "q": "What is the capital city of Uzbekistan?",
+      "options": [
+        "Tashkent",
+        "Dushanbe",
+        "Samarkand",
+        "Bukhara"
+      ],
+      "a": "Tashkent"
+    },
+    {
+      "q": "Which strait separates the North Island and South Island of New Zealand?",
+      "options": [
+        "Bass Strait",
+        "Cook Strait",
+        "Torres Strait",
+        "Foveaux Strait"
+      ],
+      "a": "Cook Strait"
+    },
+    {
+      "q": "What is the capital city of Croatia?",
+      "options": [
+        "Zagreb",
+        "Belgrade",
+        "Dubrovnik",
+        "Split"
+      ],
+      "a": "Zagreb"
+    },
+    {
+      "q": "Which sovereign state sits inside the geographic boundaries of Italy besides Vatican City?",
+      "options": [
+        "Liechtenstein",
+        "Monaco",
+        "Andorra",
+        "San Marino"
+      ],
+      "a": "San Marino"
+    },
+    {
+      "q": "What is the capital city of Azerbaijan?",
+      "options": [
+        "Baku",
+        "Tbilisi",
+        "Yerevan",
+        "Ashgabat"
+      ],
+      "a": "Baku"
+    },
+    {
+      "q": "Which African lake is the world's second-deepest freshwater lake after Lake Baikal?",
+      "options": [
+        "Lake Malawi",
+        "Lake Chad",
+        "Lake Tanganyika",
+        "Lake Victoria"
+      ],
+      "a": "Lake Tanganyika"
+    },
+    {
+      "q": "What is the capital city of Paraguay?",
+      "options": [
+        "La Paz",
+        "Montevideo",
+        "Asuncion",
+        "Bogota"
+      ],
+      "a": "Asuncion"
+    },
+    {
+      "q": "Which island country lies just south of India across the Palk Strait?",
+      "options": [
+        "Maldives",
+        "Sri Lanka",
+        "Mauritius",
+        "Madagascar"
+      ],
+      "a": "Sri Lanka"
+    },
+    {
+      "q": "Which 1648 series of treaties ended the Thirty Years' War and established the principle of state sovereignty?",
+      "options": [
+        "Treaty of Utrecht",
+        "Treaty of Tordesillas",
+        "Peace of Westphalia",
+        "Peace of Augsburg"
+      ],
+      "a": "Peace of Westphalia"
+    },
+    {
+      "q": "Which 1494 treaty divided newly discovered lands outside Europe between Spain and Portugal?",
+      "options": [
+        "Treaty of Alcacovas",
+        "Treaty of Zaragoza",
+        "Treaty of Tordesillas",
+        "Treaty of Utrecht"
+      ],
+      "a": "Treaty of Tordesillas"
+    },
+    {
+      "q": "Which ancient city in modern-day Turkey is famous for the archaeological ruins linked to the Trojan War?",
+      "options": [
+        "Miletus",
+        "Pergamum",
+        "Troy",
+        "Ephesus"
+      ],
+      "a": "Troy"
+    },
+    {
+      "q": "Which medieval empire centered on Baghdad fostered the Islamic Golden Age and the House of Wisdom?",
+      "options": [
+        "Fatimid Caliphate",
+        "Umayyad Caliphate",
+        "Abbasid Caliphate",
+        "Ottoman Empire"
+      ],
+      "a": "Abbasid Caliphate"
+    },
+    {
+      "q": "Which 1814-1815 diplomatic assembly reshaped Europe's borders after Napoleon's defeat?",
+      "options": [
+        "Treaty of Amiens",
+        "Berlin Conference",
+        "Paris Peace Conference",
+        "Congress of Vienna"
+      ],
+      "a": "Congress of Vienna"
+    },
+    {
+      "q": "Which famous Renaissance political treatise was written by Niccolo Machiavelli?",
+      "options": [
+        "The Prince",
+        "Utopia",
+        "Leviathan",
+        "The Social Contract"
+      ],
+      "a": "The Prince"
+    },
+    {
+      "q": "Which ancient site in Peru is known for its enormous geometric figures etched into the desert floor?",
+      "options": [
+        "Chan Chan",
+        "Nazca Lines",
+        "Tiwanaku",
+        "Sacsayhuaman"
+      ],
+      "a": "Nazca Lines"
+    },
+    {
+      "q": "Which 1884-1885 conference regulated European colonization and trade in Africa?",
+      "options": [
+        "Berlin Conference",
+        "Congress of Vienna",
+        "Hague Convention",
+        "Yalta Conference"
+      ],
+      "a": "Berlin Conference"
+    },
+    {
+      "q": "Which ancient Minoan palace complex on Crete is linked to the legend of the Labyrinth?",
+      "options": [
+        "Mycenae",
+        "Delphi",
+        "Knossos",
+        "Phaistos"
+      ],
+      "a": "Knossos"
+    },
+    {
+      "q": "Which 1978 agreement brokered by U.S. President Jimmy Carter led to a peace treaty between Egypt and Israel?",
+      "options": [
+        "Dayton Agreement",
+        "Oslo Accords",
+        "Camp David Accords",
+        "Good Friday Agreement"
+      ],
+      "a": "Camp David Accords"
+    },
+    {
+      "q": "Which empire ruled the Indian subcontinent during the golden age of mathematics and science around 320-550 CE?",
+      "options": [
+        "Maurya Empire",
+        "Chola Empire",
+        "Gupta Empire",
+        "Mughal Empire"
+      ],
+      "a": "Gupta Empire"
+    },
+    {
+      "q": "Which 1803 landmark U.S. Supreme Court case established the principle of judicial review?",
+      "options": [
+        "McCulloch v. Maryland",
+        "Marbury v. Madison",
+        "Dred Scott v. Sandford",
+        "Gibbons v. Ogden"
+      ],
+      "a": "Marbury v. Madison"
+    },
+    {
+      "q": "Which ancient city carved into the mountains of modern-day Iran was the ceremonial capital of the Achaemenid Empire?",
+      "options": [
+        "Susa",
+        "Babylon",
+        "Ecbatana",
+        "Persepolis"
+      ],
+      "a": "Persepolis"
+    },
+    {
+      "q": "Which 12th-century Muslim ruler recaptured Jerusalem from the Crusaders in 1187?",
+      "options": [
+        "Saladin",
+        "Mehmed II",
+        "Baybars",
+        "Suleiman the Magnificent"
+      ],
+      "a": "Saladin"
+    },
+    {
+      "q": "Which early 20th-century revolution ended over 2,000 years of imperial dynastic rule in China in 1911-1912?",
+      "options": [
+        "Boxer Rebellion",
+        "Taiping Rebellion",
+        "May Fourth Movement",
+        "Xinhai Revolution"
+      ],
+      "a": "Xinhai Revolution"
+    },
+    {
+      "q": "Which ancient Phoenician alphabet-using civilization dominated trade across the Mediterranean before Rome?",
+      "options": [
+        "Etruria",
+        "Hittite Empire",
+        "Lydia",
+        "Phoenicia"
+      ],
+      "a": "Phoenicia"
+    },
+    {
+      "q": "Which 1517 protest movement began when Martin Luther challenged the sale of indulgences?",
+      "options": [
+        "Counter-Reformation",
+        "Great Schism",
+        "Protestant Reformation",
+        "Enlightenment"
+      ],
+      "a": "Protestant Reformation"
+    },
+    {
+      "q": "Which English mathematician and pioneer of computing helped break the Enigma cipher at Bletchley Park?",
+      "options": [
+        "Charles Babbage",
+        "Claude Shannon",
+        "John von Neumann",
+        "Alan Turing"
+      ],
+      "a": "Alan Turing"
+    },
+    {
+      "q": "Which treaty ended the War of 1812 between the United States and the United Kingdom?",
+      "options": [
+        "Treaty of Webster-Ashburton",
+        "Treaty of Ghent",
+        "Treaty of Paris",
+        "Treaty of Guadalupe Hidalgo"
+      ],
+      "a": "Treaty of Ghent"
+    },
+    {
+      "q": "Which medieval king of Mali became famous across Europe and the Middle East for his lavish 1324 hajj to Mecca?",
+      "options": [
+        "Sonni Ali",
+        "Mansa Musa",
+        "Sundiata Keita",
+        "Askia Muhammad"
+      ],
+      "a": "Mansa Musa"
+    },
+    {
+      "q": "Which 1868 political transformation restored imperial rule in Japan and launched rapid modernization?",
+      "options": [
+        "Taisho Democracy",
+        "Tokugawa Shogunate",
+        "Satsuma Rebellion",
+        "Meiji Restoration"
+      ],
+      "a": "Meiji Restoration"
+    },
+    {
+      "q": "Which ancient Anatolian civilization fought the Egyptians at the Battle of Kadesh in the 13th century BCE?",
+      "options": [
+        "Minoan civilization",
+        "Hittite Empire",
+        "Babylonian Empire",
+        "Assyrian Empire"
+      ],
+      "a": "Hittite Empire"
+    },
+    {
+      "q": "Which treaty ended the Mexican-American War in 1848 and ceded much of the American Southwest to the U.S.?",
+      "options": [
+        "Gadsden Treaty",
+        "Treaty of Ghent",
+        "Adams-Onis Treaty",
+        "Treaty of Guadalupe Hidalgo"
+      ],
+      "a": "Treaty of Guadalupe Hidalgo"
+    },
+    {
+      "q": "Which 1054 split permanently divided Christianity into the Roman Catholic and Eastern Orthodox churches?",
+      "options": [
+        "Protestant Reformation",
+        "Great Schism",
+        "Avignon Papacy",
+        "Council of Trent"
+      ],
+      "a": "Great Schism"
+    },
+    {
+      "q": "Which ancient Greek historian wrote a rigorous account of the Peloponnesian War?",
+      "options": [
+        "Plutarch",
+        "Thucydides",
+        "Herodotus",
+        "Polybius"
+      ],
+      "a": "Thucydides"
+    },
+    {
+      "q": "Which dual monarchy empire, formed by the Compromise of 1867, dissolved in 1918 at the end of World War I?",
+      "options": [
+        "Russian Empire",
+        "Prussian Empire",
+        "German Empire",
+        "Austro-Hungarian Empire"
+      ],
+      "a": "Austro-Hungarian Empire"
+    },
+    {
+      "q": "Which ancient trading city in modern-day Cambodia is home to the massive temple complex Angkor Wat?",
+      "options": [
+        "Angkor",
+        "Ayutthaya",
+        "Bagan",
+        "Luang Prabang"
+      ],
+      "a": "Angkor"
+    },
+    {
+      "q": "Which 1689 English law limited royal power and established parliamentary supremacy?",
+      "options": [
+        "English Bill of Rights",
+        "Petition of Right",
+        "Magna Carta",
+        "Act of Settlement"
+      ],
+      "a": "English Bill of Rights"
+    },
+    {
+      "q": "Which famous 1968 uprising in Czechoslovakia sought 'socialism with a human face' before Soviet intervention?",
+      "options": [
+        "Solidarity Movement",
+        "Prague Spring",
+        "Velvet Revolution",
+        "Hungarian Revolution"
+      ],
+      "a": "Prague Spring"
+    },
+    {
+      "q": "Which ancient empire built the monumental stone ruins of Great Zimbabwe?",
+      "options": [
+        "Songhai Empire",
+        "Kingdom of Zimbabwe",
+        "Aksumite Empire",
+        "Kingdom of Kush"
+      ],
+      "a": "Kingdom of Zimbabwe"
+    },
+    {
+      "q": "Which 1945 post-WWII conference finalized plans for the occupation of Germany and demanded Japan's surrender?",
+      "options": [
+        "Yalta Conference",
+        "Bretton Woods Conference",
+        "Potsdam Conference",
+        "Tehran Conference"
+      ],
+      "a": "Potsdam Conference"
+    },
+    {
+      "q": "Which medieval trade confederation dominated commerce across the Baltic and North Seas?",
+      "options": [
+        "Lombard League",
+        "Hanseatic League",
+        "Delian League",
+        "Peloponnesian League"
+      ],
+      "a": "Hanseatic League"
+    },
+    {
+      "q": "Which 1995 peace agreement ended the Bosnian War?",
+      "options": [
+        "Dayton Agreement",
+        "Oslo Accords",
+        "Helsinki Accords",
+        "Camp David Accords"
+      ],
+      "a": "Dayton Agreement"
+    },
+    {
+      "q": "Which ancient Greek mathematician and astronomer calculated the Earth's circumference with remarkable accuracy?",
+      "options": [
+        "Archimedes",
+        "Ptolemy",
+        "Euclid",
+        "Eratosthenes"
+      ],
+      "a": "Eratosthenes"
+    },
+    {
+      "q": "Which 19th-century movement sought to abolish slavery across the British Empire and the United States?",
+      "options": [
+        "Luddism",
+        "Abolitionism",
+        "Mercantilism",
+        "Chartism"
+      ],
+      "a": "Abolitionism"
+    }
+  ]
+}

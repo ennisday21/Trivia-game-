@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "Which planet is known as the Red Planet?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Jupiter",
+        "Mars"
+      ],
+      "a": "Mars"
+    },
+    {
+      "q": "Which planet is the largest in our solar system?",
+      "options": [
+        "Uranus",
+        "Neptune",
+        "Jupiter",
+        "Saturn"
+      ],
+      "a": "Jupiter"
+    },
+    {
+      "q": "Which planet is closest to the Sun?",
+      "options": [
+        "Venus",
+        "Earth",
+        "Mars",
+        "Mercury"
+      ],
+      "a": "Mercury"
+    },
+    {
+      "q": "Which planet is famous for its prominent, bright ring system?",
+      "options": [
+        "Jupiter",
+        "Neptune",
+        "Saturn",
+        "Venus"
+      ],
+      "a": "Saturn"
+    },
+    {
+      "q": "What is the name of the galaxy that contains our solar system?",
+      "options": [
+        "Andromeda",
+        "Triangulum",
+        "Whirlpool",
+        "Milky Way"
+      ],
+      "a": "Milky Way"
+    },
+    {
+      "q": "Which celestial body orbits Earth and causes ocean tides?",
+      "options": [
+        "Venus",
+        "The International Space Station",
+        "Mars",
+        "The Moon"
+      ],
+      "a": "The Moon"
+    },
+    {
+      "q": "What is the hottest planet in our solar system?",
+      "options": [
+        "Mars",
+        "Mercury",
+        "Venus",
+        "Jupiter"
+      ],
+      "a": "Venus"
+    },
+    {
+      "q": "What is the name of the star at the center of our solar system?",
+      "options": [
+        "Alpha Centauri",
+        "Sirius",
+        "The Sun",
+        "Polaris"
+      ],
+      "a": "The Sun"
+    },
+    {
+      "q": "Which planet is known as the Morning Star and Evening Star?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury",
+        "Saturn"
+      ],
+      "a": "Venus"
+    },
+    {
+      "q": "What dwarf planet was formerly classified as the ninth planet?",
+      "options": [
+        "Eris",
+        "Haumea",
+        "Pluto",
+        "Ceres"
+      ],
+      "a": "Pluto"
+    },
+    {
+      "q": "About how long does it take Earth to complete one full orbit around the Sun?",
+      "options": [
+        "28 days",
+        "24 hours",
+        "180 days",
+        "365 days"
+      ],
+      "a": "365 days"
+    },
+    {
+      "q": "What causes day and night on Earth?",
+      "options": [
+        "Solar flares",
+        "The Moon blocking the Sun",
+        "Earth's orbit around the Sun",
+        "Earth's rotation on its axis"
+      ],
+      "a": "Earth's rotation on its axis"
+    },
+    {
+      "q": "Which planet rotates on its side at an axial tilt of about 98 degrees?",
+      "options": [
+        "Venus",
+        "Neptune",
+        "Uranus",
+        "Saturn"
+      ],
+      "a": "Uranus"
+    },
+    {
+      "q": "What is the name of the space telescope launched in 1990 that orbits Earth?",
+      "options": [
+        "Kepler Space Telescope",
+        "Spitzer Space Telescope",
+        "James Webb Space Telescope",
+        "Hubble Space Telescope"
+      ],
+      "a": "Hubble Space Telescope"
+    },
+    {
+      "q": "What is a shooting star actually caused by?",
+      "options": [
+        "A meteor burning up in Earth's atmosphere",
+        "A star exploding nearby",
+        "Lightning in space",
+        "A comet hitting the Moon"
+      ],
+      "a": "A meteor burning up in Earth's atmosphere"
+    },
+    {
+      "q": "Which planet is the farthest major planet from the Sun?",
+      "options": [
+        "Jupiter",
+        "Neptune",
+        "Saturn",
+        "Uranus"
+      ],
+      "a": "Neptune"
+    },
+    {
+      "q": "What was the name of the first NASA mission to land humans on the Moon?",
+      "options": [
+        "Apollo 1",
+        "Mercury 7",
+        "Gemini 4",
+        "Apollo 11"
+      ],
+      "a": "Apollo 11"
+    },
+    {
+      "q": "Who was the first human to walk on the Moon?",
+      "options": [
+        "Buzz Aldrin",
+        "John Glenn",
+        "Neil Armstrong",
+        "Yuri Gagarin"
+      ],
+      "a": "Neil Armstrong"
+    },
+    {
+      "q": "What are comets mostly made of?",
+      "options": [
+        "Solid granite",
+        "Pure hydrogen gas",
+        "Liquid metal",
+        "Ice, dust, and rock"
+      ],
+      "a": "Ice, dust, and rock"
+    },
+    {
+      "q": "Which force keeps planets in orbit around the Sun?",
+      "options": [
+        "Gravity",
+        "Magnetism",
+        "Friction",
+        "Static electricity"
+      ],
+      "a": "Gravity"
+    },
+    {
+      "q": "What is the chemical formula for water?",
+      "options": [
+        "H2O",
+        "NaCl",
+        "O2",
+        "CO2"
+      ],
+      "a": "H2O"
+    },
+    {
+      "q": "What gas makes up the largest percentage of Earth's atmosphere?",
+      "options": [
+        "Nitrogen",
+        "Argon",
+        "Carbon dioxide",
+        "Oxygen"
+      ],
+      "a": "Nitrogen"
+    },
+    {
+      "q": "What is the chemical symbol for gold?",
+      "options": [
+        "Ag",
+        "Go",
+        "Gd",
+        "Au"
+      ],
+      "a": "Au"
+    },
+    {
+      "q": "What is the chemical symbol for oxygen?",
+      "options": [
+        "Om",
+        "Og",
+        "O",
+        "Ox"
+      ],
+      "a": "O"
+    },
+    {
+      "q": "What is the chemical symbol for iron?",
+      "options": [
+        "In",
+        "Fe",
+        "Ir",
+        "I"
+      ],
+      "a": "Fe"
+    },
+    {
+      "q": "Which element is represented by the symbol Na on the periodic table?",
+      "options": [
+        "Nitrogen",
+        "Nickel",
+        "Sodium",
+        "Neon"
+      ],
+      "a": "Sodium"
+    },
+    {
+      "q": "What gas do plants primarily absorb from the air for photosynthesis?",
+      "options": [
+        "Hydrogen",
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide"
+      ],
+      "a": "Carbon dioxide"
+    },
+    {
+      "q": "What is the lightest chemical element on the periodic table?",
+      "options": [
+        "Helium",
+        "Oxygen",
+        "Hydrogen",
+        "Lithium"
+      ],
+      "a": "Hydrogen"
+    },
+    {
+      "q": "What is the common name for sodium chloride (NaCl)?",
+      "options": [
+        "Sugar",
+        "Baking soda",
+        "Table salt",
+        "Vinegar"
+      ],
+      "a": "Table salt"
+    },
+    {
+      "q": "Which liquid metal is commonly used in traditional fever thermometers?",
+      "options": [
+        "Mercury",
+        "Gallium",
+        "Lead",
+        "Zinc"
+      ],
+      "a": "Mercury"
+    },
+    {
+      "q": "What is the pH value of pure water at room temperature?",
+      "options": [
+        "14",
+        "7",
+        "5",
+        "0"
+      ],
+      "a": "7"
+    },
+    {
+      "q": "What gas gives balloons the ability to float in the air?",
+      "options": [
+        "Helium",
+        "Argon",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "a": "Helium"
+    },
+    {
+      "q": "Which element has the chemical symbol C?",
+      "options": [
+        "Carbon",
+        "Calcium",
+        "Copper",
+        "Chlorine"
+      ],
+      "a": "Carbon"
+    },
+    {
+      "q": "What is dry ice the solid form of?",
+      "options": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Water"
+      ],
+      "a": "Carbon dioxide"
+    },
+    {
+      "q": "What is the hardest naturally occurring mineral on Earth?",
+      "options": [
+        "Quartz",
+        "Granite",
+        "Diamond",
+        "Topaz"
+      ],
+      "a": "Diamond"
+    },
+    {
+      "q": "What process turns a liquid into a gas at its boiling point?",
+      "options": [
+        "Condensation",
+        "Freezing",
+        "Sublimation",
+        "Evaporation"
+      ],
+      "a": "Evaporation"
+    },
+    {
+      "q": "Which gas is essential for most fires to burn?",
+      "options": [
+        "Helium",
+        "Oxygen",
+        "Nitrogen",
+        "Neon"
+      ],
+      "a": "Oxygen"
+    },
+    {
+      "q": "What is the chemical symbol for silver?",
+      "options": [
+        "Ag",
+        "Sr",
+        "Si",
+        "Au"
+      ],
+      "a": "Ag"
+    },
+    {
+      "q": "What substance do bees produce that is primarily made of sugars like fructose and glucose?",
+      "options": [
+        "Resin",
+        "Honey",
+        "Pollen",
+        "Latex"
+      ],
+      "a": "Honey"
+    },
+    {
+      "q": "What type of substance has a pH less than 7?",
+      "options": [
+        "An inert gas",
+        "A base",
+        "A neutral salt",
+        "An acid"
+      ],
+      "a": "An acid"
+    },
+    {
+      "q": "At what temperature does water freeze at standard atmospheric pressure on the Celsius scale?",
+      "options": [
+        "-10°C",
+        "32°C",
+        "0°C",
+        "100°C"
+      ],
+      "a": "0°C"
+    },
+    {
+      "q": "At what temperature does water boil at standard atmospheric pressure on the Fahrenheit scale?",
+      "options": [
+        "180°F",
+        "100°F",
+        "212°F",
+        "200°F"
+      ],
+      "a": "212°F"
+    },
+    {
+      "q": "What force opposes the motion of two surfaces sliding against each other?",
+      "options": [
+        "Magnetism",
+        "Buoyancy",
+        "Gravity",
+        "Friction"
+      ],
+      "a": "Friction"
+    },
+    {
+      "q": "What unit is used to measure electrical power?",
+      "options": [
+        "Newton",
+        "Watt",
+        "Ohm",
+        "Volt"
+      ],
+      "a": "Watt"
+    },
+    {
+      "q": "Which travels faster: light or sound?",
+      "options": [
+        "Sound",
+        "Light",
+        "It depends only on humidity",
+        "They travel at the same speed"
+      ],
+      "a": "Light"
+    },
+    {
+      "q": "What happens when two north poles of magnets are brought close together?",
+      "options": [
+        "They cancel gravity",
+        "They repel each other",
+        "Nothing happens",
+        "They attract each other"
+      ],
+      "a": "They repel each other"
+    },
+    {
+      "q": "What instrument is used to measure temperature?",
+      "options": [
+        "Hygrometer",
+        "Barometer",
+        "Anemometer",
+        "Thermometer"
+      ],
+      "a": "Thermometer"
+    },
+    {
+      "q": "What are the three most common states of matter on Earth?",
+      "options": [
+        "Metal, wood, and stone",
+        "Hot, warm, and cold",
+        "Solid, liquid, and gas",
+        "Atom, proton, and neutron"
+      ],
+      "a": "Solid, liquid, and gas"
+    },
+    {
+      "q": "What color of visible light has the longest wavelength?",
+      "options": [
+        "Green",
+        "Red",
+        "Violet",
+        "Blue"
+      ],
+      "a": "Red"
+    },
+    {
+      "q": "What phenomenon produces a rainbow in the sky after rain?",
+      "options": [
+        "Reflection of moonlight off clouds",
+        "Static electricity in fog",
+        "Magnetic fields in the atmosphere",
+        "Refraction and dispersion of sunlight by water droplets"
+      ],
+      "a": "Refraction and dispersion of sunlight by water droplets"
+    },
+    {
+      "q": "What material is a good conductor of electricity?",
+      "options": [
+        "Dry wood",
+        "Rubber",
+        "Glass",
+        "Copper"
+      ],
+      "a": "Copper"
+    },
+    {
+      "q": "What is the unit commonly used to measure sound loudness?",
+      "options": [
+        "Hertz",
+        "Lumen",
+        "Watt",
+        "Decibel"
+      ],
+      "a": "Decibel"
+    },
+    {
+      "q": "What type of lens is thicker in the middle than at the edges?",
+      "options": [
+        "Convex lens",
+        "Prism",
+        "Flat mirror",
+        "Concave lens"
+      ],
+      "a": "Convex lens"
+    },
+    {
+      "q": "Which form of energy is stored in a stretched rubber band?",
+      "options": [
+        "Elastic potential energy",
+        "Nuclear energy",
+        "Sound energy",
+        "Thermal energy"
+      ],
+      "a": "Elastic potential energy"
+    },
+    {
+      "q": "What simple machine is a ramp an example of?",
+      "options": [
+        "Wheel and axle",
+        "Inclined plane",
+        "Lever",
+        "Pulley"
+      ],
+      "a": "Inclined plane"
+    },
+    {
+      "q": "What is the center of an atom called?",
+      "options": [
+        "Nucleus",
+        "Molecule",
+        "Electron shell",
+        "Orbital"
+      ],
+      "a": "Nucleus"
+    },
+    {
+      "q": "Which subatomic particle carries a negative electric charge?",
+      "options": [
+        "Electron",
+        "Proton",
+        "Neutron",
+        "Photon"
+      ],
+      "a": "Electron"
+    },
+    {
+      "q": "What subatomic particle has no electric charge?",
+      "options": [
+        "Proton",
+        "Electron",
+        "Positron",
+        "Neutron"
+      ],
+      "a": "Neutron"
+    },
+    {
+      "q": "What process do green plants use to make food using sunlight?",
+      "options": [
+        "Fermentation",
+        "Pollination",
+        "Respiration",
+        "Photosynthesis"
+      ],
+      "a": "Photosynthesis"
+    },
+    {
+      "q": "What green pigment allows plants to absorb sunlight?",
+      "options": [
+        "Carotene",
+        "Chlorophyll",
+        "Hemoglobin",
+        "Melanin"
+      ],
+      "a": "Chlorophyll"
+    },
+    {
+      "q": "What is the basic structural and functional unit of all living organisms?",
+      "options": [
+        "Atom",
+        "Molecule",
+        "Tissue",
+        "Cell"
+      ],
+      "a": "Cell"
+    },
+    {
+      "q": "What molecule carries genetic instructions in most living organisms?",
+      "options": [
+        "Cholesterol",
+        "Cellulose",
+        "DNA",
+        "Starch"
+      ],
+      "a": "DNA"
+    },
+    {
+      "q": "Which kingdom do mushrooms belong to?",
+      "options": [
+        "Plants",
+        "Bacteria",
+        "Fungi",
+        "Animals"
+      ],
+      "a": "Fungi"
+    },
+    {
+      "q": "What is the term for animals that eat only plants?",
+      "options": [
+        "Herbivores",
+        "Carnivores",
+        "Decomposers",
+        "Omnivores"
+      ],
+      "a": "Herbivores"
+    },
+    {
+      "q": "What is the largest living mammal on Earth?",
+      "options": [
+        "Orca",
+        "Blue whale",
+        "Giraffe",
+        "African elephant"
+      ],
+      "a": "Blue whale"
+    },
+    {
+      "q": "What gas do animals exhale as a waste product of cellular respiration?",
+      "options": [
+        "Nitrogen",
+        "Oxygen",
+        "Carbon dioxide",
+        "Methane"
+      ],
+      "a": "Carbon dioxide"
+    },
+    {
+      "q": "What do fish primarily use to breathe underwater?",
+      "options": [
+        "Lungs",
+        "Spiracles",
+        "Gills",
+        "Bladders"
+      ],
+      "a": "Gills"
+    },
+    {
+      "q": "What is the process by which a caterpillar transforms into a butterfly?",
+      "options": [
+        "Pollination",
+        "Hibernation",
+        "Germination",
+        "Metamorphosis"
+      ],
+      "a": "Metamorphosis"
+    },
+    {
+      "q": "Which part of a plant anchors it in the soil and absorbs water?",
+      "options": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Petals"
+      ],
+      "a": "Roots"
+    },
+    {
+      "q": "What type of animal is a frog?",
+      "options": [
+        "Reptile",
+        "Amphibian",
+        "Mammal",
+        "Fish"
+      ],
+      "a": "Amphibian"
+    },
+    {
+      "q": "What organelle is often called the powerhouse of the cell?",
+      "options": [
+        "Vacuole",
+        "Ribosome",
+        "Chloroplast",
+        "Mitochondrion"
+      ],
+      "a": "Mitochondrion"
+    },
+    {
+      "q": "Which insect is famous for producing silk to spin its cocoon?",
+      "options": [
+        "Honeybee",
+        "Dragonfly",
+        "Silkworm",
+        "Ladybug"
+      ],
+      "a": "Silkworm"
+    },
+    {
+      "q": "What is the largest land animal currently living on Earth?",
+      "options": [
+        "Hippopotamus",
+        "Polar bear",
+        "African bush elephant",
+        "White rhinoceros"
+      ],
+      "a": "African bush elephant"
+    },
+    {
+      "q": "Which group of animals is characterized by having feathers and laying hard-shelled eggs?",
+      "options": [
+        "Amphibians",
+        "Birds",
+        "Mammals",
+        "Reptiles"
+      ],
+      "a": "Birds"
+    },
+    {
+      "q": "What is the process of a seed sprouting into a new plant called?",
+      "options": [
+        "Transpiration",
+        "Germination",
+        "Evaporation",
+        "Decomposition"
+      ],
+      "a": "Germination"
+    },
+    {
+      "q": "Which animals are warm-blooded and feed milk to their young?",
+      "options": [
+        "Fish",
+        "Arachnids",
+        "Reptiles",
+        "Mammals"
+      ],
+      "a": "Mammals"
+    },
+    {
+      "q": "What is the outermost solid layer of the Earth called?",
+      "options": [
+        "Mantle",
+        "Inner core",
+        "Outer core",
+        "Crust"
+      ],
+      "a": "Crust"
+    },
+    {
+      "q": "What is molten rock beneath Earth's surface called?",
+      "options": [
+        "Lava",
+        "Basalt",
+        "Obsidian",
+        "Magma"
+      ],
+      "a": "Magma"
+    },
+    {
+      "q": "What is molten rock called once it erupts onto Earth's surface?",
+      "options": [
+        "Lava",
+        "Ash",
+        "Magma",
+        "Quartz"
+      ],
+      "a": "Lava"
+    },
+    {
+      "q": "What scale is traditionally used to measure the intensity of earthquakes?",
+      "options": [
+        "Kelvin scale",
+        "Richter scale",
+        "Mohs scale",
+        "Beaufort scale"
+      ],
+      "a": "Richter scale"
+    },
+    {
+      "q": "What instrument is used to measure atmospheric pressure?",
+      "options": [
+        "Seismograph",
+        "Barometer",
+        "Compass",
+        "Thermometer"
+      ],
+      "a": "Barometer"
+    },
+    {
+      "q": "What type of rock is formed from cooled and solidified magma or lava?",
+      "options": [
+        "Igneous rock",
+        "Metamorphic rock",
+        "Sedimentary rock",
+        "Limestone"
+      ],
+      "a": "Igneous rock"
+    },
+    {
+      "q": "What is the process of water falling from clouds as rain, snow, sleet, or hail?",
+      "options": [
+        "Precipitation",
+        "Erosion",
+        "Condensation",
+        "Evaporation"
+      ],
+      "a": "Precipitation"
+    },
+    {
+      "q": "Which layer of the atmosphere contains most of Earth's weather?",
+      "options": [
+        "Mesosphere",
+        "Thermosphere",
+        "Troposphere",
+        "Stratosphere"
+      ],
+      "a": "Troposphere"
+    },
+    {
+      "q": "What natural disaster is a giant ocean wave commonly triggered by an undersea earthquake?",
+      "options": [
+        "Avalanche",
+        "Drought",
+        "Tsunami",
+        "Tornado"
+      ],
+      "a": "Tsunami"
+    },
+    {
+      "q": "What is the name for a scientist who studies earthquakes?",
+      "options": [
+        "Meteorologist",
+        "Botanist",
+        "Seismologist",
+        "Astronomer"
+      ],
+      "a": "Seismologist"
+    },
+    {
+      "q": "What is the name for a scientist who studies weather and the atmosphere?",
+      "options": [
+        "Geologist",
+        "Meteorologist",
+        "Biologist",
+        "Paleontologist"
+      ],
+      "a": "Meteorologist"
+    },
+    {
+      "q": "Which ocean is the largest and deepest on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Arctic Ocean",
+        "Indian Ocean",
+        "Pacific Ocean"
+      ],
+      "a": "Pacific Ocean"
+    },
+    {
+      "q": "What is the wearing away of rock and soil by wind, water, or ice called?",
+      "options": [
+        "Condensation",
+        "Radiation",
+        "Erosion",
+        "Sublimation"
+      ],
+      "a": "Erosion"
+    },
+    {
+      "q": "Which type of cloud is typically flat, dark gray, and brings steady rain?",
+      "options": [
+        "Cumulus",
+        "Nimbostratus",
+        "Lenticular",
+        "Cirrus"
+      ],
+      "a": "Nimbostratus"
+    },
+    {
+      "q": "What mineral is the main ingredient in common beach sand?",
+      "options": [
+        "Gypsum",
+        "Quartz",
+        "Talc",
+        "Graphite"
+      ],
+      "a": "Quartz"
+    },
+    {
+      "q": "What imaginary line divides Earth into the Northern and Southern Hemispheres?",
+      "options": [
+        "International Date Line",
+        "Tropic of Cancer",
+        "Prime Meridian",
+        "Equator"
+      ],
+      "a": "Equator"
+    },
+    {
+      "q": "What fossil fuel is a black sedimentary rock formed from ancient plant matter?",
+      "options": [
+        "Limestone",
+        "Granite",
+        "Coal",
+        "Marble"
+      ],
+      "a": "Coal"
+    },
+    {
+      "q": "What layer in the stratosphere helps shield Earth from harmful ultraviolet radiation?",
+      "options": [
+        "Ozone layer",
+        "Crust",
+        "Exosphere",
+        "Ionosphere"
+      ],
+      "a": "Ozone layer"
+    },
+    {
+      "q": "What does CPU stand for in computing?",
+      "options": [
+        "Central Processing Unit",
+        "Central Print Unit",
+        "Core Program Unit",
+        "Computer Power Utility"
+      ],
+      "a": "Central Processing Unit"
+    },
+    {
+      "q": "What does RAM stand for in a computer?",
+      "options": [
+        "Rapid Application Mode",
+        "Random Access Memory",
+        "Read-Only Access Module",
+        "Remote Array Memory"
+      ],
+      "a": "Random Access Memory"
+    },
+    {
+      "q": "What does URL stand for?",
+      "options": [
+        "Unified Record List",
+        "User Reference Log",
+        "Universal Routing Link",
+        "Uniform Resource Locator"
+      ],
+      "a": "Uniform Resource Locator"
+    },
+    {
+      "q": "What does USB stand for?",
+      "options": [
+        "Unified System Bridge",
+        "User Storage Block",
+        "Ultra Speed Byte",
+        "Universal Serial Bus"
+      ],
+      "a": "Universal Serial Bus"
+    },
+    {
+      "q": "What does Wi-Fi allow devices to do?",
+      "options": [
+        "Store files in a CPU",
+        "Charge batteries without electricity",
+        "Connect to a network wirelessly",
+        "Print without ink"
+      ],
+      "a": "Connect to a network wirelessly"
+    },
+    {
+      "q": "What does PDF stand for?",
+      "options": [
+        "Printable Digital Font",
+        "Personal Data File",
+        "Public Domain Form",
+        "Portable Document Format"
+      ],
+      "a": "Portable Document Format"
+    },
+    {
+      "q": "What is the binary number system made up of?",
+      "options": [
+        "Hexadecimal pairs only",
+        "Letters A through Z",
+        "0s and 1s",
+        "Digits 0 through 9"
+      ],
+      "a": "0s and 1s"
+    },
+    {
+      "q": "How many bits are in one standard byte?",
+      "options": [
+        "4",
+        "8",
+        "10",
+        "16"
+      ],
+      "a": "8"
+    },
+    {
+      "q": "What does HTML stand for?",
+      "options": [
+        "High-Tech Machine Logic",
+        "HyperText Markup Language",
+        "Hyper Transfer Media Layer",
+        "Home Tool Messaging Link"
+      ],
+      "a": "HyperText Markup Language"
+    },
+    {
+      "q": "What is a software program designed to damage or disrupt a computer system called?",
+      "options": [
+        "Freeware",
+        "Malware",
+        "Hardware",
+        "Firmware"
+      ],
+      "a": "Malware"
+    },
+    {
+      "q": "What does GPS stand for?",
+      "options": [
+        "General Packet Service",
+        "Geographic Power Source",
+        "Guided Path Satellite",
+        "Global Positioning System"
+      ],
+      "a": "Global Positioning System"
+    },
+    {
+      "q": "What does SSD stand for in computer storage?",
+      "options": [
+        "Standard Software Data",
+        "Solid-State Drive",
+        "System Storage Disk",
+        "Serial Signal Device"
+      ],
+      "a": "Solid-State Drive"
+    },
+    {
+      "q": "What is the name of the tiny picture element that makes up a digital screen image?",
+      "options": [
+        "Cursor",
+        "Byte",
+        "Pixel",
+        "Vector"
+      ],
+      "a": "Pixel"
+    },
+    {
+      "q": "What does AI stand for in technology?",
+      "options": [
+        "Analog Interface",
+        "Artificial Intelligence",
+        "Automated Internet",
+        "Active Integration"
+      ],
+      "a": "Artificial Intelligence"
+    },
+    {
+      "q": "What company created the iPhone?",
+      "options": [
+        "Nokia",
+        "Samsung",
+        "Microsoft",
+        "Apple"
+      ],
+      "a": "Apple"
+    },
+    {
+      "q": "What operating system is developed by Microsoft for personal computers?",
+      "options": [
+        "macOS",
+        "ChromeOS",
+        "Windows",
+        "Ubuntu"
+      ],
+      "a": "Windows"
+    },
+    {
+      "q": "What does WWW stand for in web addresses?",
+      "options": [
+        "Web Work Utility",
+        "Wireless Web Window",
+        "World Wide Web",
+        "Wide World Wiring"
+      ],
+      "a": "World Wide Web"
+    },
+    {
+      "q": "What device converts digital signals from a computer so they can travel over a home internet line?",
+      "options": [
+        "Modem",
+        "Speaker",
+        "Scanner",
+        "Monitor"
+      ],
+      "a": "Modem"
+    },
+    {
+      "q": "What type of barcode is square and can store website links readable by a phone camera?",
+      "options": [
+        "UPC bar",
+        "QR code",
+        "RFID tag",
+        "IP address"
+      ],
+      "a": "QR code"
+    },
+    {
+      "q": "What does PNG stand for as an image file format?",
+      "options": [
+        "Printed New Graphic",
+        "Pixel Node Generator",
+        "Photo Negative Group",
+        "Portable Network Graphics"
+      ],
+      "a": "Portable Network Graphics"
+    },
+    {
+      "q": "What is the practice of storing and accessing data over the internet instead of a local hard drive called?",
+      "options": [
+        "Overclocking",
+        "Compiling",
+        "Defragmentation",
+        "Cloud computing"
+      ],
+      "a": "Cloud computing"
+    },
+    {
+      "q": "Who is credited with inventing the practical incandescent light bulb system?",
+      "options": [
+        "Alexander Graham Bell",
+        "Guglielmo Marconi",
+        "Thomas Edison",
+        "Wright brothers"
+      ],
+      "a": "Thomas Edison"
+    },
+    {
+      "q": "Who is widely credited with patenting the first practical telephone?",
+      "options": [
+        "Samuel Morse",
+        "Alexander Graham Bell",
+        "Thomas Edison",
+        "Nikola Tesla"
+      ],
+      "a": "Alexander Graham Bell"
+    },
+    {
+      "q": "Which brothers made the first controlled, sustained powered airplane flight in 1903?",
+      "options": [
+        "Montgolfier brothers",
+        "Grimm brothers",
+        "Orville and Wilbur Wright",
+        "Lumiere brothers"
+      ],
+      "a": "Orville and Wilbur Wright"
+    },
+    {
+      "q": "What does the abbreviation LED stand for?",
+      "options": [
+        "Laser Electron Drive",
+        "Linear Electric Device",
+        "Low-Energy Display",
+        "Light-Emitting Diode"
+      ],
+      "a": "Light-Emitting Diode"
+    },
+    {
+      "q": "What kind of energy do solar panels convert into electricity?",
+      "options": [
+        "Ocean tides",
+        "Geothermal heat",
+        "Sunlight",
+        "Wind"
+      ],
+      "a": "Sunlight"
+    },
+    {
+      "q": "What is the main purpose of a compass?",
+      "options": [
+        "To measure wind speed",
+        "To show direction using Earth's magnetic field",
+        "To calculate distance",
+        "To measure altitude"
+      ],
+      "a": "To show direction using Earth's magnetic field"
+    },
+    {
+      "q": "Who invented the movable-type printing press in Europe around 1440?",
+      "options": [
+        "Johannes Gutenberg",
+        "James Watt",
+        "Leonardo da Vinci",
+        "Galileo Galilei"
+      ],
+      "a": "Johannes Gutenberg"
+    },
+    {
+      "q": "What type of bridge uses tall towers and thick cables to hold up the roadway?",
+      "options": [
+        "Arch bridge",
+        "Suspension bridge",
+        "Truss bridge",
+        "Beam bridge"
+      ],
+      "a": "Suspension bridge"
+    },
+    {
+      "q": "What machine generates electricity by using moving air to spin large blades?",
+      "options": [
+        "Solar cell",
+        "Fuel cell",
+        "Wind turbine",
+        "Hydroelectric dam"
+      ],
+      "a": "Wind turbine"
+    },
+    {
+      "q": "What does a telescope allow astronomers to do?",
+      "options": [
+        "Measure Earth's core temperature",
+        "Hear radio waves directly",
+        "See distant objects in space more clearly",
+        "Detect underground oil"
+      ],
+      "a": "See distant objects in space more clearly"
+    },
+    {
+      "q": "What device uses a beam of focused light to read barcodes or cut materials?",
+      "options": [
+        "Resistor",
+        "Transistor",
+        "Laser",
+        "Magnet"
+      ],
+      "a": "Laser"
+    },
+    {
+      "q": "What is the name of the NASA rover that landed on Mars in 2021 to search for signs of ancient life?",
+      "options": [
+        "Cassini",
+        "Perseverance",
+        "Voyager",
+        "Apollo"
+      ],
+      "a": "Perseverance"
+    },
+    {
+      "q": "What simple tool uses a rigid bar resting on a pivot point to lift heavy loads?",
+      "options": [
+        "Wedge",
+        "Pulley",
+        "Lever",
+        "Screw"
+      ],
+      "a": "Lever"
+    },
+    {
+      "q": "What type of energy is used by a hydroelectric dam to generate electricity?",
+      "options": [
+        "Flowing water",
+        "Nuclear fission",
+        "Natural gas",
+        "Sunlight"
+      ],
+      "a": "Flowing water"
+    },
+    {
+      "q": "What device measures how fast a vehicle is traveling?",
+      "options": [
+        "Altimeter",
+        "Thermostat",
+        "Odometer",
+        "Speedometer"
+      ],
+      "a": "Speedometer"
+    },
+    {
+      "q": "In robotics, what component detects information from the environment such as light, heat, or distance?",
+      "options": [
+        "Sensor",
+        "Actuator",
+        "Battery",
+        "Chassis"
+      ],
+      "a": "Sensor"
+    },
+    {
+      "q": "What component in a robot converts electrical energy into physical movement?",
+      "options": [
+        "Microchip",
+        "Sensor",
+        "Antenna",
+        "Actuator"
+      ],
+      "a": "Actuator"
+    },
+    {
+      "q": "What invention by Alfred Nobel made construction and mining blasting more controllable?",
+      "options": [
+        "Dynamite",
+        "Steel",
+        "Cement",
+        "Gunpowder"
+      ],
+      "a": "Dynamite"
+    },
+    {
+      "q": "What type of printer builds three-dimensional objects layer by layer from a digital model?",
+      "options": [
+        "Dot-matrix printer",
+        "Inkjet printer",
+        "Thermal printer",
+        "3D printer"
+      ],
+      "a": "3D printer"
+    },
+    {
+      "q": "What navigation device uses a gyroscope or satellites to keep aircraft and ships on course?",
+      "options": [
+        "Autopilot",
+        "Barometer",
+        "Periscope",
+        "Sextant"
+      ],
+      "a": "Autopilot"
+    }
+  ],
+  "medium": [
+    {
+      "q": "Which of Newton's laws states that every action has an equal and opposite reaction?",
+      "options": [
+        "First law",
+        "Third law",
+        "Second law",
+        "Law of universal gravitation"
+      ],
+      "a": "Third law"
+    },
+    {
+      "q": "What is the approximate speed of light in a vacuum?",
+      "options": [
+        "30,000 km per second",
+        "300,000 km per second",
+        "3,000 km per second",
+        "343 meters per second"
+      ],
+      "a": "300,000 km per second"
+    },
+    {
+      "q": "What SI unit is used to measure force?",
+      "options": [
+        "Watt",
+        "Joule",
+        "Newton",
+        "Pascal"
+      ],
+      "a": "Newton"
+    },
+    {
+      "q": "What SI unit is used to measure electrical resistance?",
+      "options": [
+        "Ampere",
+        "Coulomb",
+        "Volt",
+        "Ohm"
+      ],
+      "a": "Ohm"
+    },
+    {
+      "q": "What SI unit is used to measure frequency (cycles per second)?",
+      "options": [
+        "Joule",
+        "Hertz",
+        "Decibel",
+        "Tesla"
+      ],
+      "a": "Hertz"
+    },
+    {
+      "q": "What does Ohm's Law state?",
+      "options": [
+        "Voltage equals current times resistance (V = IR)",
+        "Force equals mass times acceleration (F = ma)",
+        "Pressure is inversely proportional to volume",
+        "Energy equals mass times speed of light squared"
+      ],
+      "a": "Voltage equals current times resistance (V = IR)"
+    },
+    {
+      "q": "What is the change in frequency of a wave in relation to a moving observer called?",
+      "options": [
+        "Tunneling effect",
+        "Photoelectric effect",
+        "Coriolis effect",
+        "Doppler effect"
+      ],
+      "a": "Doppler effect"
+    },
+    {
+      "q": "Which temperature scale begins at absolute zero?",
+      "options": [
+        "Kelvin",
+        "Celsius",
+        "Rankine",
+        "Fahrenheit"
+      ],
+      "a": "Kelvin"
+    },
+    {
+      "q": "What is absolute zero in degrees Celsius?",
+      "options": [
+        "-273.15°C",
+        "0°C",
+        "-100°C",
+        "-459.67°C"
+      ],
+      "a": "-273.15°C"
+    },
+    {
+      "q": "What SI unit is used to measure energy or work?",
+      "options": [
+        "Newton",
+        "Volt",
+        "Joule",
+        "Watt"
+      ],
+      "a": "Joule"
+    },
+    {
+      "q": "What principle explains why airplanes generate lift as air flows faster over the top of a wing?",
+      "options": [
+        "Archimedes' principle",
+        "Bernoulli's principle",
+        "Pascal's principle",
+        "Heisenberg's principle"
+      ],
+      "a": "Bernoulli's principle"
+    },
+    {
+      "q": "What is the bending of a light wave as it passes from air into water called?",
+      "options": [
+        "Fission",
+        "Refraction",
+        "Diffraction",
+        "Polarization"
+      ],
+      "a": "Refraction"
+    },
+    {
+      "q": "What SI unit measures electric current?",
+      "options": [
+        "Farad",
+        "Ampere",
+        "Volt",
+        "Ohm"
+      ],
+      "a": "Ampere"
+    },
+    {
+      "q": "What law states that the pressure of a fixed amount of gas is inversely proportional to its volume at constant temperature?",
+      "options": [
+        "Boyle's law",
+        "Charles's law",
+        "Hooke's law",
+        "Snell's law"
+      ],
+      "a": "Boyle's law"
+    },
+    {
+      "q": "Which type of electromagnetic radiation has slightly shorter wavelengths than visible violet light?",
+      "options": [
+        "Ultraviolet",
+        "Microwaves",
+        "Infrared",
+        "Radio waves"
+      ],
+      "a": "Ultraviolet"
+    },
+    {
+      "q": "What is the bending and spreading of waves as they pass around an obstacle or through a narrow opening?",
+      "options": [
+        "Sublimation",
+        "Polarization",
+        "Refraction",
+        "Diffraction"
+      ],
+      "a": "Diffraction"
+    },
+    {
+      "q": "What SI unit is used to measure pressure (one newton per square meter)?",
+      "options": [
+        "Joule",
+        "Hertz",
+        "Pascal",
+        "Tesla"
+      ],
+      "a": "Pascal"
+    },
+    {
+      "q": "What is the name of the upward force exerted by a fluid on an immersed object?",
+      "options": [
+        "Buoyancy",
+        "Friction",
+        "Viscosity",
+        "Drag"
+      ],
+      "a": "Buoyancy"
+    },
+    {
+      "q": "What is the chemical symbol for potassium?",
+      "options": [
+        "Po",
+        "P",
+        "Pt",
+        "K"
+      ],
+      "a": "K"
+    },
+    {
+      "q": "What is the chemical symbol for lead?",
+      "options": [
+        "Pl",
+        "Pd",
+        "Pb",
+        "Ld"
+      ],
+      "a": "Pb"
+    },
+    {
+      "q": "What is the chemical symbol for tungsten?",
+      "options": [
+        "Tu",
+        "Tg",
+        "Tn",
+        "W"
+      ],
+      "a": "W"
+    },
+    {
+      "q": "What is the chemical symbol for tin?",
+      "options": [
+        "Ti",
+        "Sn",
+        "Tn",
+        "Si"
+      ],
+      "a": "Sn"
+    },
+    {
+      "q": "Which scientist is credited with creating the first widely recognized periodic table of elements?",
+      "options": [
+        "Antoine Lavoisier",
+        "Dmitri Mendeleev",
+        "Marie Curie",
+        "John Dalton"
+      ],
+      "a": "Dmitri Mendeleev"
+    },
+    {
+      "q": "What is the atomic number of carbon?",
+      "options": [
+        "6",
+        "8",
+        "12",
+        "14"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "What group of elements on the far right of the periodic table is known for being very unreactive?",
+      "options": [
+        "Lanthanides",
+        "Halogens",
+        "Noble gases",
+        "Alkali metals"
+      ],
+      "a": "Noble gases"
+    },
+    {
+      "q": "What type of chemical bond involves the sharing of electron pairs between atoms?",
+      "options": [
+        "Metallic bond",
+        "Hydrogen bond",
+        "Ionic bond",
+        "Covalent bond"
+      ],
+      "a": "Covalent bond"
+    },
+    {
+      "q": "What type of chemical bond forms between oppositely charged ions?",
+      "options": [
+        "Ionic bond",
+        "Nonpolar bond",
+        "Peptide bond",
+        "Covalent bond"
+      ],
+      "a": "Ionic bond"
+    },
+    {
+      "q": "What is the chemical formula for table sugar (sucrose)?",
+      "options": [
+        "C6H12O6",
+        "CaCO3",
+        "CH4",
+        "C12H22O11"
+      ],
+      "a": "C12H22O11"
+    },
+    {
+      "q": "What is the process of a solid turning directly into a gas without becoming a liquid?",
+      "options": [
+        "Deposition",
+        "Distillation",
+        "Condensation",
+        "Sublimation"
+      ],
+      "a": "Sublimation"
+    },
+    {
+      "q": "Which element is liquid at standard room temperature besides mercury?",
+      "options": [
+        "Bromine",
+        "Gallium",
+        "Cesium",
+        "Fluorine"
+      ],
+      "a": "Bromine"
+    },
+    {
+      "q": "What is the chemical formula for methane?",
+      "options": [
+        "CH4",
+        "CO2",
+        "C2H6",
+        "NH3"
+      ],
+      "a": "CH4"
+    },
+    {
+      "q": "What is the chemical symbol for copper?",
+      "options": [
+        "Cp",
+        "Cu",
+        "Co",
+        "Cr"
+      ],
+      "a": "Cu"
+    },
+    {
+      "q": "Which gas is commonly known as laughing gas?",
+      "options": [
+        "Carbon monoxide",
+        "Nitrous oxide",
+        "Nitric oxide",
+        "Sulfur dioxide"
+      ],
+      "a": "Nitrous oxide"
+    },
+    {
+      "q": "What name is given to atoms of the same element that have different numbers of neutrons?",
+      "options": [
+        "Isotopes",
+        "Isomers",
+        "Ions",
+        "Allotropes"
+      ],
+      "a": "Isotopes"
+    },
+    {
+      "q": "Which element is added to steel to make stainless steel resistant to rust?",
+      "options": [
+        "Chromium",
+        "Tin",
+        "Zinc",
+        "Lead"
+      ],
+      "a": "Chromium"
+    },
+    {
+      "q": "What is the chemical formula for ammonia?",
+      "options": [
+        "CH3OH",
+        "NO2",
+        "H2SO4",
+        "NH3"
+      ],
+      "a": "NH3"
+    },
+    {
+      "q": "What is the name of Saturn's largest moon?",
+      "options": [
+        "Titan",
+        "Ganymede",
+        "Enceladus",
+        "Europa"
+      ],
+      "a": "Titan"
+    },
+    {
+      "q": "What is the largest moon in our solar system?",
+      "options": [
+        "Titan",
+        "Ganymede",
+        "Phobos",
+        "Io"
+      ],
+      "a": "Ganymede"
+    },
+    {
+      "q": "Which spacecraft became the first human-made object to enter interstellar space in 2012?",
+      "options": [
+        "Voyager 2",
+        "New Horizons",
+        "Voyager 1",
+        "Pioneer 10"
+      ],
+      "a": "Voyager 1"
+    },
+    {
+      "q": "Which space telescope launched in December 2021 primarily observes the universe in infrared light?",
+      "options": [
+        "Hubble Space Telescope",
+        "James Webb Space Telescope",
+        "Chandra X-ray Observatory",
+        "TESS"
+      ],
+      "a": "James Webb Space Telescope"
+    },
+    {
+      "q": "What is the boundary around a black hole beyond which nothing, not even light, can escape?",
+      "options": [
+        "Photon sphere",
+        "Accretion disk",
+        "Event horizon",
+        "Singularity"
+      ],
+      "a": "Event horizon"
+    },
+    {
+      "q": "What was the name of the first artificial satellite launched into Earth orbit in 1957?",
+      "options": [
+        "Sputnik 1",
+        "Vanguard 1",
+        "Explorer 1",
+        "Luna 1"
+      ],
+      "a": "Sputnik 1"
+    },
+    {
+      "q": "Who was the first human to journey into outer space?",
+      "options": [
+        "Alan Shepard",
+        "Neil Armstrong",
+        "Yuri Gagarin",
+        "Valentina Tereshkova"
+      ],
+      "a": "Yuri Gagarin"
+    },
+    {
+      "q": "Who was the first woman to travel into space?",
+      "options": [
+        "Mae Jemison",
+        "Valentina Tereshkova",
+        "Sally Ride",
+        "Svetlana Savitskaya"
+      ],
+      "a": "Valentina Tereshkova"
+    },
+    {
+      "q": "What is the nearest known star system to our Sun?",
+      "options": [
+        "Barnard's Star",
+        "Alpha Centauri",
+        "Sirius",
+        "Betelgeuse"
+      ],
+      "a": "Alpha Centauri"
+    },
+    {
+      "q": "What NASA spacecraft performed the first flyby of Pluto in 2015?",
+      "options": [
+        "New Horizons",
+        "Galileo",
+        "Cassini",
+        "Juno"
+      ],
+      "a": "New Horizons"
+    },
+    {
+      "q": "Which moon of Jupiter is famous for having a subsurface liquid water ocean beneath an icy crust?",
+      "options": [
+        "Io",
+        "Europa",
+        "Callisto",
+        "Titan"
+      ],
+      "a": "Europa"
+    },
+    {
+      "q": "What is the name of the giant storm system that has raged on Jupiter for centuries?",
+      "options": [
+        "Polar Hexagon",
+        "Dark Vortex",
+        "Great Red Spot",
+        "Equatorial Eye"
+      ],
+      "a": "Great Red Spot"
+    },
+    {
+      "q": "What is the approximate distance from Earth to the Sun, known as 1 astronomical unit (AU)?",
+      "options": [
+        "1.5 billion kilometers",
+        "150 million kilometers",
+        "15 million kilometers",
+        "384,000 kilometers"
+      ],
+      "a": "150 million kilometers"
+    },
+    {
+      "q": "What is the name of the ring of icy bodies orbiting the Sun beyond Neptune?",
+      "options": [
+        "Kuiper Belt",
+        "Oort Cloud",
+        "Asteroid Belt",
+        "Van Allen Belt"
+      ],
+      "a": "Kuiper Belt"
+    },
+    {
+      "q": "Which planet has the most prominent polar hexagonal cloud pattern in our solar system?",
+      "options": [
+        "Neptune",
+        "Saturn",
+        "Uranus",
+        "Jupiter"
+      ],
+      "a": "Saturn"
+    },
+    {
+      "q": "What type of star remnant is formed when a massive star collapses in a supernova and leaves a super-dense core?",
+      "options": [
+        "Red giant",
+        "Brown dwarf",
+        "White dwarf",
+        "Neutron star or black hole"
+      ],
+      "a": "Neutron star or black hole"
+    },
+    {
+      "q": "Which Apollo mission suffered an oxygen tank explosion on the way to the Moon but returned its crew safely?",
+      "options": [
+        "Apollo 17",
+        "Apollo 10",
+        "Apollo 12",
+        "Apollo 13"
+      ],
+      "a": "Apollo 13"
+    },
+    {
+      "q": "What is the name of Mars's tallest volcano, which is also the largest known volcano in the solar system?",
+      "options": [
+        "Maxwell Montes",
+        "Olympus Mons",
+        "Tharsis Tholus",
+        "Mauna Kea"
+      ],
+      "a": "Olympus Mons"
+    },
+    {
+      "q": "What is the process by which a cell divides into two genetically identical daughter cells?",
+      "options": [
+        "Translation",
+        "Osmosis",
+        "Meiosis",
+        "Mitosis"
+      ],
+      "a": "Mitosis"
+    },
+    {
+      "q": "What is the cell division process that produces gametes (sperm and egg cells) with half the chromosome number?",
+      "options": [
+        "Budding",
+        "Mitosis",
+        "Meiosis",
+        "Binary fission"
+      ],
+      "a": "Meiosis"
+    },
+    {
+      "q": "What is the movement of water molecules across a semipermeable membrane from lower to higher solute concentration?",
+      "options": [
+        "Osmosis",
+        "Transcription",
+        "Active transport",
+        "Endocytosis"
+      ],
+      "a": "Osmosis"
+    },
+    {
+      "q": "Which scientists described the double-helix structure of DNA in 1953, aided by Rosalind Franklin's X-ray data?",
+      "options": [
+        "James Watson and Francis Crick",
+        "Linus Pauling and Erwin Chargaff",
+        "Gregor Mendel and Charles Darwin",
+        "Louis Pasteur and Robert Koch"
+      ],
+      "a": "James Watson and Francis Crick"
+    },
+    {
+      "q": "Who is known as the father of modern genetics for his pea plant inheritance experiments?",
+      "options": [
+        "Alfred Russel Wallace",
+        "Carl Linnaeus",
+        "Charles Darwin",
+        "Gregor Mendel"
+      ],
+      "a": "Gregor Mendel"
+    },
+    {
+      "q": "What organelle is responsible for synthesizing proteins in a cell?",
+      "options": [
+        "Golgi apparatus",
+        "Peroxisome",
+        "Lysosome",
+        "Ribosome"
+      ],
+      "a": "Ribosome"
+    },
+    {
+      "q": "What is the main energy currency molecule used by living cells?",
+      "options": [
+        "DNA",
+        "NADPH",
+        "RNA",
+        "ATP"
+      ],
+      "a": "ATP"
+    },
+    {
+      "q": "What type of organism converts nitrogen gas from the air into usable nitrogen compounds in soil?",
+      "options": [
+        "Mosses",
+        "Lichens",
+        "Earthworms",
+        "Nitrogen-fixing bacteria"
+      ],
+      "a": "Nitrogen-fixing bacteria"
+    },
+    {
+      "q": "In which organelle does photosynthesis occur inside plant cells?",
+      "options": [
+        "Mitochondrion",
+        "Endoplasmic reticulum",
+        "Nucleolus",
+        "Chloroplast"
+      ],
+      "a": "Chloroplast"
+    },
+    {
+      "q": "Which biologist developed the modern binomial system of scientific naming (Genus species)?",
+      "options": [
+        "Gregor Mendel",
+        "Louis Pasteur",
+        "Carl Linnaeus",
+        "Charles Darwin"
+      ],
+      "a": "Carl Linnaeus"
+    },
+    {
+      "q": "What is the term for a permanent change in the DNA sequence of an organism?",
+      "options": [
+        "Transcription",
+        "Adaptation",
+        "Mitosis",
+        "Mutation"
+      ],
+      "a": "Mutation"
+    },
+    {
+      "q": "Which gas is released as a byproduct during the light-dependent reactions of photosynthesis?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Methane"
+      ],
+      "a": "Oxygen"
+    },
+    {
+      "q": "What is the process of copying a segment of DNA into messenger RNA (mRNA)?",
+      "options": [
+        "Translation",
+        "Splicing",
+        "Transcription",
+        "Replication"
+      ],
+      "a": "Transcription"
+    },
+    {
+      "q": "What term describes animals that regulate their body temperature mainly through external heat sources?",
+      "options": [
+        "Autotrophs",
+        "Ectotherms",
+        "Heterotrophs",
+        "Endotherms"
+      ],
+      "a": "Ectotherms"
+    },
+    {
+      "q": "Which scientist disproved spontaneous generation and developed pasteurization?",
+      "options": [
+        "Robert Hooke",
+        "Edward Jenner",
+        "Alexander Fleming",
+        "Louis Pasteur"
+      ],
+      "a": "Louis Pasteur"
+    },
+    {
+      "q": "What symbiotic organism is formed by a fungus living together with an alga or cyanobacterium?",
+      "options": [
+        "Coral",
+        "Lichen",
+        "Fern",
+        "Kelp"
+      ],
+      "a": "Lichen"
+    },
+    {
+      "q": "What theory explains how Earth's outer shell is divided into large moving plates?",
+      "options": [
+        "Uniformitarianism",
+        "Isostasy",
+        "Continental subsidence",
+        "Plate tectonics"
+      ],
+      "a": "Plate tectonics"
+    },
+    {
+      "q": "What was the name of the ancient supercontinent that existed around 250 million years ago?",
+      "options": [
+        "Rodinia",
+        "Laurasia",
+        "Gondwana",
+        "Pangaea"
+      ],
+      "a": "Pangaea"
+    },
+    {
+      "q": "What is the deepest known oceanic trench on Earth?",
+      "options": [
+        "Tonga Trench",
+        "Java Trench",
+        "Puerto Rico Trench",
+        "Mariana Trench"
+      ],
+      "a": "Mariana Trench"
+    },
+    {
+      "q": "What is the name of the apparent deflection of moving winds and ocean currents caused by Earth's rotation?",
+      "options": [
+        "Coriolis effect",
+        "Doppler effect",
+        "Venturi effect",
+        "Greenhouse effect"
+      ],
+      "a": "Coriolis effect"
+    },
+    {
+      "q": "What scale rates mineral hardness from 1 (talc) to 10 (diamond)?",
+      "options": [
+        "Fujita scale",
+        "Richter scale",
+        "Mohs scale",
+        "Saffir-Simpson scale"
+      ],
+      "a": "Mohs scale"
+    },
+    {
+      "q": "Which scale is used to categorize hurricane wind speeds from Category 1 to Category 5?",
+      "options": [
+        "Beaufort scale",
+        "Mercalli scale",
+        "Enhanced Fujita scale",
+        "Saffir-Simpson scale"
+      ],
+      "a": "Saffir-Simpson scale"
+    },
+    {
+      "q": "What type of rock forms when existing rock is transformed by intense heat and pressure without melting?",
+      "options": [
+        "Basalt",
+        "Sedimentary rock",
+        "Igneous rock",
+        "Metamorphic rock"
+      ],
+      "a": "Metamorphic rock"
+    },
+    {
+      "q": "What is the boundary between two tectonic plates that are sliding horizontally past each other called?",
+      "options": [
+        "Divergent boundary",
+        "Transform boundary",
+        "Convergent boundary",
+        "Subduction zone"
+      ],
+      "a": "Transform boundary"
+    },
+    {
+      "q": "What climate pattern involves periodic warming of sea surface temperatures in the central and eastern tropical Pacific?",
+      "options": [
+        "Jet stream",
+        "La Nina",
+        "El Nino",
+        "Monsoon"
+      ],
+      "a": "El Nino"
+    },
+    {
+      "q": "Which layer of Earth's atmosphere contains the ozone layer?",
+      "options": [
+        "Stratosphere",
+        "Mesosphere",
+        "Troposphere",
+        "Exosphere"
+      ],
+      "a": "Stratosphere"
+    },
+    {
+      "q": "What is the process of liquid water turning into water vapor from plant leaves?",
+      "options": [
+        "Percolation",
+        "Transpiration",
+        "Condensation",
+        "Sublimation"
+      ],
+      "a": "Transpiration"
+    },
+    {
+      "q": "What is the point on Earth's surface directly above the focus of an earthquake?",
+      "options": [
+        "Syncline",
+        "Fault scarp",
+        "Hypocenter",
+        "Epicenter"
+      ],
+      "a": "Epicenter"
+    },
+    {
+      "q": "What geological era is known as the Age of Dinosaurs?",
+      "options": [
+        "Mesozoic Era",
+        "Cenozoic Era",
+        "Precambrian",
+        "Paleozoic Era"
+      ],
+      "a": "Mesozoic Era"
+    },
+    {
+      "q": "What is the most abundant gas in dry air after nitrogen and oxygen?",
+      "options": [
+        "Helium",
+        "Carbon dioxide",
+        "Argon",
+        "Neon"
+      ],
+      "a": "Argon"
+    },
+    {
+      "q": "Who invented the World Wide Web in 1989 while working at CERN?",
+      "options": [
+        "Bill Gates",
+        "Vint Cerf",
+        "Tim Berners-Lee",
+        "Marc Andreessen"
+      ],
+      "a": "Tim Berners-Lee"
+    },
+    {
+      "q": "Who is widely recognized as writing the first algorithm intended for a mechanical computer (Babbage's Analytical Engine)?",
+      "options": [
+        "Ada Lovelace",
+        "Alan Turing",
+        "Katherine Johnson",
+        "Grace Hopper"
+      ],
+      "a": "Ada Lovelace"
+    },
+    {
+      "q": "What does HTTP stand for?",
+      "options": [
+        "HyperText Transfer Protocol",
+        "Hyper Transfer Tool Program",
+        "High Transmission Text Port",
+        "Host Terminal Transfer Process"
+      ],
+      "a": "HyperText Transfer Protocol"
+    },
+    {
+      "q": "What programming language was created by Guido van Rossum and first released in 1991?",
+      "options": [
+        "Java",
+        "C++",
+        "Ruby",
+        "Python"
+      ],
+      "a": "Python"
+    },
+    {
+      "q": "What open-source operating system kernel did Linus Torvalds release in 1991?",
+      "options": [
+        "Solaris",
+        "BSD",
+        "Android",
+        "Linux"
+      ],
+      "a": "Linux"
+    },
+    {
+      "q": "What does DNS stand for on the internet?",
+      "options": [
+        "Data Network Service",
+        "Domain Name System",
+        "Digital Node Server",
+        "Direct Name Socket"
+      ],
+      "a": "Domain Name System"
+    },
+    {
+      "q": "What does SQL stand for in database management?",
+      "options": [
+        "Structured Query Language",
+        "Simple Queue Logic",
+        "Standard Quality Link",
+        "System Query Layer"
+      ],
+      "a": "Structured Query Language"
+    },
+    {
+      "q": "What does CSS stand for in web development?",
+      "options": [
+        "Computer Screen System",
+        "Creative Script Syntax",
+        "Cascading Style Sheets",
+        "Central Styling Standard"
+      ],
+      "a": "Cascading Style Sheets"
+    },
+    {
+      "q": "Which pioneering computer scientist developed the concept of the universal Turing machine?",
+      "options": [
+        "Konrad Zuse",
+        "John von Neumann",
+        "Alan Turing",
+        "Claude Shannon"
+      ],
+      "a": "Alan Turing"
+    },
+    {
+      "q": "What company originally introduced the Java programming language in 1995?",
+      "options": [
+        "Sun Microsystems",
+        "IBM",
+        "Oracle",
+        "Microsoft"
+      ],
+      "a": "Sun Microsystems"
+    },
+    {
+      "q": "What observation predicts that the number of transistors on an integrated circuit roughly doubles every two years?",
+      "options": [
+        "Moore's Law",
+        "Amdahl's Law",
+        "Metcalfe's Law",
+        "Ohm's Law"
+      ],
+      "a": "Moore's Law"
+    },
+    {
+      "q": "What is the hexadecimal (base-16) representation of the decimal number 15?",
+      "options": [
+        "F",
+        "E",
+        "10",
+        "A"
+      ],
+      "a": "F"
+    },
+    {
+      "q": "What does IP stand for in IP address?",
+      "options": [
+        "Internet Protocol",
+        "Internal Port",
+        "Index Pointer",
+        "Integrated Packet"
+      ],
+      "a": "Internet Protocol"
+    },
+    {
+      "q": "What does BIOS stand for in a PC?",
+      "options": [
+        "Basic Input/Output System",
+        "Base Internal OS",
+        "Binary Integrated Operating Software",
+        "Boot Index Output Service"
+      ],
+      "a": "Basic Input/Output System"
+    },
+    {
+      "q": "Which early distributed version control system was created by Linus Torvalds in 2005 for Linux kernel development?",
+      "options": [
+        "CVS",
+        "Mercurial",
+        "Git",
+        "Subversion"
+      ],
+      "a": "Git"
+    },
+    {
+      "q": "What does VPN stand for?",
+      "options": [
+        "Verified Public Node",
+        "Variable Protocol Network",
+        "Virtual Private Network",
+        "Virtual Packet Navigation"
+      ],
+      "a": "Virtual Private Network"
+    },
+    {
+      "q": "Which inventor developed the alternating current (AC) induction motor and polyphase power system?",
+      "options": [
+        "James Watt",
+        "Michael Faraday",
+        "Nikola Tesla",
+        "Thomas Edison"
+      ],
+      "a": "Nikola Tesla"
+    },
+    {
+      "q": "What semiconductor component invented at Bell Labs in 1947 replaced bulky vacuum tubes?",
+      "options": [
+        "Transistor",
+        "Capacitor",
+        "Photodiode",
+        "Inductor"
+      ],
+      "a": "Transistor"
+    },
+    {
+      "q": "What term describes a robot's ability to navigate and build a map of an unknown environment at the same time?",
+      "options": [
+        "PWM",
+        "PID",
+        "CAD",
+        "SLAM"
+      ],
+      "a": "SLAM"
+    },
+    {
+      "q": "What does LIDAR stand for in robotics and autonomous vehicles?",
+      "options": [
+        "Linear Imaging Distance and Range",
+        "Light Detection and Ranging",
+        "Light Index Detection and Relay",
+        "Laser Infrared Data Array Radar"
+      ],
+      "a": "Light Detection and Ranging"
+    },
+    {
+      "q": "Who invented the first widely successful practical steam engine with a separate condenser?",
+      "options": [
+        "George Stephenson",
+        "Robert Fulton",
+        "James Watt",
+        "Isambard Kingdom Brunel"
+      ],
+      "a": "James Watt"
+    },
+    {
+      "q": "What does CAD stand for in engineering design?",
+      "options": [
+        "Central Assembly Diagram",
+        "Component Analysis Data",
+        "Computer-Aided Design",
+        "Controlled Automated Drafting"
+      ],
+      "a": "Computer-Aided Design"
+    },
+    {
+      "q": "Which scientist discovered electromagnetic induction, laying the foundation for electric generators?",
+      "options": [
+        "Andre-Marie Ampere",
+        "Michael Faraday",
+        "Heinrich Hertz",
+        "Alessandro Volta"
+      ],
+      "a": "Michael Faraday"
+    },
+    {
+      "q": "What robotic spacecraft landed on Mars in 2012 and used a sky-crane maneuver?",
+      "options": [
+        "Spirit",
+        "Opportunity",
+        "Curiosity",
+        "Sojourner"
+      ],
+      "a": "Curiosity"
+    },
+    {
+      "q": "In control engineering, what do the letters PID stand for in a PID controller?",
+      "options": [
+        "Proportional-Integral-Derivative",
+        "Phase-Inverse-Damping",
+        "Pulse-Input-Digital",
+        "Power-Inductance-Delay"
+      ],
+      "a": "Proportional-Integral-Derivative"
+    },
+    {
+      "q": "What does GSM stand for in mobile communications?",
+      "options": [
+        "Gigabit Subscriber Mode",
+        "Global System for Mobile Communications",
+        "General Signal Modulation",
+        "Global Satellite Mesh"
+      ],
+      "a": "Global System for Mobile Communications"
+    },
+    {
+      "q": "What is the name of the autonomous underwater or surface vehicle category that operates without a human operator?",
+      "options": [
+        "Hydraulic press",
+        "Gantry crane",
+        "Teleoperated arm",
+        "Unmanned vehicle"
+      ],
+      "a": "Unmanned vehicle"
+    }
+  ],
+  "hard": [
+    {
+      "q": "What phenomenon explains why an object traveling faster than the speed of sound creates a loud shockwave?",
+      "options": [
+        "Mach reflection",
+        "Acoustic resonance",
+        "Doppler shift",
+        "Sonic boom"
+      ],
+      "a": "Sonic boom"
+    },
+    {
+      "q": "What is the name of the process by which light bounces completely inside an optical fiber instead of escaping?",
+      "options": [
+        "Total internal reflection",
+        "Thermal scattering",
+        "Polarization",
+        "Diffraction"
+      ],
+      "a": "Total internal reflection"
+    },
+    {
+      "q": "What is the time required for half of the atoms in a radioactive sample to decay called?",
+      "options": [
+        "Half-life",
+        "Decay constant",
+        "Binding energy",
+        "Critical mass"
+      ],
+      "a": "Half-life"
+    },
+    {
+      "q": "What state of matter is formed when gas is heated so much that electrons separate from atoms, making it electrically conductive?",
+      "options": [
+        "Liquid crystal",
+        "Superfluid",
+        "Plasma",
+        "Bose-Einstein condensate"
+      ],
+      "a": "Plasma"
+    },
+    {
+      "q": "What is the minimum speed an object must reach to break free from a planet's gravitational pull without further propulsion?",
+      "options": [
+        "Orbital speed",
+        "Event horizon",
+        "Terminal velocity",
+        "Escape velocity"
+      ],
+      "a": "Escape velocity"
+    },
+    {
+      "q": "What term describes the maximum constant speed a falling object reaches when air resistance balances gravity?",
+      "options": [
+        "Centripetal force",
+        "Escape velocity",
+        "Terminal velocity",
+        "Critical speed"
+      ],
+      "a": "Terminal velocity"
+    },
+    {
+      "q": "What property allows certain metals cooled near absolute zero to conduct electricity with zero resistance?",
+      "options": [
+        "Static induction",
+        "Magnetism",
+        "Superconductivity",
+        "Semiconductivity"
+      ],
+      "a": "Superconductivity"
+    },
+    {
+      "q": "What scientific law states that energy cannot be created or destroyed, only converted from one form to another?",
+      "options": [
+        "First law of thermodynamics",
+        "Snell's law",
+        "Second law of thermodynamics",
+        "Coulomb's law"
+      ],
+      "a": "First law of thermodynamics"
+    },
+    {
+      "q": "What famous thought experiment by Erwin Schrodinger illustrates the paradox of quantum superposition?",
+      "options": [
+        "Maxwell's demon",
+        "Schrodinger's cat",
+        "Twin paradox",
+        "Fermi paradox"
+      ],
+      "a": "Schrodinger's cat"
+    },
+    {
+      "q": "What effect occurs when electrons are knocked loose from a metal surface by shining high-frequency light on it?",
+      "options": [
+        "Greenhouse effect",
+        "Coriolis effect",
+        "Photoelectric effect",
+        "Venturi effect"
+      ],
+      "a": "Photoelectric effect"
+    },
+    {
+      "q": "What is the unit used to measure the energy value of food and heat (equal to the energy to raise 1 gram of water by 1°C)?",
+      "options": [
+        "Pascal",
+        "Calorie",
+        "Watt",
+        "Volt"
+      ],
+      "a": "Calorie"
+    },
+    {
+      "q": "What nuclear reaction powers the Sun by combining lighter atomic nuclei into heavier ones?",
+      "options": [
+        "Chemical combustion",
+        "Nuclear fission",
+        "Nuclear fusion",
+        "Radioactive decay"
+      ],
+      "a": "Nuclear fusion"
+    },
+    {
+      "q": "What substance speeds up a chemical reaction without being permanently consumed in the process?",
+      "options": [
+        "Catalyst",
+        "Electrolyte",
+        "Isotope",
+        "Solvent"
+      ],
+      "a": "Catalyst"
+    },
+    {
+      "q": "What type of chemical reaction releases heat energy into its surroundings?",
+      "options": [
+        "Photolysis",
+        "Neutralization only",
+        "Endothermic reaction",
+        "Exothermic reaction"
+      ],
+      "a": "Exothermic reaction"
+    },
+    {
+      "q": "What type of chemical reaction absorbs heat energy from its surroundings, making the container feel cold?",
+      "options": [
+        "Combustion",
+        "Oxidation",
+        "Exothermic reaction",
+        "Endothermic reaction"
+      ],
+      "a": "Endothermic reaction"
+    },
+    {
+      "q": "How many times more acidic is a solution with a pH of 3 compared to a solution with a pH of 4?",
+      "options": [
+        "10 times",
+        "2 times",
+        "100 times",
+        "1 time"
+      ],
+      "a": "10 times"
+    },
+    {
+      "q": "Which radioactive isotope of carbon is widely used to estimate the age of ancient organic artifacts?",
+      "options": [
+        "Carbon-14",
+        "Carbon-12",
+        "Carbon-13",
+        "Carbon-16"
+      ],
+      "a": "Carbon-14"
+    },
+    {
+      "q": "Bronze is an alloy primarily made by combining copper with which other metal?",
+      "options": [
+        "Zinc",
+        "Lead",
+        "Nickel",
+        "Tin"
+      ],
+      "a": "Tin"
+    },
+    {
+      "q": "Brass is an alloy primarily made by combining copper with which other metal?",
+      "options": [
+        "Aluminum",
+        "Silver",
+        "Zinc",
+        "Tin"
+      ],
+      "a": "Zinc"
+    },
+    {
+      "q": "What highly reactive group of elements on the periodic table includes fluorine, chlorine, bromine, and iodine?",
+      "options": [
+        "Alkali metals",
+        "Halogens",
+        "Noble gases",
+        "Transition metals"
+      ],
+      "a": "Halogens"
+    },
+    {
+      "q": "What do chemists call a large molecule made up of many repeating smaller units linked together, such as plastic or nylon?",
+      "options": [
+        "Polymer",
+        "Electrolyte",
+        "Isomer",
+        "Mineral"
+      ],
+      "a": "Polymer"
+    },
+    {
+      "q": "What process uses an electric current to drive a non-spontaneous chemical reaction, such as splitting water into hydrogen and oxygen?",
+      "options": [
+        "Electrolysis",
+        "Distillation",
+        "Chromatography",
+        "Fermentation"
+      ],
+      "a": "Electrolysis"
+    },
+    {
+      "q": "What is the name of the process by which iron reacts with oxygen and moisture over time to form rust?",
+      "options": [
+        "Oxidation",
+        "Reduction",
+        "Hydrogenation",
+        "Sublimation"
+      ],
+      "a": "Oxidation"
+    },
+    {
+      "q": "Which versatile form of pure carbon consists of a single layer of atoms arranged in a flat honeycomb lattice?",
+      "options": [
+        "Graphene",
+        "Quartz",
+        "Silicon",
+        "Amber"
+      ],
+      "a": "Graphene"
+    },
+    {
+      "q": "What are the names of the two small moons orbiting Mars?",
+      "options": [
+        "Titan and Rhea",
+        "Phobos and Deimos",
+        "Io and Europa",
+        "Triton and Charon"
+      ],
+      "a": "Phobos and Deimos"
+    },
+    {
+      "q": "Which planet rotates backward (retrograde) relative to most other planets, so the Sun rises in the west and sets in the east?",
+      "options": [
+        "Saturn",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "a": "Venus"
+    },
+    {
+      "q": "What is the name of the gold-plated phonograph record carried aboard both Voyager spacecraft to communicate Earth's story?",
+      "options": [
+        "Apollo Disk",
+        "Pioneer Plaque",
+        "Hubble Archive",
+        "Voyager Golden Record"
+      ],
+      "a": "Voyager Golden Record"
+    },
+    {
+      "q": "Which astronomer first observed the four largest moons of Jupiter through a telescope in 1610?",
+      "options": [
+        "Tycho Brahe",
+        "Galileo Galilei",
+        "Johannes Kepler",
+        "Nicolaus Copernicus"
+      ],
+      "a": "Galileo Galilei"
+    },
+    {
+      "q": "Which German astronomer formulated the three laws describing the elliptical orbits of planets around the Sun?",
+      "options": [
+        "Johannes Kepler",
+        "Galileo Galilei",
+        "Isaac Newton",
+        "Edwin Hubble"
+      ],
+      "a": "Johannes Kepler"
+    },
+    {
+      "q": "What is the hypothetical vast spherical shell of icy bodies surrounding our solar system far beyond the Kuiper Belt?",
+      "options": [
+        "Oort Cloud",
+        "Asteroid Belt",
+        "Van Allen Belt",
+        "Local Bubble"
+      ],
+      "a": "Oort Cloud"
+    },
+    {
+      "q": "What is the name of the apparent paradox asking why, given the vast size and age of the universe, we have not yet detected extraterrestrial civilizations?",
+      "options": [
+        "Olbers' paradox",
+        "Fermi paradox",
+        "Twin paradox",
+        "Grandfather paradox"
+      ],
+      "a": "Fermi paradox"
+    },
+    {
+      "q": "What astronomical phenomenon occurs when the Moon passes directly between Earth and the Sun, blocking the Sun's light?",
+      "options": [
+        "Solar eclipse",
+        "Equinox",
+        "Lunar eclipse",
+        "Solstice"
+      ],
+      "a": "Solar eclipse"
+    },
+    {
+      "q": "What type of star remnant is a rapidly spinning, highly magnetized neutron star that emits beams of radiation?",
+      "options": [
+        "Nebula",
+        "Brown dwarf",
+        "Red giant",
+        "Pulsar"
+      ],
+      "a": "Pulsar"
+    },
+    {
+      "q": "What is the glowing stream of charged particles flowing outward from the Sun's upper atmosphere called?",
+      "options": [
+        "Aurora",
+        "Cosmic ray",
+        "Solar wind",
+        "Coronal mass"
+      ],
+      "a": "Solar wind"
+    },
+    {
+      "q": "Which planet has a density lower than liquid water—meaning it would theoretically float in a giant bathtub?",
+      "options": [
+        "Neptune",
+        "Jupiter",
+        "Saturn",
+        "Earth"
+      ],
+      "a": "Saturn"
+    },
+    {
+      "q": "What space agency built and operates the Ariane family of rockets primarily launched from French Guiana?",
+      "options": [
+        "JAXA",
+        "European Space Agency (ESA)",
+        "NASA",
+        "ISRO"
+      ],
+      "a": "European Space Agency (ESA)"
+    },
+    {
+      "q": "Which nitrogenous base is found in RNA instead of thymine, which is found in DNA?",
+      "options": [
+        "Uracil",
+        "Cytosine",
+        "Guanine",
+        "Adenine"
+      ],
+      "a": "Uracil"
+    },
+    {
+      "q": "What term describes the ability of an organism to maintain stable internal conditions despite changes in its external environment?",
+      "options": [
+        "Metamorphosis",
+        "Homeostasis",
+        "Symbiosis",
+        "Photosynthesis"
+      ],
+      "a": "Homeostasis"
+    },
+    {
+      "q": "What ecological term describes a species on which other species in an ecosystem largely depend, such that its removal causes drastic changes?",
+      "options": [
+        "Pioneer species",
+        "Invasive species",
+        "Apex scavenger",
+        "Keystone species"
+      ],
+      "a": "Keystone species"
+    },
+    {
+      "q": "Who discovered penicillin in 1928 after noticing mold inhibiting bacteria in a Petri dish?",
+      "options": [
+        "Louis Pasteur",
+        "Robert Koch",
+        "Edward Jenner",
+        "Alexander Fleming"
+      ],
+      "a": "Alexander Fleming"
+    },
+    {
+      "q": "Who pioneered the first widely used vaccine—for smallpox—in 1796 using cowpox?",
+      "options": [
+        "Marie Curie",
+        "Alexander Fleming",
+        "Edward Jenner",
+        "Jonas Salk"
+      ],
+      "a": "Edward Jenner"
+    },
+    {
+      "q": "Which marine biologist and author wrote the influential 1962 book 'Silent Spring' exposing the environmental dangers of pesticides like DDT?",
+      "options": [
+        "Rachel Carson",
+        "Jane Goodall",
+        "Rosalind Franklin",
+        "Sylvia Earle"
+      ],
+      "a": "Rachel Carson"
+    },
+    {
+      "q": "What process describes how certain organisms like fireflies and deep-sea anglerfish produce their own light through chemical reactions?",
+      "options": [
+        "Phosphorescence",
+        "Incandescence",
+        "Bioluminescence",
+        "Fluorescence"
+      ],
+      "a": "Bioluminescence"
+    },
+    {
+      "q": "Which English naturalist independently developed a theory of evolution by natural selection alongside Charles Darwin?",
+      "options": [
+        "Gregor Mendel",
+        "Alfred Russel Wallace",
+        "Thomas Huxley",
+        "Carl Linnaeus"
+      ],
+      "a": "Alfred Russel Wallace"
+    },
+    {
+      "q": "What is the name for a biological relationship in which two different species both benefit from living closely together?",
+      "options": [
+        "Predation",
+        "Mutualism",
+        "Competition",
+        "Parasitism"
+      ],
+      "a": "Mutualism"
+    },
+    {
+      "q": "What scientific field studies the naming, classification, and evolutionary relationships of living organisms?",
+      "options": [
+        "Cartography",
+        "Geology",
+        "Taxonomy",
+        "Meteorology"
+      ],
+      "a": "Taxonomy"
+    },
+    {
+      "q": "What natural phenomenon causes colorful lights like the Aurora Borealis when solar particles collide with Earth's upper atmosphere?",
+      "options": [
+        "Volcanic ash scattering sunlight",
+        "Lightning in the troposphere",
+        "Geomagnetic interaction with atmospheric gases",
+        "Reflection of moonlight off ice crystals"
+      ],
+      "a": "Geomagnetic interaction with atmospheric gases"
+    },
+    {
+      "q": "What is the term for permanently frozen ground found in Arctic tundra regions?",
+      "options": [
+        "Glacier",
+        "Permafrost",
+        "Bedrock",
+        "Moraine"
+      ],
+      "a": "Permafrost"
+    },
+    {
+      "q": "What dark, glassy volcanic rock forms when lava cools so rapidly that crystals do not have time to grow?",
+      "options": [
+        "Sandstone",
+        "Obsidian",
+        "Marble",
+        "Granite"
+      ],
+      "a": "Obsidian"
+    },
+    {
+      "q": "What is the name of the process by which atmospheric gases like carbon dioxide and methane trap heat near Earth's surface?",
+      "options": [
+        "Coriolis effect",
+        "Rain shadow effect",
+        "Albedo effect",
+        "Greenhouse effect"
+      ],
+      "a": "Greenhouse effect"
+    },
+    {
+      "q": "What is the term for the measure of how strongly a surface reflects sunlight, such as bright snow having a high value?",
+      "options": [
+        "Viscosity",
+        "Refraction",
+        "Opacity",
+        "Albedo"
+      ],
+      "a": "Albedo"
+    },
+    {
+      "q": "What ring-shaped chain of volcanoes and frequent earthquakes borders most of the Pacific Ocean?",
+      "options": [
+        "Tropic of Cancer",
+        "Mid-Atlantic Ridge",
+        "East African Rift",
+        "Ring of Fire"
+      ],
+      "a": "Ring of Fire"
+    },
+    {
+      "q": "What scale measures the intensity of earthquakes as felt by people and the damage caused, rather than raw seismic energy?",
+      "options": [
+        "Modified Mercalli scale",
+        "Richter scale",
+        "Beaufort scale",
+        "Mohs scale"
+      ],
+      "a": "Modified Mercalli scale"
+    },
+    {
+      "q": "Who invented the computer mouse in the 1960s at Stanford Research Institute?",
+      "options": [
+        "Bill Gates",
+        "Douglas Engelbart",
+        "Steve Jobs",
+        "Alan Turing"
+      ],
+      "a": "Douglas Engelbart"
+    },
+    {
+      "q": "What was the name of the early 1945 general-purpose electronic computer built at the University of Pennsylvania?",
+      "options": [
+        "Colossus",
+        "ENIAC",
+        "UNIVAC",
+        "Altair 8800"
+      ],
+      "a": "ENIAC"
+    },
+    {
+      "q": "Which wireless technology standard was named after a 10th-century Scandinavian king known for uniting tribes?",
+      "options": [
+        "NFC",
+        "Bluetooth",
+        "Zigbee",
+        "Wi-Fi"
+      ],
+      "a": "Bluetooth"
+    },
+    {
+      "q": "What was the name of the 1969 packet-switching network developed by the U.S. Department of Defense that preceded the modern internet?",
+      "options": [
+        "ARPANET",
+        "Ethernet",
+        "USENET",
+        "Telnet"
+      ],
+      "a": "ARPANET"
+    },
+    {
+      "q": "What does the 'S' stand for in HTTPS, indicating that web traffic is encrypted?",
+      "options": [
+        "Standard",
+        "Secure",
+        "Server",
+        "System"
+      ],
+      "a": "Secure"
+    },
+    {
+      "q": "What company released the 4004 in 1971, widely recognized as the first commercially available microprocessor?",
+      "options": [
+        "Motorola",
+        "IBM",
+        "AMD",
+        "Intel"
+      ],
+      "a": "Intel"
+    },
+    {
+      "q": "In quantum computing, what is the basic unit of quantum information that can exist in a superposition of 0 and 1?",
+      "options": [
+        "Byte",
+        "Nibble",
+        "Flip-flop",
+        "Qubit"
+      ],
+      "a": "Qubit"
+    },
+    {
+      "q": "What standardized character-encoding system aims to represent text from virtually all writing systems and emojis across platforms?",
+      "options": [
+        "ASCII",
+        "EBCDIC",
+        "Baudot",
+        "Unicode"
+      ],
+      "a": "Unicode"
+    },
+    {
+      "q": "What common wired local area network (LAN) technology was originally developed at Xerox PARC in the 1970s?",
+      "options": [
+        "Infrared",
+        "Token Ring",
+        "Ethernet",
+        "Bluetooth"
+      ],
+      "a": "Ethernet"
+    },
+    {
+      "q": "What does CAPTCHA stand for in web security?",
+      "options": [
+        "Computer Access Protection Through Challenge Hashing Algorithm",
+        "Completely Automated Public Turing test to tell Computers and Humans Apart",
+        "Central Authentication Protocol for Tracking Client Hardware Access",
+        "Cybersecurity Automated Passcode Test for Cloud Host Accounts"
+      ],
+      "a": "Completely Automated Public Turing test to tell Computers and Humans Apart"
+    },
+    {
+      "q": "What computing term describes a temporary storage area that keeps frequently accessed data close for faster retrieval?",
+      "options": [
+        "Driver",
+        "Cache",
+        "Partition",
+        "Registry"
+      ],
+      "a": "Cache"
+    },
+    {
+      "q": "What is the name of the network security system that monitors and controls incoming and outgoing network traffic based on rules?",
+      "options": [
+        "Proxy",
+        "Switch",
+        "Firewall",
+        "Router"
+      ],
+      "a": "Firewall"
+    },
+    {
+      "q": "Who coined the term 'software engineering' while leading the flight software team for NASA's Apollo program?",
+      "options": [
+        "Margaret Hamilton",
+        "Ada Lovelace",
+        "Grace Hopper",
+        "Katherine Johnson"
+      ],
+      "a": "Margaret Hamilton"
+    },
+    {
+      "q": "What programming language, widely used for web browser interactivity, was famously created in just 10 days in 1995 by Brendan Eich?",
+      "options": [
+        "PHP",
+        "Python",
+        "JavaScript",
+        "Swift"
+      ],
+      "a": "JavaScript"
+    },
+    {
+      "q": "What mathematical method uses the overlap of distances from at least four satellites to determine a GPS receiver's position on Earth?",
+      "options": [
+        "Fourier analysis",
+        "Dead reckoning",
+        "Trilateration",
+        "Interpolation"
+      ],
+      "a": "Trilateration"
+    },
+    {
+      "q": "What type of artificial intelligence model generates responses by predicting the most probable next word or token in a sequence?",
+      "options": [
+        "Large language model (LLM)",
+        "Sorting algorithm",
+        "Packet sniffer",
+        "Relational database"
+      ],
+      "a": "Large language model (LLM)"
+    }
+  ]
+}
