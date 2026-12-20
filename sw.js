@@ -11,12 +11,12 @@ self.addEventListener('notificationclick', (event) => {
     event.notification.close();
     const targetUrl = (event.notification.data && event.notification.data.url)
         ? event.notification.data.url
-        : 'https://ennisday21.github.io/Trivia-game-/index_random.html';
+        : 'https://trivia.ennisday21dev.com/';
 
     event.waitUntil(
         self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
             for (const client of clientList) {
-                if (client.url && (client.url.includes('index_random.html') || client.url.includes('Trivia-game-'))) {
+                if (client.url && client.url.startsWith(self.location.origin)) {
                     if ('focus' in client) {
                         return client.focus();
                     }
