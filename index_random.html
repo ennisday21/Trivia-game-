@@ -450,7 +450,7 @@
         }
 
 
-        async function submitOnlineTacticalAnswer(roomCode, playerId, isCorrect, ptsEarned, subMode, targetScore) {
+        async function submitOnlineTacticalAnswer(roomCode, playerId, isCorrect, ptsEarned, subMode, targetScore, meta = {}) {
             const roomRef = doc(db, "versus_rooms", roomCode);
             return await runTransaction(db, async (transaction) => {
                 const snap = await transaction.get(roomRef);
@@ -460,35 +460,59 @@
                 if (!p) return null;
 
                 const effectiveSubMode = room.subMode || subMode;
-
+                const isSpecialMode = effectiveSubMode === 'versus_survival';
+                const wasSabotaged = Boolean(meta.isSabotage || (updatedOrInitSab => updatedOrInitSab > 0)(p.activePerks?.sabotageRemaining || 0));
+                const isBonusHard = Boolean(meta.isBonusHard && !wasSabotaged);
 
                 const updatedPlayer = { ...p };
                 updatedPlayer.questionsAnswered = (updatedPlayer.questionsAnswered || 0) + 1;
 
-
                 let outcome = {
                     shieldAbsorbed: false,
                     roundEndedForPlayer: false,
+                    bonusLifeEarned: false,
+                    unlockedBonusChoice: false,
                     sabotageRemaining: updatedPlayer.activePerks?.sabotageRemaining || 0
                 };
-
 
                 if (updatedPlayer.activePerks?.sabotageRemaining > 0) {
                     const nextSabRem = Math.max(0, updatedPlayer.activePerks.sabotageRemaining - 1);
                     updatedPlayer.activePerks = {
                         ...updatedPlayer.activePerks,
                         sabotageRemaining: nextSabRem,
-                        sabotageCategory: nextSabRem > 0 ? (updatedPlayer.activePerks.sabotageCategory || null) : null
+                        sabotageCategory: nextSabRem > 0 ? (updatedPlayer.activePerks.sabotageCategory || null) : null,
+                        sabotageCategoryPending: nextSabRem > 0 ? Boolean(updatedPlayer.activePerks.sabotageCategoryPending) : false
                     };
                     outcome.sabotageRemaining = nextSabRem;
                 }
 
-
                 if (isCorrect) {
                     updatedPlayer.correctAnswers = (updatedPlayer.correctAnswers || 0) + 1;
                     updatedPlayer.roundStreak = (updatedPlayer.roundStreak || 0) + 1;
-                    updatedPlayer.totalScore = (updatedPlayer.totalScore || 0) + 1;
-                    updatedPlayer.arcadePoints = (updatedPlayer.arcadePoints || 0) + ptsEarned;
+                    if (isSpecialMode) {
+                        updatedPlayer.totalScore = (updatedPlayer.totalScore || 0) + ptsEarned;
+                        updatedPlayer.roundScore = (updatedPlayer.roundScore || 0) + ptsEarned;
+                        if (isBonusHard) {
+                            updatedPlayer.lives = (updatedPlayer.lives || 0) + 1;
+                            updatedPlayer.cycleStep = 0;
+                            updatedPlayer.pendingBonusChoice = false;
+                            updatedPlayer.pendingBonusHard = false;
+                            outcome.bonusLifeEarned = true;
+                        } else if (!wasSabotaged) {
+                            const nextCycle = (updatedPlayer.cycleStep || 0) + 1;
+                            if (nextCycle >= 5) {
+                                updatedPlayer.cycleStep = 0;
+                                updatedPlayer.pendingBonusChoice = true;
+                                outcome.unlockedBonusChoice = true;
+                            } else {
+                                updatedPlayer.cycleStep = nextCycle;
+                                updatedPlayer.pendingBonusChoice = false;
+                            }
+                        }
+                    } else {
+                        updatedPlayer.totalScore = (updatedPlayer.totalScore || 0) + 1;
+                        updatedPlayer.arcadePoints = (updatedPlayer.arcadePoints || 0) + ptsEarned;
+                    }
                     if (updatedPlayer.roundStreak > (updatedPlayer.maxStreak || 0)) {
                         updatedPlayer.maxStreak = updatedPlayer.roundStreak;
                     }
@@ -498,10 +522,20 @@
                             ...updatedPlayer.activePerks,
                             streakShield: false
                         };
+                        if (isBonusHard) {
+                            updatedPlayer.cycleStep = 0;
+                            updatedPlayer.pendingBonusChoice = false;
+                            updatedPlayer.pendingBonusHard = false;
+                        }
                         updatedPlayer.finishedRound = false;
                         outcome.shieldAbsorbed = true;
                     } else {
-                                                if (effectiveSubMode === 'versus_survival') {
+                        if (isBonusHard) {
+                            updatedPlayer.cycleStep = 0;
+                            updatedPlayer.pendingBonusChoice = false;
+                            updatedPlayer.pendingBonusHard = false;
+                        }
+                        if (isSpecialMode) {
                             const currentAlive = Object.values(room.playersMap || {}).filter(pl => (pl.lives || 0) > 0 && !pl.forfeited);
                             // Edge case: when only 1 player remains alive, deduct 1 life immediately on miss without shield
                             if (currentAlive.length === 1) {
@@ -598,6 +632,10 @@
                 const resetForNextRound = () => {
                     Object.keys(playersMap).forEach(id => {
                         playersMap[id].roundStreak = 0;
+                        playersMap[id].roundScore = 0;
+                        playersMap[id].cycleStep = 0;
+                        playersMap[id].pendingBonusChoice = false;
+                        playersMap[id].pendingBonusHard = false;
                         playersMap[id].finishedRound = playersMap[id].forfeited
                             ? true
                             : (room.subMode === 'versus_survival' ? ((playersMap[id].lives || 0) <= 0) : false);
@@ -833,6 +871,10 @@
                     const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
                     Object.keys(updatedPlayers).forEach(id => {
                         updatedPlayers[id].roundStreak = 0;
+                        updatedPlayers[id].roundScore = 0;
+                        updatedPlayers[id].cycleStep = 0;
+                        updatedPlayers[id].pendingBonusChoice = false;
+                        updatedPlayers[id].pendingBonusHard = false;
                         updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited ? true : (updatedPlayers[id].lives <= 0);
                     });
                     transaction.update(roomRef, {
@@ -959,7 +1001,7 @@
         }
 
 
-        async function selectRewardAndStartNextRound(roomCode, winnerId, chosenReward, targetPlayerId = null, sabotageCategory = 'all') {
+        async function selectRewardAndStartNextRound(roomCode, winnerId, chosenReward, targetPlayerId = null) {
             const roomRef = doc(db, "versus_rooms", roomCode);
             await runTransaction(db, async (transaction) => {
                 const snap = await transaction.get(roomRef);
@@ -967,21 +1009,7 @@
                 const room = snap.data();
                 const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
 
-
-                if (chosenReward === 'extra_life' && updatedPlayers[winnerId]) {
-                    transaction.update(roomRef, {
-                        status: 'extra_heart_challenge',
-                        roundWinnerId: winnerId,
-                        extraHeartChallenge: {
-                            playerId: winnerId
-                        },
-                        tiebreakerPlayers: [],
-                        rpsChoices: {},
-                        lastRpsSummary: '',
-                        updatedAt: serverTimestamp()
-                    });
-                    return;
-                } else if (chosenReward === 'streak_shield' && updatedPlayers[winnerId]) {
+                if (chosenReward === 'streak_shield' && updatedPlayers[winnerId]) {
                     updatedPlayers[winnerId].activePerks = {
                         ...(updatedPlayers[winnerId].activePerks || {}),
                         streakShield: true
@@ -992,19 +1020,22 @@
                         updatedPlayers[victimId].activePerks = {
                             ...(updatedPlayers[victimId].activePerks || {}),
                             sabotageRemaining: 2,
-                            sabotageCategory: sabotageCategory || 'all'
+                            sabotageCategoryPending: true,
+                            sabotageCategory: null
                         };
                     }
                 }
 
-
                 Object.keys(updatedPlayers).forEach(id => {
                     updatedPlayers[id].roundStreak = 0;
+                    updatedPlayers[id].roundScore = 0;
+                    updatedPlayers[id].cycleStep = 0;
+                    updatedPlayers[id].pendingBonusChoice = false;
+                    updatedPlayers[id].pendingBonusHard = false;
                     updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited
                         ? true
                         : (room.subMode === 'versus_survival' ? (updatedPlayers[id].lives <= 0) : false);
                 });
-
 
                 transaction.update(roomRef, {
                     status: 'playing',
@@ -1021,40 +1052,44 @@
         }
 
 
-        async function submitExtraHeartChallengeAnswer(roomCode, winnerId, isCorrect) {
+        async function setOnlineSabotageCategory(roomCode, playerId, chosenCategory) {
             const roomRef = doc(db, "versus_rooms", roomCode);
-            await runTransaction(db, async (transaction) => {
+            return await runTransaction(db, async (transaction) => {
                 const snap = await transaction.get(roomRef);
-                if (!snap.exists()) return;
+                if (!snap.exists()) return null;
                 const room = snap.data();
-                if (room.status !== 'extra_heart_challenge' || room.extraHeartChallenge?.playerId !== winnerId) return;
-
-
-                const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
-                if (isCorrect && updatedPlayers[winnerId]) {
-                    updatedPlayers[winnerId].lives = (updatedPlayers[winnerId].lives || 0) + 1;
-                }
-
-
-                Object.keys(updatedPlayers).forEach(id => {
-                    updatedPlayers[id].roundStreak = 0;
-                    updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited
-                        ? true
-                        : (room.subMode === 'versus_survival' ? (updatedPlayers[id].lives <= 0) : false);
-                });
-
-
+                const p = room.playersMap?.[playerId];
+                if (!p) return null;
+                const updatedPerks = {
+                    ...(p.activePerks || {}),
+                    sabotageCategory: chosenCategory || 'all',
+                    sabotageCategoryPending: false
+                };
                 transaction.update(roomRef, {
-                    status: 'playing',
-                    currentRound: (room.currentRound || 1) + 1,
-                    roundWinnerId: null,
-                    tiebreakerPlayers: [],
-                    rpsChoices: {},
-                    lastRpsSummary: '',
-                    extraHeartChallenge: null,
-                    playersMap: updatedPlayers,
+                    [`playersMap.${playerId}.activePerks`]: updatedPerks,
                     updatedAt: serverTimestamp()
                 });
+                return updatedPerks;
+            });
+        }
+
+
+        async function setOnlineBonusChoice(roomCode, playerId, takeHard) {
+            const roomRef = doc(db, "versus_rooms", roomCode);
+            return await runTransaction(db, async (transaction) => {
+                const snap = await transaction.get(roomRef);
+                if (!snap.exists()) return null;
+                const room = snap.data();
+                const p = room.playersMap?.[playerId];
+                if (!p) return null;
+                const patch = {
+                    [`playersMap.${playerId}.pendingBonusChoice`]: false,
+                    [`playersMap.${playerId}.pendingBonusHard`]: Boolean(takeHard),
+                    [`playersMap.${playerId}.cycleStep`]: 0,
+                    updatedAt: serverTimestamp()
+                };
+                transaction.update(roomRef, patch);
+                return Boolean(takeHard);
             });
         }
 
@@ -1092,9 +1127,13 @@
                         id: existing.id || pid,
                         name: existing.name || 'Player',
                         totalScore: 0,
+                        roundScore: 0,
                         arcadePoints: 0,
                         roundStreak: 0,
                         maxStreak: 0,
+                        cycleStep: 0,
+                        pendingBonusChoice: false,
+                        pendingBonusHard: false,
                         questionsAnswered: 0,
                         correctAnswers: 0,
                         lives: 3,
@@ -1103,6 +1142,7 @@
                         activePerks: {
                             streakShield: false,
                             sabotageRemaining: 0,
+                            sabotageCategoryPending: false,
                             sabotageCategory: null
                         }
                     };
@@ -1166,7 +1206,8 @@
         window.hostEvaluateRoundTransition = hostEvaluateRoundTransition;
         window.submitRpsChoice = submitRpsChoice;
         window.selectRewardAndStartNextRound = selectRewardAndStartNextRound;
-        window.submitExtraHeartChallengeAnswer = submitExtraHeartChallengeAnswer;
+        window.setOnlineSabotageCategory = setOnlineSabotageCategory;
+        window.setOnlineBonusChoice = setOnlineBonusChoice;
         window.evaluateRpsWinners = evaluateRpsWinners;
         window.listenToOnlineVersusRoom = listenToOnlineVersusRoom;
         window.sendOnlineNudge = sendOnlineNudge;
@@ -1366,6 +1407,8 @@
         .copy-nudge-btn:hover { background: rgba(59, 130, 246, 0.28); }
         .silent-nudge-toast { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%); z-index: 3000; max-width: 92vw; width: 420px; background: #0f172a; color: #f8fafc; border: 2px solid var(--accent-gold); border-radius: 12px; padding: 0.85rem 1rem; box-shadow: 0 12px 30px rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.9rem; line-height: 1.4; }
         .silent-nudge-toast.hidden { display: none; }
+        .waiting-modal-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+        .waiting-modal-actions button { padding: 0.48rem 0.85rem; font-size: 0.84rem; border-radius: 8px; }
         .match-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.45rem; text-align: left; }
         .match-card-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
         .match-code { font-weight: 900; letter-spacing: 0.12rem; color: var(--accent-purple); font-size: 1.1rem; }
@@ -1767,6 +1810,47 @@
                 <h2 id="question-text">Loading Question...</h2>
                 <ul id="answer-options"></ul>
                 <p id="feedback-text" style="font-weight: bold; text-align: center; min-height: 1.5em;"></p>
+
+                <!-- Inline Bonus Hard Life Choice (after 3 Easy + 2 Medium) -->
+                <div id="inline-bonus-choice-panel" class="hidden" style="background: #0f172a; padding: 1.25rem; border-radius: 12px; border: 2px solid var(--accent-gold); text-align: center; margin-top: 0.75rem;">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 0.4rem;">⚡ 3 Easy + 2 Medium Complete!</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem; line-height: 1.45;">Want to risk 1 Hard question for a bonus life and +3 points, or keep playing normal?</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                        <button type="button" id="bonus-risk-hard-btn" class="milestone-btn gauntlet">🔥 Risk 1 Hard Question (+1 Life Bonus &amp; +3 pts)<br><small style="font-weight: normal;">Correct = +1 ❤️ &amp; +3 pts • Miss = normal miss (Streak Shield absorbs it)</small></button>
+                        <button type="button" id="bonus-keep-normal-btn" class="milestone-btn safe">➡️ Keep Playing Normal<br><small style="font-weight: normal;">Skip bonus Hard and loop straight back to 3 Easy → 2 Medium</small></button>
+                    </div>
+                    <div id="bonus-online-safety-row" class="waiting-modal-actions hidden" style="margin-top: 0.85rem;">
+                        <button type="button" id="bonus-safety-sync-btn" class="btn-secondary">🔄 Sync Room</button>
+                        <button type="button" id="bonus-safety-my-matches-btn" class="btn-secondary">🎮 My Matches</button>
+                        <button type="button" id="bonus-safety-home-btn" class="btn-secondary">🏠 Home</button>
+                    </div>
+                </div>
+
+                <!-- Inline Victim Sabotage Category Picker -->
+                <div id="inline-victim-sabotage-panel" class="hidden" style="background: #0f172a; padding: 1.25rem; border-radius: 12px; border: 2px solid var(--accent-red); text-align: center; margin-top: 0.75rem;">
+                    <h3 style="color: #f87171; margin-bottom: 0.4rem;">💣 You've Been Sabotaged!</h3>
+                    <p style="color: #cbd5e1; margin-bottom: 0.85rem; line-height: 1.45;">You must answer 2 Hard questions! Pick the category for your 2 Hard questions:</p>
+                    <select id="victim-sabotage-category-select" class="form-control" style="margin-bottom: 0.85rem;">
+                        <option value="all">🎲 All Categories (Randomized Mix)</option>
+                        <option value="culinary">Culinary Master</option>
+                        <option value="medical">Medical Pro</option>
+                        <option value="videogames">Entertainment: Video Games</option>
+                        <option value="science">Science &amp; Technology</option>
+                        <option value="history">History &amp; Geography</option>
+                        <option value="society">Society &amp; Culture</option>
+                        <option value="arts">Arts &amp; Literature</option>
+                        <option value="film">Film &amp; TV</option>
+                        <option value="food">Food &amp; Drink</option>
+                        <option value="general">General Knowledge</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                    <button type="button" id="confirm-victim-sabotage-cat-btn" class="btn-gold" style="width: 100%;">Lock In Category &amp; Start Hard Questions</button>
+                    <div id="victim-sabotage-safety-row" class="waiting-modal-actions hidden" style="margin-top: 0.85rem;">
+                        <button type="button" id="victim-sab-safety-sync-btn" class="btn-secondary">🔄 Sync Room</button>
+                        <button type="button" id="victim-sab-safety-my-matches-btn" class="btn-secondary">🎮 My Matches</button>
+                        <button type="button" id="victim-sab-safety-home-btn" class="btn-secondary">🏠 Home</button>
+                    </div>
+                </div>
             </div>
 
 
@@ -2153,9 +2237,8 @@
 
 
             <div id="online-reward-controls" class="hidden" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                <button type="button" id="reward-extra-heart-btn" class="milestone-btn safe">❤️ +1 Extra Heart<br><small style="font-weight: normal;">Answer 1 Hard question to gain +1 life (wrong = no reward, no life lost)</small></button>
-                <button type="button" id="reward-streak-shield-btn" class="milestone-btn medium">🛡️ Streak Shield<br><small style="font-weight: normal;">Absorb your next wrong answer without losing a heart or ending your round</small></button>
-                <button type="button" id="reward-sabotage-btn" class="milestone-btn sabotage">💣 Sabotage Opponent<br><small style="font-weight: normal;">Force a target player's next 2 questions to be Hard in a chosen category</small></button>
+                <button type="button" id="reward-streak-shield-btn" class="milestone-btn medium">🛡️ Streak Shield<br><small style="font-weight: normal;">Absorb your next wrong answer without losing a heart or ending your round (even while sabotaged)</small></button>
+                <button type="button" id="reward-sabotage-btn" class="milestone-btn sabotage">💣 Sabotage Opponent<br><small style="font-weight: normal;">Force a target player's next 2 questions to be Hard (they choose the category)</small></button>
 
 
                 <div id="online-sabotage-target-box" class="hidden" style="background: #0f172a; padding: 1rem; border-radius: 10px; border: 1px solid var(--accent-gold); margin-top: 0.35rem;">
@@ -2163,28 +2246,20 @@
                         <label for="online-sabotage-target-select" style="display: block; font-weight: bold; color: var(--accent-gold); margin-bottom: 0.4rem;">Select Player to Sabotage:</label>
                         <select id="online-sabotage-target-select" class="form-control"></select>
                     </div>
-                    <label for="online-sabotage-category-select" style="display: block; font-weight: bold; color: var(--accent-gold); margin-bottom: 0.4rem;">Select Category for Victim's 2 Hard Questions:</label>
-                    <select id="online-sabotage-category-select" class="form-control" style="margin-bottom: 0.75rem;">
-                        <option value="all">🎲 All Categories (Randomized Mix)</option>
-                        <option value="culinary">Culinary Master</option>
-                        <option value="medical">Medical Pro</option>
-                        <option value="videogames">Entertainment: Video Games</option>
-                        <option value="science">Science & Technology</option>
-                        <option value="history">History & Geography</option>
-                        <option value="society">Society & Culture</option>
-                        <option value="arts">Arts & Literature</option>
-                        <option value="film">Film & TV</option>
-                        <option value="food">Food & Drink</option>
-                        <option value="general">General Knowledge</option>
-                        <option value="sports">Sports</option>
-                    </select>
+                    <p id="online-sabotage-single-target-note" class="hidden" style="color: #e2e8f0; font-weight: 600; margin-bottom: 0.75rem;"></p>
                     <button type="button" id="confirm-online-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage &amp; Start Next Round</button>
                 </div>
             </div>
 
 
             <div id="online-reward-waiting-box" class="hidden" style="background: #0f172a; padding: 1rem; border-radius: 10px; border: 1px solid #334155;">
-                <p style="color: #cbd5e1; font-weight: 600;">Next round will auto-start immediately once the winner locks in their reward...</p>
+                <p style="color: #cbd5e1; font-weight: 600; margin-bottom: 0.75rem;">Next round will auto-start immediately once the winner locks in their reward...</p>
+                <div id="online-reward-waiting-nudge-row" class="nudge-actions" style="justify-content: center; margin-top: 0; margin-bottom: 0.65rem;"></div>
+                <div class="waiting-modal-actions">
+                    <button type="button" id="reward-waiting-sync-btn" class="btn-gold">🔄 Sync Room</button>
+                    <button type="button" id="reward-waiting-my-matches-btn" class="btn-secondary">🎮 My Matches</button>
+                    <button type="button" id="reward-waiting-home-btn" class="btn-secondary">🏠 Home</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2206,6 +2281,15 @@
 
 
             <div class="rps-status-list" id="rps-status-list"></div>
+
+            <div id="rps-waiting-box" class="hidden" style="background: #0f172a; padding: 0.85rem; border-radius: 10px; border: 1px solid #334155; margin-top: 0.9rem;">
+                <div id="rps-waiting-nudge-row" class="nudge-actions" style="justify-content: center; margin-top: 0; margin-bottom: 0.65rem;"></div>
+                <div class="waiting-modal-actions">
+                    <button type="button" id="rps-waiting-sync-btn" class="btn-gold">🔄 Sync Room</button>
+                    <button type="button" id="rps-waiting-my-matches-btn" class="btn-secondary">🎮 My Matches</button>
+                    <button type="button" id="rps-waiting-home-btn" class="btn-secondary">🏠 Home</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2367,6 +2451,58 @@
         let gauntletTargetCount = 0;
         let gauntletCorrectCount = 0;
         let gauntletRewardPoints = 0;
+        let soloCycleStep = 0;
+        let soloPendingBonusChoice = false;
+        let soloPendingBonusHard = false;
+
+        function getSpecialDifficultyPoints(diff) {
+            if (diff === 'hard') return 3;
+            if (diff === 'medium') return 2;
+            return 1;
+        }
+
+        function formatPtsLabel(pts) {
+            return `${pts} ${pts === 1 ? 'pt' : 'pts'}`;
+        }
+
+        function hideInlineTurnChoicePanels() {
+            const bonusPanel = document.getElementById('inline-bonus-choice-panel');
+            const victimPanel = document.getElementById('inline-victim-sabotage-panel');
+            if (bonusPanel) bonusPanel.classList.add('hidden');
+            if (victimPanel) victimPanel.classList.add('hidden');
+        }
+
+        function showInlineBonusChoicePanel(mode) {
+            awaitingAnswer = false;
+            nextBtn.disabled = true;
+            nextBtn.textContent = 'Next Question';
+            questionText.textContent = 'Bonus Hard Life Choice';
+            answerOptions.innerHTML = '';
+            feedbackText.textContent = '';
+            const victimPanel = document.getElementById('inline-victim-sabotage-panel');
+            if (victimPanel) victimPanel.classList.add('hidden');
+            const bonusPanel = document.getElementById('inline-bonus-choice-panel');
+            if (bonusPanel) bonusPanel.classList.remove('hidden');
+            const safetyRow = document.getElementById('bonus-online-safety-row');
+            if (safetyRow) safetyRow.classList.toggle('hidden', mode !== 'online');
+            updateTierBadgeUI('hard', '⚡ BONUS CHOICE (+1 ❤️ & +3 pts)');
+        }
+
+        function showInlineVictimSabotagePanel(mode) {
+            awaitingAnswer = false;
+            nextBtn.disabled = true;
+            nextBtn.textContent = 'Next Question';
+            questionText.textContent = 'Sabotage Active — Choose Your Category';
+            answerOptions.innerHTML = '';
+            feedbackText.textContent = '';
+            const bonusPanel = document.getElementById('inline-bonus-choice-panel');
+            if (bonusPanel) bonusPanel.classList.add('hidden');
+            const victimPanel = document.getElementById('inline-victim-sabotage-panel');
+            if (victimPanel) victimPanel.classList.remove('hidden');
+            const safetyRow = document.getElementById('victim-sabotage-safety-row');
+            if (safetyRow) safetyRow.classList.toggle('hidden', mode !== 'online');
+            updateTierBadgeUI('hard', '💣 SABOTAGED — Pick Category');
+        }
 
 
         // Versus State
@@ -2802,7 +2938,11 @@
                 const roomCodeInput = document.getElementById('vs-room-code-input');
                 if (roomCodeInput) roomCodeInput.value = invitedRoomCode;
                 const myNameInput = document.getElementById('vs-online-my-name');
-                const hasName = Boolean((myNameInput && myNameInput.value.trim()) || storedUser);
+                const savedProfileName = (localStorage.getItem('dj_trivia_username') || storedUser || '').trim();
+                if (myNameInput && savedProfileName) {
+                    myNameInput.value = savedProfileName;
+                }
+                const hasName = Boolean((myNameInput && myNameInput.value.trim()) || savedProfileName);
                 setTimeout(() => {
                     if (hasName) {
                         document.getElementById('start-versus-btn')?.focus();
@@ -3231,6 +3371,8 @@
             lastOnlineRoundRendered = null;
             lastRematchCountSeen = roomData.rematchCount || 0;
 
+            onlineRewardModal.classList.add('hidden');
+            rpsTiebreakerModal.classList.add('hidden');
             dashboard.classList.add('hidden');
             configScreen.classList.add('hidden');
             versusConfigScreen.classList.add('hidden');
@@ -3516,12 +3658,23 @@
         });
 
 
+        function prefillOnlineDisplayName(force = false) {
+            const myNameInput = document.getElementById('vs-online-my-name');
+            if (!myNameInput) return;
+            const savedProfileName = (localStorage.getItem('dj_trivia_username') || (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || '').trim();
+            if (savedProfileName && (force || !myNameInput.value.trim())) {
+                myNameInput.value = savedProfileName;
+            }
+        }
+
+
         vsConnOnlineBtn.addEventListener('click', () => {
             vsConnection = 'online';
             vsConnOnlineBtn.classList.add('selected');
             vsConnLocalBtn.classList.remove('selected');
             document.getElementById('vs-local-names-box').classList.add('hidden');
             document.getElementById('vs-online-box').classList.remove('hidden');
+            prefillOnlineDisplayName(false);
             if (vsOnlineRole === 'join') {
                 document.getElementById('vs-match-settings-wrapper').classList.add('hidden');
             }
@@ -3553,6 +3706,7 @@
             vsRoleJoinBtn.classList.remove('selected');
             document.getElementById('vs-join-code-wrapper').classList.add('hidden');
             document.getElementById('vs-match-settings-wrapper').classList.remove('hidden');
+            prefillOnlineDisplayName(false);
             syncVersusDifficultyLock();
         });
 
@@ -3563,6 +3717,7 @@
             vsRoleHostBtn.classList.remove('selected');
             document.getElementById('vs-join-code-wrapper').classList.remove('hidden');
             document.getElementById('vs-match-settings-wrapper').classList.add('hidden');
+            prefillOnlineDisplayName(false);
         });
 
 
@@ -3718,9 +3873,13 @@
                                 id: vsMyPlayerId,
                                 name: myName,
                                 totalScore: 0,
+                                roundScore: 0,
                                 arcadePoints: 0,
                                 roundStreak: 0,
                                 maxStreak: 0,
+                                cycleStep: 0,
+                                pendingBonusChoice: false,
+                                pendingBonusHard: false,
                                 questionsAnswered: 0,
                                 correctAnswers: 0,
                                 lives: 3,
@@ -3729,6 +3888,7 @@
                                 activePerks: {
                                     streakShield: false,
                                     sabotageRemaining: 0,
+                                    sabotageCategoryPending: false,
                                     sabotageCategory: null
                                 }
                             }
@@ -3763,9 +3923,13 @@
                             id: vsMyPlayerId,
                             name: myName,
                             totalScore: 0,
+                            roundScore: 0,
                             arcadePoints: 0,
                             roundStreak: 0,
                             maxStreak: 0,
+                            cycleStep: 0,
+                            pendingBonusChoice: false,
+                            pendingBonusHard: false,
                             questionsAnswered: 0,
                             correctAnswers: 0,
                             lives: 3,
@@ -3774,6 +3938,7 @@
                             activePerks: {
                                 streakShield: false,
                                 sabotageRemaining: 0,
+                                sabotageCategoryPending: false,
                                 sabotageCategory: null
                             }
                         });
@@ -3866,6 +4031,7 @@
             onlineRewardModal.classList.add('hidden');
             rpsTiebreakerModal.classList.add('hidden');
             passDeviceModal.classList.add('hidden');
+            hideInlineTurnChoicePanels();
             onlineLobbyScreen.classList.add('hidden');
             resultsScreen.classList.add('hidden');
             gameContainer.classList.add('hidden');
@@ -4278,6 +4444,11 @@
             gauntletTargetCount = 0;
             gauntletCorrectCount = 0;
             gauntletRewardPoints = 0;
+            soloCycleStep = 0;
+            soloPendingBonusChoice = false;
+            soloPendingBonusHard = false;
+            hideInlineTurnChoicePanels();
+            nextBtn.textContent = 'Next Question';
 
 
             versusScoreboard.classList.add('hidden');
@@ -4334,9 +4505,8 @@
 
 
         function getSurvivalDifficultyForCurrentQuestion() {
-            if (gauntletTargetCount > 0) return gauntletRewardPoints > 0 ? 'medium' : 'hard';
-            const cyclePos = (questionCount - 1) % 10;
-            return cyclePos <= 4 ? 'easy' : 'medium';
+            if (soloPendingBonusHard) return 'hard';
+            return soloCycleStep < 3 ? 'easy' : 'medium';
         }
 
 
@@ -4363,42 +4533,40 @@
             milestoneScreen.style.display = 'none';
 
 
-            if (currentMode === 'survival' && gauntletTargetCount === 0 && questionCount > 0 && questionCount % 10 === 0 && !milestoneClaimedInPhase) {
-                triggerSoloMilestoneChoice();
+            if (currentMode === 'survival' && soloPendingBonusChoice) {
+                showInlineBonusChoicePanel('solo');
                 return;
             }
 
-
+            hideInlineTurnChoicePanels();
             milestoneClaimedInPhase = false;
             questionCount++;
             questionCountDisplay.textContent = questionCount;
             awaitingAnswer = true;
             feedbackText.textContent = '';
             nextBtn.disabled = true;
+            nextBtn.textContent = 'Next Question';
 
-
-            if (categorySource === 'custom' && currentMode === 'survival') {
-                let diff = getSurvivalDifficultyForCurrentQuestion();
-                if (!customPools[diff].length) {
-                    diff = ['hard', 'medium', 'easy'].find(d => customPools[d].length > 0);
+            if (currentMode === 'survival') {
+                const targetDiff = getSurvivalDifficultyForCurrentQuestion();
+                let qData = pullQuestionForCategoryAndDiff(currentCategory, targetDiff);
+                if (!qData) {
+                    loadMoreAPIQuestions();
+                    return;
                 }
-                if (customPoolIndices[diff] >= customPools[diff].length) {
-                    customPools[diff] = window.shuffleArray([...customPools[diff]]);
-                    customPoolIndices[diff] = 0;
+                if (currentCategory === 'all' && qData.categoryTitle) {
+                    activeCategoryBadge.textContent = `• ${qData.categoryTitle}`;
                 }
-                const qData = customPools[diff][customPoolIndices[diff]];
-                customPoolIndices[diff]++;
-                if (gauntletTargetCount > 0) {
-                    const isMed = gauntletRewardPoints > 0;
-                    const badgeType = isMed ? 'MEDIUM GAUNTLET' : 'HARD GAUNTLET';
-                    updateTierBadgeUI(isMed ? 'medium' : 'hard', `${badgeType} (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
+                if (soloPendingBonusHard) {
+                    updateTierBadgeUI('hard', '★ BONUS HARD (+1 ❤️ & +3 pts)');
+                } else if (targetDiff === 'easy') {
+                    updateTierBadgeUI('easy', `● Easy (${soloCycleStep + 1}/3 • +1 pt)`);
                 } else {
-                    updateTierBadgeUI(qData.difficulty || diff);
+                    updateTierBadgeUI('medium', `▲ Medium (${soloCycleStep - 2}/2 • +2 pts)`);
                 }
                 renderQuestion(qData, true, false);
                 return;
             }
-
 
             if (activeQuestionIndex >= activeQuestionPool.length) {
                 if (categorySource === 'custom') {
@@ -4410,27 +4578,14 @@
                 }
             }
 
-
             const qData = activeQuestionPool[activeQuestionIndex];
             activeQuestionIndex++;
-
 
             if (currentCategory === 'all' && qData.categoryTitle) {
                 activeCategoryBadge.textContent = `• ${qData.categoryTitle}`;
             }
 
-
-            if (currentMode === 'arcade') {
-                updateTierBadgeUI(currentDifficulty === 'all' ? (qData.difficulty || 'all') : currentDifficulty);
-            } else if (gauntletTargetCount > 0) {
-                const isMed = gauntletRewardPoints > 0;
-                const badgeType = isMed ? 'MEDIUM GAUNTLET' : 'HARD GAUNTLET';
-                updateTierBadgeUI(isMed ? 'medium' : 'hard', `${badgeType} (${gauntletCorrectCount + 1}/${gauntletTargetCount})`);
-            } else {
-                updateTierBadgeUI(qData.difficulty || getSurvivalDifficultyForCurrentQuestion());
-            }
-
-
+            updateTierBadgeUI(currentDifficulty === 'all' ? (qData.difficulty || 'all') : currentDifficulty);
             renderQuestion(qData, true, false);
         }
 
@@ -4561,20 +4716,35 @@
 
                 const activeDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : getSurvivalDifficultyForCurrentQuestion();
                 let pointsEarned = 10;
-                if (gauntletTargetCount > 0) {
-                    pointsEarned = gauntletRewardPoints > 0 ? 15 : 20;
-                    gauntletCorrectCount++;
+                let bonusEarnedMsg = '';
+                if (currentMode === 'survival') {
+                    pointsEarned = getSpecialDifficultyPoints(soloPendingBonusHard ? 'hard' : activeDiff);
+                    if (soloPendingBonusHard) {
+                        lives++;
+                        livesDisplay.textContent = lives;
+                        soloPendingBonusHard = false;
+                        soloCycleStep = 0;
+                        soloPendingBonusChoice = false;
+                        bonusEarnedMsg = ' • 🎉 +1 ❤️ Bonus Life! Back to Easy cycle.';
+                    } else {
+                        soloCycleStep++;
+                        if (soloCycleStep >= 5) {
+                            soloCycleStep = 0;
+                            soloPendingBonusChoice = true;
+                            bonusEarnedMsg = ' • ⚡ 3 Easy + 2 Medium done! Bonus Hard choice next.';
+                            nextBtn.textContent = 'Bonus Hard Choice →';
+                        }
+                    }
                 } else if (activeDiff === 'hard') {
                     pointsEarned = 20;
                 } else if (activeDiff === 'medium') {
                     pointsEarned = 15;
                 }
 
-
                 score += pointsEarned;
                 scoreDisplay.textContent = score;
                 feedbackText.style.color = "var(--accent-green)";
-                feedbackText.textContent = `✓ Correct! (+${pointsEarned} pts)`;
+                feedbackText.textContent = `✓ Correct! (+${formatPtsLabel(pointsEarned)})${bonusEarnedMsg}`;
             } else {
                 buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
@@ -4587,14 +4757,16 @@
 
 
                 if (currentMode === 'survival') {
-                    if (gauntletTargetCount > 0) {
-                        gauntletTargetCount = 0;
-                        gauntletRewardPoints = 0;
-                    }
+                    const missedBonus = soloPendingBonusHard;
+                    soloPendingBonusHard = false;
+                    soloCycleStep = 0;
+                    soloPendingBonusChoice = false;
                     lives--;
                     livesDisplay.textContent = lives;
                     feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = "✗ Wrong Answer! You lost a life.";
+                    feedbackText.textContent = missedBonus
+                        ? "✗ Missed Bonus Hard! You lost a life (normal miss)."
+                        : "✗ Wrong Answer! You lost a life.";
                 } else {
                     feedbackText.style.color = "var(--accent-red)";
                     feedbackText.textContent = "✗ Wrong Answer! Streak reset.";
@@ -4849,33 +5021,11 @@
             if (!me) return;
 
 
-            if (room.status === 'extra_heart_challenge') {
-                const challengerId = room.extraHeartChallenge?.playerId;
-                const challenger = room.playersMap?.[challengerId];
-                if (challengerId === vsMyPlayerId) {
-                    awaitingAnswer = true;
-                    feedbackText.textContent = '';
-                    nextBtn.disabled = true;
-                    const qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
-                    updateTierBadgeUI('hard', '❤️ EXTRA HEART CHALLENGE (1 Hard)');
-                    activeCategoryBadge.textContent = `• ${(currentCategory === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(currentCategory)}`;
-                    renderQuestion(qData, true, false);
-                } else {
-                    awaitingAnswer = false;
-                    nextBtn.disabled = true;
-                    tierBadge.className = 'tier-badge tier-scaling';
-                    tierBadge.textContent = '❤️ Extra Heart Challenge';
-                    questionText.textContent = `Waiting for ${challenger?.name || 'Round Winner'} to attempt the Extra Heart Challenge (1 Hard question)...`;
-                    answerOptions.innerHTML = '';
-                    feedbackText.textContent = '';
-                }
-                return;
-            }
-
-
             if (me.finishedRound || me.forfeited || (room.subMode === 'versus_survival' && me.lives <= 0)) {
+                hideInlineTurnChoicePanels();
                 awaitingAnswer = false;
                 nextBtn.disabled = true;
+                nextBtn.textContent = 'Next Question';
                 tierBadge.className = 'tier-badge tier-scaling';
                 tierBadge.textContent = '⏳ Waiting for Round End';
                 questionText.textContent = "You've locked in your streak for this round! Waiting for remaining players to finish...";
@@ -4884,32 +5034,50 @@
                 return;
             }
 
+            if (me.activePerks?.sabotageRemaining > 0 && (me.activePerks.sabotageCategoryPending || !me.activePerks.sabotageCategory)) {
+                showInlineVictimSabotagePanel('online');
+                return;
+            }
 
+            if (room.subMode === 'versus_survival' && me.pendingBonusChoice) {
+                showInlineBonusChoicePanel('online');
+                return;
+            }
+
+            hideInlineTurnChoicePanels();
             awaitingAnswer = true;
             feedbackText.textContent = '';
             nextBtn.disabled = true;
+            nextBtn.textContent = 'Next Question';
 
-
-            let qDiff = (vsSubMode === 'versus_survival') ? 'all' : currentDifficulty;
+            let qDiff = currentDifficulty;
             let qCat = currentCategory;
             let badgeLabel = null;
             let qData;
-
 
             if (me.activePerks?.sabotageRemaining > 0) {
                 qDiff = 'hard';
                 qCat = me.activePerks.sabotageCategory || currentCategory;
                 badgeLabel = `💣 SABOTAGED (${3 - me.activePerks.sabotageRemaining}/2 Hard)`;
                 qData = await pullOnlineSabotageQuestion(qCat);
+            } else if (room.subMode === 'versus_survival' && me.pendingBonusHard) {
+                qDiff = 'hard';
+                badgeLabel = '★ BONUS HARD (+1 ❤️ & +3 pts)';
+                qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
+            } else if (room.subMode === 'versus_survival') {
+                const cStep = me.cycleStep || 0;
+                qDiff = cStep < 3 ? 'easy' : 'medium';
+                badgeLabel = qDiff === 'easy'
+                    ? `● Easy (${cStep + 1}/3 • +1 pt)`
+                    : `▲ Medium (${cStep - 2}/2 • +2 pts)`;
+                qData = pullQuestionForCategoryAndDiff(currentCategory, qDiff);
             } else {
                 qData = pullQuestionForCategoryAndDiff(currentCategory, qDiff);
             }
 
-
             const displayDiff = qDiff === 'all' ? (qData.difficulty || 'all') : qDiff;
             updateTierBadgeUI(displayDiff, badgeLabel);
             activeCategoryBadge.textContent = `• ${(qCat === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(qCat)}`;
-
 
             renderQuestion(qData, true, false);
         }
@@ -4925,9 +5093,16 @@
 
 
             const isCorrect = selectedAnswer === correctAnswer;
-            const qDiff = currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : currentDifficulty;
-            const ptsEarned = qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10);
-
+            const meBefore = latestOnlineRoomData?.playersMap?.[vsMyPlayerId] || {};
+            const isSpecial = vsSubMode === 'versus_survival';
+            const wasSabotaged = Boolean(meBefore.activePerks?.sabotageRemaining > 0);
+            const wasBonusHard = Boolean(isSpecial && meBefore.pendingBonusHard && !wasSabotaged);
+            const qDiff = wasBonusHard
+                ? 'hard'
+                : (currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : (isSpecial ? ((meBefore.cycleStep || 0) < 3 ? 'easy' : 'medium') : currentDifficulty));
+            const ptsEarned = isSpecial
+                ? getSpecialDifficultyPoints(qDiff)
+                : (qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10));
 
             if (isCorrect) {
                 buttonElement.classList.add('correct');
@@ -4938,47 +5113,39 @@
                 });
             }
 
-
-            if (latestOnlineRoomData?.status === 'extra_heart_challenge') {
-                if (isCorrect) {
-                    feedbackText.style.color = "var(--accent-green)";
-                    feedbackText.textContent = "❤️ EXTRA HEART EARNED! +1 Life! Starting next round...";
-                } else {
-                    feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = "✗ Missed! No extra heart earned, no life lost. Starting next round...";
-                }
-                nextBtn.disabled = true;
-                setTimeout(async () => {
-                    await window.submitExtraHeartChallengeAnswer(vsRoomCode, vsMyPlayerId, isCorrect);
-                }, 1400);
-                return;
-            }
-
-
             const res = await window.submitOnlineTacticalAnswer(
                 vsRoomCode,
                 vsMyPlayerId,
                 isCorrect,
                 ptsEarned,
                 vsSubMode,
-                vsTargetScore
+                vsTargetScore,
+                { isBonusHard: wasBonusHard, isSabotage: wasSabotaged }
             );
-
 
             if (!res) return;
 
-
             if (isCorrect) {
                 feedbackText.style.color = "var(--accent-green)";
-                feedbackText.textContent = `✓ Correct! Round Streak: ${res.updatedPlayer.roundStreak} | Total: ${res.updatedPlayer.totalScore}`;
+                if (isSpecial) {
+                    const bonusNote = res.outcome.bonusLifeEarned
+                        ? ' • 🎉 +1 ❤️ Bonus Life!'
+                        : (res.outcome.unlockedBonusChoice ? ' • ⚡ Bonus Hard choice next!' : '');
+                    feedbackText.textContent = `✓ Correct! (+${formatPtsLabel(ptsEarned)})${bonusNote} | Round: ${res.updatedPlayer.roundScore || 0} | Total: ${res.updatedPlayer.totalScore}`;
+                    nextBtn.textContent = res.outcome.unlockedBonusChoice ? 'Bonus Hard Choice →' : 'Next Question';
+                } else {
+                    feedbackText.textContent = `✓ Correct! (+${formatPtsLabel(ptsEarned)}) | Streak: ${res.updatedPlayer.roundStreak} | Pts: ${res.updatedPlayer.arcadePoints}`;
+                }
                 nextBtn.disabled = false;
             } else if (res.outcome.shieldAbsorbed) {
                 feedbackText.style.color = "var(--accent-gold)";
-                feedbackText.textContent = "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
+                feedbackText.textContent = wasBonusHard
+                    ? "🛡️ STREAK SHIELD ACTIVATED! Bonus Hard miss absorbed (free try) — looping back to Easy!"
+                    : "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
                 nextBtn.disabled = false;
             } else {
                 feedbackText.style.color = "var(--accent-red)";
-                                feedbackText.textContent = vsSubMode === 'versus_survival'
+                feedbackText.textContent = isSpecial
                     ? (res.outcome.soloLifeLost
                         ? `✗ Streak ended at ${res.updatedPlayer.roundStreak}! (-1 ❤️)`
                         : `✗ Streak ended at ${res.updatedPlayer.roundStreak}! Lives update when round winner is decided. Waiting for other players...`)
@@ -4988,56 +5155,146 @@
         }
 
 
+        function buildDefaultNudgeText(targetName, myName, phaseLabel) {
+            return `Hey ${targetName}! Gentle nudge from ${myName} in DJ's Trivia Party — we're waiting on you (${phaseLabel}). Room code: ${vsRoomCode}. Join here: ${buildRoomInviteUrl(vsRoomCode)}`;
+        }
+
+        function renderWaitingModalNudgeButtons(containerEl, roomData, targetIds, phaseLabel, onAfterNudge) {
+            if (!containerEl) return;
+            containerEl.innerHTML = '';
+            if (vsConnection !== 'online' || !roomData || !vsRoomCode || !Array.isArray(targetIds) || !targetIds.length) {
+                containerEl.classList.add('hidden');
+                return;
+            }
+            const me = roomData.playersMap?.[vsMyPlayerId];
+            const myName = me?.name || window.getStoredUsername() || 'Player';
+            const validTargets = targetIds.filter(pid => pid && pid !== vsMyPlayerId && roomData.playersMap?.[pid] && !roomData.playersMap[pid].forfeited);
+            if (!validTargets.length) {
+                containerEl.classList.add('hidden');
+                return;
+            }
+            containerEl.classList.remove('hidden');
+
+            validTargets.forEach(pid => {
+                const target = roomData.playersMap[pid];
+                const targetName = target?.name || 'Player';
+                const lastAt = nudgeCooldownByPlayer[pid] || 0;
+                const cooldownLeft = Math.max(0, 45 - Math.floor((Date.now() - lastAt) / 1000));
+                const showNameSuffix = validTargets.length > 1 ? ` ${targetName}` : '';
+
+                const nudgeBtn = document.createElement('button');
+                nudgeBtn.type = 'button';
+                nudgeBtn.className = 'nudge-btn';
+                nudgeBtn.disabled = cooldownLeft > 0;
+                nudgeBtn.textContent = cooldownLeft > 0 ? `Nudged${showNameSuffix} (${cooldownLeft}s)` : `👋 Nudge${showNameSuffix}`;
+                nudgeBtn.addEventListener('click', async () => {
+                    if (Date.now() - (nudgeCooldownByPlayer[pid] || 0) < 45000) return;
+                    nudgeBtn.disabled = true;
+                    nudgeCooldownByPlayer[pid] = Date.now();
+                    try {
+                        await window.sendOnlineNudge(vsRoomCode, vsMyPlayerId, myName, pid, phaseLabel);
+                        lastNudgeCopiedInfo[pid] = buildDefaultNudgeText(targetName, myName, phaseLabel);
+                        showSilentInAppNudgeToast(`Sent a silent nudge to ${targetName} (${phaseLabel}).`);
+                        if (typeof onAfterNudge === 'function') onAfterNudge();
+                    } catch (e) {
+                        nudgeBtn.disabled = false;
+                    }
+                });
+                containerEl.appendChild(nudgeBtn);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'copy-nudge-btn';
+                copyBtn.textContent = validTargets.length > 1 ? `📋 Copy (${targetName})` : '📋 Copy Nudge Text';
+                copyBtn.addEventListener('click', async () => {
+                    const text = lastNudgeCopiedInfo[pid] || buildDefaultNudgeText(targetName, myName, phaseLabel);
+                    const ok = await copyTextWithFallback(text);
+                    if (ok) {
+                        copyBtn.textContent = '✓ Copied!';
+                        setTimeout(() => {
+                            copyBtn.textContent = validTargets.length > 1 ? `📋 Copy (${targetName})` : '📋 Copy Nudge Text';
+                        }, 1500);
+                    }
+                });
+                containerEl.appendChild(copyBtn);
+            });
+        }
+
+        async function syncCurrentOnlineRoom(btnEl) {
+            if (!vsRoomCode) return;
+            const origText = btnEl ? btnEl.textContent : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = 'Syncing...';
+            }
+            try {
+                const freshData = await window.getOnlineVersusRoom(vsRoomCode);
+                if (freshData) {
+                    currentCategories = normalizeCategoriesArray(freshData.categories, freshData.category || 'all');
+                    currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
+                    categorySource = getCategorySource(currentCategories);
+                    await ensureCategoryBankLoaded(currentCategories);
+                    applyOnlineRoomState(freshData, true);
+                }
+            } finally {
+                if (btnEl) {
+                    btnEl.textContent = origText || '🔄 Sync Room';
+                    btnEl.disabled = false;
+                }
+            }
+        }
+
+        document.getElementById('reward-waiting-sync-btn').addEventListener('click', function () {
+            syncCurrentOnlineRoom(this);
+        });
+        document.getElementById('reward-waiting-my-matches-btn').addEventListener('click', () => {
+            onlineRewardModal.classList.add('hidden');
+            rpsTiebreakerModal.classList.add('hidden');
+            openMyMatchesModal();
+        });
+        document.getElementById('reward-waiting-home-btn').addEventListener('click', resetToDashboard);
+
+        document.getElementById('rps-waiting-sync-btn').addEventListener('click', function () {
+            syncCurrentOnlineRoom(this);
+        });
+        document.getElementById('rps-waiting-my-matches-btn').addEventListener('click', () => {
+            onlineRewardModal.classList.add('hidden');
+            rpsTiebreakerModal.classList.add('hidden');
+            openMyMatchesModal();
+        });
+        document.getElementById('rps-waiting-home-btn').addEventListener('click', resetToDashboard);
+
         function renderOnlineRewardModal(roomData) {
             const winnerId = roomData.roundWinnerId;
             const winner = roomData.playersMap?.[winnerId];
             const isWinner = winnerId === vsMyPlayerId;
-
 
             onlineRewardModal.classList.remove('hidden');
             const subtitle = document.getElementById('online-reward-subtitle');
             const controls = document.getElementById('online-reward-controls');
             const waitingBox = document.getElementById('online-reward-waiting-box');
             const sabotageBox = document.getElementById('online-sabotage-target-box');
-            const extraHeartBtn = document.getElementById('reward-extra-heart-btn');
-
+            const nudgeRow = document.getElementById('online-reward-waiting-nudge-row');
 
             sabotageBox.classList.add('hidden');
-
 
             if (isWinner) {
                 subtitle.textContent = `You won Round ${roomData.currentRound || 1} with a streak of ${winner?.roundStreak || 0}! Pick your reward to launch Round ${(roomData.currentRound || 1) + 1}:`;
                 controls.classList.remove('hidden');
                 waitingBox.classList.add('hidden');
-
-
-                if (roomData.subMode === 'versus_arcade') {
-                    extraHeartBtn.classList.add('hidden');
-                } else {
-                    extraHeartBtn.classList.remove('hidden');
-                }
             } else {
                 subtitle.textContent = `${winner?.name || 'Round Leader'} won Round ${roomData.currentRound || 1} (Streak: ${winner?.roundStreak || 0}) and is selecting a tactical reward!`;
                 controls.classList.add('hidden');
                 waitingBox.classList.remove('hidden');
+                renderWaitingModalNudgeButtons(
+                    nudgeRow,
+                    roomData,
+                    winnerId ? [winnerId] : [],
+                    'Picking reward',
+                    () => renderOnlineRewardModal(latestOnlineRoomData || roomData)
+                );
             }
         }
-
-
-        document.getElementById('reward-extra-heart-btn').addEventListener('click', async () => {
-            if (vsConnection === 'local') {
-                onlineRewardModal.classList.add('hidden');
-                const winner = vsPlayers[localRoundWinnerIndex];
-                localExtraHeartChallenge = { playerIndex: localRoundWinnerIndex };
-                localMatchStatus = 'extra_heart_challenge';
-                localPendingPassAction = 'extra_heart';
-                passDeviceMessage.textContent = `${winner.name}, your turn for the Extra Heart Challenge! Answer 1 Hard question correctly for +1 ❤️ (wrong = no reward, no life lost).`;
-                passDeviceModal.classList.remove('hidden');
-                return;
-            }
-            if (!vsRoomCode) return;
-            await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'extra_life');
-        });
 
 
         document.getElementById('reward-streak-shield-btn').addEventListener('click', async () => {
@@ -5056,8 +5313,8 @@
         document.getElementById('reward-sabotage-btn').addEventListener('click', () => {
             const targetWrapper = document.getElementById('online-sabotage-target-wrapper');
             const targetSelect = document.getElementById('online-sabotage-target-select');
+            const singleNote = document.getElementById('online-sabotage-single-target-note');
             targetSelect.innerHTML = '';
-
 
             if (vsConnection === 'local') {
                 const candidates = vsPlayers
@@ -5071,8 +5328,13 @@
                 });
                 if (candidates.length > 1) {
                     targetWrapper.classList.remove('hidden');
+                    singleNote.classList.add('hidden');
                 } else {
                     targetWrapper.classList.add('hidden');
+                    singleNote.classList.remove('hidden');
+                    singleNote.textContent = candidates[0]
+                        ? `Target: ${candidates[0].p.name} (auto-selected). They will choose the category for their 2 Hard questions.`
+                        : 'No eligible opponent found.';
                 }
             } else {
                 if (!latestOnlineRoomData) return;
@@ -5087,11 +5349,15 @@
                 });
                 if (candidates.length > 1) {
                     targetWrapper.classList.remove('hidden');
+                    singleNote.classList.add('hidden');
                 } else {
                     targetWrapper.classList.add('hidden');
+                    singleNote.classList.remove('hidden');
+                    singleNote.textContent = candidates[0]
+                        ? `Target: ${candidates[0].name} (auto-selected). They will choose the category for their 2 Hard questions.`
+                        : 'No eligible opponent found.';
                 }
             }
-
 
             document.getElementById('online-sabotage-target-box').classList.remove('hidden');
         });
@@ -5099,22 +5365,123 @@
 
         document.getElementById('confirm-online-sabotage-btn').addEventListener('click', async () => {
             const targetVal = document.getElementById('online-sabotage-target-select').value;
-            const sabotageCat = document.getElementById('online-sabotage-category-select').value || 'all';
             if (vsConnection === 'local') {
                 onlineRewardModal.classList.add('hidden');
                 const victimIdx = Number(targetVal);
                 const victim = vsPlayers[victimIdx];
                 if (victim) {
                     victim.activePerks.sabotageRemaining = 2;
-                    victim.activePerks.sabotageCategory = sabotageCat;
+                    victim.activePerks.sabotageCategoryPending = true;
+                    victim.activePerks.sabotageCategory = null;
                 }
                 const winner = vsPlayers[localRoundWinnerIndex];
-                startNextLocalSurvivalRound(`${winner.name} sabotaged ${victim ? victim.name : 'an opponent'} (2 Hard ${getCategoryTitle(sabotageCat)} Qs)!`);
+                startNextLocalSurvivalRound(`${winner.name} sabotaged ${victim ? victim.name : 'an opponent'} (2 Hard Qs — ${victim ? victim.name : 'victim'} picks the category)!`);
                 return;
             }
             if (!vsRoomCode) return;
-            await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'sabotage', targetVal, sabotageCat);
+            await window.selectRewardAndStartNextRound(vsRoomCode, vsMyPlayerId, 'sabotage', targetVal);
         });
+
+
+        // Inline Bonus Hard Life Choice buttons (Solo, Local, Online)
+        document.getElementById('bonus-risk-hard-btn').addEventListener('click', async () => {
+            if (!isVersus) {
+                soloPendingBonusChoice = false;
+                soloPendingBonusHard = true;
+                soloCycleStep = 0;
+                advanceToNextQuestion();
+            } else if (vsConnection === 'local') {
+                const p = vsPlayers[vsCurrentTurn];
+                if (p) {
+                    p.pendingBonusChoice = false;
+                    p.pendingBonusHard = true;
+                    p.cycleStep = 0;
+                }
+                advanceLocalVersusQuestion();
+            } else {
+                if (!vsRoomCode || !vsMyPlayerId) return;
+                const btn = document.getElementById('bonus-risk-hard-btn');
+                btn.disabled = true;
+                try {
+                    await window.setOnlineBonusChoice(vsRoomCode, vsMyPlayerId, true);
+                    if (latestOnlineRoomData?.playersMap?.[vsMyPlayerId]) {
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].pendingBonusChoice = false;
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].pendingBonusHard = true;
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].cycleStep = 0;
+                    }
+                    await loadNextOnlineTacticalQuestion();
+                } finally {
+                    btn.disabled = false;
+                }
+            }
+        });
+
+        document.getElementById('bonus-keep-normal-btn').addEventListener('click', async () => {
+            if (!isVersus) {
+                soloPendingBonusChoice = false;
+                soloPendingBonusHard = false;
+                soloCycleStep = 0;
+                advanceToNextQuestion();
+            } else if (vsConnection === 'local') {
+                const p = vsPlayers[vsCurrentTurn];
+                if (p) {
+                    p.pendingBonusChoice = false;
+                    p.pendingBonusHard = false;
+                    p.cycleStep = 0;
+                }
+                advanceLocalVersusQuestion();
+            } else {
+                if (!vsRoomCode || !vsMyPlayerId) return;
+                const btn = document.getElementById('bonus-keep-normal-btn');
+                btn.disabled = true;
+                try {
+                    await window.setOnlineBonusChoice(vsRoomCode, vsMyPlayerId, false);
+                    if (latestOnlineRoomData?.playersMap?.[vsMyPlayerId]) {
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].pendingBonusChoice = false;
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].pendingBonusHard = false;
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].cycleStep = 0;
+                    }
+                    await loadNextOnlineTacticalQuestion();
+                } finally {
+                    btn.disabled = false;
+                }
+            }
+        });
+
+        // Victim Sabotage Category Picker button (Local & Online)
+        document.getElementById('confirm-victim-sabotage-cat-btn').addEventListener('click', async () => {
+            const chosenCat = document.getElementById('victim-sabotage-category-select').value || 'all';
+            if (vsConnection === 'local') {
+                const p = vsPlayers[vsCurrentTurn];
+                if (p && p.activePerks) {
+                    p.activePerks.sabotageCategory = chosenCat;
+                    p.activePerks.sabotageCategoryPending = false;
+                }
+                await advanceLocalVersusQuestion();
+            } else {
+                if (!vsRoomCode || !vsMyPlayerId) return;
+                const btn = document.getElementById('confirm-victim-sabotage-cat-btn');
+                btn.disabled = true;
+                try {
+                    await window.setOnlineSabotageCategory(vsRoomCode, vsMyPlayerId, chosenCat);
+                    if (latestOnlineRoomData?.playersMap?.[vsMyPlayerId]?.activePerks) {
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].activePerks.sabotageCategory = chosenCat;
+                        latestOnlineRoomData.playersMap[vsMyPlayerId].activePerks.sabotageCategoryPending = false;
+                    }
+                    await loadNextOnlineTacticalQuestion();
+                } finally {
+                    btn.disabled = false;
+                }
+            }
+        });
+
+        // Unblocked safety buttons inside inline Bonus Choice & Victim Sabotage panels
+        document.getElementById('bonus-safety-sync-btn').addEventListener('click', function () { syncCurrentOnlineRoom(this); });
+        document.getElementById('bonus-safety-my-matches-btn').addEventListener('click', () => { hideInlineTurnChoicePanels(); openMyMatchesModal(); });
+        document.getElementById('bonus-safety-home-btn').addEventListener('click', resetToDashboard);
+        document.getElementById('victim-sab-safety-sync-btn').addEventListener('click', function () { syncCurrentOnlineRoom(this); });
+        document.getElementById('victim-sab-safety-my-matches-btn').addEventListener('click', () => { hideInlineTurnChoicePanels(); openMyMatchesModal(); });
+        document.getElementById('victim-sab-safety-home-btn').addEventListener('click', resetToDashboard);
 
 
         function renderRpsTiebreakerModal(roomData) {
@@ -5158,6 +5525,23 @@
                 `;
                 statusList.appendChild(row);
             });
+
+            const rpsWaitingBox = document.getElementById('rps-waiting-box');
+            const rpsNudgeRow = document.getElementById('rps-waiting-nudge-row');
+            if (vsConnection === 'online' && (!amITied || Boolean(myChoice))) {
+                rpsWaitingBox.classList.remove('hidden');
+                const pendingIds = tiedIds.filter(pid => pid !== vsMyPlayerId && !choices[pid]);
+                renderWaitingModalNudgeButtons(
+                    rpsNudgeRow,
+                    roomData,
+                    pendingIds,
+                    'RPS tiebreaker',
+                    () => renderRpsTiebreakerModal(latestOnlineRoomData || roomData)
+                );
+            } else {
+                rpsWaitingBox.classList.add('hidden');
+                if (rpsNudgeRow) rpsNudgeRow.innerHTML = '';
+            }
         }
 
 
@@ -5391,6 +5775,7 @@
             vsPlayers = randomizedNames.map(name => ({
                 name,
                 score: 0,
+                roundScore: 0,
                 lives: startLives,
                 bonusShields: 0,
                 questionsAnswered: 0,
@@ -5398,11 +5783,15 @@
                 roundStreak: 0,
                 streak: 0,
                 maxStreak: 0,
+                cycleStep: 0,
+                pendingBonusChoice: false,
+                pendingBonusHard: false,
                 finishedRound: false,
                 forfeited: false,
                 activePerks: {
                     streakShield: false,
                     sabotageRemaining: 0,
+                    sabotageCategoryPending: false,
                     sabotageCategory: null
                 }
             }));
@@ -5600,27 +5989,40 @@
             nextBtn.disabled = true;
 
 
-            // Local Special Mode: Extra Heart Challenge (1 Hard Question)
-            if (vsSubMode === 'versus_survival' && localMatchStatus === 'extra_heart_challenge' && localExtraHeartChallenge) {
-                const qData = pullQuestionForCategoryAndDiff(currentCategory, 'hard');
-                updateTierBadgeUI('hard', '❤️ EXTRA HEART CHALLENGE (1 Hard)');
-                activeCategoryBadge.textContent = `• ${(currentCategory === 'all' && qData.categoryTitle) ? qData.categoryTitle : getCategoryTitle(currentCategory)}`;
-                renderQuestion(qData, true, false);
+            if (vsSubMode === 'versus_survival' && activePlayer.activePerks?.sabotageRemaining > 0 && (activePlayer.activePerks.sabotageCategoryPending || !activePlayer.activePerks.sabotageCategory)) {
+                showInlineVictimSabotagePanel('local');
                 return;
             }
 
+            if (vsSubMode === 'versus_survival' && activePlayer.pendingBonusChoice) {
+                showInlineBonusChoicePanel('local');
+                return;
+            }
 
-            let qDiff = (vsSubMode === 'versus_survival') ? 'all' : currentDifficulty;
+            hideInlineTurnChoicePanels();
+            nextBtn.textContent = 'Next Question';
+
+            let qDiff = currentDifficulty;
             let qCat = currentCategory;
             let badgeLabel = null;
             let qData;
-
 
             if (vsSubMode === 'versus_survival' && activePlayer.activePerks?.sabotageRemaining > 0) {
                 qDiff = 'hard';
                 qCat = activePlayer.activePerks.sabotageCategory || currentCategory;
                 badgeLabel = `💣 SABOTAGED (${3 - activePlayer.activePerks.sabotageRemaining}/2 Hard)`;
                 qData = await pullOnlineSabotageQuestion(qCat);
+            } else if (vsSubMode === 'versus_survival' && activePlayer.pendingBonusHard) {
+                qDiff = 'hard';
+                badgeLabel = '★ BONUS HARD (+1 ❤️ & +3 pts)';
+                qData = pullQuestionForCategoryAndDiff(qCat, 'hard');
+            } else if (vsSubMode === 'versus_survival') {
+                const cStep = activePlayer.cycleStep || 0;
+                qDiff = cStep < 3 ? 'easy' : 'medium';
+                badgeLabel = qDiff === 'easy'
+                    ? `● Easy (${cStep + 1}/3 • +1 pt)`
+                    : `▲ Medium (${cStep - 2}/2 • +2 pts)`;
+                qData = pullQuestionForCategoryAndDiff(qCat, qDiff);
             } else {
                 qData = pullQuestionForCategoryAndDiff(qCat, qDiff);
             }
@@ -5639,19 +6041,15 @@
             const winner = vsPlayers[localRoundWinnerIndex];
             if (!winner) return;
 
-
             onlineRewardModal.classList.remove('hidden');
             const subtitle = document.getElementById('online-reward-subtitle');
             const controls = document.getElementById('online-reward-controls');
             const waitingBox = document.getElementById('online-reward-waiting-box');
             const sabotageBox = document.getElementById('online-sabotage-target-box');
-            const extraHeartBtn = document.getElementById('reward-extra-heart-btn');
-
 
             sabotageBox.classList.add('hidden');
             controls.classList.remove('hidden');
             waitingBox.classList.add('hidden');
-            extraHeartBtn.classList.remove('hidden');
             subtitle.textContent = `${winner.name} won Round ${localCurrentRound} with a streak of ${winner.roundStreak}! Pick your reward to launch Round ${localCurrentRound + 1}:`;
         }
 
@@ -5746,6 +6144,10 @@
 
             vsPlayers.forEach(p => {
                 p.roundStreak = 0;
+                p.roundScore = 0;
+                p.cycleStep = 0;
+                p.pendingBonusChoice = false;
+                p.pendingBonusHard = false;
                 p.finishedRound = p.forfeited ? true : (p.lives <= 0);
             });
 
@@ -5876,55 +6278,73 @@
             }
 
 
-            // Handle Local Extra Heart Challenge (1 Hard Question)
-            if (vsSubMode === 'versus_survival' && localMatchStatus === 'extra_heart_challenge' && localExtraHeartChallenge) {
-                const winner = vsPlayers[localExtraHeartChallenge.playerIndex];
-                if (isCorrect) {
-                    winner.lives++;
-                    feedbackText.style.color = "var(--accent-green)";
-                    feedbackText.textContent = `❤️ EXTRA HEART EARNED! ${winner.name} gained +1 Life!`;
-                    updateLocalVersusScoreboardUI();
-                    setTimeout(() => startNextLocalSurvivalRound(`${winner.name} earned +1 ❤️!`), 1400);
-                } else {
-                    feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = `✗ Missed! No extra heart earned, no life lost.`;
-                    updateLocalVersusScoreboardUI();
-                    setTimeout(() => startNextLocalSurvivalRound(`${winner.name} missed the Extra Heart Challenge (no life lost).`), 1400);
-                }
-                return;
-            }
-
-
             activePlayer.questionsAnswered++;
-
 
             // LOCAL SPECIAL MODE (ROUND-BASED PARITY WITH ONLINE)
             if (vsSubMode === 'versus_survival') {
-                if (activePlayer.activePerks?.sabotageRemaining > 0) {
+                const wasSabotaged = Boolean(activePlayer.activePerks?.sabotageRemaining > 0);
+                const wasBonusHard = Boolean(activePlayer.pendingBonusHard && !wasSabotaged);
+                const qDiff = wasBonusHard
+                    ? 'hard'
+                    : (currentQuestionObj && currentQuestionObj.difficulty ? currentQuestionObj.difficulty : ((activePlayer.cycleStep || 0) < 3 ? 'easy' : 'medium'));
+                const ptsEarned = getSpecialDifficultyPoints(qDiff);
+
+                if (wasSabotaged) {
                     activePlayer.activePerks.sabotageRemaining = Math.max(0, activePlayer.activePerks.sabotageRemaining - 1);
                     if (activePlayer.activePerks.sabotageRemaining === 0) {
                         activePlayer.activePerks.sabotageCategory = null;
+                        activePlayer.activePerks.sabotageCategoryPending = false;
                     }
                 }
-
 
                 if (isCorrect) {
                     activePlayer.correctAnswers++;
                     activePlayer.roundStreak++;
                     activePlayer.streak++;
-                    activePlayer.score += 1;
+                    activePlayer.score += ptsEarned;
+                    activePlayer.roundScore = (activePlayer.roundScore || 0) + ptsEarned;
                     if (activePlayer.roundStreak > activePlayer.maxStreak) activePlayer.maxStreak = activePlayer.roundStreak;
+
+                    let bonusNote = '';
+                    if (wasBonusHard) {
+                        activePlayer.lives++;
+                        activePlayer.pendingBonusHard = false;
+                        activePlayer.pendingBonusChoice = false;
+                        activePlayer.cycleStep = 0;
+                        bonusNote = ' • 🎉 +1 ❤️ Bonus Life!';
+                    } else if (!wasSabotaged) {
+                        activePlayer.cycleStep = (activePlayer.cycleStep || 0) + 1;
+                        if (activePlayer.cycleStep >= 5) {
+                            activePlayer.cycleStep = 0;
+                            activePlayer.pendingBonusChoice = true;
+                            bonusNote = ' • ⚡ Bonus Hard choice next!';
+                            nextBtn.textContent = 'Bonus Hard Choice →';
+                        }
+                    }
+
                     feedbackText.style.color = "var(--accent-green)";
-                    feedbackText.textContent = `✓ Correct! Round Streak: ${activePlayer.roundStreak} | Total: ${activePlayer.score}`;
+                    feedbackText.textContent = `✓ Correct! (+${formatPtsLabel(ptsEarned)})${bonusNote} | Round: ${activePlayer.roundScore} | Total: ${activePlayer.score}`;
                     updateLocalVersusScoreboardUI();
                     nextBtn.disabled = false;
                 } else if (activePlayer.activePerks?.streakShield) {
                     activePlayer.activePerks.streakShield = false;
+                    if (wasBonusHard) {
+                        activePlayer.pendingBonusHard = false;
+                        activePlayer.pendingBonusChoice = false;
+                        activePlayer.cycleStep = 0;
+                    }
                     feedbackText.style.color = "var(--accent-gold)";
-                    feedbackText.textContent = "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
+                    feedbackText.textContent = wasBonusHard
+                        ? "🛡️ STREAK SHIELD ACTIVATED! Bonus Hard miss absorbed (free try) — looping back to Easy!"
+                        : "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
                     updateLocalVersusScoreboardUI();
                     nextBtn.disabled = false;
-                                } else {
+                } else {
+                    if (wasBonusHard) {
+                        activePlayer.pendingBonusHard = false;
+                        activePlayer.pendingBonusChoice = false;
+                        activePlayer.cycleStep = 0;
+                    }
                     const currentAliveCount = vsPlayers.filter(p => !p.forfeited && (p.lives || 0) > 0).length;
                     let soloLifeLost = false;
                     if (currentAliveCount === 1) {
@@ -6004,9 +6424,6 @@
                 promptLocalRpsThrow();
             } else if (action === 'reward') {
                 renderLocalRewardModal();
-            } else if (action === 'extra_heart' && localExtraHeartChallenge) {
-                vsCurrentTurn = localExtraHeartChallenge.playerIndex;
-                advanceLocalVersusQuestion();
             } else {
                 advanceLocalVersusQuestion();
             }
