@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "What is the profession of Mario, Nintendo's famous mascot?",
+      "options": [
+        "Firefighter",
+        "Electrician",
+        "Plumber",
+        "Carpenter"
+      ],
+      "a": "Plumber"
+    },
+    {
+      "q": "Which green dinosaur frequently helps Mario and eats enemies with his long tongue?",
+      "options": [
+        "Koopa",
+        "Yoshi",
+        "Toad",
+        "Birdo"
+      ],
+      "a": "Yoshi"
+    },
+    {
+      "q": "Who is the main villain who repeatedly kidnaps Princess Peach in the Super Mario series?",
+      "options": [
+        "Wario",
+        "Ganondorf",
+        "Bowser",
+        "King Dedede"
+      ],
+      "a": "Bowser"
+    },
+    {
+      "q": "What is the name of Mario's taller, green-clad brother?",
+      "options": [
+        "Wario",
+        "Waluigi",
+        "Toad",
+        "Luigi"
+      ],
+      "a": "Luigi"
+    },
+    {
+      "q": "Which classic NES game introduced Link and Princess Zelda in 1986?",
+      "options": [
+        "Dragon Quest",
+        "The Legend of Zelda",
+        "Metroid",
+        "Final Fantasy"
+      ],
+      "a": "The Legend of Zelda"
+    },
+    {
+      "q": "In Super Mario Bros., what power-up allows Mario to throw fireballs?",
+      "options": [
+        "Fire Flower",
+        "Super Mushroom",
+        "Poison Mushroom",
+        "Super Star"
+      ],
+      "a": "Fire Flower"
+    },
+    {
+      "q": "What makes Mario temporarily invincible in Super Mario Bros.?",
+      "options": [
+        "Green Shell",
+        "Fire Flower",
+        "1-Up Mushroom",
+        "Super Star"
+      ],
+      "a": "Super Star"
+    },
+    {
+      "q": "Which arcade game featured Mario's debut as 'Jumpman' rescuing Pauline from a giant ape?",
+      "options": [
+        "Popeye",
+        "Q*bert",
+        "Mario Bros.",
+        "Donkey Kong"
+      ],
+      "a": "Donkey Kong"
+    },
+    {
+      "q": "What is the name of the pink, round Nintendo hero who can inhale enemies to copy their abilities?",
+      "options": [
+        "Kirby",
+        "Pac-Man",
+        "Toad",
+        "Jigglypuff"
+      ],
+      "a": "Kirby"
+    },
+    {
+      "q": "In The Legend of Zelda, what is the name of the kingdom Link typically protects?",
+      "options": [
+        "Hyrule",
+        "Mushroom Kingdom",
+        "Kanto",
+        "Dream Land"
+      ],
+      "a": "Hyrule"
+    },
+    {
+      "q": "What iconic triangular golden relic is central to The Legend of Zelda series?",
+      "options": [
+        "Chaos Emerald",
+        "Star Rod",
+        "Chaos Orb",
+        "Triforce"
+      ],
+      "a": "Triforce"
+    },
+    {
+      "q": "Who is the armored bounty hunter protagonist of the Metroid series?",
+      "options": [
+        "Fox McCloud",
+        "Jill Valentine",
+        "Samus Aran",
+        "Lara Croft"
+      ],
+      "a": "Samus Aran"
+    },
+    {
+      "q": "What fruit appears first as a bonus item in the original Pac-Man arcade maze?",
+      "options": [
+        "Strawberry",
+        "Apple",
+        "Orange",
+        "Cherry"
+      ],
+      "a": "Cherry"
+    },
+    {
+      "q": "What are the small edible items Mario collects in rows, with 100 granting an extra life?",
+      "options": [
+        "Gems",
+        "Stars",
+        "Coins",
+        "Rings"
+      ],
+      "a": "Coins"
+    },
+    {
+      "q": "In Donkey Kong Country on the SNES, who is Donkey Kong's red-capped nephew and sidekick?",
+      "options": [
+        "Tiny Kong",
+        "Funky Kong",
+        "Cranky Kong",
+        "Diddy Kong"
+      ],
+      "a": "Diddy Kong"
+    },
+    {
+      "q": "Which N64 racing game popularized using a blue spiny shell to hit the player in first place?",
+      "options": [
+        "Wave Race 64",
+        "Mario Kart 64",
+        "F-Zero X",
+        "Diddy Kong Racing"
+      ],
+      "a": "Mario Kart 64"
+    },
+    {
+      "q": "What color is Mario's cap in Super Mario Bros. and later games?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+      ],
+      "a": "Red"
+    },
+    {
+      "q": "In Super Mario 64, what collectibles are needed to unlock new doors inside Princess Peach's castle?",
+      "options": [
+        "Shine Sprites",
+        "Jiggies",
+        "Golden Bananas",
+        "Power Stars"
+      ],
+      "a": "Power Stars"
+    },
+    {
+      "q": "Who is the leader of the Star Fox team of anthropomorphic animal pilots?",
+      "options": [
+        "Slippy Toad",
+        "Peppy Hare",
+        "Fox McCloud",
+        "Falco Lombardi"
+      ],
+      "a": "Fox McCloud"
+    },
+    {
+      "q": "Which yellow electric mouse became the most famous mascot of the Game Boy Pokémon games?",
+      "options": [
+        "Squirtle",
+        "Pikachu",
+        "Charmander",
+        "Bulbasaur"
+      ],
+      "a": "Pikachu"
+    },
+    {
+      "q": "What species is Sega's speedy blue mascot Sonic?",
+      "options": [
+        "Rabbit",
+        "Echidna",
+        "Fox",
+        "Hedgehog"
+      ],
+      "a": "Hedgehog"
+    },
+    {
+      "q": "What does Sonic the Hedgehog collect to protect himself from taking damage?",
+      "options": [
+        "Coins",
+        "Gems",
+        "Rings",
+        "Emeralds"
+      ],
+      "a": "Rings"
+    },
+    {
+      "q": "What is the name of Sonic's two-tailed flying fox sidekick?",
+      "options": [
+        "Knuckles",
+        "Tails",
+        "Rouge",
+        "Shadow"
+      ],
+      "a": "Tails"
+    },
+    {
+      "q": "Who is the main mad-scientist antagonist of the classic Sonic the Hedgehog games?",
+      "options": [
+        "Dr. Robotnik",
+        "Dr. Light",
+        "Dr. Cortex",
+        "Dr. Wily"
+      ],
+      "a": "Dr. Robotnik"
+    },
+    {
+      "q": "Which red echidna guards the Master Emerald in Sonic the Hedgehog 3?",
+      "options": [
+        "Vector",
+        "Tails",
+        "Knuckles",
+        "Espio"
+      ],
+      "a": "Knuckles"
+    },
+    {
+      "q": "What was the name of Sega's 16-bit console in North America, known as the Mega Drive elsewhere?",
+      "options": [
+        "Sega Master System",
+        "Sega Genesis",
+        "Sega Saturn",
+        "Sega CD"
+      ],
+      "a": "Sega Genesis"
+    },
+    {
+      "q": "Which 1991 Sega Genesis platformer became the system's signature mascot hit?",
+      "options": [
+        "Sonic the Hedgehog",
+        "Golden Axe",
+        "Altered Beast",
+        "Streets of Rage"
+      ],
+      "a": "Sonic the Hedgehog"
+    },
+    {
+      "q": "What is the name of the first zone in the original Sonic the Hedgehog on Sega Genesis?",
+      "options": [
+        "Marble Zone",
+        "Green Hill Zone",
+        "Emerald Hill Zone",
+        "Chemical Plant Zone"
+      ],
+      "a": "Green Hill Zone"
+    },
+    {
+      "q": "Which classic Sega beat-'em-up series features ex-cops Axel Stone, Blaze Fielding, and Adam Hunter?",
+      "options": [
+        "Streets of Rage",
+        "Double Dragon",
+        "Final Fight",
+        "Golden Axe"
+      ],
+      "a": "Streets of Rage"
+    },
+    {
+      "q": "Which 16-bit Nintendo console competed directly against the Sega Genesis in the early 1990s?",
+      "options": [
+        "Game Boy Color",
+        "NES",
+        "Nintendo 64",
+        "Super Nintendo"
+      ],
+      "a": "Super Nintendo"
+    },
+    {
+      "q": "What was the Japanese name of the Super Nintendo Entertainment System (SNES)?",
+      "options": [
+        "Mega Drive",
+        "Super Famicom",
+        "Famicom",
+        "PC Engine"
+      ],
+      "a": "Super Famicom"
+    },
+    {
+      "q": "What does the abbreviation 'NES' stand for?",
+      "options": [
+        "Nintendo Electronic Screen",
+        "Next Era System",
+        "Nintendo Entertainment System",
+        "New Electronic System"
+      ],
+      "a": "Nintendo Entertainment System"
+    },
+    {
+      "q": "Which Nintendo handheld console launched in 1989 with a monochrome green-tinted dot-matrix screen?",
+      "options": [
+        "Game Boy",
+        "Game Gear",
+        "Atari Lynx",
+        "TurboExpress"
+      ],
+      "a": "Game Boy"
+    },
+    {
+      "q": "Which puzzle game was famously bundled with the original Game Boy in North America?",
+      "options": [
+        "Columns",
+        "Puyo Puyo",
+        "Tetris",
+        "Dr. Mario"
+      ],
+      "a": "Tetris"
+    },
+    {
+      "q": "In Tetris, how many square blocks make up each falling Tetrimino piece?",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "What company created the Mega Man series on the NES?",
+      "options": [
+        "Capcom",
+        "Namco",
+        "Nintendo",
+        "Konami"
+      ],
+      "a": "Capcom"
+    },
+    {
+      "q": "Who is the blue robot protagonist known for defeating Robot Masters and stealing their weapons?",
+      "options": [
+        "Bomberman",
+        "Sonic",
+        "Samus",
+        "Mega Man"
+      ],
+      "a": "Mega Man"
+    },
+    {
+      "q": "Which vampire-hunting family stars in Konami's classic Castlevania series?",
+      "options": [
+        "Belmont",
+        "Morris",
+        "Vega",
+        "Bram"
+      ],
+      "a": "Belmont"
+    },
+    {
+      "q": "Which arcade fighting game by Capcom features Ryu, Ken, Chun-Li, and Guile?",
+      "options": [
+        "Fatal Fury",
+        "Mortal Kombat",
+        "Street Fighter II",
+        "Tekken"
+      ],
+      "a": "Street Fighter II"
+    },
+    {
+      "q": "What is the signature projectile move yelled by Ryu and Ken in Street Fighter II?",
+      "options": [
+        "Yoga Fire",
+        "Sonic Boom",
+        "Shoryuken",
+        "Hadouken"
+      ],
+      "a": "Hadouken"
+    },
+    {
+      "q": "Which 1972 Atari arcade game simulated table tennis with two paddles and a bouncing ball?",
+      "options": [
+        "Asteroids",
+        "Breakout",
+        "Pong",
+        "Tennis"
+      ],
+      "a": "Pong"
+    },
+    {
+      "q": "What color is Pac-Man himself?",
+      "options": [
+        "Blue",
+        "Orange",
+        "Yellow",
+        "Red"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "Which ghost in Pac-Man is bright red and directly chases Pac-Man?",
+      "options": [
+        "Clyde",
+        "Inky",
+        "Pinky",
+        "Blinky"
+      ],
+      "a": "Blinky"
+    },
+    {
+      "q": "What color do the ghosts in Pac-Man turn when Pac-Man eats a Power Pellet?",
+      "options": [
+        "Green",
+        "Blue",
+        "Black",
+        "White"
+      ],
+      "a": "Blue"
+    },
+    {
+      "q": "How many ghosts normally chase Pac-Man through the arcade maze?",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "4"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "Which 1978 arcade shoot-'em-up features descending rows of pixel aliens that speed up as you destroy them?",
+      "options": [
+        "Space Invaders",
+        "Defender",
+        "Centipede",
+        "Galaga"
+      ],
+      "a": "Space Invaders"
+    },
+    {
+      "q": "In the arcade game Asteroids, what happens when you shoot a large asteroid?",
+      "options": [
+        "It grants an extra life",
+        "It bounces off the screen",
+        "It splits into smaller asteroids",
+        "It turns into a bonus ship"
+      ],
+      "a": "It splits into smaller asteroids"
+    },
+    {
+      "q": "Which 1981 arcade game tasks players with guiding an amphibian safely across traffic and a river?",
+      "options": [
+        "Q*bert",
+        "Dig Dug",
+        "BurgerTime",
+        "Frogger"
+      ],
+      "a": "Frogger"
+    },
+    {
+      "q": "In the arcade classic Galaga, what can an enemy Boss Galaga do to your fighter ship?",
+      "options": [
+        "Capture it with a tractor beam",
+        "Turn it into a bomb",
+        "Send it back to level 1",
+        "Shrink it in size"
+      ],
+      "a": "Capture it with a tractor beam"
+    },
+    {
+      "q": "Which 1980 arcade game by Atari uses a trackball controller to defend cities from falling missiles?",
+      "options": [
+        "Battlezone",
+        "Centipede",
+        "Missile Command",
+        "Tempest"
+      ],
+      "a": "Missile Command"
+    },
+    {
+      "q": "In Dig Dug, what does the hero pump into underground monsters to defeat them?",
+      "options": [
+        "Air",
+        "Fire",
+        "Water",
+        "Sand"
+      ],
+      "a": "Air"
+    },
+    {
+      "q": "Which arcade game requires players to jump across a pyramid of cubes to change every cube's color?",
+      "options": [
+        "Joust",
+        "Q*bert",
+        "Zaxxon",
+        "Paperboy"
+      ],
+      "a": "Q*bert"
+    },
+    {
+      "q": "In BurgerTime, what profession is the main character Peter Pepper?",
+      "options": [
+        "Waiter",
+        "Chef",
+        "Baker",
+        "Farmer"
+      ],
+      "a": "Chef"
+    },
+    {
+      "q": "Which arcade brawler starring brothers Billy and Jimmy Lee popularized two-player co-op street fighting?",
+      "options": [
+        "Double Dragon",
+        "Golden Axe",
+        "Final Fight",
+        "Altered Beast"
+      ],
+      "a": "Double Dragon"
+    },
+    {
+      "q": "What command finishes off a stunned opponent in the arcade classic Mortal Kombat?",
+      "options": [
+        "Finish Strike",
+        "Fatality",
+        "Game Over",
+        "Final Blow"
+      ],
+      "a": "Fatality"
+    },
+    {
+      "q": "Which Mortal Kombat ninja wears yellow and shouts 'Get over here!'?",
+      "options": [
+        "Sub-Zero",
+        "Smoke",
+        "Reptile",
+        "Scorpion"
+      ],
+      "a": "Scorpion"
+    },
+    {
+      "q": "Which Mortal Kombat ninja wears blue and fights using ice powers?",
+      "options": [
+        "Noob Saibot",
+        "Raiden",
+        "Sub-Zero",
+        "Scorpion"
+      ],
+      "a": "Sub-Zero"
+    },
+    {
+      "q": "Which god of thunder in Mortal Kombat wears a straw conical hat and shoots lightning?",
+      "options": [
+        "Liu Kang",
+        "Johnny Cage",
+        "Kano",
+        "Raiden"
+      ],
+      "a": "Raiden"
+    },
+    {
+      "q": "Which 1993 Midway arcade basketball game became famous for 'He's on fire!' and flaming dunks?",
+      "options": [
+        "Double Dribble",
+        "NBA Jam",
+        "Arch Rivals",
+        "NBA Live 95"
+      ],
+      "a": "NBA Jam"
+    },
+    {
+      "q": "In Pac-Man, what happens when Pac-Man exits through the left tunnel at the edge of the maze?",
+      "options": [
+        "He enters a bonus room",
+        "He loses a life",
+        "He emerges from the right tunnel",
+        "He warps to the next stage"
+      ],
+      "a": "He emerges from the right tunnel"
+    },
+    {
+      "q": "Which iconic home console released by Atari in 1977 helped bring cartridge gaming into living rooms?",
+      "options": [
+        "Intellivision",
+        "Atari 2600",
+        "Atari Lynx",
+        "Atari Jaguar"
+      ],
+      "a": "Atari 2600"
+    },
+    {
+      "q": "What distinctive exterior finish appeared on the front of the original Atari 2600 console?",
+      "options": [
+        "Rubber foam grip",
+        "Brushed gold metal",
+        "Woodgrain paneling",
+        "Clear purple plastic"
+      ],
+      "a": "Woodgrain paneling"
+    },
+    {
+      "q": "How many action buttons were on a standard Atari 2600 joystick?",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "6"
+      ],
+      "a": "1"
+    },
+    {
+      "q": "Which NES light gun accessory was used to play Duck Hunt?",
+      "options": [
+        "Power Glove",
+        "Menacer",
+        "NES Zapper",
+        "Super Scope"
+      ],
+      "a": "NES Zapper"
+    },
+    {
+      "q": "In Duck Hunt on the NES, what animal laughs at the player when they miss the ducks?",
+      "options": [
+        "Owl",
+        "Cat",
+        "Dog",
+        "Fox"
+      ],
+      "a": "Dog"
+    },
+    {
+      "q": "Which NES run-and-gun game by Konami is famous for the 30-lives Konami Code?",
+      "options": [
+        "Castlevania",
+        "Contra",
+        "Gradius",
+        "Double Dragon"
+      ],
+      "a": "Contra"
+    },
+    {
+      "q": "What is the opening button sequence of the famous Konami Code?",
+      "options": [
+        "Left, Right, Up, Down, A, B",
+        "Up, Up, Down, Down, Left, Right, Left, Right, B, A",
+        "Up, Down, Left, Right, B, A, Start",
+        "A, B, Up, Down, Left, Right"
+      ],
+      "a": "Up, Up, Down, Down, Left, Right, Left, Right, B, A"
+    },
+    {
+      "q": "Who is the boxer protagonist controlled by the player in Mike Tyson's Punch-Out!! on the NES?",
+      "options": [
+        "Little Mac",
+        "Glass Joe",
+        "King Hippo",
+        "Bald Bull"
+      ],
+      "a": "Little Mac"
+    },
+    {
+      "q": "Which 1985 NES game challenged players to climb icy mountains using hammers as Popo and Nana?",
+      "options": [
+        "Ice Climber",
+        "Excitebike",
+        "Clu Clu Land",
+        "Balloon Fight"
+      ],
+      "a": "Ice Climber"
+    },
+    {
+      "q": "Which NES classic lets players ride dirt bikes over hills while managing engine overheating?",
+      "options": [
+        "Excitebike",
+        "Hang-On",
+        "Road Rash",
+        "Pole Position"
+      ],
+      "a": "Excitebike"
+    },
+    {
+      "q": "Which NES platformer stars a winged angel boy named Pit fighting Medusa?",
+      "options": [
+        "Castlevania",
+        "Ghosts 'n Goblins",
+        "Adventure Island",
+        "Kid Icarus"
+      ],
+      "a": "Kid Icarus"
+    },
+    {
+      "q": "What is the main weapon used by Simon Belmont in the original Castlevania?",
+      "options": [
+        "Axe",
+        "Whip",
+        "Crossbow",
+        "Sword"
+      ],
+      "a": "Whip"
+    },
+    {
+      "q": "Which classic Atari 2600 jungle adventure game stars Pitfall Harry swinging on vines over crocodiles?",
+      "options": [
+        "Adventure",
+        "Yars' Revenge",
+        "River Raid",
+        "Pitfall!"
+      ],
+      "a": "Pitfall!"
+    },
+    {
+      "q": "What infamous 1982 Atari 2600 movie tie-in game is widely associated with the 1983 video game crash?",
+      "options": [
+        "Raiders of the Lost Ark",
+        "Krull",
+        "Star Wars: The Empire Strikes Back",
+        "E.T. the Extra-Terrestrial"
+      ],
+      "a": "E.T. the Extra-Terrestrial"
+    },
+    {
+      "q": "In the original Super Mario Bros. on NES, how many worlds are there in a normal playthrough?",
+      "options": [
+        "8",
+        "6",
+        "4",
+        "10"
+      ],
+      "a": "8"
+    },
+    {
+      "q": "Who tells Mario 'Thank you Mario! But our princess is in another castle!' at the end of Worlds 1 through 7?",
+      "options": [
+        "Toad",
+        "Bowser",
+        "Yoshi",
+        "Luigi"
+      ],
+      "a": "Toad"
+    },
+    {
+      "q": "Which two main action buttons on the standard NES controller sit to the right of Start and Select?",
+      "options": [
+        "C and Z",
+        "L and R",
+        "X and Y",
+        "A and B"
+      ],
+      "a": "A and B"
+    },
+    {
+      "q": "What type of physical game media did the NES, SNES, Sega Genesis, and N64 all use?",
+      "options": [
+        "CD-ROMs",
+        "Floppy disks",
+        "DVD-ROMs",
+        "Cartridges"
+      ],
+      "a": "Cartridges"
+    },
+    {
+      "q": "Which classic NES game featured a toy robot named R.O.B. bundled with deluxe console sets?",
+      "options": [
+        "Gyromite",
+        "Tennis",
+        "Duck Hunt",
+        "Urban Champion"
+      ],
+      "a": "Gyromite"
+    },
+    {
+      "q": "Which iconic 1991 NES football game famously made running back Bo Jackson nearly unstoppable?",
+      "options": [
+        "Tecmo Super Bowl",
+        "John Madden Football",
+        "Blades of Steel",
+        "10-Yard Fight"
+      ],
+      "a": "Tecmo Super Bowl"
+    },
+    {
+      "q": "Which company released the original PlayStation (PS1) console in 1994?",
+      "options": [
+        "Sony",
+        "Sega",
+        "NEC",
+        "Nintendo"
+      ],
+      "a": "Sony"
+    },
+    {
+      "q": "What optical disc format did the original PlayStation use for its games?",
+      "options": [
+        "MiniDisc",
+        "CD-ROM",
+        "DVD-ROM",
+        "LaserDisc"
+      ],
+      "a": "CD-ROM"
+    },
+    {
+      "q": "What are the four symbols on the face buttons of a PlayStation controller?",
+      "options": [
+        "Plus, Minus, Star, Dot",
+        "Cross, Circle, Square, Triangle",
+        "A, B, X, Y",
+        "Up, Down, Left, Right"
+      ],
+      "a": "Cross, Circle, Square, Triangle"
+    },
+    {
+      "q": "What orange marsupial became an unofficial mascot for the original PlayStation?",
+      "options": [
+        "Crash Bandicoot",
+        "Spyro",
+        "Rayman",
+        "Gex"
+      ],
+      "a": "Crash Bandicoot"
+    },
+    {
+      "q": "Which purple dragon starred in Insomniac Games' hit 3D platformer trilogy on PlayStation 1?",
+      "options": [
+        "Crash Bandicoot",
+        "Spyro",
+        "Croc",
+        "Bubsy"
+      ],
+      "a": "Spyro"
+    },
+    {
+      "q": "Who is the spiky-haired main protagonist of Final Fantasy VII on PlayStation 1?",
+      "options": [
+        "Bartz Klauser",
+        "Cloud Strife",
+        "Squall Leonhart",
+        "Zidane Tribal"
+      ],
+      "a": "Cloud Strife"
+    },
+    {
+      "q": "Who is the silver-haired villain carrying a massive katana in Final Fantasy VII?",
+      "options": [
+        "Kefka",
+        "Sephiroth",
+        "Ultimecia",
+        "Golbez"
+      ],
+      "a": "Sephiroth"
+    },
+    {
+      "q": "What British archaeologist debuted in Tomb Raider on PS1 and Sega Saturn in 1996?",
+      "options": [
+        "Aya Brea",
+        "Claire Redfield",
+        "Lara Croft",
+        "Jill Valentine"
+      ],
+      "a": "Lara Croft"
+    },
+    {
+      "q": "What survival horror game on PlayStation 1 takes place inside the zombie-filled Spencer Mansion?",
+      "options": [
+        "Silent Hill",
+        "Resident Evil",
+        "Alone in the Dark",
+        "Dino Crisis"
+      ],
+      "a": "Resident Evil"
+    },
+    {
+      "q": "Who is the stealth operative protagonist of Metal Gear Solid on PlayStation 1?",
+      "options": [
+        "Leon Kennedy",
+        "Gabriel Logan",
+        "Solid Snake",
+        "Sam Fisher"
+      ],
+      "a": "Solid Snake"
+    },
+    {
+      "q": "Which PS1 racing series created by Polyphony Digital became famous for realistic driving physics and licensed cars?",
+      "options": [
+        "Ridge Racer",
+        "Wipeout",
+        "Need for Speed",
+        "Gran Turismo"
+      ],
+      "a": "Gran Turismo"
+    },
+    {
+      "q": "Which 1999 PlayStation 1 game helped launch mainstream skateboarding video games?",
+      "options": [
+        "Thrasher: Skate and Destroy",
+        "Tony Hawk's Pro Skater",
+        "Cool Boarders",
+        "Aggressive Inline"
+      ],
+      "a": "Tony Hawk's Pro Skater"
+    },
+    {
+      "q": "Which rhythm game on PS1 starred a rapping paper-thin dog?",
+      "options": [
+        "Vib-Ribbon",
+        "PaRappa the Rapper",
+        "Um Jammer Lammy",
+        "Bust a Groove"
+      ],
+      "a": "PaRappa the Rapper"
+    },
+    {
+      "q": "What color were the bottom data surfaces of most NTSC-U PlayStation 1 game discs?",
+      "options": [
+        "Silver",
+        "Blue",
+        "Gold",
+        "Black"
+      ],
+      "a": "Black"
+    },
+    {
+      "q": "Which hardware peripheral plugged into the front of a PlayStation 1 to save game progress?",
+      "options": [
+        "VMU",
+        "Controller Pak",
+        "Expansion Pak",
+        "Memory Card"
+      ],
+      "a": "Memory Card"
+    },
+    {
+      "q": "Which PlayStation 1 fighting game series by Namco features Jin Kazama, Kazuya, and King?",
+      "options": [
+        "Soulcalibur",
+        "Virtua Fighter",
+        "Tekken",
+        "Dead or Alive"
+      ],
+      "a": "Tekken"
+    },
+    {
+      "q": "Which 1998 PlayStation 1 action game stars Sir Daniel Fortesque, a resurrected skeletal knight?",
+      "options": [
+        "MediEvil",
+        "Nightmare Creatures",
+        "Vagrant Story",
+        "Legacy of Kain"
+      ],
+      "a": "MediEvil"
+    },
+    {
+      "q": "Which 1997 PlayStation 1 game challenged players to guide Mudokons like Abe to escape RuptureFarms?",
+      "options": [
+        "Heart of Darkness",
+        "Klonoa",
+        "Oddworld: Abe's Oddysee",
+        "Ape Escape"
+      ],
+      "a": "Oddworld: Abe's Oddysee"
+    },
+    {
+      "q": "What fictional town covered in eerie fog serves as the setting of Konami's 1999 horror game Silent Hill?",
+      "options": [
+        "Rapture",
+        "Silent Hill",
+        "Arkham",
+        "Raccoon City"
+      ],
+      "a": "Silent Hill"
+    },
+    {
+      "q": "What was the name of the upgraded PlayStation 1 controller that added two analog sticks and vibration?",
+      "options": [
+        "NeGcon",
+        "WaveBird",
+        "DualShock",
+        "Sixaxis"
+      ],
+      "a": "DualShock"
+    },
+    {
+      "q": "How many controller ports did the Nintendo 64 console have built into the front?",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "4"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "Which N64 first-person shooter is based on a James Bond film starring Pierce Brosnan?",
+      "options": [
+        "GoldenEye 007",
+        "Doom 64",
+        "Turok",
+        "Perfect Dark"
+      ],
+      "a": "GoldenEye 007"
+    },
+    {
+      "q": "In Super Mario 64, what is the name of the winged hat that lets Mario fly through the air?",
+      "options": [
+        "Metal Cap",
+        "Wing Cap",
+        "Propeller Cap",
+        "Vanish Cap"
+      ],
+      "a": "Wing Cap"
+    },
+    {
+      "q": "Which bear-and-bird duo starred in Rare's beloved 1998 N64 platformer?",
+      "options": [
+        "Conker and Berri",
+        "Banjo-Kazooie",
+        "Donkey Kong and Diddy",
+        "Jet Force Gemini"
+      ],
+      "a": "Banjo-Kazooie"
+    },
+    {
+      "q": "What is the name of Link's fairy companion in The Legend of Zelda: Ocarina of Time?",
+      "options": [
+        "Navi",
+        "Fi",
+        "Tatl",
+        "Midna"
+      ],
+      "a": "Navi"
+    },
+    {
+      "q": "What musical instrument does Link play throughout Ocarina of Time on the N64?",
+      "options": [
+        "Flute",
+        "Violin",
+        "Harp",
+        "Ocarina"
+      ],
+      "a": "Ocarina"
+    },
+    {
+      "q": "Which 1999 N64 fighting game brought Mario, Link, Pikachu, and Kirby together in one crossover?",
+      "options": [
+        "Ehrgeiz",
+        "Mario Party",
+        "Super Smash Bros.",
+        "Power Stone"
+      ],
+      "a": "Super Smash Bros."
+    },
+    {
+      "q": "Which N64 board-game-style party title started a long-running Nintendo multiplayer franchise in 1998?",
+      "options": [
+        "Dokapon Kingdom",
+        "Mario Party",
+        "Mario Tennis",
+        "Mario Golf"
+      ],
+      "a": "Mario Party"
+    },
+    {
+      "q": "What is the name of the central joystick on the three-pronged N64 controller?",
+      "options": [
+        "Control Stick",
+        "C-Stick",
+        "D-Pad",
+        "Trackball"
+      ],
+      "a": "Control Stick"
+    },
+    {
+      "q": "Which Pokémon game pair launched in North America on Game Boy in September 1998?",
+      "options": [
+        "Gold and Silver",
+        "Red and Blue",
+        "Yellow and Green",
+        "Ruby and Sapphire"
+      ],
+      "a": "Red and Blue"
+    },
+    {
+      "q": "How many original Pokémon species appeared in Pokémon Red and Blue?",
+      "options": [
+        "151",
+        "100",
+        "150",
+        "251"
+      ],
+      "a": "151"
+    },
+    {
+      "q": "Which Nintendo handheld released in 1998 added a full-color screen to the classic Game Boy line?",
+      "options": [
+        "Game Boy Pocket",
+        "Virtual Boy",
+        "Game Boy Light",
+        "Game Boy Color"
+      ],
+      "a": "Game Boy Color"
+    },
+    {
+      "q": "What was the name of the smaller, sleeker monochrome Game Boy released in 1996?",
+      "options": [
+        "Game Boy Color",
+        "Game Boy Micro",
+        "Game Boy Pocket",
+        "Game Boy Lite"
+      ],
+      "a": "Game Boy Pocket"
+    },
+    {
+      "q": "Which 1993 Game Boy Zelda title takes place on Koholint Island rather than Hyrule?",
+      "options": [
+        "Ocarina of Time",
+        "Zelda II",
+        "Link's Awakening",
+        "A Link to the Past"
+      ],
+      "a": "Link's Awakening"
+    },
+    {
+      "q": "Which N64 peripheral plugged into the bottom of the controller to add vibration feedback?",
+      "options": [
+        "Controller Pak",
+        "Transfer Pak",
+        "Expansion Pak",
+        "Rumble Pak"
+      ],
+      "a": "Rumble Pak"
+    },
+    {
+      "q": "Which N64 photography game has players ride through Pokémon Island snapping pictures for Professor Oak?",
+      "options": [
+        "Pokémon Stadium",
+        "Hey You, Pikachu!",
+        "Pokémon Snap",
+        "Pokémon Puzzle League"
+      ],
+      "a": "Pokémon Snap"
+    },
+    {
+      "q": "Which N64 kart racer lets players race in karts, hovercraft, and planes?",
+      "options": [
+        "Mickey's Speedway USA",
+        "Diddy Kong Racing",
+        "Mario Kart 64",
+        "Snowboard Kids"
+      ],
+      "a": "Diddy Kong Racing"
+    },
+    {
+      "q": "Which 1996 N64 game let players ride jet skis through rolling water physics?",
+      "options": [
+        "1080° Snowboarding",
+        "Pilotwings 64",
+        "Wave Race 64",
+        "Hydro Thunder"
+      ],
+      "a": "Wave Race 64"
+    },
+    {
+      "q": "Which 32-bit CD-ROM console succeeded the Sega Genesis in 1994?",
+      "options": [
+        "Sega Game Gear",
+        "Sega 32X",
+        "Sega Saturn",
+        "Sega Master System"
+      ],
+      "a": "Sega Saturn"
+    },
+    {
+      "q": "Which 1996 Sega Saturn game starring a purple flying jester was built to show off analog flight?",
+      "options": [
+        "Clockwork Knight",
+        "Panzer Dragoon",
+        "Nights into Dreams...",
+        "Burning Rangers"
+      ],
+      "a": "Nights into Dreams..."
+    },
+    {
+      "q": "Which company created the Neo Geo arcade and home console system?",
+      "options": [
+        "Hudson Soft",
+        "Capcom",
+        "SNK",
+        "Sega"
+      ],
+      "a": "SNK"
+    },
+    {
+      "q": "Which classic run-and-gun arcade series by SNK features cartoon soldiers, tanks, and the shout 'HEAVY MACHINE GUN'?",
+      "options": [
+        "Ikari Warriors",
+        "Metal Slug",
+        "Time Soldiers",
+        "Contra"
+      ],
+      "a": "Metal Slug"
+    },
+    {
+      "q": "What was the Japanese name of the TurboGrafx-16 console?",
+      "options": [
+        "Super Famicom",
+        "Mega Drive",
+        "Master System",
+        "PC Engine"
+      ],
+      "a": "PC Engine"
+    },
+    {
+      "q": "Who was the prehistoric headbutting mascot of the TurboGrafx-16?",
+      "options": [
+        "Bonk",
+        "Bubsy",
+        "Crash",
+        "Alex Kidd"
+      ],
+      "a": "Bonk"
+    },
+    {
+      "q": "Which classic 1995 SNES RPG features a time-traveling hero named Crono?",
+      "options": [
+        "Secret of Mana",
+        "Chrono Trigger",
+        "Final Fantasy VI",
+        "EarthBound"
+      ],
+      "a": "Chrono Trigger"
+    },
+    {
+      "q": "Which SNES game introduced the Mode 7 kart-racing formula for Nintendo in 1992?",
+      "options": [
+        "Rock n' Roll Racing",
+        "Top Gear",
+        "F-Zero",
+        "Super Mario Kart"
+      ],
+      "a": "Super Mario Kart"
+    },
+    {
+      "q": "Which SNES racing game featured high-speed futuristic hovercars and Captain Falcon?",
+      "options": [
+        "F-Zero",
+        "Stunt Race FX",
+        "Uniracers",
+        "Wipeout"
+      ],
+      "a": "F-Zero"
+    },
+    {
+      "q": "Which 1993 first-person shooter popularized battling demons on the moons of Mars?",
+      "options": [
+        "Doom",
+        "Quake",
+        "Wolfenstein 3D",
+        "Duke Nukem 3D"
+      ],
+      "a": "Doom"
+    },
+    {
+      "q": "Which earthworm wearing a white spacesuit starred in a quirky 1994 Genesis and SNES platformer?",
+      "options": [
+        "Boogerman",
+        "ToeJam & Earl",
+        "Earthworm Jim",
+        "Vectorman"
+      ],
+      "a": "Earthworm Jim"
+    },
+    {
+      "q": "Which Genesis game starred two funky alien rappers trying to recover pieces of their crashed spaceship?",
+      "options": [
+        "Ecco the Dolphin",
+        "Bubsy",
+        "Earthworm Jim",
+        "ToeJam & Earl"
+      ],
+      "a": "ToeJam & Earl"
+    },
+    {
+      "q": "Which aquatic animal is the hero of Sega's atmospheric 1992 Genesis adventure game Ecco?",
+      "options": [
+        "Seal",
+        "Whale",
+        "Dolphin",
+        "Shark"
+      ],
+      "a": "Dolphin"
+    },
+    {
+      "q": "Which 1986 arcade racing game by Sega featured blue skies, palm trees, and a Ferrari Testarossa?",
+      "options": [
+        "Pole Position",
+        "Out Run",
+        "Hang-On",
+        "Daytona USA"
+      ],
+      "a": "Out Run"
+    },
+    {
+      "q": "Which arcade light-gun shooter by Namco introduced a foot pedal used to duck behind cover?",
+      "options": [
+        "The House of the Dead",
+        "Area 51",
+        "Time Crisis",
+        "Virtua Cop"
+      ],
+      "a": "Time Crisis"
+    },
+    {
+      "q": "Which 1998 Konami arcade rhythm game challenged players to hit directional arrows on a floor pad?",
+      "options": [
+        "Samba de Amigo",
+        "Beatmania",
+        "Pump It Up",
+        "Dance Dance Revolution"
+      ],
+      "a": "Dance Dance Revolution"
+    },
+    {
+      "q": "In Super Mario World on the SNES, what colorful island serves as the main setting?",
+      "options": [
+        "Dinosaur Land",
+        "Mushroom Island",
+        "Sarasaland",
+        "Subcon"
+      ],
+      "a": "Dinosaur Land"
+    }
+  ],
+  "medium": [
+    {
+      "q": "In what year did the Nintendo Entertainment System (NES) launch in North America?",
+      "options": [
+        "1983",
+        "1985",
+        "1987",
+        "1984"
+      ],
+      "a": "1985"
+    },
+    {
+      "q": "In what year did the Sega Genesis launch in North America?",
+      "options": [
+        "1991",
+        "1990",
+        "1987",
+        "1989"
+      ],
+      "a": "1989"
+    },
+    {
+      "q": "In what year did the Super Nintendo Entertainment System (SNES) launch in North America?",
+      "options": [
+        "1990",
+        "1989",
+        "1991",
+        "1993"
+      ],
+      "a": "1991"
+    },
+    {
+      "q": "Which chip built into the Star Fox SNES cartridge enabled its flat-shaded 3D polygon graphics?",
+      "options": [
+        "SA-1",
+        "DSP-1",
+        "Mode 7",
+        "Super FX"
+      ],
+      "a": "Super FX"
+    },
+    {
+      "q": "What SNES graphics mode allowed background layers to scale and rotate, used in F-Zero and Super Mario Kart?",
+      "options": [
+        "Parallax 3D",
+        "Mode 5",
+        "Super FX",
+        "Mode 7"
+      ],
+      "a": "Mode 7"
+    },
+    {
+      "q": "Which 1994 SNES RPG by Squaresoft featured a memorable opera scene and a villainous jester named Kefka?",
+      "options": [
+        "Chrono Trigger",
+        "Final Fantasy IV",
+        "Secret of Mana",
+        "Final Fantasy VI"
+      ],
+      "a": "Final Fantasy VI"
+    },
+    {
+      "q": "What was Final Fantasy VI originally titled when released on SNES in North America in 1994?",
+      "options": [
+        "Final Fantasy V",
+        "Final Fantasy III",
+        "Final Fantasy II",
+        "Final Fantasy IV"
+      ],
+      "a": "Final Fantasy III"
+    },
+    {
+      "q": "In Super Metroid on the SNES, which planet do players explore to rescue the baby Metroid from Ridley?",
+      "options": [
+        "Zebes",
+        "Koholint",
+        "SR388",
+        "Coruscant"
+      ],
+      "a": "Zebes"
+    },
+    {
+      "q": "What quirky 1994 SNES RPG set in Eagleland stars a baseball-cap-wearing boy named Ness?",
+      "options": [
+        "Lufia II",
+        "Super Mario RPG",
+        "Secret of Evermore",
+        "EarthBound"
+      ],
+      "a": "EarthBound"
+    },
+    {
+      "q": "Which developer collaborated with Nintendo to create Super Mario RPG: Legend of the Seven Stars?",
+      "options": [
+        "Enix",
+        "Rare",
+        "Square",
+        "Capcom"
+      ],
+      "a": "Square"
+    },
+    {
+      "q": "Which British game studio developed Donkey Kong Country for the SNES?",
+      "options": [
+        "Rare",
+        "Factor 5",
+        "Argonaut",
+        "Psygnosis"
+      ],
+      "a": "Rare"
+    },
+    {
+      "q": "In Donkey Kong Country 2: Diddy's Kong Quest, which playable partner joins Diddy Kong?",
+      "options": [
+        "Tiny Kong",
+        "Kiddy Kong",
+        "Dixie Kong",
+        "Donkey Kong"
+      ],
+      "a": "Dixie Kong"
+    },
+    {
+      "q": "Which Sega Genesis add-on released in 1992 allowed the console to play games from optical discs?",
+      "options": [
+        "Power Base Converter",
+        "Sega CD",
+        "Sega Nomad",
+        "Sega 32X"
+      ],
+      "a": "Sega CD"
+    },
+    {
+      "q": "Which short-lived 1994 add-on plugged directly into the Sega Genesis cartridge slot to add 32-bit graphics?",
+      "options": [
+        "Sega Nomad",
+        "Sega 32X",
+        "Sega CD",
+        "Sega Saturn"
+      ],
+      "a": "Sega 32X"
+    },
+    {
+      "q": "What cartridge technology allowed Sonic & Knuckles on Genesis to connect with Sonic 2 and Sonic 3?",
+      "options": [
+        "Mode 7",
+        "Lock-On Technology",
+        "Blast Processing",
+        "Super FX"
+      ],
+      "a": "Lock-On Technology"
+    },
+    {
+      "q": "What marketing buzzword did Sega heavily promote to claim the Genesis was faster than the SNES?",
+      "options": [
+        "Hyper Threading",
+        "Blast Processing",
+        "Mega Bus",
+        "Turbo Scroll"
+      ],
+      "a": "Blast Processing"
+    },
+    {
+      "q": "Which classic Genesis RPG series by Sega followed heroes like Alis, Rolf, and Chaz in a sci-fi setting?",
+      "options": [
+        "Shining Force",
+        "Phantasy Star",
+        "Landstalker",
+        "Beyond Oasis"
+      ],
+      "a": "Phantasy Star"
+    },
+    {
+      "q": "Which acclaimed Sega Genesis run-and-gun cult classic was developed by Treasure?",
+      "options": [
+        "Alien Soldier",
+        "Gunstar Heroes",
+        "Contra: Hard Corps",
+        "Vectorman"
+      ],
+      "a": "Gunstar Heroes"
+    },
+    {
+      "q": "Which 1990 Sega Genesis game starred Mickey Mouse rescuing Minnie inside a magical castle?",
+      "options": [
+        "Castle of Illusion",
+        "QuackShot",
+        "Maui Mallard",
+        "Magical Quest"
+      ],
+      "a": "Castle of Illusion"
+    },
+    {
+      "q": "Which Sega Genesis game puts players in control of a comic book artist trapped inside his own illustrated panels?",
+      "options": [
+        "Dynamite Headdy",
+        "Ristar",
+        "Comix Zone",
+        "Vectorman"
+      ],
+      "a": "Comix Zone"
+    },
+    {
+      "q": "What is the name of the golden-crowned crocodile villain in the Donkey Kong Country trilogy?",
+      "options": [
+        "Tatanga",
+        "Wart",
+        "Andross",
+        "King K. Rool"
+      ],
+      "a": "King K. Rool"
+    },
+    {
+      "q": "In Super Mario Bros. 2 (North America), who is the dream-world frog villain instead of Bowser?",
+      "options": [
+        "Wart",
+        "Tatanga",
+        "Smithy",
+        "Kamek"
+      ],
+      "a": "Wart"
+    },
+    {
+      "q": "In Super Mario Bros. 3, which suit lets Mario turn into a stone statue by holding Down and B?",
+      "options": [
+        "Frog Suit",
+        "Raccoon Leaf",
+        "Tanooki Suit",
+        "Hammer Suit"
+      ],
+      "a": "Tanooki Suit"
+    },
+    {
+      "q": "Which NES game was originally released in Japan as Yume Kojo: Doki Doki Panic before being reskinned with Mario characters?",
+      "options": [
+        "Wrecking Crew",
+        "Mario Bros.",
+        "Super Mario Bros. 3",
+        "Super Mario Bros. 2"
+      ],
+      "a": "Super Mario Bros. 2"
+    },
+    {
+      "q": "Which 1988 NES action-platformer by Tecmo became famous for cinematic cutscenes starring Ryu Hayabusa?",
+      "options": [
+        "Ninja Gaiden",
+        "Kage",
+        "Strider",
+        "Shinobi"
+      ],
+      "a": "Ninja Gaiden"
+    },
+    {
+      "q": "How many CD-ROM discs did Final Fantasy VII come on for the original PlayStation?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In what year did the Sega Saturn launch in North America?",
+      "options": [
+        "1996",
+        "1994",
+        "1993",
+        "1995"
+      ],
+      "a": "1995"
+    },
+    {
+      "q": "Which studio created the original Crash Bandicoot games for PlayStation 1?",
+      "options": [
+        "Insomniac Games",
+        "Naughty Dog",
+        "Sucker Punch",
+        "Neversoft"
+      ],
+      "a": "Naughty Dog"
+    },
+    {
+      "q": "What codec frequency for Meryl was famously printed on the back of the original Metal Gear Solid CD jewel case?",
+      "options": [
+        "140.15",
+        "142.52",
+        "140.85",
+        "141.80"
+      ],
+      "a": "140.15"
+    },
+    {
+      "q": "Which Metal Gear Solid boss famously 'reads' your PlayStation Memory Card and encourages plugging the controller into Port 2?",
+      "options": [
+        "Sniper Wolf",
+        "Vulcan Raven",
+        "Revolver Ocelot",
+        "Psycho Mantis"
+      ],
+      "a": "Psycho Mantis"
+    },
+    {
+      "q": "Which protagonist stars in Castlevania: Symphony of the Night on PlayStation 1?",
+      "options": [
+        "Richter Belmont",
+        "Alucard",
+        "Trevor Belmont",
+        "Simon Belmont"
+      ],
+      "a": "Alucard"
+    },
+    {
+      "q": "What major twist opens up after freeing Richter Belmont from Shaft's spell in Symphony of the Night?",
+      "options": [
+        "Playable Maria Mode",
+        "The Inverted Castle",
+        "Dracula's Ship",
+        "Boss Rush Mode"
+      ],
+      "a": "The Inverted Castle"
+    },
+    {
+      "q": "Which 1997 PlayStation 1 tactical RPG by Square takes place in the war-torn kingdom of Ivalice?",
+      "options": [
+        "Suikoden II",
+        "Vagrant Story",
+        "Final Fantasy Tactics",
+        "Xenogears"
+      ],
+      "a": "Final Fantasy Tactics"
+    },
+    {
+      "q": "Which PlayStation 1 RPG series by Konami features 108 recruitable 'Stars of Destiny'?",
+      "options": [
+        "Legend of Dragoon",
+        "Breath of Fire III",
+        "Suikoden",
+        "Wild Arms"
+      ],
+      "a": "Suikoden"
+    },
+    {
+      "q": "In Final Fantasy VIII on PS1, what weapon combines a sword blade with a revolver trigger?",
+      "options": [
+        "Buster Sword",
+        "Katana",
+        "Gunblade",
+        "Chainsword"
+      ],
+      "a": "Gunblade"
+    },
+    {
+      "q": "Who is the rookie police officer protagonist of Resident Evil 2, partnering with Claire Redfield?",
+      "options": [
+        "Albert Wesker",
+        "Barry Burton",
+        "Leon S. Kennedy",
+        "Chris Redfield"
+      ],
+      "a": "Leon S. Kennedy"
+    },
+    {
+      "q": "Which city is the zombie outbreak setting for Resident Evil 2 and Resident Evil 3: Nemesis?",
+      "options": [
+        "Silent Hill",
+        "Raccoon City",
+        "Midgar",
+        "Vice City"
+      ],
+      "a": "Raccoon City"
+    },
+    {
+      "q": "What towering mutant bioweapon relentlessly pursues Jill Valentine in Resident Evil 3?",
+      "options": [
+        "Licker",
+        "Nemesis",
+        "Mr. X",
+        "Birkin"
+      ],
+      "a": "Nemesis"
+    },
+    {
+      "q": "Which British studio created the sci-fi anti-gravity racer Wipeout on PS1 and Sega Saturn?",
+      "options": [
+        "Core Design",
+        "Psygnosis",
+        "Polyphony Digital",
+        "Namco"
+      ],
+      "a": "Psygnosis"
+    },
+    {
+      "q": "Which 1998 Squaresoft PlayStation 1 RPG starred Fei Fong Wong piloting giant mechs called Gears?",
+      "options": [
+        "Parasite Eve",
+        "Xenogears",
+        "Brave Fencer Musashi",
+        "Chrono Cross"
+      ],
+      "a": "Xenogears"
+    },
+    {
+      "q": "Which 1998 Square action RPG on PlayStation 1 takes place in New York City and stars detective Aya Brea?",
+      "options": [
+        "Parasite Eve",
+        "Syphon Filter",
+        "Dino Crisis",
+        "Koudelka"
+      ],
+      "a": "Parasite Eve"
+    },
+    {
+      "q": "Which Sega Saturn rail shooter by Team Andromeda features a rider commanding an armored dragon?",
+      "options": [
+        "Burning Rangers",
+        "Astal",
+        "Radiant Silvergun",
+        "Panzer Dragoon"
+      ],
+      "a": "Panzer Dragoon"
+    },
+    {
+      "q": "Which Sega Saturn 3D fighting game port sold nearly one-to-one with the console at its Japanese launch?",
+      "options": [
+        "Fighting Vipers",
+        "Last Bronx",
+        "Virtua Fighter",
+        "Tekken"
+      ],
+      "a": "Virtua Fighter"
+    },
+    {
+      "q": "Which 1997 Capcom Sega Saturn release utilized an external RAM cartridge to preserve full arcade 2D animation frames?",
+      "options": [
+        "Fighting Vipers",
+        "Virtua Fighter 2",
+        "X-Men vs. Street Fighter",
+        "Sega Rally Championship"
+      ],
+      "a": "X-Men vs. Street Fighter"
+    },
+    {
+      "q": "Which Sega light-gun shooter took place inside a zombie-filled mansion led by Dr. Curien?",
+      "options": [
+        "Area 51",
+        "Time Crisis",
+        "Virtua Cop 2",
+        "The House of the Dead"
+      ],
+      "a": "The House of the Dead"
+    },
+    {
+      "q": "Which 1997 Namco PS1 platformer starred a long-eared dream traveler using a Wind Bullet ring?",
+      "options": [
+        "Klonoa: Door to Phantomile",
+        "Tomba!",
+        "Ape Escape",
+        "Pandemonium!"
+      ],
+      "a": "Klonoa: Door to Phantomile"
+    },
+    {
+      "q": "Which 1999 PlayStation 1 platformer was the first game to strictly require the DualShock analog sticks?",
+      "options": [
+        "Croc 2",
+        "Ape Escape",
+        "Spyro 2",
+        "Crash Bandicoot: Warped"
+      ],
+      "a": "Ape Escape"
+    },
+    {
+      "q": "What fictional megacorporation drains Mako energy from the planet in Final Fantasy VII?",
+      "options": [
+        "Weyland-Yutani",
+        "Umbrella",
+        "Sarasaland",
+        "Shinra"
+      ],
+      "a": "Shinra"
+    },
+    {
+      "q": "In Final Fantasy VII, what is the name of the towering two-tiered metropolis where the game begins?",
+      "options": [
+        "Midgar",
+        "Nibelheim",
+        "Cosmo Canyon",
+        "Junon"
+      ],
+      "a": "Midgar"
+    },
+    {
+      "q": "Which UK studio created the original Tomb Raider (1996)?",
+      "options": [
+        "Rare",
+        "Core Design",
+        "Bullfrog",
+        "Crystal Dynamics"
+      ],
+      "a": "Core Design"
+    },
+    {
+      "q": "In what year did the Nintendo 64 launch in North America?",
+      "options": [
+        "1996",
+        "1995",
+        "1998",
+        "1997"
+      ],
+      "a": "1996"
+    },
+    {
+      "q": "How many games were available at the North American launch of the Nintendo 64 in September 1996?",
+      "options": [
+        "12",
+        "2",
+        "6",
+        "4"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "Besides Super Mario 64, what was the only other North American launch game for the Nintendo 64?",
+      "options": [
+        "Star Fox 64",
+        "Wave Race 64",
+        "Mario Kart 64",
+        "Pilotwings 64"
+      ],
+      "a": "Pilotwings 64"
+    },
+    {
+      "q": "What red-topped N64 memory upgrade is required to play Donkey Kong 64?",
+      "options": [
+        "Transfer Pak",
+        "Rumble Pak",
+        "Controller Pak",
+        "Expansion Pak"
+      ],
+      "a": "Expansion Pak"
+    },
+    {
+      "q": "Which Nintendo 64 first-person shooter introduced the iconic multiplayer map 'Facility'?",
+      "options": [
+        "Perfect Dark",
+        "Turok 2",
+        "Duke Nukem 64",
+        "GoldenEye 007"
+      ],
+      "a": "GoldenEye 007"
+    },
+    {
+      "q": "Which developer created GoldenEye 007, Banjo-Kazooie, and Donkey Kong 64?",
+      "options": [
+        "Rare",
+        "Nintendo EAD",
+        "HAL Laboratory",
+        "Intelligent Systems"
+      ],
+      "a": "Rare"
+    },
+    {
+      "q": "In The Legend of Zelda: Ocarina of Time, how many years does Link sleep inside the Sacred Realm to become an adult?",
+      "options": [
+        "3",
+        "5",
+        "7",
+        "10"
+      ],
+      "a": "7"
+    },
+    {
+      "q": "What is the name of Link's horse in Ocarina of Time?",
+      "options": [
+        "Epona",
+        "Aggro",
+        "Ponyta",
+        "Roach"
+      ],
+      "a": "Epona"
+    },
+    {
+      "q": "Which N64 game let players connect Game Boy Pokémon cartridges to battle their teams in 3D?",
+      "options": [
+        "Pokémon Puzzle League",
+        "Pokémon Snap",
+        "Super Smash Bros.",
+        "Pokémon Stadium"
+      ],
+      "a": "Pokémon Stadium"
+    },
+    {
+      "q": "What N64 peripheral plugged into the controller to read Game Boy cartridges?",
+      "options": [
+        "Transfer Pak",
+        "Expansion Pak",
+        "Controller Pak",
+        "Rumble Pak"
+      ],
+      "a": "Transfer Pak"
+    },
+    {
+      "q": "In Star Fox 64, which frog wingman frequently needs Fox to rescue him from enemy pursuers?",
+      "options": [
+        "Falco Lombardi",
+        "Wolf O'Donnell",
+        "Slippy Toad",
+        "Peppy Hare"
+      ],
+      "a": "Slippy Toad"
+    },
+    {
+      "q": "Which Star Fox 64 character famously yells 'Do a barrel roll!'?",
+      "options": [
+        "General Pepper",
+        "Peppy Hare",
+        "Slippy Toad",
+        "Falco Lombardi"
+      ],
+      "a": "Peppy Hare"
+    },
+    {
+      "q": "Which 1997 N64 game by Rare challenges players to demolish buildings blocking a runaway nuclear missile carrier?",
+      "options": [
+        "Space Station Silicon Valley",
+        "Blast Corps",
+        "Body Harvest",
+        "Jet Force Gemini"
+      ],
+      "a": "Blast Corps"
+    },
+    {
+      "q": "Which 1998 N64 snowboarding game by Nintendo EAD was named after a spinning aerial trick?",
+      "options": [
+        "Twisted Edge",
+        "Snowboard Kids",
+        "Cool Boarders",
+        "1080° Snowboarding"
+      ],
+      "a": "1080° Snowboarding"
+    },
+    {
+      "q": "Which 1997 N64 dinosaur-hunting shooter was developed by Iguana Entertainment?",
+      "options": [
+        "Quake",
+        "Hexen",
+        "Doom 64",
+        "Turok: Dinosaur Hunter"
+      ],
+      "a": "Turok: Dinosaur Hunter"
+    },
+    {
+      "q": "Which 1999 N64 platformer challenged players to collect 201 Golden Bananas across five playable Kongs?",
+      "options": [
+        "Banjo-Kazooie",
+        "Yoshi's Story",
+        "Donkey Kong 64",
+        "Diddy Kong Racing"
+      ],
+      "a": "Donkey Kong 64"
+    },
+    {
+      "q": "Who is the rhyming witch villain who kidnaps Banjo's sister Tooty in Banjo-Kazooie?",
+      "options": [
+        "Kamek",
+        "Gruntilda",
+        "Risky Boots",
+        "Maleficent"
+      ],
+      "a": "Gruntilda"
+    },
+    {
+      "q": "Which 1999 Japanese Game Boy Color release allowed players to explore both Johto and Kanto regions?",
+      "options": [
+        "Pokémon Pinball",
+        "Pokémon Trading Card Game",
+        "Pokémon Gold and Silver",
+        "Pokémon Yellow"
+      ],
+      "a": "Pokémon Gold and Silver"
+    },
+    {
+      "q": "Which 1991 Game Boy action RPG by Square was titled Final Fantasy Adventure in North America?",
+      "options": [
+        "SaGa 2",
+        "Lufia",
+        "Dragon Quest Monsters",
+        "Seiken Densetsu"
+      ],
+      "a": "Seiken Densetsu"
+    },
+    {
+      "q": "Which 1989 Game Boy launch game by Nintendo featured Princess Daisy and a spaceman named Tatanga?",
+      "options": [
+        "Wario Land",
+        "Super Mario Land",
+        "Super Mario Land 2",
+        "Donkey Kong"
+      ],
+      "a": "Super Mario Land"
+    },
+    {
+      "q": "In which 1992 Game Boy game did Wario make his very first appearance as the main antagonist?",
+      "options": [
+        "Wario Land",
+        "Super Mario Land 2: 6 Golden Coins",
+        "Dr. Mario",
+        "Super Mario Land"
+      ],
+      "a": "Super Mario Land 2: 6 Golden Coins"
+    },
+    {
+      "q": "Which Sega handheld competed with the Game Boy using a backlit color screen powered by 6 AA batteries?",
+      "options": [
+        "Atari Lynx",
+        "Sega Game Gear",
+        "Neo Geo Pocket",
+        "TurboExpress"
+      ],
+      "a": "Sega Game Gear"
+    },
+    {
+      "q": "Which 1995 Nintendo tabletop console displayed stereoscopic 3D graphics using red LEDs?",
+      "options": [
+        "Super Game Boy",
+        "Virtual Boy",
+        "Game Boy Pocket",
+        "Game & Watch"
+      ],
+      "a": "Virtual Boy"
+    },
+    {
+      "q": "Which Game Boy accessory used thermal paper rolls to print screenshots from games like Pokémon Yellow?",
+      "options": [
+        "Super Game Boy",
+        "Game Boy Camera",
+        "Game Boy Printer",
+        "Game Link Cable"
+      ],
+      "a": "Game Boy Printer"
+    },
+    {
+      "q": "Which SNES cartridge adapter allowed players to run original Game Boy cartridges on their television?",
+      "options": [
+        "Sega Power Base",
+        "Transfer Pak",
+        "Game Genie",
+        "Super Game Boy"
+      ],
+      "a": "Super Game Boy"
+    },
+    {
+      "q": "Which company developed the 1978 arcade smash Space Invaders?",
+      "options": [
+        "Williams",
+        "Namco",
+        "Atari",
+        "Taito"
+      ],
+      "a": "Taito"
+    },
+    {
+      "q": "Who designed Pac-Man for Namco in 1980?",
+      "options": [
+        "Shigeru Miyamoto",
+        "Yu Suzuki",
+        "Eugene Jarvis",
+        "Toru Iwatani"
+      ],
+      "a": "Toru Iwatani"
+    },
+    {
+      "q": "Who created Donkey Kong and Super Mario Bros. for Nintendo?",
+      "options": [
+        "Gunpei Yokoi",
+        "Hiroshi Yamauchi",
+        "Shigeru Miyamoto",
+        "Satoru Iwata"
+      ],
+      "a": "Shigeru Miyamoto"
+    },
+    {
+      "q": "Who invented the Game Boy and the Game & Watch handheld line at Nintendo?",
+      "options": [
+        "Masahiro Sakurai",
+        "Gunpei Yokoi",
+        "Shigeru Miyamoto",
+        "Satoru Iwata"
+      ],
+      "a": "Gunpei Yokoi"
+    },
+    {
+      "q": "Which Sega arcade designer created Hang-On, Out Run, After Burner, and Virtua Fighter?",
+      "options": [
+        "Yu Suzuki",
+        "Toshihiro Nagoshi",
+        "Yuji Naka",
+        "Naoto Ohshima"
+      ],
+      "a": "Yu Suzuki"
+    },
+    {
+      "q": "Which Atari engineer built the original Pong arcade prototype in 1972?",
+      "options": [
+        "Howard Scott Warshaw",
+        "David Crane",
+        "Allan Alcorn",
+        "Ed Logg"
+      ],
+      "a": "Allan Alcorn"
+    },
+    {
+      "q": "Which programmer co-founded Activision in 1979 and designed Pitfall! for the Atari 2600?",
+      "options": [
+        "John Romero",
+        "Allan Alcorn",
+        "David Crane",
+        "Warren Robinett"
+      ],
+      "a": "David Crane"
+    },
+    {
+      "q": "Who hid the famous secret credit Easter egg room inside Atari's 1980 game Adventure?",
+      "options": [
+        "Nolan Bushnell",
+        "Howard Scott Warshaw",
+        "David Crane",
+        "Warren Robinett"
+      ],
+      "a": "Warren Robinett"
+    },
+    {
+      "q": "Which 1981 arcade hit by Williams Electronics used a horizontal scanner and five-button controls?",
+      "options": [
+        "Robotron: 2084",
+        "Defender",
+        "Sinistar",
+        "Joust"
+      ],
+      "a": "Defender"
+    },
+    {
+      "q": "Which intense 1982 arcade shooter by Eugene Jarvis pioneered the twin-joystick control scheme?",
+      "options": [
+        "Smash TV",
+        "Robotron: 2084",
+        "Defender",
+        "Time Pilot"
+      ],
+      "a": "Robotron: 2084"
+    },
+    {
+      "q": "Which 1982 arcade game put players on flying ostriches jousting enemy knights over lava?",
+      "options": [
+        "Gauntlet",
+        "Moon Patrol",
+        "Berzerk",
+        "Joust"
+      ],
+      "a": "Joust"
+    },
+    {
+      "q": "Which 1985 four-player arcade dungeon crawler by Atari is famous for the line 'Wizard needs food badly'?",
+      "options": [
+        "Gauntlet",
+        "Rampage",
+        "Golden Axe",
+        "Altered Beast"
+      ],
+      "a": "Gauntlet"
+    },
+    {
+      "q": "Which 1986 arcade game lets players smash skyscrapers as giant monsters George, Lizzie, and Ralph?",
+      "options": [
+        "Altered Beast",
+        "Primal Rage",
+        "Rampage",
+        "King of the Monsters"
+      ],
+      "a": "Rampage"
+    },
+    {
+      "q": "What was the subtitle of Capcom's 1992 Street Fighter II revision that made the four bosses playable?",
+      "options": [
+        "Turbo",
+        "Hyper Fighting",
+        "Champion Edition",
+        "Super"
+      ],
+      "a": "Champion Edition"
+    },
+    {
+      "q": "Which SNK arcade fighting game series debuted in 1991 and introduced a two-plane lane-switching mechanic?",
+      "options": [
+        "Samurai Shodown",
+        "Art of Fighting",
+        "Fatal Fury",
+        "World Heroes"
+      ],
+      "a": "Fatal Fury"
+    },
+    {
+      "q": "Which weapon-based Neo Geo fighting game series by SNK starred Haohmaru and Nakoruru?",
+      "options": [
+        "Samurai Shodown",
+        "The Last Blade",
+        "Fatal Fury",
+        "Soul Edge"
+      ],
+      "a": "Samurai Shodown"
+    },
+    {
+      "q": "What 1994 SNK Neo Geo crossover fighting game introduced 3-on-3 team elimination battles?",
+      "options": [
+        "Art of Fighting 2",
+        "World Heroes Jet",
+        "The King of Fighters '94",
+        "Fatal Fury Special"
+      ],
+      "a": "The King of Fighters '94"
+    },
+    {
+      "q": "What did the acronym 'MVS' stand for in SNK's modular Neo Geo arcade cabinet system?",
+      "options": [
+        "Mega Video Slot",
+        "Multi Video System",
+        "Master Visual Suite",
+        "Multi Voltage System"
+      ],
+      "a": "Multi Video System"
+    },
+    {
+      "q": "What did 'AES' stand for in SNK's home Neo Geo console?",
+      "options": [
+        "Advanced Electronic Suite",
+        "Advanced Entertainment System",
+        "Active Electronic System",
+        "Arcade Entertainment System"
+      ],
+      "a": "Advanced Entertainment System"
+    },
+    {
+      "q": "What credit-card-sized format did standard TurboGrafx-16 / PC Engine games come on?",
+      "options": [
+        "UMDs",
+        "SmartMedia",
+        "Floppy disks",
+        "HuCards"
+      ],
+      "a": "HuCards"
+    },
+    {
+      "q": "Which two companies jointly developed the TurboGrafx-16 / PC Engine?",
+      "options": [
+        "Sega and Sony",
+        "SNK and Taito",
+        "NEC and Hudson Soft",
+        "Atari and Commodore"
+      ],
+      "a": "NEC and Hudson Soft"
+    },
+    {
+      "q": "Which classic TurboGrafx-16 / PC Engine shoot-'em-up by Irem starred the R-9 spacecraft and Force pod?",
+      "options": [
+        "Soldier Blade",
+        "R-Type",
+        "Gradius",
+        "Blazing Lazers"
+      ],
+      "a": "R-Type"
+    },
+    {
+      "q": "Which 1990 TurboGrafx-16 pinball game by Hudson Soft featured demonic tables and monster targets?",
+      "options": [
+        "Pinball Quest",
+        "Devil's Crush",
+        "Dragon's Fury",
+        "Alien Crush"
+      ],
+      "a": "Devil's Crush"
+    },
+    {
+      "q": "Which Konami horizontal shooter series introduced the 'Vic Viper' ship and selectable power-up bar?",
+      "options": [
+        "Darius",
+        "Gradius",
+        "Thunder Force",
+        "R-Type"
+      ],
+      "a": "Gradius"
+    },
+    {
+      "q": "Which 1993 Namco arcade racer featured winding mountain roads and a cheering announcer voiceover?",
+      "options": [
+        "Cruis'n USA",
+        "Daytona USA",
+        "Ridge Racer",
+        "Sega Rally"
+      ],
+      "a": "Ridge Racer"
+    },
+    {
+      "q": "Which 1994 Sega arcade stock car racer became famous for its loud 'Rolling Start!' theme song?",
+      "options": [
+        "Sega Rally Championship",
+        "Ridge Racer",
+        "Scud Race",
+        "Daytona USA"
+      ],
+      "a": "Daytona USA"
+    },
+    {
+      "q": "Which 1986 Taito arcade game had players bounce a ball off a paddle named Vaus to break colored bricks?",
+      "options": [
+        "Bubble Bobble",
+        "Qix",
+        "Arkanoid",
+        "Breakout"
+      ],
+      "a": "Arkanoid"
+    },
+    {
+      "q": "Which 1986 Taito arcade platformer starred twin bubble-blowing dragons Bub and Bob?",
+      "options": [
+        "New Zealand Story",
+        "Rainbow Islands",
+        "Bubble Bobble",
+        "Snow Bros."
+      ],
+      "a": "Bubble Bobble"
+    },
+    {
+      "q": "Which console released by Atari in 1986 offered backwards compatibility with Atari 2600 cartridges?",
+      "options": [
+        "Atari Lynx",
+        "Atari 5200",
+        "Atari 7800",
+        "Atari Jaguar"
+      ],
+      "a": "Atari 7800"
+    },
+    {
+      "q": "What marketing slogan did Atari use to promote the Jaguar console in 1993?",
+      "options": [
+        "Get N or Get Out",
+        "Do the Math",
+        "Play It Loud",
+        "Blast Processing"
+      ],
+      "a": "Do the Math"
+    },
+    {
+      "q": "Which handheld launched by Atari in 1989 was the first color backlit handheld video game system?",
+      "options": [
+        "Sega Game Gear",
+        "Atari Lynx",
+        "Game Boy Color",
+        "TurboExpress"
+      ],
+      "a": "Atari Lynx"
+    },
+    {
+      "q": "Which 1992 arcade beat-'em-up by Konami let up to 6 players control superheroes on a dual-screen cabinet?",
+      "options": [
+        "TMNT: Turtles in Time",
+        "X-Men",
+        "Captain America and the Avengers",
+        "The Simpsons"
+      ],
+      "a": "X-Men"
+    },
+    {
+      "q": "Which 1989 Konami 4-player arcade game starred Leonardo, Donatello, Michelangelo, and Raphael?",
+      "options": [
+        "The Simpsons",
+        "Teenage Mutant Ninja Turtles",
+        "Vendetta",
+        "Bucky O'Hare"
+      ],
+      "a": "Teenage Mutant Ninja Turtles"
+    },
+    {
+      "q": "Which 1983 LaserDisc arcade game animated by Don Bluth required timed inputs to guide Dirk the Daring?",
+      "options": [
+        "Astron Belt",
+        "Dragon's Lair",
+        "Cliff Hanger",
+        "Space Ace"
+      ],
+      "a": "Dragon's Lair"
+    },
+    {
+      "q": "In the arcade game Pac-Man, what happens on the famous 'kill screen' glitch at level 256?",
+      "options": [
+        "Pac-Man moves in reverse",
+        "The maze turns completely black",
+        "The right half of the screen glitches into garbled characters",
+        "All ghosts disappear permanently"
+      ],
+      "a": "The right half of the screen glitches into garbled characters"
+    },
+    {
+      "q": "Which 1983 arcade and NES title by Nintendo introduced Mario and Luigi fighting Shellcreepers inside sewers?",
+      "options": [
+        "Donkey Kong Jr.",
+        "Mario Bros.",
+        "Super Mario Bros.",
+        "Wrecking Crew"
+      ],
+      "a": "Mario Bros."
+    }
+  ],
+  "hard": [
+    {
+      "q": "In Super Mario 64, how many Power Stars are required to unlock the top-floor staircase to the final Bowser fight without glitching?",
+      "options": [
+        "50",
+        "120",
+        "80",
+        "70"
+      ],
+      "a": "70"
+    },
+    {
+      "q": "In The Legend of Zelda: Ocarina of Time, what notoriously complex dungeon requires players to repeatedly raise and lower the water level?",
+      "options": [
+        "Water Temple",
+        "Fire Temple",
+        "Shadow Temple",
+        "Forest Temple"
+      ],
+      "a": "Water Temple"
+    },
+    {
+      "q": "In Castlevania: Symphony of the Night, which early-game sword-and-shield sequence lets Alucard briefly keep overpowered gear until Death confiscates it?",
+      "options": [
+        "Alucard's starting equipment in the Castle Entrance",
+        "The Colosseum arena prize",
+        "The Clock Tower hidden chest",
+        "Richter's prologue whip upgrade"
+      ],
+      "a": "Alucard's starting equipment in the Castle Entrance"
+    },
+    {
+      "q": "In Final Fantasy VII, what is the name of the massive optional desert-dwelling boss found near the Gold Saucer?",
+      "options": [
+        "Emerald Weapon",
+        "Diamond Weapon",
+        "Omega Weapon",
+        "Ruby Weapon"
+      ],
+      "a": "Ruby Weapon"
+    },
+    {
+      "q": "In Final Fantasy VII, which towering underwater optional superboss lurks in the ocean depths?",
+      "options": [
+        "Sapphire Weapon",
+        "Ruby Weapon",
+        "Ultima Weapon",
+        "Emerald Weapon"
+      ],
+      "a": "Emerald Weapon"
+    },
+    {
+      "q": "In Chrono Trigger, what apocalyptic alien parasite is the main final boss sleeping beneath the planet?",
+      "options": [
+        "Magus",
+        "Dalton",
+        "Lavos",
+        "Zeal"
+      ],
+      "a": "Lavos"
+    },
+    {
+      "q": "In Donkey Kong Country 2, what is the name of the pirate-themed final world where you confront Kaptain K. Rool?",
+      "options": [
+        "Crocodile Cauldron",
+        "Lost World",
+        "The Flying Krock",
+        "Krem Quay"
+      ],
+      "a": "The Flying Krock"
+    },
+    {
+      "q": "In Mega Man 2 on the NES, which Robot Master's weapon (Metal Blade) is famously overpowered against almost every enemy and boss?",
+      "options": [
+        "Quick Man",
+        "Air Man",
+        "Metal Man",
+        "Heat Man"
+      ],
+      "a": "Metal Man"
+    },
+    {
+      "q": "In Mike Tyson's Punch-Out!!, which French boxer serves as the very first opponent of the Minor Circuit?",
+      "options": [
+        "Von Kaiser",
+        "Soda Popinski",
+        "Don Flamenco",
+        "Glass Joe"
+      ],
+      "a": "Glass Joe"
+    },
+    {
+      "q": "In Super Metroid, what is the name of the giant cybernetic pterodactyl boss who steals the baby Metroid from Ceres Station?",
+      "options": [
+        "Draygon",
+        "Mother Brain",
+        "Ridley",
+        "Kraid"
+      ],
+      "a": "Ridley"
+    },
+    {
+      "q": "In Super Metroid, what is the name of the giant brain-like final boss in Tourian?",
+      "options": [
+        "Crocomire",
+        "Phantoon",
+        "Kraid",
+        "Mother Brain"
+      ],
+      "a": "Mother Brain"
+    },
+    {
+      "q": "In Metal Gear Solid (PS1), what codename does Liquid Snake's elite renegade special forces unit go by?",
+      "options": [
+        "Dead Cell",
+        "Cobra Unit",
+        "Mavericks",
+        "FOXHOUND"
+      ],
+      "a": "FOXHOUND"
+    },
+    {
+      "q": "In Resident Evil (1996), what is the name of the giant mutated shark enemies found in the Aqua Ring?",
+      "options": [
+        "Chimera",
+        "Neptune",
+        "Yawn",
+        "Hunter"
+      ],
+      "a": "Neptune"
+    },
+    {
+      "q": "In Sonic the Hedgehog 2 on Sega Genesis, what is the name of the giant robot Sonic must fight without any rings in the Death Egg Zone?",
+      "options": [
+        "Big Arm",
+        "Death Egg Robot",
+        "Metal Sonic",
+        "Silver Sonic"
+      ],
+      "a": "Death Egg Robot"
+    },
+    {
+      "q": "In Sonic the Hedgehog 3 & Knuckles, what is the secret final zone unlocked only after collecting all Chaos Emeralds?",
+      "options": [
+        "Death Egg Zone",
+        "Hidden Palace Zone",
+        "Doomsday Zone",
+        "Sky Sanctuary Zone"
+      ],
+      "a": "Doomsday Zone"
+    },
+    {
+      "q": "In Street Fighter II, what country is Dhalsim from?",
+      "options": [
+        "China",
+        "Thailand",
+        "Brazil",
+        "India"
+      ],
+      "a": "India"
+    },
+    {
+      "q": "In Street Fighter II, which fighter's home stage features a huge bronze Buddha statue and Muay Thai fighters?",
+      "options": [
+        "Vega",
+        "Sagat",
+        "Balrog",
+        "M. Bison"
+      ],
+      "a": "Sagat"
+    },
+    {
+      "q": "In GoldenEye 007 on N64, which notoriously tiny multiplayer character was banned by many players because he was hard to hit?",
+      "options": [
+        "Baron Samedi",
+        "Natalya",
+        "Jaws",
+        "Oddjob"
+      ],
+      "a": "Oddjob"
+    },
+    {
+      "q": "In Banjo-Kazooie, what is the name of the final quiz-show board game Grunty forces you to play before the final battle?",
+      "options": [
+        "Grunty's Furnace Fun",
+        "Witch's Wheel",
+        "Lair Challenge",
+        "Spiral Mountain Trivia"
+      ],
+      "a": "Grunty's Furnace Fun"
+    },
+    {
+      "q": "In Crash Bandicoot (PS1), what is the name of the floating tiki mask who protects Crash and grants temporary invincibility?",
+      "options": [
+        "Tiki Joe",
+        "Aku Aku",
+        "Uka Uka",
+        "Crash Mask"
+      ],
+      "a": "Aku Aku"
+    },
+    {
+      "q": "In Spyro the Dragon (PS1), what is the name of the villain who traps all the dragons in crystal statues?",
+      "options": [
+        "The Sorceress",
+        "Gnasty Gnorc",
+        "Moneybags",
+        "Ripto"
+      ],
+      "a": "Gnasty Gnorc"
+    },
+    {
+      "q": "In Star Fox (SNES) and Star Fox 64, who is the giant floating head scientist who serves as the series' main villain?",
+      "options": [
+        "Pigma Dengar",
+        "Andross",
+        "Wolf O'Donnell",
+        "General Pepper"
+      ],
+      "a": "Andross"
+    },
+    {
+      "q": "In Super Mario Bros. (NES), which hidden feature on World 3-1 lets players jump endlessly on a Koopa shell to farm extra lives?",
+      "options": [
+        "Warp Zone jump",
+        "Beanstalk coin room",
+        "Infinite 1-Up stair trick",
+        "Flagpole glitch"
+      ],
+      "a": "Infinite 1-Up stair trick"
+    },
+    {
+      "q": "In Super Mario Bros. (NES), which world contains the famous secret Warp Zone leading to Worlds 6, 7, and 8?",
+      "options": [
+        "World 2-2",
+        "World 4-2",
+        "World 5-1",
+        "World 1-1"
+      ],
+      "a": "World 4-2"
+    },
+    {
+      "q": "In Super Mario Bros. 3, what single item lets you instantly skip an entire level on the world map?",
+      "options": [
+        "Warp Whistle",
+        "Music Box",
+        "P-Wing",
+        "Jugem's Cloud"
+      ],
+      "a": "Jugem's Cloud"
+    },
+    {
+      "q": "In Super Mario Bros. 3, how many hidden Warp Whistles can be found in the game?",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In The Legend of Zelda (NES), what happens if you name your save file 'ZELDA'?",
+      "options": [
+        "You start with all 3 Triforce pieces",
+        "Link plays as Princess Zelda",
+        "You immediately start the harder Second Quest",
+        "All enemies turn into rupees"
+      ],
+      "a": "You immediately start the harder Second Quest"
+    },
+    {
+      "q": "In The Legend of Zelda: A Link to the Past (SNES), what alternate corrupted version of Hyrule do players travel between using the Magic Mirror?",
+      "options": [
+        "Twilight Realm",
+        "Lorule",
+        "Dark World",
+        "Shadow Realm"
+      ],
+      "a": "Dark World"
+    },
+    {
+      "q": "In Sonic the Hedgehog (1991), how many Chaos Emeralds are available to collect in the Special Stages?",
+      "options": [
+        "8",
+        "7",
+        "6",
+        "5"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "In Sonic the Hedgehog 2, how many Chaos Emeralds are required to transform into Super Sonic?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "a": "7"
+    },
+    {
+      "q": "What classic NES Metroid password starts Samus Aran outside her power suit with extra equipment?",
+      "options": [
+        "JUSTIN BAILEY",
+        "NARPASSWORD",
+        "METROID 64",
+        "ENGAGE RIDLEY"
+      ],
+      "a": "JUSTIN BAILEY"
+    },
+    {
+      "q": "What secret Sega Genesis input code unlocked full blood in the 1993 home port of Mortal Kombat?",
+      "options": [
+        "DULLARD",
+        "ABACABB",
+        "IDKFA",
+        "JUSTIN BAILEY"
+      ],
+      "a": "ABACABB"
+    },
+    {
+      "q": "How did Nintendo censor the 1993 SNES port of Mortal Kombat compared to the arcade original?",
+      "options": [
+        "Fatalities were completely deleted",
+        "Blood was replaced with gray sweat",
+        "All female fighters were removed",
+        "Only half the stages were included"
+      ],
+      "a": "Blood was replaced with gray sweat"
+    },
+    {
+      "q": "In Donkey Kong Country (SNES), what does collecting all three golden animal tokens of the same type do?",
+      "options": [
+        "Transports you to a timed bonus stage",
+        "Gives you 50 extra lives",
+        "Unlocks a secret playable Kong",
+        "Saves your game anywhere"
+      ],
+      "a": "Transports you to a timed bonus stage"
+    },
+    {
+      "q": "In Mario Kart 64, what happens when you hold down the throttle at the exact right moment during the starting countdown?",
+      "options": [
+        "Invincibility star",
+        "Auto-steer enabled",
+        "Triple red shells",
+        "Rocket Start boost"
+      ],
+      "a": "Rocket Start boost"
+    },
+    {
+      "q": "In GoldenEye 007 on N64, what multiplayer mode gives every player a single golden pistol that kills in one shot?",
+      "options": [
+        "You Only Live Twice",
+        "Turbo Mode",
+        "The Man with the Golden Gun",
+        "License to Kill"
+      ],
+      "a": "The Man with the Golden Gun"
+    },
+    {
+      "q": "In Pac-Man, what do the four ghosts normally do in alternating waves between chasing Pac-Man?",
+      "options": [
+        "Merge into a single giant ghost",
+        "Freeze in the center box",
+        "Reverse directions randomly",
+        "Scatter to their assigned maze corners"
+      ],
+      "a": "Scatter to their assigned maze corners"
+    },
+    {
+      "q": "In Tetris, what term describes clearing four complete horizontal lines simultaneously with a single I-piece?",
+      "options": [
+        "Quadruple",
+        "Grand Slam",
+        "Strike",
+        "Tetris"
+      ],
+      "a": "Tetris"
+    },
+    {
+      "q": "In Final Fantasy VII, what rare colored Chocobo must you breed to reach the Knights of the Round summon materia?",
+      "options": [
+        "Black Chocobo",
+        "Green Chocobo",
+        "Gold Chocobo",
+        "Blue Chocobo"
+      ],
+      "a": "Gold Chocobo"
+    },
+    {
+      "q": "In Pokémon Red and Blue on Game Boy, which legendary bird Pokémon hides at the bottom of the Seafoam Islands?",
+      "options": [
+        "Articuno",
+        "Moltres",
+        "Mewtwo",
+        "Zapdos"
+      ],
+      "a": "Articuno"
+    },
+    {
+      "q": "In Pokémon Red and Blue, where do players find the elusive psychic legendary Mewtwo after beating the Elite Four?",
+      "options": [
+        "Power Plant",
+        "Cerulean Cave",
+        "Cinnabar Mansion",
+        "Victory Road"
+      ],
+      "a": "Cerulean Cave"
+    },
+    {
+      "q": "In Pokémon Red and Blue, what classic item instantly wakes up the sleeping Snorlax blocking the road?",
+      "options": [
+        "Ocarina",
+        "Poké Flute",
+        "Awakening",
+        "Escape Rope"
+      ],
+      "a": "Poké Flute"
+    },
+    {
+      "q": "In Metal Gear Solid (PS1), which cardboard disguise can Solid Snake equip to slip past patrolling guards?",
+      "options": [
+        "Oil Drum",
+        "Camouflage Cloak",
+        "Cardboard Box",
+        "Snow Suit"
+      ],
+      "a": "Cardboard Box"
+    },
+    {
+      "q": "Which two major consoles launched against each other in the classic 16-bit 'console wars' of the early 1990s?",
+      "options": [
+        "SNES and Sega Genesis",
+        "Game Boy and Virtual Boy",
+        "NES and Atari 2600",
+        "N64 and PlayStation"
+      ],
+      "a": "SNES and Sega Genesis"
+    },
+    {
+      "q": "Why did Sony originally enter the console market and build the PlayStation?",
+      "options": [
+        "To replace the Game Boy handheld line",
+        "To compete with Sega's Genesis arcade cabinets",
+        "A failed CD-ROM add-on partnership with Nintendo",
+        "After acquiring Atari's console division"
+      ],
+      "a": "A failed CD-ROM add-on partnership with Nintendo"
+    },
+    {
+      "q": "Which 1994 CD-ROM home console from Sony had a surprise low $299 launch announcement at the first E3 in 1995?",
+      "options": [
+        "Sega Saturn",
+        "Atari Jaguar",
+        "3DO",
+        "PlayStation"
+      ],
+      "a": "PlayStation"
+    },
+    {
+      "q": "What infamous 1995 E3 stage announcement did Sega of America make for the Saturn that alienated many retailers?",
+      "options": [
+        "That it would cost $699",
+        "That it required two TVs to play",
+        "That the Saturn was available immediately that day",
+        "That it would drop Sonic games"
+      ],
+      "a": "That the Saturn was available immediately that day"
+    },
+    {
+      "q": "Which Nintendo handheld sequel added backward compatibility with original monochrome Game Boy cartridges?",
+      "options": [
+        "Game Gear",
+        "Virtual Boy",
+        "Atari Lynx",
+        "Game Boy Color"
+      ],
+      "a": "Game Boy Color"
+    },
+    {
+      "q": "Which Sega Genesis add-on combo famously earned the nickname 'Tower of Power' when stacked with the Genesis, Sega CD, and 32X?",
+      "options": [
+        "Master System + Genesis + N64",
+        "SNES + Super Game Boy + Sega CD",
+        "Genesis + Sega CD + 32X",
+        "Genesis + Game Gear + Saturn"
+      ],
+      "a": "Genesis + Sega CD + 32X"
+    },
+    {
+      "q": "Which 1992 FMV Sega CD game became a centerpiece alongside Mortal Kombat in US Senate hearings that led to the ESRB?",
+      "options": [
+        "Sewer Shark",
+        "Double Switch",
+        "Corpse Killer",
+        "Night Trap"
+      ],
+      "a": "Night Trap"
+    },
+    {
+      "q": "In the original arcade release of Street Fighter II: The World Warrior (1991), how many playable fighters were on the roster?",
+      "options": [
+        "10",
+        "12",
+        "6",
+        "8"
+      ],
+      "a": "8"
+    },
+    {
+      "q": "Why were Street Fighter II characters Balrog (boxer), Vega (claw), and M. Bison (dictator) name-swapped outside Japan?",
+      "options": [
+        "To match Sega Genesis box art",
+        "A printing error on arcade bezels",
+        "To avoid legal issues over M. Bison resembling Mike Tyson",
+        "Regional trademark conflicts with Namco"
+      ],
+      "a": "To avoid legal issues over M. Bison resembling Mike Tyson"
+    },
+    {
+      "q": "In Japan, what was the original name of Capcom's robot hero Mega Man?",
+      "options": [
+        "Blue Bomber",
+        "Metal Man",
+        "Rockman",
+        "Astro Boy"
+      ],
+      "a": "Rockman"
+    },
+    {
+      "q": "Under what title was the quirky SNES RPG EarthBound originally released in Japan?",
+      "options": [
+        "Chrono Side",
+        "Dragon Quest VI",
+        "Super Famicom RPG",
+        "Mother 2"
+      ],
+      "a": "Mother 2"
+    },
+    {
+      "q": "Who composed the iconic soundtracks for Final Fantasy VI, VII, VIII, and IX?",
+      "options": [
+        "Yasunori Mitsuda",
+        "Nobuo Uematsu",
+        "Yoko Shimomura",
+        "Koji Kondo"
+      ],
+      "a": "Nobuo Uematsu"
+    },
+    {
+      "q": "Who composed the music for Super Mario Bros., The Legend of Zelda, and Ocarina of Time?",
+      "options": [
+        "Nobuo Uematsu",
+        "Koji Kondo",
+        "Hirokazu Tanaka",
+        "David Wise"
+      ],
+      "a": "Koji Kondo"
+    },
+    {
+      "q": "Who composed the acclaimed soundtracks for Donkey Kong Country and Donkey Kong Country 2?",
+      "options": [
+        "Eveline Fischer",
+        "Robin Beanland",
+        "Grant Kirkhope",
+        "David Wise"
+      ],
+      "a": "David Wise"
+    },
+    {
+      "q": "Who directed the original Metal Gear Solid (1998) on PlayStation 1?",
+      "options": [
+        "Shigeru Miyamoto",
+        "Hideo Kojima",
+        "Shinji Mikami",
+        "Yu Suzuki"
+      ],
+      "a": "Hideo Kojima"
+    },
+    {
+      "q": "Who directed the original Resident Evil (1996) on PlayStation 1?",
+      "options": [
+        "Keiji Inafune",
+        "Hideo Kojima",
+        "Hideki Kamiya",
+        "Shinji Mikami"
+      ],
+      "a": "Shinji Mikami"
+    },
+    {
+      "q": "According to creator Toru Iwatani, what real-world food inspired the shape of Pac-Man?",
+      "options": [
+        "A crescent moon",
+        "A kabuki fan",
+        "A cheese wheel",
+        "A pizza with one slice removed"
+      ],
+      "a": "A pizza with one slice removed"
+    },
+    {
+      "q": "Which 1990 NES competition cartridge was created specifically for Nintendo's nationwide 29-city gaming tour?",
+      "options": [
+        "Nintendo Campus Challenge",
+        "Blockbuster World Video Game",
+        "Star Fox Super Weekend",
+        "Nintendo World Championships 1990"
+      ],
+      "a": "Nintendo World Championships 1990"
+    },
+    {
+      "q": "Which three games were featured inside the Nintendo World Championships 1990 NES competition cartridge?",
+      "options": [
+        "Metroid, Rad Racer, and Mario",
+        "Contra, Tetris, and Duck Hunt",
+        "Super Mario Bros., Rad Racer, and Tetris",
+        "Super Mario Bros., Excitebike, and Zelda"
+      ],
+      "a": "Super Mario Bros., Rad Racer, and Tetris"
+    },
+    {
+      "q": "Which console from SNK was famous in the 1990s for bringing true arcade-quality fighting games home at a very steep price?",
+      "options": [
+        "TurboGrafx-16",
+        "Sega Saturn",
+        "Neo Geo AES",
+        "Atari 7800"
+      ],
+      "a": "Neo Geo AES"
+    },
+    {
+      "q": "Which 1998 PlayStation 1 racing game became the best-selling game of the entire PS1 library?",
+      "options": [
+        "Final Fantasy VII",
+        "Gran Turismo",
+        "Gran Turismo 2",
+        "Metal Gear Solid"
+      ],
+      "a": "Gran Turismo"
+    },
+    {
+      "q": "What was Atari's final home video game console, heavily marketed as a 64-bit system in 1993?",
+      "options": [
+        "Atari 7800",
+        "Atari Jaguar",
+        "Atari 5200",
+        "Atari Lynx"
+      ],
+      "a": "Atari Jaguar"
+    },
+    {
+      "q": "Which classic 1986 NES action-RPG sequel replaced top-down exploration with side-scrolling combat and experience points?",
+      "options": [
+        "Link's Awakening",
+        "Zelda II: The Adventure of Link",
+        "Dragon Quest II",
+        "A Link to the Past"
+      ],
+      "a": "Zelda II: The Adventure of Link"
+    },
+    {
+      "q": "Which 1993 Super Nintendo game by Capcom introduced wall-jumping, charged dashes, and armor upgrades to the Mega Man universe?",
+      "options": [
+        "Mega Man X",
+        "Mega Man 7",
+        "Mega Man Soccer",
+        "Mega Man 6"
+      ],
+      "a": "Mega Man X"
+    },
+    {
+      "q": "In Super Mario World (SNES), what challenging set of eight secret levels is unlocked through the final exit of Star Road?",
+      "options": [
+        "Lost Levels",
+        "Star Kingdom",
+        "Special Zone",
+        "Bonus Island"
+      ],
+      "a": "Special Zone"
+    },
+    {
+      "q": "In the original Contra on the NES, how many total stages must players clear from the Jungle to the Alien's Lair?",
+      "options": [
+        "8",
+        "6",
+        "12",
+        "10"
+      ],
+      "a": "8"
+    }
+  ]
+}

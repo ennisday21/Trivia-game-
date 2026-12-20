@@ -1,0 +1,3158 @@
+{
+  "easy": [
+    {
+      "q": "Which company manufactures the PlayStation 2, PlayStation 3, PlayStation 4, and PlayStation 5 consoles?",
+      "options": [
+        "Sony",
+        "Microsoft",
+        "Valve",
+        "Nintendo"
+      ],
+      "a": "Sony"
+    },
+    {
+      "q": "Which company launched the original Xbox console in North America in 2001?",
+      "options": [
+        "Sega",
+        "Microsoft",
+        "Nintendo",
+        "Sony"
+      ],
+      "a": "Microsoft"
+    },
+    {
+      "q": "What motion-sensing Nintendo home console released in 2006 came bundled with Wii Sports in most regions?",
+      "options": [
+        "Nintendo Wii",
+        "Wii U",
+        "Nintendo Switch",
+        "Nintendo GameCube"
+      ],
+      "a": "Nintendo Wii"
+    },
+    {
+      "q": "Which Nintendo console released in 2017 can be played both docked to a TV and as a handheld?",
+      "options": [
+        "Nintendo Switch",
+        "Wii U",
+        "GameCube",
+        "Nintendo 3DS"
+      ],
+      "a": "Nintendo Switch"
+    },
+    {
+      "q": "Which successor to the Nintendo Switch launched worldwide in June 2025?",
+      "options": [
+        "Nintendo Wii 2",
+        "Nintendo DS2",
+        "Nintendo Switch Pro",
+        "Nintendo Switch 2"
+      ],
+      "a": "Nintendo Switch 2"
+    },
+    {
+      "q": "What is the name of the wireless controller that ships with the PlayStation 5?",
+      "options": [
+        "Joy-Con",
+        "DualSense",
+        "DualShock 4",
+        "WaveBird"
+      ],
+      "a": "DualSense"
+    },
+    {
+      "q": "What are the detachable controllers on the original Nintendo Switch called?",
+      "options": [
+        "Joy-Con",
+        "Wii Remotes",
+        "Pro Pads",
+        "Nunchuks"
+      ],
+      "a": "Joy-Con"
+    },
+    {
+      "q": "Which handheld gaming PC did Valve release in 2022 to play Steam games on the go?",
+      "options": [
+        "PlayStation Portal",
+        "Steam Deck",
+        "Lenovo Legion Go",
+        "ROG Ally"
+      ],
+      "a": "Steam Deck"
+    },
+    {
+      "q": "Which subscription service from Microsoft lets Xbox and PC players download hundreds of games for a monthly fee?",
+      "options": [
+        "Nintendo Switch Online",
+        "Xbox Game Pass",
+        "EA Play Pro",
+        "PlayStation Plus"
+      ],
+      "a": "Xbox Game Pass"
+    },
+    {
+      "q": "What is the name of the PlayStation 5 Pro's AI-powered upscaling technology?",
+      "options": [
+        "DLSS",
+        "FSR",
+        "PSSR",
+        "XeSS"
+      ],
+      "a": "PSSR"
+    },
+    {
+      "q": "Which Nintendo handheld released in 2004 introduced dual screens and a bottom touchscreen?",
+      "options": [
+        "Game Boy Advance",
+        "PSP",
+        "Nintendo 3DS",
+        "Nintendo DS"
+      ],
+      "a": "Nintendo DS"
+    },
+    {
+      "q": "What was Sony's first handheld video game console, released in 2004–2005?",
+      "options": [
+        "PlayStation Portable (PSP)",
+        "PlayStation Portal",
+        "Xperia Play",
+        "PlayStation Vita"
+      ],
+      "a": "PlayStation Portable (PSP)"
+    },
+    {
+      "q": "Which Nintendo console released in 2001 was shaped like a cube and used mini optical discs?",
+      "options": [
+        "Nintendo Wii",
+        "Nintendo GameCube",
+        "Nintendo Switch",
+        "Wii U"
+      ],
+      "a": "Nintendo GameCube"
+    },
+    {
+      "q": "What is the digital storefront operated by Valve that dominates modern PC gaming?",
+      "options": [
+        "GOG",
+        "Epic Games Store",
+        "Steam",
+        "Origin"
+      ],
+      "a": "Steam"
+    },
+    {
+      "q": "Which 2013 home console by Microsoft came bundled at launch with the Kinect sensor?",
+      "options": [
+        "Xbox One",
+        "Xbox 360",
+        "Original Xbox",
+        "Xbox Series X"
+      ],
+      "a": "Xbox One"
+    },
+    {
+      "q": "Which smaller, disc-less console launched alongside the Xbox Series X in November 2020?",
+      "options": [
+        "Xbox One S",
+        "Xbox 360 Slim",
+        "Xbox Series S",
+        "Xbox Series Lite"
+      ],
+      "a": "Xbox Series S"
+    },
+    {
+      "q": "What was the name of the Wii's handheld successor console released in 2012 featuring a tablet-like GamePad?",
+      "options": [
+        "Nintendo Switch",
+        "Nintendo 3DS",
+        "GameCube",
+        "Wii U"
+      ],
+      "a": "Wii U"
+    },
+    {
+      "q": "Which portable accessory for PlayStation 5 uses Wi-Fi Remote Play and features an 8-inch screen?",
+      "options": [
+        "PlayStation Vita",
+        "DualSense Edge",
+        "PSP Go",
+        "PlayStation Portal"
+      ],
+      "a": "PlayStation Portal"
+    },
+    {
+      "q": "Which company created the Meta Quest line of standalone virtual reality headsets?",
+      "options": [
+        "Valve",
+        "HTC",
+        "Sony",
+        "Meta"
+      ],
+      "a": "Meta"
+    },
+    {
+      "q": "Which iconic handheld line succeeded the Nintendo DS in 2011 with glasses-free stereoscopic 3D?",
+      "options": [
+        "PlayStation Vita",
+        "Nintendo Switch Lite",
+        "Wii U",
+        "Nintendo 3DS"
+      ],
+      "a": "Nintendo 3DS"
+    },
+    {
+      "q": "Who is the green-armored Spartan protagonist of the Halo series?",
+      "options": [
+        "Commander Shepard",
+        "Marcus Fenix",
+        "Master Chief",
+        "Isaac Clarke"
+      ],
+      "a": "Master Chief"
+    },
+    {
+      "q": "What is the name of the AI companion who assists Master Chief in the Halo games?",
+      "options": [
+        "Cortana",
+        "EDI",
+        "GLaDOS",
+        "Siri"
+      ],
+      "a": "Cortana"
+    },
+    {
+      "q": "What is the best-selling video game of all time, surpassing 425 million copies sold?",
+      "options": [
+        "Roblox",
+        "Grand Theft Auto V",
+        "Minecraft",
+        "Wii Sports"
+      ],
+      "a": "Minecraft"
+    },
+    {
+      "q": "What explosive green creature in Minecraft silently approaches players and blows up?",
+      "options": [
+        "Creeper",
+        "Skeleton",
+        "Ghast",
+        "Enderman"
+      ],
+      "a": "Creeper"
+    },
+    {
+      "q": "What is the default playable male character's name in Minecraft?",
+      "options": [
+        "Alex",
+        "Notch",
+        "Herobrine",
+        "Steve"
+      ],
+      "a": "Steve"
+    },
+    {
+      "q": "Which battle royale game by Epic Games popularized building structures and live virtual concerts?",
+      "options": [
+        "PUBG: Battlegrounds",
+        "Apex Legends",
+        "Call of Duty: Warzone",
+        "Fortnite"
+      ],
+      "a": "Fortnite"
+    },
+    {
+      "q": "In Fortnite, what is the shrinking hazard ring called that forces players closer together?",
+      "options": [
+        "The Storm",
+        "The Fog",
+        "The Rift",
+        "The Zone"
+      ],
+      "a": "The Storm"
+    },
+    {
+      "q": "In Among Us, what are the hidden saboteurs trying to eliminate the crew called?",
+      "options": [
+        "Impostors",
+        "Phantoms",
+        "Suspects",
+        "Traitors"
+      ],
+      "a": "Impostors"
+    },
+    {
+      "q": "Which social deduction game set on a spaceship became a massive viral hit in 2020?",
+      "options": [
+        "Lethal Company",
+        "Phasmophobia",
+        "Among Us",
+        "Fall Guys"
+      ],
+      "a": "Among Us"
+    },
+    {
+      "q": "Which cozy Nintendo Switch game released in March 2020 puts you in charge of developing a deserted island?",
+      "options": [
+        "Animal Crossing: New Horizons",
+        "Stardew Valley",
+        "Pikmin 4",
+        "Splatoon 3"
+      ],
+      "a": "Animal Crossing: New Horizons"
+    },
+    {
+      "q": "What raccoon entrepreneur oversees loans and renovations in Animal Crossing: New Horizons?",
+      "options": [
+        "K.K. Slider",
+        "Tom Nook",
+        "Blathers",
+        "Isabelle"
+      ],
+      "a": "Tom Nook"
+    },
+    {
+      "q": "Who is the Spartan warrior protagonist of the God of War series?",
+      "options": [
+        "Kratos",
+        "Atreus",
+        "Ares",
+        "Deimos"
+      ],
+      "a": "Kratos"
+    },
+    {
+      "q": "What is the name of Kratos's young son in God of War (2018) and God of War Ragnarök?",
+      "options": [
+        "Tyr",
+        "Mimir",
+        "Freya",
+        "Atreus"
+      ],
+      "a": "Atreus"
+    },
+    {
+      "q": "Which fictional state serves as the primary setting of Grand Theft Auto VI (2026)?",
+      "options": [
+        "Alderney",
+        "Liberty",
+        "San Andreas",
+        "Leonida"
+      ],
+      "a": "Leonida"
+    },
+    {
+      "q": "Which neon-soaked city returns as the centerpiece of Grand Theft Auto VI (2026)?",
+      "options": [
+        "Los Santos",
+        "Vice City",
+        "Las Venturas",
+        "Liberty City"
+      ],
+      "a": "Vice City"
+    },
+    {
+      "q": "Who are the two main playable protagonists in Grand Theft Auto VI?",
+      "options": [
+        "Niko and Roman",
+        "Michael and Trevor",
+        "Lucia Caminos and Jason Duval",
+        "CJ and Ryder"
+      ],
+      "a": "Lucia Caminos and Jason Duval"
+    },
+    {
+      "q": "In Grand Theft Auto V (2013), which fictional city is modeled after Los Angeles?",
+      "options": [
+        "San Fierro",
+        "Los Santos",
+        "Liberty City",
+        "Vice City"
+      ],
+      "a": "Los Santos"
+    },
+    {
+      "q": "Who are the three playable protagonists of Grand Theft Auto V?",
+      "options": [
+        "Tommy, Lance, and Sonny",
+        "Niko, Johnny, and Luis",
+        "Michael, Franklin, and Trevor",
+        "CJ, Sweet, and Big Smoke"
+      ],
+      "a": "Michael, Franklin, and Trevor"
+    },
+    {
+      "q": "Who is the outlaw protagonist you play as throughout the main story of Red Dead Redemption 2?",
+      "options": [
+        "John Marston",
+        "Dutch van der Linde",
+        "Arthur Morgan",
+        "Micah Bell"
+      ],
+      "a": "Arthur Morgan"
+    },
+    {
+      "q": "Who is the leader of the Van der Linde gang in Red Dead Redemption 2?",
+      "options": [
+        "Dutch van der Linde",
+        "John Marston",
+        "Arthur Morgan",
+        "Hosea Matthews"
+      ],
+      "a": "Dutch van der Linde"
+    },
+    {
+      "q": "Which PlayStation-exclusive character is a treasure hunter voiced by Nolan North in the Uncharted series?",
+      "options": [
+        "Sam Fisher",
+        "Deacon St. John",
+        "Nathan Drake",
+        "Joel Miller"
+      ],
+      "a": "Nathan Drake"
+    },
+    {
+      "q": "What are the two main protagonists of The Last of Us (2013)?",
+      "options": [
+        "Joel and Ellie",
+        "Arthur and Sadie",
+        "Abby and Lev",
+        "Nate and Elena"
+      ],
+      "a": "Joel and Ellie"
+    },
+    {
+      "q": "What type of fungus causes the outbreak in The Last of Us series?",
+      "options": [
+        "Amanita",
+        "Aspergillus",
+        "Penicillium",
+        "Cordyceps"
+      ],
+      "a": "Cordyceps"
+    },
+    {
+      "q": "In The Last of Us, what are the blind, echolocating infected monsters called?",
+      "options": [
+        "Stalkers",
+        "Clickers",
+        "Runners",
+        "Bloaters"
+      ],
+      "a": "Clickers"
+    },
+    {
+      "q": "Who is the machine-hunting protagonist of Horizon Zero Dawn and Horizon Forbidden West?",
+      "options": [
+        "Aloy",
+        "Kassandra",
+        "Senua",
+        "Lara Croft"
+      ],
+      "a": "Aloy"
+    },
+    {
+      "q": "In The Witcher 3: Wild Hunt, what is the name of the white-haired monster hunter protagonist?",
+      "options": [
+        "Dandelion",
+        "Ciri",
+        "Vesemir",
+        "Geralt of Rivia"
+      ],
+      "a": "Geralt of Rivia"
+    },
+    {
+      "q": "What is the name of Geralt's horse in The Witcher 3: Wild Hunt?",
+      "options": [
+        "Torrent",
+        "Epona",
+        "Shadowmere",
+        "Roach"
+      ],
+      "a": "Roach"
+    },
+    {
+      "q": "In Elden Ring (2022), what is the name of the spectral steed ridden by the player?",
+      "options": [
+        "Pegasus",
+        "Torrent",
+        "Agro",
+        "Roach"
+      ],
+      "a": "Torrent"
+    },
+    {
+      "q": "What is the main hub region called where the player wakes up in Elden Ring?",
+      "options": [
+        "Yharnam",
+        "The Lands Between",
+        "Lordran",
+        "Boletaria"
+      ],
+      "a": "The Lands Between"
+    },
+    {
+      "q": "Which massive 2011 fantasy RPG by Bethesda lets you play as the Dragonborn?",
+      "options": [
+        "Oblivion",
+        "Fallout 4",
+        "The Elder Scrolls V: Skyrim",
+        "Dragon Age: Inquisition"
+      ],
+      "a": "The Elder Scrolls V: Skyrim"
+    },
+    {
+      "q": "What iconic dragon shout in Skyrim translates to 'Force, Balance, Push'?",
+      "options": [
+        "Fus Ro Dah",
+        "Wuld Nah Kest",
+        "Yol Toor Shul",
+        "Joor Zah Frul"
+      ],
+      "a": "Fus Ro Dah"
+    },
+    {
+      "q": "In The Legend of Zelda: Breath of the Wild, what is the name of Link's handheld slate device?",
+      "options": [
+        "Pip-Boy",
+        "Pokédex",
+        "Sheikah Slate",
+        "Purah Pad"
+      ],
+      "a": "Sheikah Slate"
+    },
+    {
+      "q": "Which 2023 Zelda game introduced the Ultrahand and Fuse building abilities?",
+      "options": [
+        "Tears of the Kingdom",
+        "Skyward Sword",
+        "Echoes of Wisdom",
+        "Breath of the Wild"
+      ],
+      "a": "Tears of the Kingdom"
+    },
+    {
+      "q": "In Super Mario Odyssey (2017), what is the name of Mario's sentient hat companion?",
+      "options": [
+        "Cappy",
+        "Luma",
+        "Toadette",
+        "FLUDD"
+      ],
+      "a": "Cappy"
+    },
+    {
+      "q": "What water-spraying backpack device does Mario use in Super Mario Sunshine (2002)?",
+      "options": [
+        "Poltergust",
+        "FLUDD",
+        "Jetpack",
+        "Cappy"
+      ],
+      "a": "FLUDD"
+    },
+    {
+      "q": "Which Nintendo series introduced Inkling kids who can transform into squids to swim in ink?",
+      "options": [
+        "Splatoon",
+        "Xenoblade",
+        "Pikmin",
+        "ARMS"
+      ],
+      "a": "Splatoon"
+    },
+    {
+      "q": "In Nintendo's Pikmin series (debuting 2001), which tiny captain crash-lands on an alien planet in the first game?",
+      "options": [
+        "Shulk",
+        "Fox McCloud",
+        "Luigi",
+        "Captain Olimar"
+      ],
+      "a": "Captain Olimar"
+    },
+    {
+      "q": "Which launch title for the Nintendo Switch 2 lets players race across an interconnected open world?",
+      "options": [
+        "Mario Kart World",
+        "Super Mario Kart Tour",
+        "Mario Kart 9",
+        "Mario Kart 8 Deluxe"
+      ],
+      "a": "Mario Kart World"
+    },
+    {
+      "q": "Which 2024 PlayStation 5 platformer starring a small robot won Game of the Year at The Game Awards?",
+      "options": [
+        "Sackboy: A Big Adventure",
+        "Ratchet & Clank: Rift Apart",
+        "It Takes Two",
+        "Astro Bot"
+      ],
+      "a": "Astro Bot"
+    },
+    {
+      "q": "In Rocket League (2015), players control rocket-powered cars to play what sport?",
+      "options": [
+        "Tennis",
+        "Soccer",
+        "Hockey",
+        "Basketball"
+      ],
+      "a": "Soccer"
+    },
+    {
+      "q": "Which 2016 farming simulation indie game created by ConcernedApe begins when you inherit your grandfather's farm?",
+      "options": [
+        "Spiritfarer",
+        "Stardew Valley",
+        "Terraria",
+        "Harvest Moon: A New Beginning"
+      ],
+      "a": "Stardew Valley"
+    },
+    {
+      "q": "In Cyberpunk 2077, which actor portrays the rockerboy Johnny Silverhand?",
+      "options": [
+        "Keanu Reeves",
+        "Idris Elba",
+        "Giancarlo Esposito",
+        "Norman Reedus"
+      ],
+      "a": "Keanu Reeves"
+    },
+    {
+      "q": "What is the name of the sprawling futuristic metropolis in Cyberpunk 2077?",
+      "options": [
+        "Midgar",
+        "Neo Tokyo",
+        "Night City",
+        "Rapture"
+      ],
+      "a": "Night City"
+    },
+    {
+      "q": "In Overwatch (2016), what is the catchphrase of the time-jumping British hero Tracer?",
+      "options": [
+        "Cheers, love! The cavalry's here!",
+        "Justice rains from above!",
+        "It's high noon.",
+        "I need healing!"
+      ],
+      "a": "Cheers, love! The cavalry's here!"
+    },
+    {
+      "q": "Which hero-based 5v5 tactical shooter by Riot Games launched in 2020 with agents like Jett and Sage?",
+      "options": [
+        "Valorant",
+        "Overwatch 2",
+        "Counter-Strike 2",
+        "Rainbow Six Siege"
+      ],
+      "a": "Valorant"
+    },
+    {
+      "q": "Which free-to-play 5v5 MOBA by Riot Games debuted in 2009 and inspired the Netflix series Arcane?",
+      "options": [
+        "Smite",
+        "Heroes of the Storm",
+        "League of Legends",
+        "Dota 2"
+      ],
+      "a": "League of Legends"
+    },
+    {
+      "q": "In Portal (2007), what is the name of the sarcastic AI antagonist overseeing Aperture Science?",
+      "options": [
+        "Cortana",
+        "SHODAN",
+        "GLaDOS",
+        "Wheatley"
+      ],
+      "a": "GLaDOS"
+    },
+    {
+      "q": "What famous baked good is repeatedly promised as a reward in Portal?",
+      "options": [
+        "Donuts",
+        "Cookies",
+        "Cake",
+        "Pie"
+      ],
+      "a": "Cake"
+    },
+    {
+      "q": "What color are the two linked portals fired by Chell's handheld Portal Device in Portal?",
+      "options": [
+        "Cyan and pink",
+        "Red and green",
+        "Blue and orange",
+        "Purple and yellow"
+      ],
+      "a": "Blue and orange"
+    },
+    {
+      "q": "Which 2004 game for PlayStation 2 lets players roll up increasingly huge piles of everyday objects into a giant ball?",
+      "options": [
+        "Katamari Damacy",
+        "Jak and Daxter",
+        "Okami",
+        "Ape Escape 2"
+      ],
+      "a": "Katamari Damacy"
+    },
+    {
+      "q": "In Wii Sports (2006), which five sports are included on the disc?",
+      "options": [
+        "Tennis, Basketball, Bowling, Golf, and Skiing",
+        "Tennis, Baseball, Volleyball, Golf, and Archery",
+        "Tennis, Soccer, Bowling, Golf, and Boxing",
+        "Tennis, Baseball, Bowling, Golf, and Boxing"
+      ],
+      "a": "Tennis, Baseball, Bowling, Golf, and Boxing"
+    },
+    {
+      "q": "What is the name of the customizable digital avatars introduced on the Nintendo Wii?",
+      "options": [
+        "Buddies",
+        "Avatars",
+        "Miis",
+        "Mii-Bots"
+      ],
+      "a": "Miis"
+    },
+    {
+      "q": "In Guitar Hero (2005), what plastic peripheral did players strum instead of a standard controller?",
+      "options": [
+        "A drum kit",
+        "A guitar controller",
+        "A turntable",
+        "A keyboard"
+      ],
+      "a": "A guitar controller"
+    },
+    {
+      "q": "Which 2015 indie RPG by Toby Fox lets players choose to spare or fight every monster?",
+      "options": [
+        "Celeste",
+        "Hollow Knight",
+        "Undertale",
+        "Omori"
+      ],
+      "a": "Undertale"
+    },
+    {
+      "q": "What glowing, pixelated skeleton from Undertale is known for wearing a blue hoodie and making puns?",
+      "options": [
+        "Sans",
+        "Mettaton",
+        "Undyne",
+        "Papyrus"
+      ],
+      "a": "Sans"
+    },
+    {
+      "q": "In Hollow Knight (2017), what is the ruined underground insect kingdom called?",
+      "options": [
+        "Hallownest",
+        "Lordran",
+        "Pharloom",
+        "Hyrule"
+      ],
+      "a": "Hallownest"
+    },
+    {
+      "q": "In Cuphead (2017), what visual style inspired the game's hand-drawn animation?",
+      "options": [
+        "1930s rubber-hose cartoons",
+        "Japanese woodblock prints",
+        "Claymation",
+        "1980s pixel art"
+      ],
+      "a": "1930s rubber-hose cartoons"
+    },
+    {
+      "q": "What are the two main cup-headed brothers in Cuphead?",
+      "options": [
+        "Cuphead and Teacup",
+        "Mugman and Kettle",
+        "Cuphead and Saucer",
+        "Cuphead and Mugman"
+      ],
+      "a": "Cuphead and Mugman"
+    },
+    {
+      "q": "Which 2018 indie platformer follows Madeline as she climbs a treacherous mountain?",
+      "options": [
+        "Hollow Knight",
+        "Dead Cells",
+        "Celeste",
+        "Ori and the Blind Forest"
+      ],
+      "a": "Celeste"
+    },
+    {
+      "q": "Which 2020 roguelike by Supergiant Games stars Zagreus, the prince of the Underworld?",
+      "options": [
+        "Dead Cells",
+        "Slay the Spire",
+        "Hades",
+        "Vampire Survivors"
+      ],
+      "a": "Hades"
+    },
+    {
+      "q": "In BioShock (2007), what is the name of the decaying underwater city?",
+      "options": [
+        "Arkham",
+        "Rapture",
+        "Columbia",
+        "Night City"
+      ],
+      "a": "Rapture"
+    },
+    {
+      "q": "What polite phrase is used to trigger mind control on the protagonist in BioShock?",
+      "options": [
+        "Do as you wish",
+        "Would you kindly",
+        "If you please",
+        "Please proceed"
+      ],
+      "a": "Would you kindly"
+    },
+    {
+      "q": "What is the floating sky city featured in BioShock Infinite (2013)?",
+      "options": [
+        "Cloud City",
+        "Columbia",
+        "Rapture",
+        "Laputa"
+      ],
+      "a": "Columbia"
+    },
+    {
+      "q": "What wrist-mounted personal computer is worn by Vault Dwellers in Fallout 3 and Fallout 4?",
+      "options": [
+        "Codec",
+        "Pip-Boy",
+        "Omni-Tool",
+        "Sheikah Slate"
+      ],
+      "a": "Pip-Boy"
+    },
+    {
+      "q": "What is the mascot brand of bottle-cap currency in the modern Fallout games?",
+      "options": [
+        "Nuka-Cola",
+        "Sunset Sarsaparilla",
+        "Vim",
+        "Quantum Dew"
+      ],
+      "a": "Nuka-Cola"
+    },
+    {
+      "q": "What fictional organization of stealthy heroes fights the Templars in the Assassin's Creed series?",
+      "options": [
+        "The Assassins (Hidden Ones)",
+        "The Fireflies",
+        "The Witchers",
+        "The Spectres"
+      ],
+      "a": "The Assassins (Hidden Ones)"
+    },
+    {
+      "q": "Who is the samurai protagonist of Ghost of Tsushima (2020)?",
+      "options": [
+        "Takezo",
+        "Jin Sakai",
+        "Yusuke",
+        "Wolf (Sekiro)"
+      ],
+      "a": "Jin Sakai"
+    },
+    {
+      "q": "In Marvel's Spider-Man (2018) on PS4, which Spider-Man is the main playable hero?",
+      "options": [
+        "Miguel O'Hara",
+        "Ben Reilly",
+        "Peter Parker",
+        "Miles Morales"
+      ],
+      "a": "Peter Parker"
+    },
+    {
+      "q": "In Batman: Arkham Asylum (2009), who voices the Joker?",
+      "options": [
+        "Mark Hamill",
+        "Troy Baker",
+        "Kevin Conroy",
+        "John DiMaggio"
+      ],
+      "a": "Mark Hamill"
+    },
+    {
+      "q": "What iconic combat mechanic lets you counter enemy strikes in the Batman: Arkham series?",
+      "options": [
+        "VATS",
+        "Bullet time",
+        "Freeflow combat",
+        "Active Reload"
+      ],
+      "a": "Freeflow combat"
+    },
+    {
+      "q": "Which 2011 cooperative puzzle game features the robots Atlas and P-Body?",
+      "options": [
+        "Unravel Two",
+        "Portal 2",
+        "Overcooked",
+        "It Takes Two"
+      ],
+      "a": "Portal 2"
+    },
+    {
+      "q": "Who is the main protagonist of the Gears of War trilogy on Xbox 360?",
+      "options": [
+        "Baird",
+        "Dom Santiago",
+        "Marcus Fenix",
+        "Master Chief"
+      ],
+      "a": "Marcus Fenix"
+    },
+    {
+      "q": "Which weapon in Gears of War famously combines an assault rifle with a chainsaw?",
+      "options": [
+        "Gnasher",
+        "Longshot",
+        "Hammerburst",
+        "Lancer"
+      ],
+      "a": "Lancer"
+    },
+    {
+      "q": "What is the main playable protagonist's name in Kingdom Hearts (2002)?",
+      "options": [
+        "Roxas",
+        "Ventus",
+        "Riku",
+        "Sora"
+      ],
+      "a": "Sora"
+    },
+    {
+      "q": "Which two classic Disney characters travel alongside Sora as party members in Kingdom Hearts?",
+      "options": [
+        "Donald Duck and Goofy",
+        "Daisy and Minnie",
+        "Mickey Mouse and Pluto",
+        "Chip and Dale"
+      ],
+      "a": "Donald Duck and Goofy"
+    },
+    {
+      "q": "What giant key-shaped weapon does Sora wield in Kingdom Hearts?",
+      "options": [
+        "Master Sword",
+        "Gunblade",
+        "Keyblade",
+        "Buster Sword"
+      ],
+      "a": "Keyblade"
+    },
+    {
+      "q": "Which 2005 PlayStation 2 classic pairs Wander and his horse Agro against 16 giant beasts?",
+      "options": [
+        "The Last Guardian",
+        "Shadow of the Colossus",
+        "Ico",
+        "Okami"
+      ],
+      "a": "Shadow of the Colossus"
+    },
+    {
+      "q": "In Persona 5 (2016/2017), what is the name of the talking black cat companion of the Phantom Thieves?",
+      "options": [
+        "Teddie",
+        "Koromaru",
+        "Morgana",
+        "Pikachu"
+      ],
+      "a": "Morgana"
+    },
+    {
+      "q": "What code name does the protagonist of Persona 5 use inside the Metaverse?",
+      "options": [
+        "Fox",
+        "Skull",
+        "Joker",
+        "Crow"
+      ],
+      "a": "Joker"
+    },
+    {
+      "q": "In Dead Space (2008), what is the profession of protagonist Isaac Clarke?",
+      "options": [
+        "Space marine",
+        "Combat medic",
+        "Systems engineer",
+        "Bounty hunter"
+      ],
+      "a": "Systems engineer"
+    },
+    {
+      "q": "What is the name of Commander Shepard's iconic starship in the Mass Effect trilogy?",
+      "options": [
+        "Enterprise",
+        "Pillar of Autumn",
+        "SSV Normandy",
+        "Millennium Falcon"
+      ],
+      "a": "SSV Normandy"
+    },
+    {
+      "q": "In The Sims 2 (2004), what fictional language do Sims speak?",
+      "options": [
+        "Simsian",
+        "Blobbish",
+        "Simlish",
+        "Esperanto"
+      ],
+      "a": "Simlish"
+    },
+    {
+      "q": "Which 2009 pop-culture tower defense game pits plants against undead invaders on a front lawn?",
+      "options": [
+        "Bloons TD 6",
+        "Orcs Must Die!",
+        "Kingdom Rush",
+        "Plants vs. Zombies"
+      ],
+      "a": "Plants vs. Zombies"
+    },
+    {
+      "q": "Which 2016 battle royale popularized the catchphrase 'Winner Winner Chicken Dinner'?",
+      "options": [
+        "PUBG: Battlegrounds",
+        "Fortnite",
+        "Call of Duty: Warzone",
+        "Apex Legends"
+      ],
+      "a": "PUBG: Battlegrounds"
+    },
+    {
+      "q": "Which free-to-play battle royale by Respawn Entertainment is set in the Titanfall universe?",
+      "options": [
+        "Destiny 2",
+        "Valorant",
+        "Overwatch",
+        "Apex Legends"
+      ],
+      "a": "Apex Legends"
+    },
+    {
+      "q": "Which 2016 space exploration game by Hello Games generated over 18 quintillion procedural planets?",
+      "options": [
+        "Starfield",
+        "Subnautica",
+        "Elite Dangerous",
+        "No Man's Sky"
+      ],
+      "a": "No Man's Sky"
+    },
+    {
+      "q": "Which 2018 underwater survival game strands the player on the ocean planet 4546B?",
+      "options": [
+        "Raft",
+        "Subnautica",
+        "The Forest",
+        "No Man's Sky"
+      ],
+      "a": "Subnautica"
+    },
+    {
+      "q": "Which 2023 action RPG lets players explore the wizarding world as a fifth-year Hogwarts student in the 1800s?",
+      "options": [
+        "Hogwarts Legacy",
+        "Baldur's Gate 3",
+        "Elden Ring",
+        "Starfield"
+      ],
+      "a": "Hogwarts Legacy"
+    },
+    {
+      "q": "Which 2023 turn-based fantasy RPG by Larian Studios is based on Dungeons & Dragons 5th Edition?",
+      "options": [
+        "Diablo IV",
+        "Final Fantasy XVI",
+        "Baldur's Gate 3",
+        "Starfield"
+      ],
+      "a": "Baldur's Gate 3"
+    },
+    {
+      "q": "Which 2024 action RPG by Game Science stars the Destined One inspired by Journey to the West?",
+      "options": [
+        "Nioh 2",
+        "Stellar Blade",
+        "Rise of the Ronin",
+        "Black Myth: Wukong"
+      ],
+      "a": "Black Myth: Wukong"
+    },
+    {
+      "q": "Which 2025 turn-based RPG by Sandfall Interactive won a record nine trophies at The Game Awards 2025?",
+      "options": [
+        "Kingdom Come: Deliverance II",
+        "Clair Obscur: Expedition 33",
+        "Death Stranding 2: On the Beach",
+        "Hollow Knight: Silksong"
+      ],
+      "a": "Clair Obscur: Expedition 33"
+    },
+    {
+      "q": "Which 2026 blockbuster from Rockstar Games won Game of the Year at The Game Awards 2026?",
+      "options": [
+        "Phantom Blade Zero",
+        "Resident Evil Requiem",
+        "The Blood of Dawnwalker",
+        "Grand Theft Auto VI"
+      ],
+      "a": "Grand Theft Auto VI"
+    },
+    {
+      "q": "Which studio developed Call of Duty: Modern Warfare (2007) and Call of Duty: Modern Warfare (2019)?",
+      "options": [
+        "Bungie",
+        "Infinity Ward",
+        "Sledgehammer Games",
+        "Treyarch"
+      ],
+      "a": "Infinity Ward"
+    },
+    {
+      "q": "Which 2004 shooter by Valve introduced the Gravity Gun?",
+      "options": [
+        "Half-Life 2",
+        "Halo 2",
+        "Doom 3",
+        "Far Cry"
+      ],
+      "a": "Half-Life 2"
+    },
+    {
+      "q": "Who is the silent scientist protagonist of Half-Life 2?",
+      "options": [
+        "Alyx Vance",
+        "Barney Calhoun",
+        "Isaac Kleiner",
+        "Gordon Freeman"
+      ],
+      "a": "Gordon Freeman"
+    },
+    {
+      "q": "In Roblox (launched 2006), what is the virtual currency used to buy items and accessories?",
+      "options": [
+        "Minecoins",
+        "Gems",
+        "V-Bucks",
+        "Robux"
+      ],
+      "a": "Robux"
+    },
+    {
+      "q": "What is the virtual currency used in Fortnite's Item Shop?",
+      "options": [
+        "Apex Coins",
+        "Robux",
+        "V-Bucks",
+        "COD Points"
+      ],
+      "a": "V-Bucks"
+    },
+    {
+      "q": "In Animal Crossing: New Horizons, what is the in-game currency called?",
+      "options": [
+        "Coins",
+        "Bells",
+        "Gil",
+        "Rupees"
+      ],
+      "a": "Bells"
+    },
+    {
+      "q": "What 2001 Nintendo GameCube game stars Luigi exploring a haunted mansion with a vacuum cleaner?",
+      "options": [
+        "Super Mario Sunshine",
+        "Luigi's Mansion",
+        "Wario World",
+        "Paper Mario"
+      ],
+      "a": "Luigi's Mansion"
+    },
+    {
+      "q": "What is the name of Luigi's ghost-sucking vacuum cleaner in Luigi's Mansion?",
+      "options": [
+        "FLUDD",
+        "Proton Pack",
+        "Ghost Vac",
+        "Poltergust 3000"
+      ],
+      "a": "Poltergust 3000"
+    },
+    {
+      "q": "Which 2002 GameCube sequel brought Metroid into first-person 3D perspective?",
+      "options": [
+        "Metroid Dread",
+        "Metroid Prime",
+        "Metroid: Other M",
+        "Metroid Fusion"
+      ],
+      "a": "Metroid Prime"
+    },
+    {
+      "q": "In Super Smash Bros. Ultimate (2018) on Switch, what is the game's famous roster slogan?",
+      "options": [
+        "Everyone Is Here!",
+        "Brawl Together!",
+        "All-Stars Unite!",
+        "No Limits!"
+      ],
+      "a": "Everyone Is Here!"
+    },
+    {
+      "q": "What 2011 sandbox action-adventure game is often described as a 2D Minecraft focused on bosses and combat?",
+      "options": [
+        "Terraria",
+        "Stardew Valley",
+        "Core Keeper",
+        "Starbound"
+      ],
+      "a": "Terraria"
+    },
+    {
+      "q": "Which 2021 co-op game by Hazelight Studios won Game of the Year and stars a divorcing couple turned into dolls?",
+      "options": [
+        "It Takes Two",
+        "A Way Out",
+        "Split Fiction",
+        "Unravel Two"
+      ],
+      "a": "It Takes Two"
+    },
+    {
+      "q": "Which 2022 cyberpunk adventure game lets players explore a robot-filled city as an orange tabby cat?",
+      "options": [
+        "Okami",
+        "Cat Quest",
+        "Little Kitty, Big City",
+        "Stray"
+      ],
+      "a": "Stray"
+    },
+    {
+      "q": "In God of War (2018), what is the name of Kratos's frost-imbued returning axe?",
+      "options": [
+        "Blades of Chaos",
+        "Draupnir Spear",
+        "Leviathan Axe",
+        "Mjolnir"
+      ],
+      "a": "Leviathan Axe"
+    },
+    {
+      "q": "Which gothic Victorian-inspired city serves as the main setting of Bloodborne (2015)?",
+      "options": [
+        "Lordran",
+        "Boletaria",
+        "Yharnam",
+        "Lothric"
+      ],
+      "a": "Yharnam"
+    },
+    {
+      "q": "Which 2019 action game by FromSoftware is set in Sengoku-era Japan and stars a shinobi called Wolf?",
+      "options": [
+        "Ghost of Tsushima",
+        "Sekiro: Shadows Die Twice",
+        "Dark Souls III",
+        "Nioh"
+      ],
+      "a": "Sekiro: Shadows Die Twice"
+    },
+    {
+      "q": "What is the name of the poker-inspired roguelike deckbuilder indie hit released in 2024?",
+      "options": [
+        "Balatro",
+        "Monster Train",
+        "Slay the Spire",
+        "Inscryption"
+      ],
+      "a": "Balatro"
+    },
+    {
+      "q": "In Elden Ring, what famous line does Malenia repeat when defeating players?",
+      "options": [
+        "Witness me, Tarnished.",
+        "You died.",
+        "I am Malenia, Blade of Miquella.",
+        "Hesitation is defeat."
+      ],
+      "a": "I am Malenia, Blade of Miquella."
+    },
+    {
+      "q": "In Minecraft, what dimension is accessed by building a rectangular frame of obsidian and lighting it?",
+      "options": [
+        "The End",
+        "The Nether",
+        "The Aether",
+        "The Deep Dark"
+      ],
+      "a": "The Nether"
+    },
+    {
+      "q": "What dragon serves as the final boss in Minecraft's End dimension?",
+      "options": [
+        "Wither",
+        "Elder Guardian",
+        "Ender Dragon",
+        "Warden"
+      ],
+      "a": "Ender Dragon"
+    },
+    {
+      "q": "In Five Nights at Freddy's (2014), what is the name of the haunted family restaurant?",
+      "options": [
+        "Fazbear's Diner",
+        "Chuck E. Cheese",
+        "Candy's Burgers",
+        "Freddy Fazbear's Pizza"
+      ],
+      "a": "Freddy Fazbear's Pizza"
+    },
+    {
+      "q": "What infamous hardware failure indicator plagued many early Xbox 360 consoles?",
+      "options": [
+        "Red Ring of Death",
+        "Joy-Con Drift",
+        "Disc Read Error",
+        "Yellow Light of Death"
+      ],
+      "a": "Red Ring of Death"
+    },
+    {
+      "q": "What analog stick issue affected many Nintendo Switch Joy-Con controllers?",
+      "options": [
+        "Button Ghosting",
+        "Joy-Con Drift",
+        "Rumble Lock",
+        "Red Ring of Death"
+      ],
+      "a": "Joy-Con Drift"
+    }
+  ],
+  "medium": [
+    {
+      "q": "Which studio developed Elden Ring, Sekiro, Bloodborne, and the Dark Souls series?",
+      "options": [
+        "Team Ninja",
+        "FromSoftware",
+        "PlatinumGames",
+        "Bluepoint Games"
+      ],
+      "a": "FromSoftware"
+    },
+    {
+      "q": "Which game won the very first Game of the Year award at The Game Awards in 2014?",
+      "options": [
+        "Dragon Age: Inquisition",
+        "Bayonetta 2",
+        "The Witcher 3: Wild Hunt",
+        "Middle-earth: Shadow of Mordor"
+      ],
+      "a": "Dragon Age: Inquisition"
+    },
+    {
+      "q": "Which RPG won Game of the Year at The Game Awards 2015?",
+      "options": [
+        "The Witcher 3: Wild Hunt",
+        "Fallout 4",
+        "Metal Gear Solid V: The Phantom Pain",
+        "Bloodborne"
+      ],
+      "a": "The Witcher 3: Wild Hunt"
+    },
+    {
+      "q": "Which Blizzard Entertainment hero shooter won Game of the Year at The Game Awards 2016?",
+      "options": [
+        "Overwatch",
+        "Titanfall 2",
+        "Uncharted 4: A Thief's End",
+        "Doom"
+      ],
+      "a": "Overwatch"
+    },
+    {
+      "q": "Which game won Game of the Year at The Game Awards 2017?",
+      "options": [
+        "Super Mario Odyssey",
+        "Horizon Zero Dawn",
+        "The Legend of Zelda: Breath of the Wild",
+        "Persona 5"
+      ],
+      "a": "The Legend of Zelda: Breath of the Wild"
+    },
+    {
+      "q": "Which PlayStation exclusive won Game of the Year at The Game Awards 2018?",
+      "options": [
+        "Red Dead Redemption 2",
+        "God of War",
+        "Monster Hunter: World",
+        "Marvel's Spider-Man"
+      ],
+      "a": "God of War"
+    },
+    {
+      "q": "Which FromSoftware title won Game of the Year at The Game Awards 2019?",
+      "options": [
+        "Death Stranding",
+        "Sekiro: Shadows Die Twice",
+        "Resident Evil 2",
+        "Control"
+      ],
+      "a": "Sekiro: Shadows Die Twice"
+    },
+    {
+      "q": "Which Naughty Dog sequel won Game of the Year at The Game Awards 2020?",
+      "options": [
+        "The Last of Us Part II",
+        "Hades",
+        "Ghost of Tsushima",
+        "Final Fantasy VII Remake"
+      ],
+      "a": "The Last of Us Part II"
+    },
+    {
+      "q": "Which Hazelight Studios game won Game of the Year at The Game Awards 2021?",
+      "options": [
+        "Psychonauts 2",
+        "Metroid Dread",
+        "Resident Evil Village",
+        "It Takes Two"
+      ],
+      "a": "It Takes Two"
+    },
+    {
+      "q": "Which open-world action RPG won Game of the Year at The Game Awards 2022?",
+      "options": [
+        "God of War Ragnarök",
+        "Stray",
+        "Horizon Forbidden West",
+        "Elden Ring"
+      ],
+      "a": "Elden Ring"
+    },
+    {
+      "q": "Which studio developed Baldur's Gate 3 (2023)?",
+      "options": [
+        "Larian Studios",
+        "BioWare",
+        "CD Projekt Red",
+        "Obsidian Entertainment"
+      ],
+      "a": "Larian Studios"
+    },
+    {
+      "q": "Which Sony studio developed Astro Bot (2024)?",
+      "options": [
+        "Team Asobi",
+        "Naughty Dog",
+        "Insomniac Games",
+        "Media Molecule"
+      ],
+      "a": "Team Asobi"
+    },
+    {
+      "q": "Which French studio developed Clair Obscur: Expedition 33 (2025)?",
+      "options": [
+        "Quantic Dream",
+        "Ubisoft Montpellier",
+        "Dontnod Entertainment",
+        "Sandfall Interactive"
+      ],
+      "a": "Sandfall Interactive"
+    },
+    {
+      "q": "In what year did Grand Theft Auto VI win Rockstar Games' very first Game of the Year award at The Game Awards?",
+      "options": [
+        "2026",
+        "2024",
+        "2025",
+        "2023"
+      ],
+      "a": "2026"
+    },
+    {
+      "q": "Who won Best Performance at The Game Awards 2026 for voicing Lucia Caminos in Grand Theft Auto VI?",
+      "options": [
+        "Jennifer English",
+        "Laura Bailey",
+        "Manni L. Perez",
+        "Troy Baker"
+      ],
+      "a": "Manni L. Perez"
+    },
+    {
+      "q": "What was the US launch price of the standard Nintendo Switch 2 console in June 2025?",
+      "options": [
+        "$499.99",
+        "$399.99",
+        "$349.99",
+        "$449.99"
+      ],
+      "a": "$449.99"
+    },
+    {
+      "q": "What was the US launch price of the PlayStation 5 Pro when it released in November 2024?",
+      "options": [
+        "$599.99",
+        "$799.99",
+        "$699.99",
+        "$549.99"
+      ],
+      "a": "$699.99"
+    },
+    {
+      "q": "How much built-in internal storage does the Nintendo Switch 2 feature?",
+      "options": [
+        "128 GB",
+        "512 GB",
+        "64 GB",
+        "256 GB"
+      ],
+      "a": "256 GB"
+    },
+    {
+      "q": "How much internal SSD storage comes inside the PlayStation 5 Pro?",
+      "options": [
+        "1 TB",
+        "825 GB",
+        "2 TB",
+        "4 TB"
+      ],
+      "a": "2 TB"
+    },
+    {
+      "q": "What is the size of the Nintendo Switch 2's built-in 1080p LCD screen?",
+      "options": [
+        "6.2 inches",
+        "8.8 inches",
+        "7.9 inches",
+        "7.0 inches"
+      ],
+      "a": "7.9 inches"
+    },
+    {
+      "q": "Which 2024 game from FromSoftware served as Elden Ring's massive expansion?",
+      "options": [
+        "The Old Hunters",
+        "Shadow of the Erdtree",
+        "The Ringed City",
+        "Ashes of Ariandel"
+      ],
+      "a": "Shadow of the Erdtree"
+    },
+    {
+      "q": "What is the name of the 2023 expansion for Cyberpunk 2077 starring Idris Elba as Solomon Reed?",
+      "options": [
+        "Phantom Liberty",
+        "Blood and Wine",
+        "Night City Wire",
+        "Hearts of Stone"
+      ],
+      "a": "Phantom Liberty"
+    },
+    {
+      "q": "Which two expansions were released for The Witcher 3: Wild Hunt?",
+      "options": [
+        "Hearts of Stone and Blood and Wine",
+        "Phantom Liberty and Skellige",
+        "The Frozen Wilds and Burning Shores",
+        "Dawnguard and Dragonborn"
+      ],
+      "a": "Hearts of Stone and Blood and Wine"
+    },
+    {
+      "q": "What is the name of the major 2023 expansion for Horizon Forbidden West?",
+      "options": [
+        "Phantom Liberty",
+        "The Frozen Wilds",
+        "Burning Shores",
+        "Tide of Fire"
+      ],
+      "a": "Burning Shores"
+    },
+    {
+      "q": "Which 2019 Hideo Kojima game stars Norman Reedus as courier Sam Porter Bridges?",
+      "options": [
+        "Control",
+        "Death Stranding",
+        "Alan Wake 2",
+        "Returnal"
+      ],
+      "a": "Death Stranding"
+    },
+    {
+      "q": "What studio did Hideo Kojima found after leaving Konami?",
+      "options": [
+        "Kojima Productions",
+        "Tango Gameworks",
+        "Bungie",
+        "Arkane Studios"
+      ],
+      "a": "Kojima Productions"
+    },
+    {
+      "q": "Which 2017 action RPG by PlatinumGames features android protagonists 2B, 9S, and A2?",
+      "options": [
+        "Stellar Blade",
+        "NieR: Automata",
+        "Bayonetta 2",
+        "Astral Chain"
+      ],
+      "a": "NieR: Automata"
+    },
+    {
+      "q": "Which 2019 action-adventure game by Remedy Entertainment takes place inside the Federal Bureau of Control?",
+      "options": [
+        "Alan Wake 2",
+        "Quantum Break",
+        "Returnal",
+        "Control"
+      ],
+      "a": "Control"
+    },
+    {
+      "q": "Which Finnish studio developed Max Payne, Alan Wake, Control, and Alan Wake 2?",
+      "options": [
+        "Supercell",
+        "Housemarque",
+        "Rovio",
+        "Remedy Entertainment"
+      ],
+      "a": "Remedy Entertainment"
+    },
+    {
+      "q": "Which 2021 PS5 roguelike shooter by Housemarque stars astronaut Selene Vassos on planet Atropos?",
+      "options": [
+        "Returnal",
+        "Control",
+        "Demon's Souls",
+        "Deathloop"
+      ],
+      "a": "Returnal"
+    },
+    {
+      "q": "In which year did the original PlayStation 2 launch in Japan and North America?",
+      "options": [
+        "1999",
+        "2000",
+        "2001",
+        "2002"
+      ],
+      "a": "2000"
+    },
+    {
+      "q": "In which year did the original Xbox and Nintendo GameCube both launch in North America?",
+      "options": [
+        "2001",
+        "2000",
+        "2003",
+        "2002"
+      ],
+      "a": "2001"
+    },
+    {
+      "q": "In which year did the Xbox 360 launch worldwide?",
+      "options": [
+        "2004",
+        "2005",
+        "2007",
+        "2006"
+      ],
+      "a": "2005"
+    },
+    {
+      "q": "In which year did the PlayStation 3 and Nintendo Wii launch in North America?",
+      "options": [
+        "2006",
+        "2007",
+        "2008",
+        "2005"
+      ],
+      "a": "2006"
+    },
+    {
+      "q": "In which year did the PlayStation 4 and Xbox One launch?",
+      "options": [
+        "2012",
+        "2015",
+        "2014",
+        "2013"
+      ],
+      "a": "2013"
+    },
+    {
+      "q": "In which year did the PlayStation 5 and Xbox Series X|S launch?",
+      "options": [
+        "2021",
+        "2020",
+        "2019",
+        "2022"
+      ],
+      "a": "2020"
+    },
+    {
+      "q": "Which console remains the best-selling video game console of all time at over 160 million units sold?",
+      "options": [
+        "PlayStation 4",
+        "PlayStation 2",
+        "Nintendo DS",
+        "Nintendo Switch"
+      ],
+      "a": "PlayStation 2"
+    },
+    {
+      "q": "Which Nintendo console surpassed the Nintendo DS to become Nintendo's best-selling system of all time?",
+      "options": [
+        "Nintendo 3DS",
+        "Nintendo Switch",
+        "Game Boy",
+        "Wii"
+      ],
+      "a": "Nintendo Switch"
+    },
+    {
+      "q": "What proprietary miniature optical disc format did the PlayStation Portable (PSP) use?",
+      "options": [
+        "Memory Stick Duo",
+        "GD-ROM",
+        "MiniDVD",
+        "UMD (Universal Media Disc)"
+      ],
+      "a": "UMD (Universal Media Disc)"
+    },
+    {
+      "q": "Which 2001 PS2 title revolutionized open-world 3D gaming with Claude in Liberty City?",
+      "options": [
+        "Grand Theft Auto: Vice City",
+        "Grand Theft Auto III",
+        "Grand Theft Auto: San Andreas",
+        "Bully"
+      ],
+      "a": "Grand Theft Auto III"
+    },
+    {
+      "q": "Which fictional boarding school is the setting of Rockstar Games' 2006 game Bully?",
+      "options": [
+        "Holloway Institute",
+        "Blackwood Prep",
+        "Liberty High",
+        "Bullworth Academy"
+      ],
+      "a": "Bullworth Academy"
+    },
+    {
+      "q": "Which 2004 PS2 classic follows Carl 'CJ' Johnson returning to Grove Street?",
+      "options": [
+        "Grand Theft Auto IV",
+        "Grand Theft Auto: Vice City",
+        "Grand Theft Auto: San Andreas",
+        "Grand Theft Auto III"
+      ],
+      "a": "Grand Theft Auto: San Andreas"
+    },
+    {
+      "q": "Which 2008 game stars Eastern European immigrant Niko Bellic in Liberty City?",
+      "options": [
+        "Sleeping Dogs",
+        "Grand Theft Auto IV",
+        "Grand Theft Auto: San Andreas",
+        "Grand Theft Auto V"
+      ],
+      "a": "Grand Theft Auto IV"
+    },
+    {
+      "q": "Which studio developed the original Halo trilogy (Halo: Combat Evolved, Halo 2, Halo 3)?",
+      "options": [
+        "Respawn Entertainment",
+        "343 Industries",
+        "Epic Games",
+        "Bungie"
+      ],
+      "a": "Bungie"
+    },
+    {
+      "q": "Which studio took over mainline Halo development from Bungie starting with Halo 4 (2012)?",
+      "options": [
+        "Arkane",
+        "The Coalition",
+        "343 Industries",
+        "id Software"
+      ],
+      "a": "343 Industries"
+    },
+    {
+      "q": "Who served as the creative director of BioShock (2007) and BioShock Infinite (2013)?",
+      "options": [
+        "Ken Levine",
+        "Amy Hennig",
+        "Cory Barlog",
+        "Neil Druckmann"
+      ],
+      "a": "Ken Levine"
+    },
+    {
+      "q": "Which game studio developed Red Dead Redemption (2010) and Grand Theft Auto V (2013)?",
+      "options": [
+        "Rockstar Games",
+        "Take-Two Interactive",
+        "Bethesda Game Studios",
+        "Ubisoft Montreal"
+      ],
+      "a": "Rockstar Games"
+    },
+    {
+      "q": "Who developed The Last of Us, Uncharted, and Jak and Daxter?",
+      "options": [
+        "Naughty Dog",
+        "Guerrilla Games",
+        "Sucker Punch",
+        "Santa Monica Studio"
+      ],
+      "a": "Naughty Dog"
+    },
+    {
+      "q": "Which studio developed Ghost of Tsushima and the Infamous series?",
+      "options": [
+        "Sucker Punch Productions",
+        "Insomniac Games",
+        "Guerrilla Games",
+        "Naughty Dog"
+      ],
+      "a": "Sucker Punch Productions"
+    },
+    {
+      "q": "Which studio developed Horizon Zero Dawn and the Killzone series?",
+      "options": [
+        "Bend Studio",
+        "Santa Monica Studio",
+        "Sucker Punch Productions",
+        "Guerrilla Games"
+      ],
+      "a": "Guerrilla Games"
+    },
+    {
+      "q": "Which studio developed Marvel's Spider-Man (2018) and Ratchet & Clank?",
+      "options": [
+        "Sucker Punch Productions",
+        "Naughty Dog",
+        "Insomniac Games",
+        "Rocksteady Studios"
+      ],
+      "a": "Insomniac Games"
+    },
+    {
+      "q": "Which British studio developed Batman: Arkham Asylum, Arkham City, and Arkham Knight?",
+      "options": [
+        "Creative Assembly",
+        "Rocksteady Studios",
+        "WB Games Montréal",
+        "Rare"
+      ],
+      "a": "Rocksteady Studios"
+    },
+    {
+      "q": "What was the name of the 2011 sequel to Batman: Arkham Asylum set in a walled-off prison district?",
+      "options": [
+        "Batman: Arkham Origins",
+        "Batman: Arkham Knight",
+        "Batman: Arkham Shadow",
+        "Batman: Arkham City"
+      ],
+      "a": "Batman: Arkham City"
+    },
+    {
+      "q": "Which studio developed Fallout: New Vegas (2010)?",
+      "options": [
+        "BioWare",
+        "Obsidian Entertainment",
+        "Bethesda Game Studios",
+        "Interplay"
+      ],
+      "a": "Obsidian Entertainment"
+    },
+    {
+      "q": "In Fallout: New Vegas, what faction fights the New California Republic for control of Hoover Dam?",
+      "options": [
+        "Caesar's Legion",
+        "Brotherhood of Steel",
+        "The Institute",
+        "The Enclave"
+      ],
+      "a": "Caesar's Legion"
+    },
+    {
+      "q": "Which studio developed the Mass Effect trilogy and Dragon Age series?",
+      "options": [
+        "Bethesda",
+        "BioWare",
+        "CD Projekt Red",
+        "Obsidian Entertainment"
+      ],
+      "a": "BioWare"
+    },
+    {
+      "q": "What is the name of the ancient machine race threatening the galaxy in the Mass Effect trilogy?",
+      "options": [
+        "Collectors",
+        "Geth",
+        "Protheans",
+        "Reapers"
+      ],
+      "a": "Reapers"
+    },
+    {
+      "q": "Which studio developed the Borderlands looter-shooter franchise?",
+      "options": [
+        "id Software",
+        "Gearbox Software",
+        "2K Games",
+        "Bungie"
+      ],
+      "a": "Gearbox Software"
+    },
+    {
+      "q": "What is the annoying, cheerful yellow robot mascot of the Borderlands series?",
+      "options": [
+        "Cayde-6",
+        "Wheatley",
+        "BT-7274",
+        "Claptrap"
+      ],
+      "a": "Claptrap"
+    },
+    {
+      "q": "What is the name of the sci-fi planet where the first Borderlands game takes place?",
+      "options": [
+        "Atropos",
+        "Reach",
+        "Pandora",
+        "Zebes"
+      ],
+      "a": "Pandora"
+    },
+    {
+      "q": "Which 2016 reboot of Doom was developed by id Software?",
+      "options": [
+        "Doom (2016)",
+        "Doom: The Dark Ages",
+        "Doom 3",
+        "Doom Eternal"
+      ],
+      "a": "Doom (2016)"
+    },
+    {
+      "q": "Who composed the acclaimed industrial heavy-metal soundtrack for Doom (2016) and Doom Eternal?",
+      "options": [
+        "Jesper Kyd",
+        "Mick Gordon",
+        "Jeremy Soule",
+        "Gustavo Santaolalla"
+      ],
+      "a": "Mick Gordon"
+    },
+    {
+      "q": "Which 2009 action game by PlatinumGames stars the Umbra Witch who fights angelic enemies?",
+      "options": [
+        "Bayonetta",
+        "Darksiders",
+        "Devil May Cry 4",
+        "Nier"
+      ],
+      "a": "Bayonetta"
+    },
+    {
+      "q": "Who was the director of the original Devil May Cry (2001), Okami (2006), and Bayonetta (2009)?",
+      "options": [
+        "Hidetaka Miyazaki",
+        "Hideki Kamiya",
+        "Hideo Kojima",
+        "Shinji Mikami"
+      ],
+      "a": "Hideki Kamiya"
+    },
+    {
+      "q": "Which 2005 Capcom survival horror game shifted Resident Evil to an over-the-shoulder camera?",
+      "options": [
+        "Resident Evil 5",
+        "Resident Evil 0",
+        "Resident Evil Code: Veronica",
+        "Resident Evil 4"
+      ],
+      "a": "Resident Evil 4"
+    },
+    {
+      "q": "Who directed Resident Evil 4 (2005)?",
+      "options": [
+        "Hideki Kamiya",
+        "Shinji Mikami",
+        "Yoko Taro",
+        "Kazunori Yamauchi"
+      ],
+      "a": "Shinji Mikami"
+    },
+    {
+      "q": "In Resident Evil Village (2021), what is the name of the towering vampire noblewoman who became an internet icon?",
+      "options": [
+        "Lady Dimitrescu",
+        "Alcina Winters",
+        "Mother Miranda",
+        "Donna Beneviento"
+      ],
+      "a": "Lady Dimitrescu"
+    },
+    {
+      "q": "Who is the protagonist of both Resident Evil 7: Biohazard (2017) and Resident Evil Village (2021)?",
+      "options": [
+        "Jill Valentine",
+        "Chris Redfield",
+        "Leon S. Kennedy",
+        "Ethan Winters"
+      ],
+      "a": "Ethan Winters"
+    },
+    {
+      "q": "Which 2006 PS2 adventure by Clover Studio features the sun goddess Amaterasu in the form of a white wolf?",
+      "options": [
+        "Shadow of the Colossus",
+        "Ico",
+        "Okami",
+        "Viewtiful Joe"
+      ],
+      "a": "Okami"
+    },
+    {
+      "q": "What artistic style does Okami use for its graphics?",
+      "options": [
+        "Oil-on-canvas impressionism",
+        "Japanese sumi-e ink wash painting",
+        "Neon wireframe",
+        "Voxel blocks"
+      ],
+      "a": "Japanese sumi-e ink wash painting"
+    },
+    {
+      "q": "Which 2003 Ubisoft game for PS2, GameCube, and Xbox introduced the time-rewinding Dagger of Time?",
+      "options": [
+        "Prince of Persia: The Sands of Time",
+        "Assassin's Creed",
+        "Splinter Cell",
+        "God of War"
+      ],
+      "a": "Prince of Persia: The Sands of Time"
+    },
+    {
+      "q": "Which 2008 first-person parkour game by EA DICE stars courier Faith Connors?",
+      "options": [
+        "Dying Light",
+        "Infamous",
+        "Mirror's Edge",
+        "Prototype"
+      ],
+      "a": "Mirror's Edge"
+    },
+    {
+      "q": "Which 2015 first-person parkour zombie game by Techland is set in the fictional city of Harran?",
+      "options": [
+        "Dying Light",
+        "Days Gone",
+        "Dead Island",
+        "State of Decay"
+      ],
+      "a": "Dying Light"
+    },
+    {
+      "q": "What 2019 PlayStation-exclusive game by Bend Studio stars biker Deacon St. John?",
+      "options": [
+        "The Last of Us Part II",
+        "Days Gone",
+        "Mad Max",
+        "Ghost of Tsushima"
+      ],
+      "a": "Days Gone"
+    },
+    {
+      "q": "Which 2018 Ubisoft open-world shooter is set in Hope County, Montana against Eden's Gate?",
+      "options": [
+        "Far Cry 4",
+        "Ghost Recon Wildlands",
+        "Far Cry 6",
+        "Far Cry 5"
+      ],
+      "a": "Far Cry 5"
+    },
+    {
+      "q": "Which 2012 Ubisoft shooter features the iconic villain Vaas Montenegro?",
+      "options": [
+        "Far Cry 4",
+        "Far Cry 2",
+        "Far Cry Primal",
+        "Far Cry 3"
+      ],
+      "a": "Far Cry 3"
+    },
+    {
+      "q": "Who plays dictator Antón Castillo in Far Cry 6 (2021)?",
+      "options": [
+        "Michael Mando",
+        "Troy Baker",
+        "Giancarlo Esposito",
+        "Mads Mikkelsen"
+      ],
+      "a": "Giancarlo Esposito"
+    },
+    {
+      "q": "In which year did Valve release Counter-Strike: Global Offensive (CS:GO)?",
+      "options": [
+        "2012",
+        "2016",
+        "2010",
+        "2014"
+      ],
+      "a": "2012"
+    },
+    {
+      "q": "Which 2023 update from Valve replaced Counter-Strike: Global Offensive?",
+      "options": [
+        "Counter-Strike 2",
+        "Counter-Strike: Evolved",
+        "Counter-Strike: Next",
+        "Counter-Strike: Source 2"
+      ],
+      "a": "Counter-Strike 2"
+    },
+    {
+      "q": "In Team Fortress 2 (2007), how many distinct playable character classes are there?",
+      "options": [
+        "8",
+        "6",
+        "9",
+        "12"
+      ],
+      "a": "9"
+    },
+    {
+      "q": "What 2000 life-simulation PC game by Maxis launched The Sims franchise?",
+      "options": [
+        "SimCity 4",
+        "Spore",
+        "Second Life",
+        "The Sims"
+      ],
+      "a": "The Sims"
+    },
+    {
+      "q": "Which 2010 action-adventure game by Rockstar San Diego introduced Dead Eye targeting in the American West?",
+      "options": [
+        "Red Dead Revolver",
+        "Gun",
+        "Red Dead Redemption",
+        "Call of Juarez"
+      ],
+      "a": "Red Dead Redemption"
+    },
+    {
+      "q": "Which 2011 game by Mojang left beta for its full 1.0 release in November 2011?",
+      "options": [
+        "Rust",
+        "Terraria",
+        "DayZ",
+        "Minecraft"
+      ],
+      "a": "Minecraft"
+    },
+    {
+      "q": "Which studio developed Hollow Knight (2017) and Hollow Knight: Silksong (2025)?",
+      "options": [
+        "Supergiant Games",
+        "Team Cherry",
+        "Motion Twin",
+        "Extremely OK Games"
+      ],
+      "a": "Team Cherry"
+    },
+    {
+      "q": "Who is the playable protagonist of Hollow Knight: Silksong (2025)?",
+      "options": [
+        "Quirrel",
+        "Hornet",
+        "Grimm",
+        "The Knight"
+      ],
+      "a": "Hornet"
+    },
+    {
+      "q": "Which studio developed Hades (2020) and Hades II (2025)?",
+      "options": [
+        "Supergiant Games",
+        "Playdead",
+        "Re-Logic",
+        "Team Cherry"
+      ],
+      "a": "Supergiant Games"
+    },
+    {
+      "q": "Who is the playable protagonist of Hades II?",
+      "options": [
+        "Zagreus",
+        "Melinoë",
+        "Persephone",
+        "Artemis"
+      ],
+      "a": "Melinoë"
+    },
+    {
+      "q": "What studio name did the creators of Celeste adopt after rebranding from Matt Makes Games?",
+      "options": [
+        "Playdead",
+        "Team Cherry",
+        "Devolver Digital",
+        "Extremely OK Games"
+      ],
+      "a": "Extremely OK Games"
+    },
+    {
+      "q": "Which 2010 monochrome puzzle-platformer by Playdead begins with a boy awakening in a dark forest?",
+      "options": [
+        "Inside",
+        "Limbo",
+        "Hollow Knight",
+        "Little Nightmares"
+      ],
+      "a": "Limbo"
+    },
+    {
+      "q": "What was Playdead's acclaimed 2016 spiritual successor to Limbo?",
+      "options": [
+        "Inside",
+        "Little Nightmares",
+        "Braid",
+        "Fez"
+      ],
+      "a": "Inside"
+    },
+    {
+      "q": "Which 2008 time-manipulation indie platformer by Jonathan Blow helped launch the modern indie boom on Xbox Live Arcade?",
+      "options": [
+        "Braid",
+        "Fez",
+        "Super Meat Boy",
+        "Bastion"
+      ],
+      "a": "Braid"
+    },
+    {
+      "q": "Which 2012 indie platformer by Polytron Corporation lets you rotate a 2D world in 3D space?",
+      "options": [
+        "Limbo",
+        "Cave Story",
+        "Fez",
+        "Braid"
+      ],
+      "a": "Fez"
+    },
+    {
+      "q": "Which 2014 indie game by Yacht Club Games became famous for its shovel-wielding knight?",
+      "options": [
+        "Hollow Knight",
+        "Dead Cells",
+        "Shovel Knight",
+        "Cuphead"
+      ],
+      "a": "Shovel Knight"
+    },
+    {
+      "q": "Which 2020 hit party game by Mediatonic pitted 60 players against each other in obstacle courses?",
+      "options": [
+        "Gang Beasts",
+        "Fall Guys",
+        "Among Us",
+        "Human: Fall Flat"
+      ],
+      "a": "Fall Guys"
+    },
+    {
+      "q": "Which 2023 cooperative indie horror game by Zeekerss tasks players with collecting scrap on abandoned moons for 'The Company'?",
+      "options": [
+        "Outlast Trials",
+        "Content Warning",
+        "Lethal Company",
+        "Phasmophobia"
+      ],
+      "a": "Lethal Company"
+    },
+    {
+      "q": "Which 2020 ghost-hunting co-op game by Kinetic Games uses real-time voice recognition for spirit boxes?",
+      "options": [
+        "Phasmophobia",
+        "Dead by Daylight",
+        "Left 4 Dead 2",
+        "Lethal Company"
+      ],
+      "a": "Phasmophobia"
+    },
+    {
+      "q": "Which 2016 asymmetrical 4v1 horror game by Behaviour Interactive features killers like Michael Myers and Ghost Face?",
+      "options": [
+        "Phasmophobia",
+        "Evolve",
+        "Friday the 13th: The Game",
+        "Dead by Daylight"
+      ],
+      "a": "Dead by Daylight"
+    },
+    {
+      "q": "Which 2011 action RPG by FromSoftware introduced the phrase 'You Died' and bonfires?",
+      "options": [
+        "Dark Souls",
+        "Elden Ring",
+        "Demon's Souls",
+        "Bloodborne"
+      ],
+      "a": "Dark Souls"
+    },
+    {
+      "q": "Which 2009 PlayStation 3 game served as the direct precursor to the Dark Souls series?",
+      "options": [
+        "Armored Core",
+        "King's Field",
+        "Dark Souls",
+        "Demon's Souls"
+      ],
+      "a": "Demon's Souls"
+    },
+    {
+      "q": "Who is the famed director of Demon's Souls, Dark Souls, Bloodborne, Sekiro, and Elden Ring?",
+      "options": [
+        "Hidetaka Miyazaki",
+        "Hideo Kojima",
+        "Shinji Mikami",
+        "Yoko Taro"
+      ],
+      "a": "Hidetaka Miyazaki"
+    },
+    {
+      "q": "Which 2017 indie horror adventure stars a young girl in a yellow raincoat escaping The Maw?",
+      "options": [
+        "Limbo",
+        "Bramble: The Mountain King",
+        "Inside",
+        "Little Nightmares"
+      ],
+      "a": "Little Nightmares"
+    },
+    {
+      "q": "Which 2016 strategy game by Firaxis Games uses the motto 'One more turn' and hexagonal tiles?",
+      "options": [
+        "Civilization VI",
+        "Stellaris",
+        "Civilization IV",
+        "XCOM 2"
+      ],
+      "a": "Civilization VI"
+    },
+    {
+      "q": "Which 2015 Wii U game lets players design and share their own 2D Super Mario courses?",
+      "options": [
+        "Super Mario Run",
+        "Super Mario Maker",
+        "Super Mario Bros. Wonder",
+        "Mario vs. Donkey Kong"
+      ],
+      "a": "Super Mario Maker"
+    },
+    {
+      "q": "Which 2023 2D Mario game introduced Wonder Flowers that radically transform each level?",
+      "options": [
+        "Super Mario Maker 2",
+        "Super Mario Bros. Wonder",
+        "Super Mario Odyssey",
+        "New Super Mario Bros. U Deluxe"
+      ],
+      "a": "Super Mario Bros. Wonder"
+    },
+    {
+      "q": "In Pokémon Sword and Shield (2019), what is the name of the UK-inspired region?",
+      "options": [
+        "Kalos",
+        "Paldea",
+        "Alola",
+        "Galar"
+      ],
+      "a": "Galar"
+    },
+    {
+      "q": "In Pokémon Scarlet and Violet (2022), what is the name of the Spain- and Portugal-inspired region?",
+      "options": [
+        "Paldea",
+        "Galar",
+        "Hisui",
+        "Unova"
+      ],
+      "a": "Paldea"
+    },
+    {
+      "q": "What was the name of the ancient Sinnoh region explored in Pokémon Legends: Arceus (2022)?",
+      "options": [
+        "Alola",
+        "Sinnoh",
+        "Hisui",
+        "Johto"
+      ],
+      "a": "Hisui"
+    },
+    {
+      "q": "In Animal Crossing: New Horizons, what is the maximum number of animal villager residents you can have on your island at once?",
+      "options": [
+        "8",
+        "10",
+        "15",
+        "12"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "Which 2014 Mario Kart game became the best-selling Nintendo Switch game ever after its Deluxe re-release?",
+      "options": [
+        "Mario Kart Wii",
+        "Mario Kart World",
+        "Mario Kart 7",
+        "Mario Kart 8"
+      ],
+      "a": "Mario Kart 8"
+    },
+    {
+      "q": "In Valorant (2020), what is the name of the explosive device planted by the attacking team?",
+      "options": [
+        "Core",
+        "Spike",
+        "Defuser",
+        "Bomb"
+      ],
+      "a": "Spike"
+    },
+    {
+      "q": "Which 2012 first-person stealth game by Arkane Studios stars royal protector Corvo Attano in Dunwall?",
+      "options": [
+        "Deathloop",
+        "Prey",
+        "Thief",
+        "Dishonored"
+      ],
+      "a": "Dishonored"
+    }
+  ],
+  "hard": [
+    {
+      "q": "How many total awards did Clair Obscur: Expedition 33 win at The Game Awards 2025, setting the single-show record?",
+      "options": [
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "a": "9"
+    },
+    {
+      "q": "Which single nominated category did Grand Theft Auto VI lose at The Game Awards 2026?",
+      "options": [
+        "Best Art Direction",
+        "Best Audio Design",
+        "Best Game Direction",
+        "Best Narrative"
+      ],
+      "a": "Best Art Direction"
+    },
+    {
+      "q": "How many awards did Grand Theft Auto VI win in total at The Game Awards 2026?",
+      "options": [
+        "8",
+        "10",
+        "6",
+        "5"
+      ],
+      "a": "8"
+    },
+    {
+      "q": "Which massive 2013 open-world game sold over 230 million copies across three console generations before its sequel's 2026 launch?",
+      "options": [
+        "Red Dead Redemption 2",
+        "Cyberpunk 2077",
+        "The Elder Scrolls V: Skyrim",
+        "Grand Theft Auto V"
+      ],
+      "a": "Grand Theft Auto V"
+    },
+    {
+      "q": "Who wrote the foundational worldbuilding mythology for Elden Ring alongside Hidetaka Miyazaki?",
+      "options": [
+        "Neil Gaiman",
+        "Brandon Sanderson",
+        "Andrzej Sapkowski",
+        "George R. R. Martin"
+      ],
+      "a": "George R. R. Martin"
+    },
+    {
+      "q": "Who is the CEO of Larian Studios and game director of Baldur's Gate 3?",
+      "options": [
+        "Cory Barlog",
+        "Neil Druckmann",
+        "Swen Vincke",
+        "Todd Howard"
+      ],
+      "a": "Swen Vincke"
+    },
+    {
+      "q": "Who directed God of War (2018) for Santa Monica Studio?",
+      "options": [
+        "David Jaffe",
+        "Amy Hennig",
+        "Cory Barlog",
+        "Neil Druckmann"
+      ],
+      "a": "Cory Barlog"
+    },
+    {
+      "q": "Which iconic developer directed Shadow of the Colossus (2005) and The Last Guardian (2016)?",
+      "options": [
+        "Hidetaka Miyazaki",
+        "Yoko Taro",
+        "Fumito Ueda",
+        "Shinji Mikami"
+      ],
+      "a": "Fumito Ueda"
+    },
+    {
+      "q": "Who is the creator and director of NieR: Automata (2017), famous for wearing an Emil mask at events?",
+      "options": [
+        "Hideki Kamiya",
+        "Kazunori Yamauchi",
+        "Hideo Kojima",
+        "Yoko Taro"
+      ],
+      "a": "Yoko Taro"
+    },
+    {
+      "q": "What is the real name of ConcernedApe, the solo creator of Stardew Valley?",
+      "options": [
+        "Jonathan Blow",
+        "Markus Persson",
+        "Eric Barone",
+        "Toby Fox"
+      ],
+      "a": "Eric Barone"
+    },
+    {
+      "q": "Which signature controller feature introduced on the PS5 DualSense dynamically adjusts trigger tension?",
+      "options": [
+        "Touch-capacitive grips",
+        "Impulse bumpers",
+        "HD Rumble",
+        "Adaptive triggers"
+      ],
+      "a": "Adaptive triggers"
+    },
+    {
+      "q": "Which PlayStation handheld introduced a rear touchpad alongside a front OLED touchscreen in 2011–2012?",
+      "options": [
+        "PlayStation Portable",
+        "PSP Go",
+        "PlayStation Portal",
+        "PlayStation Vita"
+      ],
+      "a": "PlayStation Vita"
+    },
+    {
+      "q": "What Linux-based operating system powers Valve's Steam Deck out of the box?",
+      "options": [
+        "ChromeOS",
+        "SteamOS",
+        "Ubuntu Touch",
+        "Windows 11 Home"
+      ],
+      "a": "SteamOS"
+    },
+    {
+      "q": "Which button was newly added to the right Joy-Con 2 on the Nintendo Switch 2 to launch GameChat?",
+      "options": [
+        "Sync button",
+        "C button",
+        "Share button",
+        "Home button"
+      ],
+      "a": "C button"
+    },
+    {
+      "q": "Unlike the original PlayStation 5, what major hardware component is omitted from the base PlayStation 5 Pro box and sold separately?",
+      "options": [
+        "Power cord",
+        "DualSense controller",
+        "Optical disc drive",
+        "HDMI cable"
+      ],
+      "a": "Optical disc drive"
+    },
+    {
+      "q": "Which Nintendo home console debuted the Pro Controller line and asymmetric two-screen local multiplayer?",
+      "options": [
+        "Nintendo GameCube",
+        "Nintendo Switch",
+        "Nintendo Wii",
+        "Wii U"
+      ],
+      "a": "Wii U"
+    },
+    {
+      "q": "Which classic GameCube-era wireless controller made by Nintendo set the standard for modern RF wireless pads?",
+      "options": [
+        "Power Glove",
+        "WaveBird",
+        "Wii Classic Controller",
+        "Rumble Pak"
+      ],
+      "a": "WaveBird"
+    },
+    {
+      "q": "Which console introduced Achievements and Gamerscore to mainstream console gaming in 2005?",
+      "options": [
+        "Nintendo Wii",
+        "Original Xbox",
+        "PlayStation 3",
+        "Xbox 360"
+      ],
+      "a": "Xbox 360"
+    },
+    {
+      "q": "Which PlayStation console responded to Xbox Achievements by introducing Trophies (Bronze, Silver, Gold, Platinum) via a 2008 firmware update?",
+      "options": [
+        "PlayStation 3",
+        "PlayStation 4",
+        "PlayStation Portable",
+        "PlayStation 2"
+      ],
+      "a": "PlayStation 3"
+    },
+    {
+      "q": "Which major 2017–2026 Nintendo subscription perk lets Switch 2 players share supported games locally with friends who only own one copy?",
+      "options": [
+        "SpotPass",
+        "GameShare",
+        "Download Play",
+        "StreetPass"
+      ],
+      "a": "GameShare"
+    },
+    {
+      "q": "In The Last of Us (2013), what is the name of the rebel militia group led by Marlene?",
+      "options": [
+        "FEDRA",
+        "The Fireflies",
+        "The Seraphites",
+        "WLF"
+      ],
+      "a": "The Fireflies"
+    },
+    {
+      "q": "In The Last of Us universe, what does the acronym FEDRA stand for?",
+      "options": [
+        "First Emergency Defense Response Unit",
+        "Federal Disaster Response Agency",
+        "Federal Disease Research Authority",
+        "Federal Defense and Recovery Agency"
+      ],
+      "a": "Federal Disaster Response Agency"
+    },
+    {
+      "q": "In The Last of Us Part II, what is the name of the military faction controlling Seattle that Abby belongs to?",
+      "options": [
+        "The Fireflies",
+        "The Rattlers",
+        "Washington Liberation Front (WLF)",
+        "The Seraphites"
+      ],
+      "a": "Washington Liberation Front (WLF)"
+    },
+    {
+      "q": "In Red Dead Redemption 2, what illness does Arthur Morgan contract after collecting a debt from Thomas Downes?",
+      "options": [
+        "Cholera",
+        "Tuberculosis",
+        "Pneumonia",
+        "Typhoid fever"
+      ],
+      "a": "Tuberculosis"
+    },
+    {
+      "q": "In Red Dead Redemption (2010), who takes over as the playable protagonist during the final epilogue after John Marston's death?",
+      "options": [
+        "Arthur Morgan",
+        "Sadie Adler",
+        "Javier Escuella",
+        "Jack Marston"
+      ],
+      "a": "Jack Marston"
+    },
+    {
+      "q": "In Grand Theft Auto: San Andreas, what is the name of CJ's older brother who leads the Grove Street Families?",
+      "options": [
+        "Cesar",
+        "Ryder",
+        "Sweet",
+        "Big Smoke"
+      ],
+      "a": "Sweet"
+    },
+    {
+      "q": "In Grand Theft Auto IV, what is the name of Niko Bellic's cousin who runs a cab company in Liberty City?",
+      "options": [
+        "Vlad Glebov",
+        "Little Jacob",
+        "Roman Bellic",
+        "Brucie Kibbutz"
+      ],
+      "a": "Roman Bellic"
+    },
+    {
+      "q": "In God of War (2018), what is the real Norse name of Atreus revealed at the end of the game?",
+      "options": [
+        "Thor",
+        "Baldur",
+        "Loki",
+        "Fenrir"
+      ],
+      "a": "Loki"
+    },
+    {
+      "q": "In God of War (2018), which talking severed head acts as Kratos and Atreus's knowledgeable companion?",
+      "options": [
+        "Tyr",
+        "Brok",
+        "Mimir",
+        "Sindri"
+      ],
+      "a": "Mimir"
+    },
+    {
+      "q": "In Elden Ring, what is the name of the loyal steed ridden by Starscourge Radahn?",
+      "options": [
+        "Maliketh",
+        "Torrent",
+        "Leonard",
+        "Shadowmere"
+      ],
+      "a": "Leonard"
+    },
+    {
+      "q": "In Dark Souls (2011), what is the sunlit ruined city of the gods guarded by Ornstein and Smough?",
+      "options": [
+        "Anor Londo",
+        "Blighttown",
+        "Lost Izalith",
+        "New Londo Ruins"
+      ],
+      "a": "Anor Londo"
+    },
+    {
+      "q": "In Bloodborne (2015), what stat/currency alongside Blood Echoes measures cosmic awareness and alters the game world?",
+      "options": [
+        "Humanity",
+        "Insight",
+        "Amber",
+        "Estus"
+      ],
+      "a": "Insight"
+    },
+    {
+      "q": "In Sekiro: Shadows Die Twice, what famous parting line does final boss Isshin Ashina deliver when defeating the player?",
+      "options": [
+        "Rest now, shinobi.",
+        "Hesitation is defeat.",
+        "You died.",
+        "Honor binds all."
+      ],
+      "a": "Hesitation is defeat."
+    },
+    {
+      "q": "In Portal 2 (2011), what fictional material is used to make white surfaces portal-conductive?",
+      "options": [
+        "Moon dust (conversion gel)",
+        "Graphene paste",
+        "Titanium oxide",
+        "Liquid mercury"
+      ],
+      "a": "Moon dust (conversion gel)"
+    },
+    {
+      "q": "In BioShock (2007), what genetic substance harvested from Little Sisters is used to buy Plasmids?",
+      "options": [
+        "RAPTURE",
+        "EVE",
+        "VIGOR",
+        "ADAM"
+      ],
+      "a": "ADAM"
+    },
+    {
+      "q": "In BioShock (2007), who turns out to be the true mastermind behind the phrase 'Would you kindly'?",
+      "options": [
+        "Sander Cohen",
+        "Brigid Tenenbaum",
+        "Frank Fontaine",
+        "Andrew Ryan"
+      ],
+      "a": "Frank Fontaine"
+    },
+    {
+      "q": "In Halo lore, what is Master Chief's full Spartan identification tag?",
+      "options": [
+        "Kelly-087",
+        "Noble Six",
+        "Fred-104",
+        "John-117"
+      ],
+      "a": "John-117"
+    },
+    {
+      "q": "In Mass Effect 2 (2010), what is the name of the shipboard AI aboard the Normandy SR-2?",
+      "options": [
+        "GLaDOS",
+        "Cortana",
+        "SAM",
+        "EDI"
+      ],
+      "a": "EDI"
+    },
+    {
+      "q": "In Mass Effect, which elite galactic law-enforcement order does Commander Shepard become the first human member of?",
+      "options": [
+        "N7 Vanguard",
+        "Cerberus",
+        "Spectres",
+        "Citadel Watch"
+      ],
+      "a": "Spectres"
+    },
+    {
+      "q": "In The Witcher 3: Wild Hunt, what is the name of the adopted daughter Geralt spends the main quest searching for?",
+      "options": [
+        "Ciri",
+        "Triss",
+        "Vesemir",
+        "Yennefer"
+      ],
+      "a": "Ciri"
+    },
+    {
+      "q": "In The Witcher 3: Wild Hunt, what is the hugely popular in-world collectible card game played in taverns?",
+      "options": [
+        "Caravan",
+        "Gwent",
+        "Pazaak",
+        "Triple Triad"
+      ],
+      "a": "Gwent"
+    },
+    {
+      "q": "In Cyberpunk 2077, what is the name of the Relic biochip personality construct taking over V's mind?",
+      "options": [
+        "Alt Cunningham",
+        "Johnny Silverhand",
+        "Morgan Blackhand",
+        "Saburo Arasaka"
+      ],
+      "a": "Johnny Silverhand"
+    },
+    {
+      "q": "In The Elder Scrolls V: Skyrim, what dragon is the primary antagonist known as the World-Eater?",
+      "options": [
+        "Odahviing",
+        "Paarthurnax",
+        "Alduin",
+        "Durnehviir"
+      ],
+      "a": "Alduin"
+    },
+    {
+      "q": "In The Legend of Zelda: Breath of the Wild, what are the four massive mechanical beasts players must free from Ganon's control?",
+      "options": [
+        "Divine Beasts",
+        "Temples",
+        "Guardians",
+        "Sky Islands"
+      ],
+      "a": "Divine Beasts"
+    },
+    {
+      "q": "In Horizon Zero Dawn, what was the name of the secret terraforming project led by Elisabet Sobeck?",
+      "options": [
+        "Project Apollo",
+        "Project Hades",
+        "Project Zero Dawn",
+        "Project Zenith"
+      ],
+      "a": "Project Zero Dawn"
+    },
+    {
+      "q": "In Ghost of Tsushima, what code of honor is Jin Sakai forced to abandon to fight the Mongol invasion?",
+      "options": [
+        "The Iron Code",
+        "The Way of the Lotus",
+        "The Shogun's Pact",
+        "The Samurai Code (Bushido)"
+      ],
+      "a": "The Samurai Code (Bushido)"
+    },
+    {
+      "q": "In Persona 5, what is the name of the mysterious velvet-clad mentor who guides Joker inside the Velvet Room?",
+      "options": [
+        "Sojiro",
+        "Akechi",
+        "Igor",
+        "Ryuji"
+      ],
+      "a": "Igor"
+    },
+    {
+      "q": "In Kingdom Hearts (2002), who is Sora's rival and best friend from Destiny Islands who falls briefly into darkness?",
+      "options": [
+        "Ventus",
+        "Roxas",
+        "Terra",
+        "Riku"
+      ],
+      "a": "Riku"
+    },
+    {
+      "q": "In Undertale (2015), what is the name of the flower character who greets you at the very beginning of the game?",
+      "options": [
+        "Toriel",
+        "Chara",
+        "Flowey",
+        "Asriel"
+      ],
+      "a": "Flowey"
+    },
+    {
+      "q": "In Final Fantasy X (2001) on PS2, what underwater team sport is Tidus a star player of?",
+      "options": [
+        "Chocobo Racing",
+        "Sphere Break",
+        "Tetra Master",
+        "Blitzball"
+      ],
+      "a": "Blitzball"
+    },
+    {
+      "q": "In Final Fantasy X (2001), what colossal monstrous threat repeatedly destroys cities in Spira?",
+      "options": [
+        "Sephiroth",
+        "Meteor",
+        "Leviathan",
+        "Sin"
+      ],
+      "a": "Sin"
+    },
+    {
+      "q": "In Metal Gear Solid 3: Snake Eater (2004), what is the famous stealth-action theme song sung by Cynthia Harrell?",
+      "options": [
+        "Sins of the Father",
+        "The Best Is Yet to Come",
+        "Snake Eater",
+        "Heavens Divide"
+      ],
+      "a": "Snake Eater"
+    },
+    {
+      "q": "In Metal Gear Solid 2: Sons of Liberty (2001), which newcomer agent unexpectedly replaces Solid Snake as the main playable character after the opening tanker chapter?",
+      "options": [
+        "Ocelot",
+        "Vamp",
+        "Raiden",
+        "Otacon"
+      ],
+      "a": "Raiden"
+    },
+    {
+      "q": "In Death Stranding (2019), what is the name of the ghostly, invisible creatures that leave tar handprints?",
+      "options": [
+        "Demens",
+        "MULEs",
+        "Clickers",
+        "BTs (Beached Things)"
+      ],
+      "a": "BTs (Beached Things)"
+    },
+    {
+      "q": "Which patented system in Middle-earth: Shadow of Mordor (2014) makes Orc captains remember past encounters and climb the ranks?",
+      "options": [
+        "Honor system",
+        "Nemesis system",
+        "Karma system",
+        "Wanted system"
+      ],
+      "a": "Nemesis system"
+    },
+    {
+      "q": "Which Gears of War reload mechanic rewards tapping the reload button in a sweet spot for a damage boost?",
+      "options": [
+        "Tactical Swap",
+        "Active Reload",
+        "Quick Chamber",
+        "Overcharge"
+      ],
+      "a": "Active Reload"
+    },
+    {
+      "q": "In Fallout 3, New Vegas, and Fallout 4, what does the slow-motion targeting system acronym V.A.T.S. stand for?",
+      "options": [
+        "Veteran Assisted Trigger System",
+        "Visual Area Target Sensor",
+        "Virtual Aiming & Tactical Scanner",
+        "Vault-Tec Assisted Targeting System"
+      ],
+      "a": "Vault-Tec Assisted Targeting System"
+    },
+    {
+      "q": "What signature parkour-and-vision mechanic in Assassin's Creed highlights targets, allies, and hiding spots in glowing colors?",
+      "options": [
+        "Listen Mode",
+        "Eagle Vision",
+        "Detective Mode",
+        "Witcher Senses"
+      ],
+      "a": "Eagle Vision"
+    },
+    {
+      "q": "What is the Detective-style sensory highlight mechanic called in Batman: Arkham Asylum?",
+      "options": [
+        "Focus Mode",
+        "Eagle Vision",
+        "Survivor Sense",
+        "Detective Mode"
+      ],
+      "a": "Detective Mode"
+    },
+    {
+      "q": "What wearable augmented-reality earpiece lets Aloy scan machines and weak points in Horizon Zero Dawn?",
+      "options": [
+        "Pip-Boy",
+        "Codec",
+        "Sheikah Slate",
+        "Focus"
+      ],
+      "a": "Focus"
+    },
+    {
+      "q": "In Baldur's Gate 3, what die is rolled on-screen for ability checks, attacks, and dialogue persuasion?",
+      "options": [
+        "A 12-sided die (d12)",
+        "A 100-sided die (d100)",
+        "A 6-sided die (d6)",
+        "A 20-sided die (d20)"
+      ],
+      "a": "A 20-sided die (d20)"
+    },
+    {
+      "q": "In Sekiro: Shadows Die Twice, what secondary bar fills up when deflecting strikes to open enemies for a Deathblow?",
+      "options": [
+        "Resolve bar",
+        "Poise bar",
+        "Posture bar",
+        "Stamina bar"
+      ],
+      "a": "Posture bar"
+    },
+    {
+      "q": "In The Legend of Zelda: Tears of the Kingdom, what ability lets Link reverse an object's motion backward through time?",
+      "options": [
+        "Ascend",
+        "Fuse",
+        "Recall",
+        "Ultrahand"
+      ],
+      "a": "Recall"
+    },
+    {
+      "q": "In Super Mario Galaxy (2007) on Wii, what star-shaped creature companion grants Mario his Spin attack?",
+      "options": [
+        "Cappy",
+        "Luma",
+        "Toadette",
+        "FLUDD"
+      ],
+      "a": "Luma"
+    },
+    {
+      "q": "Which 2013 indie border-checkpoint game by Lucas Pope asks players to inspect passports for the fictional nation of Arstotzka?",
+      "options": [
+        "Beholder",
+        "Papers, Please",
+        "This War of Mine",
+        "FTL: Faster Than Light"
+      ],
+      "a": "Papers, Please"
+    },
+    {
+      "q": "Which 2019 space-exploration mystery won widespread acclaim for trapping players inside a 22-minute time loop before a supernova?",
+      "options": [
+        "Subnautica",
+        "Outer Wilds",
+        "No Man's Sky",
+        "Returnal"
+      ],
+      "a": "Outer Wilds"
+    },
+    {
+      "q": "Which 2019 quirky indie game by House House puts players in control of a mischievous bird tormenting an English village?",
+      "options": [
+        "Untitled Goose Game",
+        "Big Walk",
+        "Donut County",
+        "A Short Hike"
+      ],
+      "a": "Untitled Goose Game"
+    },
+    {
+      "q": "Which 2026 multiplayer game by House House won both Best Multiplayer Game and Games for Impact at The Game Awards 2026?",
+      "options": [
+        "Peak",
+        "Untitled Goose Game",
+        "Big Walk",
+        "It Takes Two"
+      ],
+      "a": "Big Walk"
+    },
+    {
+      "q": "In Minecraft, what rare hostile boss monster is summoned by building a T-shape of Soul Sand topped with three Wither Skeleton skulls?",
+      "options": [
+        "The Wither",
+        "Ender Dragon",
+        "Elder Guardian",
+        "Warden"
+      ],
+      "a": "The Wither"
+    }
+  ]
+}
