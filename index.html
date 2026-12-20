@@ -2018,6 +2018,7 @@
                     <option value="film">Film & TV</option>
                     <option value="general">General Knowledge</option>
                     <option value="sports">Sports</option>
+                    <option value="dmv_ca">CA DMV Permit Test</option>
                 </select>
                 <button id="confirm-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage Challenge</button>
             </div>
@@ -2086,6 +2087,7 @@
                         <option value="film">Film &amp; TV</option>
                         <option value="general">General Knowledge</option>
                         <option value="sports">Sports</option>
+                        <option value="dmv_ca">CA DMV Permit Test</option>
                     </select>
                     <button type="button" id="confirm-victim-sabotage-cat-btn" class="btn-gold" style="width: 100%;">Lock In Category &amp; Start Hard Questions</button>
                     <div id="victim-sabotage-safety-row" class="waiting-modal-actions hidden" style="margin-top: 0.85rem;">
@@ -2229,6 +2231,7 @@
                             <option value="film">Film & TV</option>
                             <option value="general">General Knowledge</option>
                             <option value="sports">Sports</option>
+                            <option value="dmv_ca">CA DMV Permit Test</option>
                     </select>
                 </div>
                 <ul id="global-scores-list">
@@ -2746,11 +2749,12 @@
             arts: { title: "Arts & Literature", url: "./arts_questions.json" },
             film: { title: "Film & TV", url: "./film_questions.json" },
             general: { title: "General Knowledge", url: "./general_questions.json" },
-            sports: { title: "Sports", url: "./sports_questions.json" }
+            sports: { title: "Sports", url: "./sports_questions.json" },
+            dmv_ca: { title: "CA DMV Permit Test", url: "./dmv_ca_questions.json" }
         };
 
 
-        // Flat 12-option category list (0 optgroups)
+        // Flat 13-option category list (0 optgroups)
         const ALL_CATEGORY_OPTIONS = [
             { value: 'all', label: '🎲 All Categories (Randomized Mix)' },
             { value: 'culinary', label: 'Culinary Master' },
@@ -2763,7 +2767,8 @@
             { value: 'arts', label: 'Arts & Literature' },
             { value: 'film', label: 'Film & TV' },
             { value: 'general', label: 'General Knowledge' },
-            { value: 'sports', label: 'Sports' }
+            { value: 'sports', label: 'Sports' },
+            { value: 'dmv_ca', label: 'CA DMV Permit Test' }
         ];
 
         // Shared State
@@ -2874,7 +2879,15 @@
         let localCurrentRound = 1;
         let localMatchStatus = 'playing'; // 'playing' | 'reward' | 'tiebreaker' | 'extra_heart_challenge' | 'gameover'
         let localRoundWinnerIndex = null;
+        let localRoundStartingIndex = 0;
+        let localTransitionTimerId = null;
         let localTiebreakerIndices = [];
+        function clearLocalTransitionTimer() {
+            if (localTransitionTimerId !== null) {
+                clearTimeout(localTransitionTimerId);
+                localTransitionTimerId = null;
+            }
+        }
         let localRpsChoices = {};
         let localRpsTurnPos = 0;
         let localLastRpsSummary = '';
@@ -3670,7 +3683,7 @@
             }
             optionsInstallBtn.classList.add('hidden');
             if (isIosDevice()) {
-                optionsInstallHint.textContent = 'On iPhone/iPad: tap Share, then Add to Home Screen.';
+                optionsInstallHint.textContent = '';
             } else {
                 optionsInstallHint.textContent = 'Use your browser menu to install or add DJ\'s Trivia Party to your Home Screen.';
             }
@@ -6351,8 +6364,10 @@
 
         document.getElementById('reward-streak-shield-btn').addEventListener('click', async () => {
             if (vsConnection === 'local') {
+                if (localMatchStatus !== 'reward') return;
                 onlineRewardModal.classList.add('hidden');
                 const winner = vsPlayers[localRoundWinnerIndex];
+                if (!winner) return;
                 winner.activePerks.streakShield = true;
                 startNextLocalSurvivalRound(`${winner.name} claimed a 🛡️ Streak Shield!`);
                 return;
@@ -6418,6 +6433,7 @@
         document.getElementById('confirm-online-sabotage-btn').addEventListener('click', async () => {
             const targetVal = document.getElementById('online-sabotage-target-select').value;
             if (vsConnection === 'local') {
+                if (localMatchStatus !== 'reward') return;
                 onlineRewardModal.classList.add('hidden');
                 const victimIdx = Number(targetVal);
                 const victim = vsPlayers[victimIdx];
@@ -6427,7 +6443,7 @@
                     victim.activePerks.sabotageCategory = null;
                 }
                 const winner = vsPlayers[localRoundWinnerIndex];
-                startNextLocalSurvivalRound(`${winner.name} sabotaged ${victim ? victim.name : 'an opponent'} (2 Hard Qs — ${victim ? victim.name : 'victim'} picks the category)!`);
+                startNextLocalSurvivalRound(`${winner ? winner.name : 'Winner'} sabotaged ${victim ? victim.name : 'an opponent'} (2 Hard Qs — ${victim ? victim.name : 'victim'} picks the category)!`);
                 return;
             }
             if (!vsRoomCode) return;
@@ -6875,7 +6891,9 @@
                     sabotageCategory: null
                 }
             }));
+            clearLocalTransitionTimer();
             vsCurrentTurn = 0;
+            localRoundStartingIndex = 0;
             vsWinnerIndex = null;
             vsWinnerIndices = [];
             vsIsTie = false;
@@ -6945,7 +6963,9 @@
             vsCurrentTurn = nextIdx;
             localPendingPassAction = 'next_turn';
             const nextPlayer = vsPlayers[vsCurrentTurn];
-            setTimeout(() => {
+            clearLocalTransitionTimer();
+            localTransitionTimerId = setTimeout(() => {
+                localTransitionTimerId = null;
                 passDeviceMessage.textContent = `${reasonPrefix ? reasonPrefix + ' ' : ''}Hand the device to ${nextPlayer.name}!`;
                 passDeviceModal.classList.remove('hidden');
             }, 1100);
@@ -7212,6 +7232,7 @@
 
 
         function startNextLocalSurvivalRound(announcementPrefix = '') {
+            clearLocalTransitionTimer();
             localCurrentRound++;
             localMatchStatus = 'playing';
             localExtraHeartChallenge = null;
@@ -7232,14 +7253,16 @@
             });
 
 
-            const firstAliveIdx = vsPlayers.findIndex(p => !p.forfeited && p.lives > 0);
+            const firstAliveIdx = getNextUnfinishedLocalSurvivalPlayerIndex(localRoundStartingIndex);
             if (firstAliveIdx === -1) {
                 endLocalVersusSurvivalWithTally();
                 return;
             }
 
 
+            localRoundStartingIndex = firstAliveIdx;
             vsCurrentTurn = firstAliveIdx;
+            awaitingAnswer = false;
             updateLocalVersusScoreboardUI();
             localPendingPassAction = 'next_round';
             const nextPlayer = vsPlayers[vsCurrentTurn];
@@ -7271,9 +7294,14 @@
         }
 
         async function evaluateLocalSurvivalRoundTransition(reasonPrefix = '') {
+            clearLocalTransitionTimer();
+            const expectedRound = localCurrentRound;
             const alivePlayers = vsPlayers.filter(p => !p.forfeited && p.lives > 0);
             if (alivePlayers.length === 0) {
-                setTimeout(endLocalVersusSurvivalWithTally, 1200);
+                localTransitionTimerId = setTimeout(() => {
+                    localTransitionTimerId = null;
+                    endLocalVersusSurvivalWithTally();
+                }, 1200);
                 return;
             }
 
@@ -7283,11 +7311,31 @@
                 vsCurrentTurn = nextUnfinishedIdx;
                 localPendingPassAction = 'next_turn';
                 const nextPlayer = vsPlayers[vsCurrentTurn];
-                setTimeout(() => {
+                localTransitionTimerId = setTimeout(() => {
+                    localTransitionTimerId = null;
+                    if (localCurrentRound !== expectedRound || localMatchStatus !== 'playing') return;
                     passDeviceMessage.textContent = `${reasonPrefix ? reasonPrefix + ' ' : ''}Hand the device to ${nextPlayer.name}!`;
                     passDeviceModal.classList.remove('hidden');
                 }, 1200);
                 return;
+            }
+
+            // Strict invariant: never finalize a round while any alive player has not finished their turn
+            const unfinishedAlive = alivePlayers.filter(p => !p.finishedRound);
+            if (unfinishedAlive.length > 0) {
+                const fallbackIdx = vsPlayers.findIndex(p => !p.forfeited && p.lives > 0 && !p.finishedRound);
+                if (fallbackIdx !== -1) {
+                    vsCurrentTurn = fallbackIdx;
+                    localPendingPassAction = 'next_turn';
+                    const nextPlayer = vsPlayers[vsCurrentTurn];
+                    localTransitionTimerId = setTimeout(() => {
+                        localTransitionTimerId = null;
+                        if (localCurrentRound !== expectedRound || localMatchStatus !== 'playing') return;
+                        passDeviceMessage.textContent = `${reasonPrefix ? reasonPrefix + ' ' : ''}Hand the device to ${nextPlayer.name}!`;
+                        passDeviceModal.classList.remove('hidden');
+                    }, 1200);
+                    return;
+                }
             }
 
 
@@ -7314,7 +7362,9 @@
                 localMatchStatus = 'reward';
                 localPendingPassAction = 'reward';
                 const roundWinner = vsPlayers[localRoundWinnerIndex];
-                setTimeout(() => {
+                localTransitionTimerId = setTimeout(() => {
+                    localTransitionTimerId = null;
+                    if (localCurrentRound !== expectedRound || localMatchStatus !== 'reward') return;
                     passDeviceMessage.textContent = `Round ${localCurrentRound} complete! ${roundWinner.name} leads with a streak of ${roundWinner.roundStreak}! Hand the device to ${roundWinner.name} to pick their reward.`;
                     passDeviceModal.classList.remove('hidden');
                 }, 1200);
@@ -7327,7 +7377,9 @@
                 localPendingPassAction = 'rps_throw';
                 const firstThrower = vsPlayers[localTiebreakerIndices[0]];
                 const tiedNames = localTiebreakerIndices.map(idx => vsPlayers[idx].name).join(' vs ');
-                setTimeout(() => {
+                localTransitionTimerId = setTimeout(() => {
+                    localTransitionTimerId = null;
+                    if (localCurrentRound !== expectedRound || localMatchStatus !== 'tiebreaker') return;
                     passDeviceMessage.textContent = `Round ${localCurrentRound} ended in a tie (${tiedNames})! Hand the device to ${firstThrower.name} for the blind Rock-Paper-Scissors tiebreaker.`;
                     passDeviceModal.classList.remove('hidden');
                 }, 1200);
@@ -7341,6 +7393,7 @@
 
 
             const activePlayer = vsPlayers[vsCurrentTurn];
+            if (!activePlayer || (vsSubMode === 'versus_survival' && activePlayer.finishedRound)) return;
             const buttons = answerOptions.querySelectorAll('.option-btn');
             buttons.forEach(btn => btn.disabled = true);
 
@@ -7495,9 +7548,14 @@
 
 
         confirmPassDeviceBtn.addEventListener('click', () => {
-            passDeviceModal.classList.add('hidden');
             const action = localPendingPassAction;
+            if (!action) {
+                passDeviceModal.classList.add('hidden');
+                return;
+            }
             localPendingPassAction = null;
+            clearLocalTransitionTimer();
+            passDeviceModal.classList.add('hidden');
 
 
             if (action === 'rps_throw') {

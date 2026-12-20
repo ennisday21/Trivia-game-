@@ -1,0 +1,2078 @@
+{
+  "easy": [
+    {
+      "q": "What does a solid red traffic signal light mean?",
+      "options": [
+        "Slow down and proceed if clear",
+        "Proceed with caution",
+        "Yield to cross traffic without stopping",
+        "STOP completely before entering the crosswalk or intersection"
+      ],
+      "a": "STOP completely before entering the crosswalk or intersection"
+    },
+    {
+      "q": "What does a red arrow traffic signal mean?",
+      "options": [
+        "STOP and do not turn until a green light or green arrow appears",
+        "Turn left if coming from a one-way street",
+        "Turn right after a complete stop",
+        "Yield and turn when traffic clears"
+      ],
+      "a": "STOP and do not turn until a green light or green arrow appears"
+    },
+    {
+      "q": "What does a flashing red traffic signal light mean?",
+      "options": [
+        "Stop, then go when it is safe",
+        "Wait for the light to turn solid green",
+        "Do not enter the road",
+        "Slow down and proceed without stopping"
+      ],
+      "a": "Stop, then go when it is safe"
+    },
+    {
+      "q": "What should you do when you see a solid yellow traffic signal light?",
+      "options": [
+        "Speed up to beat the red light",
+        "Proceed at normal speed without looking",
+        "Stop immediately regardless of distance",
+        "Stop if you can do so safely, otherwise cross cautiously"
+      ],
+      "a": "Stop if you can do so safely, otherwise cross cautiously"
+    },
+    {
+      "q": "What does a flashing yellow traffic signal light mean?",
+      "options": [
+        "Traffic light is out of order; treat as a four-way stop",
+        "Make a complete stop before entering",
+        "Stop only for emergency vehicles",
+        "Proceed with caution; slow down and be alert without stopping"
+      ],
+      "a": "Proceed with caution; slow down and be alert without stopping"
+    },
+    {
+      "q": "What does a flashing yellow arrow mean for a left turn?",
+      "options": [
+        "Do not turn left under any circumstances",
+        "You must wait for a green arrow",
+        "You may turn left after yielding to oncoming traffic and proceeding with caution",
+        "You have a protected left turn"
+      ],
+      "a": "You may turn left after yielding to oncoming traffic and proceeding with caution"
+    },
+    {
+      "q": "What does a green arrow mean?",
+      "options": [
+        "Yield to oncoming traffic before turning",
+        "Turn only if pedestrians are not on the sidewalk",
+        "Go in the direction the arrow points; it is a protected turn",
+        "Proceed only after stopping first"
+      ],
+      "a": "Go in the direction the arrow points; it is a protected turn"
+    },
+    {
+      "q": "What must you do when a traffic light is not working?",
+      "options": [
+        "Drive straight through without stopping",
+        "Let only the largest vehicles go first",
+        "Stop as if there are STOP signs in all directions, then proceed cautiously",
+        "Treat it as a flashing yellow light"
+      ],
+      "a": "Stop as if there are STOP signs in all directions, then proceed cautiously"
+    },
+    {
+      "q": "What does a flashing DON'T WALK or flashing raised hand pedestrian signal mean?",
+      "options": [
+        "Run quickly across the street",
+        "Pedestrians no longer have the right-of-way if already in the crosswalk",
+        "You may begin crossing if no cars are visible",
+        "Do not start crossing the street; the signal is about to change"
+      ],
+      "a": "Do not start crossing the street; the signal is about to change"
+    },
+    {
+      "q": "When there are no pedestrian signals at an intersection, what should pedestrians obey?",
+      "options": [
+        "Pedestrians can cross at any time",
+        "Only the sound cues from traffic",
+        "The vehicle traffic signals",
+        "Only the closest STOP sign"
+      ],
+      "a": "The vehicle traffic signals"
+    },
+    {
+      "q": "What do countdown numbers on a pedestrian signal indicate?",
+      "options": [
+        "How many people may cross at once",
+        "The speed limit in the school zone",
+        "How long the next red light will last",
+        "The seconds remaining to finish crossing the street"
+      ],
+      "a": "The seconds remaining to finish crossing the street"
+    },
+    {
+      "q": "What does a red YIELD sign tell you to do?",
+      "options": [
+        "Come to a complete stop every time",
+        "Speed up to merge ahead of traffic",
+        "No turns allowed at the intersection",
+        "Slow down and be ready to stop to let vehicles, bicyclists, or pedestrians pass"
+      ],
+      "a": "Slow down and be ready to stop to let vehicles, bicyclists, or pedestrians pass"
+    },
+    {
+      "q": "What does a red circle with a red diagonal line through it mean?",
+      "options": [
+        "Proceed cautiously around the symbol",
+        "The action pictured inside the circle is prohibited",
+        "Temporary detour in effect",
+        "Watch out for the hazard pictured ahead"
+      ],
+      "a": "The action pictured inside the circle is prohibited"
+    },
+    {
+      "q": "What color and shape is a standard school zone sign?",
+      "options": [
+        "An octagonal orange sign",
+        "A five-sided (pentagon) sign",
+        "A round red sign",
+        "A white rectangular sign"
+      ],
+      "a": "A five-sided (pentagon) sign"
+    },
+    {
+      "q": "What does a diamond-shaped warning sign indicate?",
+      "options": [
+        "Allowed parking hours",
+        "Regulatory laws you must always obey",
+        "Specific road conditions and dangers ahead",
+        "Directions to the nearest freeway exit"
+      ],
+      "a": "Specific road conditions and dangers ahead"
+    },
+    {
+      "q": "What do white rectangular signs communicate?",
+      "options": [
+        "Temporary construction detours",
+        "Upcoming scenic routes",
+        "Hospital and gas station locations",
+        "Important traffic rules you must obey"
+      ],
+      "a": "Important traffic rules you must obey"
+    },
+    {
+      "q": "What sign tells you that you are approaching a railroad crossing?",
+      "options": [
+        "A green rectangular sign",
+        "A yellow and black circular sign or X-shaped sign",
+        "An orange diamond sign with arrows",
+        "A blue and white triangular sign"
+      ],
+      "a": "A yellow and black circular sign or X-shaped sign"
+    },
+    {
+      "q": "If you see a DO NOT ENTER and WRONG WAY sign, what does it mean?",
+      "options": [
+        "Only buses may use the lane",
+        "There is a sharp curve ahead",
+        "The road ahead is a toll road",
+        "You are entering or driving against oncoming traffic"
+      ],
+      "a": "You are entering or driving against oncoming traffic"
+    },
+    {
+      "q": "If you are driving at night, what color do road reflectors shine in your headlights if you are going the wrong way?",
+      "options": [
+        "Red",
+        "White",
+        "Blue",
+        "Yellow"
+      ],
+      "a": "Red"
+    },
+    {
+      "q": "What color and shape is a slow-moving vehicle emblem on the back of farm or road maintenance vehicles?",
+      "options": [
+        "A green diamond",
+        "An orange and red triangle",
+        "A yellow and black circle",
+        "A blue and white rectangle"
+      ],
+      "a": "An orange and red triangle"
+    },
+    {
+      "q": "What does a diamond-shaped placard on a truck indicate?",
+      "options": [
+        "The truck is making frequent local deliveries",
+        "The truck is carrying hazardous loads that may be dangerous",
+        "The truck is an oversized agricultural vehicle",
+        "The truck is permitted to use the HOV lane"
+      ],
+      "a": "The truck is carrying hazardous loads that may be dangerous"
+    },
+    {
+      "q": "What color crosswalk lines are often used for school crossings?",
+      "options": [
+        "Green",
+        "Yellow",
+        "Blue",
+        "Orange"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "What does a broken yellow center line next to your lane mean?",
+      "options": [
+        "Passing is strictly prohibited",
+        "You are entering a carpool lane",
+        "You may pass if it is safe to do so",
+        "The road is one-way"
+      ],
+      "a": "You may pass if it is safe to do so"
+    },
+    {
+      "q": "What do single solid white lines mark?",
+      "options": [
+        "Two-way traffic dividers",
+        "Traffic lanes going in the same direction, including one-way streets",
+        "Bike lanes painted for buses only",
+        "No-passing zones for oncoming traffic"
+      ],
+      "a": "Traffic lanes going in the same direction, including one-way streets"
+    },
+    {
+      "q": "What do broken white lines separate?",
+      "options": [
+        "Traffic traveling in opposite directions",
+        "Sidewalks from parking lanes",
+        "Regular lanes from HOV lanes you cannot cross",
+        "Traffic lanes traveling in the same direction"
+      ],
+      "a": "Traffic lanes traveling in the same direction"
+    },
+    {
+      "q": "What road surface symbol marks a carpool/HOV lane?",
+      "options": [
+        "Two painted arrows side by side",
+        "A white triangle pointing ahead",
+        "A diamond symbol and the words Carpool Lane",
+        "A solid yellow circle"
+      ],
+      "a": "A diamond symbol and the words Carpool Lane"
+    },
+    {
+      "q": "What does a white curb mean?",
+      "options": [
+        "No stopping, standing, or parking at any time",
+        "Disabled parking with a placard only",
+        "Stop only long enough to pick up or drop off passengers",
+        "Park for a limited time only"
+      ],
+      "a": "Stop only long enough to pick up or drop off passengers"
+    },
+    {
+      "q": "What does a green curb mean?",
+      "options": [
+        "Load and unload freight only",
+        "Zero-emission vehicle charging only",
+        "Park for a limited time posted on signs or painted on the curb",
+        "Stop only to drop off passengers"
+      ],
+      "a": "Park for a limited time posted on signs or painted on the curb"
+    },
+    {
+      "q": "What does a red curb mean?",
+      "options": [
+        "Parking allowed after 6 p.m.",
+        "Load and unload passengers briefly",
+        "No stopping, standing, or parking",
+        "Limited 15-minute parking"
+      ],
+      "a": "No stopping, standing, or parking"
+    },
+    {
+      "q": "What does a blue curb mean?",
+      "options": [
+        "Bus stop waiting zone",
+        "Police and emergency vehicles only",
+        "Parking for a disabled person or driver carrying one with a special placard or plate",
+        "Short-term passenger pickup"
+      ],
+      "a": "Parking for a disabled person or driver carrying one with a special placard or plate"
+    },
+    {
+      "q": "What does a yellow curb mean?",
+      "options": [
+        "Load and unload passengers and freight within the posted time limit",
+        "No stopping, standing, or parking",
+        "Carpool vehicle staging zone",
+        "Long-term overnight parking"
+      ],
+      "a": "Load and unload passengers and freight within the posted time limit"
+    },
+    {
+      "q": "Unless otherwise posted, what is the maximum speed limit on most California highways?",
+      "options": [
+        "55 mph",
+        "65 mph",
+        "70 mph",
+        "75 mph"
+      ],
+      "a": "65 mph"
+    },
+    {
+      "q": "What is the speed limit in a business or residential district unless otherwise posted?",
+      "options": [
+        "30 mph",
+        "25 mph",
+        "15 mph",
+        "35 mph"
+      ],
+      "a": "25 mph"
+    },
+    {
+      "q": "What is the speed limit in an alley in California?",
+      "options": [
+        "15 mph",
+        "25 mph",
+        "10 mph",
+        "20 mph"
+      ],
+      "a": "15 mph"
+    },
+    {
+      "q": "What is the speed limit within 500 feet of a school while children are outside or crossing the street?",
+      "options": [
+        "35 mph",
+        "30 mph",
+        "20 mph at all times of day",
+        "25 mph (some school zones may be as low as 15 mph)"
+      ],
+      "a": "25 mph (some school zones may be as low as 15 mph)"
+    },
+    {
+      "q": "What is California's Basic Speed Law?",
+      "options": [
+        "You may drive 5 mph over the limit to keep up with traffic",
+        "Minimum highway speed is always 55 mph",
+        "You may never drive faster than is safe for current road conditions",
+        "You must always drive exactly the posted speed limit"
+      ],
+      "a": "You may never drive faster than is safe for current road conditions"
+    },
+    {
+      "q": "At least how many feet before you turn should you start signaling?",
+      "options": [
+        "200 feet",
+        "50 feet",
+        "300 feet",
+        "100 feet"
+      ],
+      "a": "100 feet"
+    },
+    {
+      "q": "How much space should you leave between your vehicle and a bicyclist when passing in the same lane?",
+      "options": [
+        "At least 1 foot",
+        "At least 5 feet",
+        "At least 10 feet",
+        "At least 3 feet"
+      ],
+      "a": "At least 3 feet"
+    },
+    {
+      "q": "What is the standard safe following distance rule recommended by the California Driver's Handbook?",
+      "options": [
+        "The one-second rule",
+        "The five-second rule",
+        "The three-second rule",
+        "One car length per 20 mph"
+      ],
+      "a": "The three-second rule"
+    },
+    {
+      "q": "Which lane is referred to as the Number 1 Lane on a multilane road?",
+      "options": [
+        "The far-left (fast) lane",
+        "The center turn lane",
+        "The HOV shoulder lane",
+        "The far-right lane"
+      ],
+      "a": "The far-left (fast) lane"
+    },
+    {
+      "q": "Who has the right-of-way at both marked and unmarked crosswalks?",
+      "options": [
+        "Vehicles turning right on green",
+        "Pedestrians",
+        "Bicyclists only",
+        "Vehicles going straight on a through road"
+      ],
+      "a": "Pedestrians"
+    },
+    {
+      "q": "What must you do when an emergency vehicle approaches using a siren and red lights?",
+      "options": [
+        "Stop immediately in the middle of the intersection",
+        "Drive to the right edge of the road and stop until it passes",
+        "Speed up to stay ahead of it",
+        "Pull to the left shoulder regardless of traffic"
+      ],
+      "a": "Drive to the right edge of the road and stop until it passes"
+    },
+    {
+      "q": "What does the law require regarding headsets or earplugs while driving?",
+      "options": [
+        "They are prohibited only on freeways",
+        "They are allowed in both ears if the volume is low",
+        "It is illegal to wear a headset or earplugs in both ears while driving",
+        "Only drivers under 18 are barred from wearing them"
+      ],
+      "a": "It is illegal to wear a headset or earplugs in both ears while driving"
+    },
+    {
+      "q": "When driving a vehicle, when is it legal to drive using only your parking lights?",
+      "options": [
+        "It is illegal at all times",
+        "Inside parking garages and tunnels",
+        "At dusk before it is completely dark",
+        "In light fog or drizzle"
+      ],
+      "a": "It is illegal at all times"
+    },
+    {
+      "q": "If you must use your windshield wipers due to fog, rain, or snow, what lights must you turn on?",
+      "options": [
+        "Emergency flashers",
+        "High-beam headlights",
+        "Low-beam headlights",
+        "Parking lights only"
+      ],
+      "a": "Low-beam headlights"
+    },
+    {
+      "q": "In a roundabout, which direction does traffic travel?",
+      "options": [
+        "Clockwise",
+        "Either direction depending on the sign",
+        "Alternating by lane",
+        "Counterclockwise"
+      ],
+      "a": "Counterclockwise"
+    },
+    {
+      "q": "When you are stopped behind another vehicle, how much space should you leave?",
+      "options": [
+        "No more than 2 feet",
+        "At least 30 feet",
+        "Enough space to see their rear wheels",
+        "Enough space for two motorcycles"
+      ],
+      "a": "Enough space to see their rear wheels"
+    },
+    {
+      "q": "What must you do if you hit a parked car and cannot find the owner?",
+      "options": [
+        "Drive to the nearest DMV office within 30 days",
+        "Wait 10 minutes and then leave if nobody shows up",
+        "Only report it if the damage looks over $1,000",
+        "Leave a note with your name, phone number, and address, and report the collision to law enforcement"
+      ],
+      "a": "Leave a note with your name, phone number, and address, and report the collision to law enforcement"
+    },
+    {
+      "q": "What must you do if you are in a collision?",
+      "options": [
+        "Leave only if you believe the other car is unhurt",
+        "Only stop if law enforcement is nearby",
+        "Stop; leaving the scene is a hit-and-run",
+        "Keep driving to the nearest gas station before stopping"
+      ],
+      "a": "Stop; leaving the scene is a hit-and-run"
+    },
+    {
+      "q": "Which gas-powered vehicle exhaust gas is deadly and odorless?",
+      "options": [
+        "Nitrogen dioxide",
+        "Methane",
+        "Carbon dioxide",
+        "Carbon monoxide"
+      ],
+      "a": "Carbon monoxide"
+    },
+    {
+      "q": "When should you never start your gas-powered vehicle?",
+      "options": [
+        "While the air conditioner is off",
+        "When parked facing uphill",
+        "With the headlights turned on",
+        "Inside a garage with the door closed"
+      ],
+      "a": "Inside a garage with the door closed"
+    },
+    {
+      "q": "Which hand position is recommended for starting hand-to-hand (push/pull) steering?",
+      "options": [
+        "One hand at 12 o'clock",
+        "10 and 2 o'clock",
+        "9 and 3 o'clock or 8 and 4 o'clock",
+        "12 and 6 o'clock"
+      ],
+      "a": "9 and 3 o'clock or 8 and 4 o'clock"
+    },
+    {
+      "q": "What must you do with your cell phone if you are an adult driver who wants to use it?",
+      "options": [
+        "Only answer calls on city streets, not freeways",
+        "Send texts only while driving under 25 mph",
+        "Use it only in hands-free mode and mounted where it does not block your view",
+        "Hold it below the steering wheel while stopped at red lights"
+      ],
+      "a": "Use it only in hands-free mode and mounted where it does not block your view"
+    },
+    {
+      "q": "Where should the shoulder strap of a seat belt rest on your body?",
+      "options": [
+        "Behind your back when driving in town",
+        "Under your arm for comfort",
+        "Loosely over your neck",
+        "Across your shoulder and chest with little to no slack"
+      ],
+      "a": "Across your shoulder and chest with little to no slack"
+    },
+    {
+      "q": "How should the lap belt of a seat belt be positioned?",
+      "options": [
+        "Behind the lower back cushion",
+        "Snug and low across your hips",
+        "High across your stomach",
+        "Loose enough to slide your hand under freely"
+      ],
+      "a": "Snug and low across your hips"
+    },
+    {
+      "q": "What color are flashing lights on top of a school bus when you MUST stop from either direction (unless on a divided/multilane highway)?",
+      "options": [
+        "Flashing yellow lights",
+        "Flashing red lights",
+        "Flashing white strobe lights",
+        "Flashing amber hazard lights"
+      ],
+      "a": "Flashing red lights"
+    },
+    {
+      "q": "What do flashing yellow lights on a school bus mean?",
+      "options": [
+        "You may pass the bus at up to 25 mph",
+        "Children have finished crossing and you may pass",
+        "The bus has broken down in the lane",
+        "The bus is preparing to stop; slow down and prepare to stop"
+      ],
+      "a": "The bus is preparing to stop; slow down and prepare to stop"
+    },
+    {
+      "q": "Are you allowed to pass a vehicle stopped at a crosswalk?",
+      "options": [
+        "Yes, if you honk your horn first",
+        "No, because you may not be able to see a pedestrian crossing",
+        "Yes, if there is a broken white line next to you",
+        "Yes, as long as you stay under 15 mph"
+      ],
+      "a": "No, because you may not be able to see a pedestrian crossing"
+    },
+    {
+      "q": "When turning right at a red light, what must you do before turning?",
+      "options": [
+        "Flash your high beams to warn cross traffic",
+        "Slow down to 5 mph and roll through if clear",
+        "Wait for the light to flash yellow",
+        "Make a complete stop, yield to pedestrians, and ensure there is no NO TURN ON RED sign"
+      ],
+      "a": "Make a complete stop, yield to pedestrians, and ensure there is no NO TURN ON RED sign"
+    },
+    {
+      "q": "Can you drive with an expired California driver's license?",
+      "options": [
+        "Yes, for up to 30 days after expiration",
+        "Yes, if you carry your passport",
+        "Yes, only within your home city",
+        "No, it is against the law"
+      ],
+      "a": "No, it is against the law"
+    },
+    {
+      "q": "Can you hang objects from your rearview mirror while driving?",
+      "options": [
+        "Yes, as long as they weigh under 1 pound",
+        "Yes, except on freeways",
+        "Yes, if they are smaller than 5 inches",
+        "No, do not hang objects on the mirror that could block your view"
+      ],
+      "a": "No, do not hang objects on the mirror that could block your view"
+    },
+    {
+      "q": "Where should you stop at an intersection with a limit line?",
+      "options": [
+        "Two car lengths before the crosswalk",
+        "Past the limit line inside the crosswalk",
+        "Behind the wide white limit line",
+        "Directly on top of the limit line"
+      ],
+      "a": "Behind the wide white limit line"
+    },
+    {
+      "q": "What is the maximum speed limit on a two-lane undivided California highway unless otherwise posted?",
+      "options": [
+        "45 mph",
+        "50 mph",
+        "55 mph",
+        "65 mph"
+      ],
+      "a": "55 mph"
+    },
+    {
+      "q": "What is the maximum speed limit for a vehicle towing a trailer in California unless otherwise posted?",
+      "options": [
+        "60 mph",
+        "55 mph",
+        "65 mph",
+        "45 mph"
+      ],
+      "a": "55 mph"
+    },
+    {
+      "q": "What is a common safe way to avoid staying in another driver's blind spot?",
+      "options": [
+        "Match their exact speed in the next lane",
+        "Avoid driving directly alongside other vehicles",
+        "Turn on your high beams so they notice you",
+        "Tap your horn every time you approach"
+      ],
+      "a": "Avoid driving directly alongside other vehicles"
+    },
+    {
+      "q": "When approaching a crosswalk with flashing lights, what should you do?",
+      "options": [
+        "Speed up to cross before pedestrians step out",
+        "Look for pedestrians and be prepared to stop, whether or not the lights are flashing",
+        "Only yield if a crossing guard is present",
+        "Stop only when the lights are actively flashing"
+      ],
+      "a": "Look for pedestrians and be prepared to stop, whether or not the lights are flashing"
+    },
+    {
+      "q": "In California, is smoking allowed inside a vehicle when a minor is present?",
+      "options": [
+        "No, you can be fined for smoking when a minor is in the vehicle",
+        "Yes, if the windows are rolled down",
+        "Yes, as long as the minor is over age 12",
+        "Yes, only for passengers in the back seat"
+      ],
+      "a": "No, you can be fined for smoking when a minor is in the vehicle"
+    },
+    {
+      "q": "When is it safe to enter an intersection on a green light?",
+      "options": [
+        "Only when the car in front of you honks",
+        "Any time the light is green, even if traffic ahead is stopped",
+        "Only if you have enough space to cross completely before the light turns red",
+        "Whenever pedestrians have already stepped onto the curb"
+      ],
+      "a": "Only if you have enough space to cross completely before the light turns red"
+    },
+    {
+      "q": "When parking near a fire hydrant, how far away must your vehicle be?",
+      "options": [
+        "At least 15 feet",
+        "At least 5 feet",
+        "At least 20 feet",
+        "At least 10 feet"
+      ],
+      "a": "At least 15 feet"
+    },
+    {
+      "q": "When parking near a fire station driveway, how far away must you stay?",
+      "options": [
+        "At least 25 feet",
+        "At least 10 feet",
+        "At least 15 feet",
+        "At least 50 feet"
+      ],
+      "a": "At least 15 feet"
+    },
+    {
+      "q": "When parallel parking, how close to the curb should your vehicle end up?",
+      "options": [
+        "Within 3 feet of the curb",
+        "Within 6 inches of the curb",
+        "Within 24 inches of the curb",
+        "Parallel and within 18 inches of the curb"
+      ],
+      "a": "Parallel and within 18 inches of the curb"
+    },
+    {
+      "q": "What should you do when you are stopped at a law enforcement traffic stop?",
+      "options": [
+        "Step out of the vehicle immediately to greet the officer",
+        "Leave your hands hidden while searching the glove box for papers",
+        "Keep driving until you reach your home driveway",
+        "Turn on your right signal, pull onto the right shoulder, roll down your window, turn off your radio, and keep hands in clear view"
+      ],
+      "a": "Turn on your right signal, pull onto the right shoulder, roll down your window, turn off your radio, and keep hands in clear view"
+    },
+    {
+      "q": "What three documents must a driver produce when stopped by law enforcement?",
+      "options": [
+        "Birth certificate, insurance card, and utility bill",
+        "Vehicle title, proof of insurance, and bank statement",
+        "Driver's license, passport, and smog certificate",
+        "Driver's license, proof of insurance, and vehicle registration"
+      ],
+      "a": "Driver's license, proof of insurance, and vehicle registration"
+    },
+    {
+      "q": "At a railroad crossing, what must you do when red warning lights are flashing?",
+      "options": [
+        "Stop and wait until the lights stop flashing, even if the gate rises",
+        "Honk your horn twice and drive across",
+        "Look left and right and cross slowly if no train is visible",
+        "Proceed as soon as the gate starts moving upward"
+      ],
+      "a": "Stop and wait until the lights stop flashing, even if the gate rises"
+    },
+    {
+      "q": "Can you stop your vehicle on railroad tracks while waiting for traffic ahead?",
+      "options": [
+        "Yes, if there is only one track",
+        "Yes, if no train lights are flashing",
+        "Yes, for up to 30 seconds",
+        "No, never stop on railroad tracks"
+      ],
+      "a": "No, never stop on railroad tracks"
+    },
+    {
+      "q": "Who has the right-of-way when a pedestrian is using a guide dog or white cane?",
+      "options": [
+        "The blind pedestrian at all times",
+        "The vehicle turning right on green",
+        "Only when the pedestrian signal says WALK",
+        "Only when inside a painted crosswalk"
+      ],
+      "a": "The blind pedestrian at all times"
+    },
+    {
+      "q": "Should you honk your horn at a blind pedestrian?",
+      "options": [
+        "Yes, to let them know you are waiting",
+        "Yes, if you drive a quiet electric car",
+        "No, never honk your horn at a blind person",
+        "Yes, two short taps when turning right"
+      ],
+      "a": "No, never honk your horn at a blind person"
+    },
+    {
+      "q": "What does it mean to drive defensively around a tailgater behind you?",
+      "options": [
+        "Speed up 15 mph over the limit",
+        "Brake sharply to warn them to back off",
+        "Maintain your course and speed, then merge right when safe to let them pass",
+        "Weave slightly within your lane"
+      ],
+      "a": "Maintain your course and speed, then merge right when safe to let them pass"
+    },
+    {
+      "q": "When you are being passed by another vehicle, what should you do?",
+      "options": [
+        "Flash your high beams",
+        "Move onto the gravel shoulder immediately",
+        "Speed up so they cannot cut in front of you",
+        "Allow the vehicle to pass by maintaining your lane position and speed"
+      ],
+      "a": "Allow the vehicle to pass by maintaining your lane position and speed"
+    }
+  ],
+  "medium": [
+    {
+      "q": "How many feet are you legally allowed to drive inside a center left turn lane?",
+      "options": [
+        "Up to 100 feet",
+        "Up to 200 feet",
+        "Up to 500 feet",
+        "Up to 300 feet"
+      ],
+      "a": "Up to 200 feet"
+    },
+    {
+      "q": "How are the lines of a center left turn lane painted?",
+      "options": [
+        "A double solid white line on the left and broken yellow on the right",
+        "Two solid yellow lines on each side",
+        "Two lines on each side: the inner line is broken and the outer line is solid",
+        "A single broken white line on each side"
+      ],
+      "a": "Two lines on each side: the inner line is broken and the outer line is solid"
+    },
+    {
+      "q": "Within how many feet of an intersection may you enter a bicycle lane to make a right turn?",
+      "options": [
+        "Within 100 feet",
+        "Within 200 feet",
+        "Within 500 feet",
+        "Within 50 feet"
+      ],
+      "a": "Within 200 feet"
+    },
+    {
+      "q": "At least how many seconds before changing lanes on a freeway should you signal?",
+      "options": [
+        "At least 2 seconds",
+        "At least 5 seconds",
+        "At least 10 seconds",
+        "At least 3 seconds"
+      ],
+      "a": "At least 5 seconds"
+    },
+    {
+      "q": "When exiting a highway, how far in advance should you signal once in the proper lane?",
+      "options": [
+        "Only after your wheels touch the off-ramp",
+        "5 seconds (approximately 400 feet) before exiting",
+        "10 seconds (approximately 1,000 feet) before exiting",
+        "2 seconds (approximately 100 feet) before exiting"
+      ],
+      "a": "5 seconds (approximately 400 feet) before exiting"
+    },
+    {
+      "q": "When may you make a left turn against a red light in California?",
+      "options": [
+        "From a left turn arrow that has just turned red",
+        "From a two-way street onto a one-way street",
+        "From a one-way street onto a one-way street, if no sign prohibits it",
+        "At any intersection after midnight"
+      ],
+      "a": "From a one-way street onto a one-way street, if no sign prohibits it"
+    },
+    {
+      "q": "While waiting to turn left in an intersection, how should you keep your front wheels pointed?",
+      "options": [
+        "Straight ahead until it is safe to start your turn",
+        "It does not matter as long as your foot is on the brake",
+        "Turned slightly right toward the curb",
+        "Turned to the left toward the target lane"
+      ],
+      "a": "Straight ahead until it is safe to start your turn"
+    },
+    {
+      "q": "When turning left from a two-way street onto a one-way street with three or more lanes, where may you end your turn?",
+      "options": [
+        "Only in the far-left lane",
+        "Only in the far-right lane",
+        "In any open lane going in your direction",
+        "Only in the center lane"
+      ],
+      "a": "In any open lane going in your direction"
+    },
+    {
+      "q": "When making a right turn from a two-way street, where must you begin and end the turn?",
+      "options": [
+        "Swing wide into the left lane for smoother steering",
+        "Begin in the right lane and end in any open lane",
+        "Begin in the center lane if turning into a multilane road",
+        "Begin and end in the lane closest to the right edge of the road"
+      ],
+      "a": "Begin and end in the lane closest to the right edge of the road"
+    },
+    {
+      "q": "When making a right turn onto a road with a dedicated right turn lane (that does not merge), must you stop for a red light controlling straight-through traffic?",
+      "options": [
+        "No, you may turn without stopping unless a light or sign on the right curb says otherwise",
+        "No, and you do not need to yield to pedestrians",
+        "Only if you signal for at least 5 seconds",
+        "Yes, you must always come to a full stop first"
+      ],
+      "a": "No, you may turn without stopping unless a light or sign on the right curb says otherwise"
+    },
+    {
+      "q": "In a residential district, when is a U-turn legal?",
+      "options": [
+        "Only at four-way stop intersections",
+        "At any time if there are no pedestrians",
+        "When no vehicles are approaching you within 200 feet (and no NO U-TURN sign is posted)",
+        "Only if visibility is at least 100 feet"
+      ],
+      "a": "When no vehicles are approaching you within 200 feet (and no NO U-TURN sign is posted)"
+    },
+    {
+      "q": "Where is a U-turn strictly prohibited?",
+      "options": [
+        "At or on a railroad crossing, on a one-way street, or in front of a fire station",
+        "At a divided highway opening",
+        "Across a single set of double yellow lines",
+        "On a green traffic arrow with no prohibiting sign"
+      ],
+      "a": "At or on a railroad crossing, on a one-way street, or in front of a fire station"
+    },
+    {
+      "q": "In a business district, where are U-turns permitted?",
+      "options": [
+        "Nowhere under any circumstances",
+        "Anywhere you can see 100 feet ahead",
+        "Anywhere mid-block when traffic is clear",
+        "Only at an intersection or on a divided highway where an opening is provided"
+      ],
+      "a": "Only at an intersection or on a divided highway where an opening is provided"
+    },
+    {
+      "q": "When may you cross double solid yellow lines?",
+      "options": [
+        "To turn left into a driveway or private road, make a U-turn, use an HOV entrance on the left, or when signs direct you",
+        "To pull into a center median to rest",
+        "Whenever you are passing a slow bicycle or truck",
+        "Never under any circumstances"
+      ],
+      "a": "To turn left into a driveway or private road, make a U-turn, use an HOV entrance on the left, or when signs direct you"
+    },
+    {
+      "q": "Two sets of double solid yellow lines spaced two or more feet apart represent what?",
+      "options": [
+        "A safe passing zone for motorcycles",
+        "A reversible commuter lane",
+        "A center left turn lane",
+        "A barrier that you may not drive on, over, turn left across, or U-turn across except at designated openings"
+      ],
+      "a": "A barrier that you may not drive on, over, turn left across, or U-turn across except at designated openings"
+    },
+    {
+      "q": "What do double solid white lines indicate?",
+      "options": [
+        "The edge of a school zone crosswalk",
+        "A turn lane shared by opposing traffic",
+        "A lane where passing is permitted on the right",
+        "A lane barrier between a regular lane and a preferential lane (such as HOV) or near ramps; never cross them"
+      ],
+      "a": "A lane barrier between a regular lane and a preferential lane (such as HOV) or near ramps; never cross them"
+    },
+    {
+      "q": "What is a yield line on the pavement?",
+      "options": [
+        "A line of solid white triangles pointing toward approaching vehicles showing where to yield or stop",
+        "A dashed green line before a bike box",
+        "A row of yellow squares marking a bus zone",
+        "Diagonal white stripes showing parking space"
+      ],
+      "a": "A line of solid white triangles pointing toward approaching vehicles showing where to yield or stop"
+    },
+    {
+      "q": "On a two-lane road where passing is unsafe, when MUST you use a turnout area or lane to let vehicles behind you pass?",
+      "options": [
+        "When three or more vehicles are following you",
+        "Only when a sign specifies a turnout",
+        "When two or more vehicles are following you",
+        "When driving slowly with five or more vehicles following you"
+      ],
+      "a": "When driving slowly with five or more vehicles following you"
+    },
+    {
+      "q": "When may you legally pass another vehicle on the right?",
+      "options": [
+        "Whenever the car ahead is going under the speed limit on a two-lane road",
+        "By driving on the paved right shoulder",
+        "On a one-way street, an open highway with two or more lanes in your direction, or when the driver ahead is turning left",
+        "Never in California"
+      ],
+      "a": "On a one-way street, an open highway with two or more lanes in your direction, or when the driver ahead is turning left"
+    },
+    {
+      "q": "To safely pass on a hill or curve, how far ahead must you be able to see?",
+      "options": [
+        "At least one-third of a mile",
+        "At least 500 feet",
+        "At least 1 mile",
+        "At least 200 feet"
+      ],
+      "a": "At least one-third of a mile"
+    },
+    {
+      "q": "Within how many feet of an intersection, bridge, tunnel, or railroad crossing is passing prohibited?",
+      "options": [
+        "Within 300 feet",
+        "Within 100 feet",
+        "Within 200 feet",
+        "Within 50 feet"
+      ],
+      "a": "Within 100 feet"
+    },
+    {
+      "q": "When entering or crossing traffic from a full stop, how large a gap do you need on city streets vs. on a highway?",
+      "options": [
+        "300 feet on city streets; 600 feet on highways",
+        "50 feet on city streets; 150 feet on highways",
+        "100 feet in both situations",
+        "Half a block (about 150 feet) on city streets; a full block (about 300 feet) on highways"
+      ],
+      "a": "Half a block (about 150 feet) on city streets; a full block (about 300 feet) on highways"
+    },
+    {
+      "q": "At an uncontrolled intersection (no STOP or YIELD signs) where two vehicles arrive at the exact same time, who has the right-of-way?",
+      "options": [
+        "The vehicle traveling faster",
+        "The vehicle, pedestrian, or bicyclist on your right",
+        "The vehicle on your left",
+        "The larger vehicle"
+      ],
+      "a": "The vehicle, pedestrian, or bicyclist on your right"
+    },
+    {
+      "q": "At a T-intersection without STOP or YIELD signs, who has the right-of-way?",
+      "options": [
+        "Whichever vehicle signals first",
+        "Vehicles, bicyclists, and pedestrians on the through road going straight",
+        "The vehicle turning left from the through road",
+        "The vehicle on the terminating street turning right"
+      ],
+      "a": "Vehicles, bicyclists, and pedestrians on the through road going straight"
+    },
+    {
+      "q": "When two vehicles meet on a steep, narrow mountain road and neither can pass, which vehicle has the right-of-way?",
+      "options": [
+        "The vehicle closest to the centerline",
+        "The vehicle facing downhill",
+        "The smaller vehicle",
+        "The vehicle facing uphill"
+      ],
+      "a": "The vehicle facing uphill"
+    },
+    {
+      "q": "When a blind pedestrian pulls in their cane and steps away from an intersection, what does this gesture usually mean?",
+      "options": [
+        "You must sound your horn twice",
+        "They are about to cross unexpectedly",
+        "You may proceed",
+        "Traffic signals are out of service"
+      ],
+      "a": "You may proceed"
+    },
+    {
+      "q": "In a multilane roundabout, which lane should you choose if you want to turn right at the first exit?",
+      "options": [
+        "Wait until the roundabout is completely empty",
+        "Choose the left lane and cut across before the exit",
+        "Choose the right lane and exit in the right lane",
+        "Choose either lane and exit in the left lane"
+      ],
+      "a": "Choose the right lane and exit in the right lane"
+    },
+    {
+      "q": "In a roundabout, what should you do if you miss your exit?",
+      "options": [
+        "Make a U-turn inside the roundabout",
+        "Continue driving around the circle until you return to your exit",
+        "Stop and carefully reverse to the exit",
+        "Put on hazard lights and wait for a gap"
+      ],
+      "a": "Continue driving around the circle until you return to your exit"
+    },
+    {
+      "q": "How should you turn your front wheels when parking downhill against a curb?",
+      "options": [
+        "Toward the curb (right)",
+        "Turned left only if using a manual transmission",
+        "Away from the curb (left)",
+        "Straight ahead"
+      ],
+      "a": "Toward the curb (right)"
+    },
+    {
+      "q": "How should you turn your front wheels when parking uphill against a curb?",
+      "options": [
+        "Toward the shoulder",
+        "Straight ahead",
+        "Toward the curb (right)",
+        "Away from the curb (left) and let the wheel gently touch the curb"
+      ],
+      "a": "Away from the curb (left) and let the wheel gently touch the curb"
+    },
+    {
+      "q": "How should you turn your front wheels when parking uphill OR downhill with NO curb?",
+      "options": [
+        "Alternating depending on uphill vs. downhill",
+        "Straight ahead",
+        "Toward the left (center of the road)",
+        "Toward the right (shoulder/edge of the road)"
+      ],
+      "a": "Toward the right (shoulder/edge of the road)"
+    },
+    {
+      "q": "Under California parking laws, how close to a marked or unmarked crosswalk is parking prohibited (daylighting)?",
+      "options": [
+        "Within 30 feet in all cases",
+        "Within 10 feet in all cases",
+        "Within 5 feet if there is no red paint",
+        "Within 20 feet (or within 15 feet where a curb extension is present)"
+      ],
+      "a": "Within 20 feet (or within 15 feet where a curb extension is present)"
+    },
+    {
+      "q": "How far from a disabled sidewalk ramp must you avoid parking?",
+      "options": [
+        "Within 10 feet",
+        "Within 1 foot",
+        "Within 15 feet",
+        "Within 3 feet"
+      ],
+      "a": "Within 3 feet"
+    },
+    {
+      "q": "How long may a vehicle be left stopped, parked, or standing on a freeway before it may be removed?",
+      "options": [
+        "More than 12 hours",
+        "More than 2 hours",
+        "More than 24 hours",
+        "More than 4 hours"
+      ],
+      "a": "More than 4 hours"
+    },
+    {
+      "q": "When must you dim your high-beam headlights for an oncoming vehicle?",
+      "options": [
+        "Within 1,000 feet",
+        "Within 200 feet",
+        "Within 500 feet",
+        "Within 300 feet"
+      ],
+      "a": "Within 500 feet"
+    },
+    {
+      "q": "When must you dim your high-beam headlights when following behind another vehicle?",
+      "options": [
+        "Within 750 feet",
+        "Within 300 feet",
+        "Within 100 feet",
+        "Within 500 feet"
+      ],
+      "a": "Within 300 feet"
+    },
+    {
+      "q": "When is it required to turn on your headlights related to sunset and sunrise?",
+      "options": [
+        "From 1 hour after sunset until 1 hour before sunrise",
+        "From 15 minutes after sunset until 15 minutes before sunrise",
+        "From 30 minutes after sunset until 30 minutes before sunrise",
+        "From sunset until sunrise exactly"
+      ],
+      "a": "From 30 minutes after sunset until 30 minutes before sunrise"
+    },
+    {
+      "q": "When visibility drops so you cannot see from how far away, must you turn on your headlights?",
+      "options": [
+        "2,000 feet",
+        "1,000 feet",
+        "300 feet",
+        "500 feet"
+      ],
+      "a": "1,000 feet"
+    },
+    {
+      "q": "On a narrow mountain road where you cannot see at least 200 feet ahead, what should you use to warn oncoming traffic?",
+      "options": [
+        "Your emergency flashers",
+        "Your vehicle's horn",
+        "High-beam headlights flashed repeatedly",
+        "Your parking lights"
+      ],
+      "a": "Your vehicle's horn"
+    },
+    {
+      "q": "When is it legal to use one-hand steering?",
+      "options": [
+        "When drinking water or adjusting your phone",
+        "Whenever driving under 25 mph on city streets",
+        "On straight stretches of freeway",
+        "When turning while backing up (hand at 12 o'clock) or operating vehicle controls"
+      ],
+      "a": "When turning while backing up (hand at 12 o'clock) or operating vehicle controls"
+    },
+    {
+      "q": "When looking for a parallel parking space, how long should the space be relative to your vehicle?",
+      "options": [
+        "At least 6 feet longer than your vehicle",
+        "At least 1 foot longer than your vehicle",
+        "At least twice your vehicle's length",
+        "At least 3 feet longer than your vehicle"
+      ],
+      "a": "At least 3 feet longer than your vehicle"
+    },
+    {
+      "q": "If you cannot see a large truck's side mirrors, what does that mean?",
+      "options": [
+        "The truck has no cargo loaded",
+        "You are in the truck's blind spot (No Zone) and the driver cannot see you",
+        "You are at a safe following distance",
+        "The truck is about to change lanes to the left"
+      ],
+      "a": "You are in the truck's blind spot (No Zone) and the driver cannot see you"
+    },
+    {
+      "q": "About how far does an average passenger vehicle vs. a large truck take to stop at 55 mph?",
+      "options": [
+        "Both take about 300 feet",
+        "Passenger vehicle: 200 feet; large truck: 300 feet",
+        "Passenger vehicle: within 300 feet; large truck: up to 400 feet",
+        "Passenger vehicle: 150 feet; large truck: 250 feet"
+      ],
+      "a": "Passenger vehicle: within 300 feet; large truck: up to 400 feet"
+    },
+    {
+      "q": "What is the maximum speed you may pass a bus, streetcar, or trolley stopped at a safety zone or traffic light?",
+      "options": [
+        "No more than 15 mph",
+        "No more than 20 mph",
+        "No more than 10 mph",
+        "No more than 5 mph"
+      ],
+      "a": "No more than 10 mph"
+    },
+    {
+      "q": "When approaching a stationary emergency vehicle, tow truck, or road work vehicle with flashing lights, what must you do?",
+      "options": [
+        "Move over and slow down",
+        "Honk your horn while passing in the same lane",
+        "Speed up to clear the scene quickly",
+        "Stop completely in the lane behind it"
+      ],
+      "a": "Move over and slow down"
+    },
+    {
+      "q": "How far behind a fire engine, ambulance, or police vehicle with siren or flashing lights is it illegal to follow?",
+      "options": [
+        "Within 150 feet",
+        "Within 300 feet",
+        "Within 100 feet",
+        "Within 500 feet"
+      ],
+      "a": "Within 300 feet"
+    },
+    {
+      "q": "What is the maximum speed of Neighborhood Electric Vehicles (NEVs) and Low-Speed Vehicles (LSVs)?",
+      "options": [
+        "35 mph (allowed on roads up to 45 mph)",
+        "25 mph (restricted from roads with speed limits over 35 mph)",
+        "20 mph (restricted from roads over 25 mph)",
+        "30 mph (allowed on any city street)"
+      ],
+      "a": "25 mph (restricted from roads with speed limits over 35 mph)"
+    },
+    {
+      "q": "At night, what front light must a bicycle have?",
+      "options": [
+        "A red light visible from 200 feet",
+        "A white light visible from 300 feet",
+        "A yellow light visible from 100 feet",
+        "A flashing white light visible from 500 feet"
+      ],
+      "a": "A white light visible from 300 feet"
+    },
+    {
+      "q": "At night, from how far away must a bicycle's rear red reflector or light be visible?",
+      "options": [
+        "100 feet",
+        "500 feet",
+        "300 feet",
+        "200 feet"
+      ],
+      "a": "500 feet"
+    },
+    {
+      "q": "Is it legal for motorcycles to share lanes with cars (lane splitting) in California?",
+      "options": [
+        "Yes, lane splitting is legal in California",
+        "No, except during declared highway emergencies",
+        "Yes, but only on city streets under 25 mph",
+        "No, it is illegal on all California roads"
+      ],
+      "a": "Yes, lane splitting is legal in California"
+    },
+    {
+      "q": "When a school bus flashes red lights on the opposite side of a divided or multilane highway (two or more lanes in each direction), must you stop?",
+      "options": [
+        "Yes, all traffic in every lane must stop",
+        "No, you do not need to stop on the other side of a divided or multilane highway",
+        "Yes, unless you are in the far-right lane",
+        "No, only commercial trucks must stop"
+      ],
+      "a": "No, you do not need to stop on the other side of a divided or multilane highway"
+    },
+    {
+      "q": "What is the penalty for failing to stop for a school bus with flashing red lights?",
+      "options": [
+        "A $500 fine and mandatory 30-day impound",
+        "1 point on your record with no suspension",
+        "A $100 warning ticket only",
+        "Up to a $1,000 fine and your driving privilege could be suspended for 1 year"
+      ],
+      "a": "Up to a $1,000 fine and your driving privilege could be suspended for 1 year"
+    },
+    {
+      "q": "What is the speed limit in a blind intersection (no stop signs at any corner and blocked view)?",
+      "options": [
+        "20 mph",
+        "25 mph",
+        "10 mph",
+        "15 mph"
+      ],
+      "a": "15 mph"
+    },
+    {
+      "q": "What is the speed limit within 100 feet of a railroad crossing when you cannot see the tracks for 400 feet in both directions?",
+      "options": [
+        "10 mph",
+        "25 mph",
+        "20 mph",
+        "15 mph"
+      ],
+      "a": "15 mph"
+    },
+    {
+      "q": "When a warning device or person signals a train is coming, at least how far from the nearest track must you stop?",
+      "options": [
+        "At least 15 feet",
+        "At least 10 feet",
+        "At least 50 feet",
+        "At least 5 feet"
+      ],
+      "a": "At least 15 feet"
+    },
+    {
+      "q": "What is true about traffic fines in highway construction/maintenance zones when workers are present and in Safety Enhanced-Double Fine Zones?",
+      "options": [
+        "Fines are reduced by half on weekends",
+        "Fines are unchanged unless a collision occurs",
+        "Fines are doubled",
+        "Only speeding fines are doubled"
+      ],
+      "a": "Fines are doubled"
+    },
+    {
+      "q": "How far ahead should you scan the road to spot hazards early?",
+      "options": [
+        "At least 30 seconds ahead",
+        "At least 3 seconds ahead",
+        "At least 10 seconds ahead",
+        "At least 5 seconds ahead"
+      ],
+      "a": "At least 10 seconds ahead"
+    },
+    {
+      "q": "If you must drive in a heavy rainstorm or snowstorm and cannot see farther than 100 feet ahead, what is the maximum safe speed?",
+      "options": [
+        "25 mph",
+        "30 mph",
+        "15 mph",
+        "45 mph"
+      ],
+      "a": "30 mph"
+    },
+    {
+      "q": "How much should you reduce your speed on a wet road, on packed snow, and on ice?",
+      "options": [
+        "Wet road: by half; packed snow: to 15 mph; ice: to 10 mph",
+        "Reduce by 5 mph for all three conditions",
+        "Wet road: by 15 mph; packed snow: by 10 mph; ice: to 10 mph",
+        "Wet road: by 5 to 10 mph; packed snow: by half; ice: to no more than 5 mph"
+      ],
+      "a": "Wet road: by 5 to 10 mph; packed snow: by half; ice: to no more than 5 mph"
+    },
+    {
+      "q": "If your vehicle starts to hydroplane, what should you do?",
+      "options": [
+        "Slow down gradually and do NOT use the brakes",
+        "Slam firmly on the brakes to regain traction",
+        "Shift into reverse immediately",
+        "Steer sharply left and right to push water away"
+      ],
+      "a": "Slow down gradually and do NOT use the brakes"
+    },
+    {
+      "q": "If you start to skid on a slippery surface, which direction should you turn the steering wheel?",
+      "options": [
+        "Hold it completely straight while braking hard",
+        "Turn sharply toward oncoming traffic",
+        "Opposite the direction of the skid",
+        "In the direction of the skid"
+      ],
+      "a": "In the direction of the skid"
+    },
+    {
+      "q": "If you have a tire blowout, what should you NOT do?",
+      "options": [
+        "Hold the steering wheel with both hands",
+        "Pull off the road once stabilized",
+        "Do not brake suddenly or abruptly take your foot off the accelerator",
+        "Gradually release the accelerator"
+      ],
+      "a": "Do not brake suddenly or abruptly take your foot off the accelerator"
+    },
+    {
+      "q": "If your vehicle stalls on railroad tracks with a train approaching and lights flashing, which way should you run after exiting?",
+      "options": [
+        "Away from the tracks diagonally in the direction the train is coming from",
+        "Straight sideways perpendicular to the tracks",
+        "Back toward your vehicle to grab personal items",
+        "Directly down the tracks away from the train"
+      ],
+      "a": "Away from the tracks diagonally in the direction the train is coming from"
+    },
+    {
+      "q": "How should you handle oncoming headlights that are too bright at night?",
+      "options": [
+        "Flash your high beams back until they dim theirs",
+        "Close one eye and drive near the center divider",
+        "Look toward the right edge of your lane and watch the vehicle out of the corner of your eye",
+        "Stare directly at the center of the oncoming lights"
+      ],
+      "a": "Look toward the right edge of your lane and watch the vehicle out of the corner of your eye"
+    },
+    {
+      "q": "When you see a vehicle with one headlight approaching at night, what should you do?",
+      "options": [
+        "Move toward the left lane immediately",
+        "Drive as far to the right as possible (it could be a motorcycle, bicycle, or car missing a headlight)",
+        "Flash your emergency flashers",
+        "Speed up to pass it quickly"
+      ],
+      "a": "Drive as far to the right as possible (it could be a motorcycle, bicycle, or car missing a headlight)"
+    },
+    {
+      "q": "What should you do during a law enforcement traffic break?",
+      "options": [
+        "Come to a complete stop in the lane immediately",
+        "Turn on emergency flashers, slow to the officer's speed, and do NOT pass the patrol vehicle",
+        "Ignore it unless sirens are also sounding",
+        "Pass the weaving patrol car carefully on the right"
+      ],
+      "a": "Turn on emergency flashers, slow to the officer's speed, and do NOT pass the patrol vehicle"
+    },
+    {
+      "q": "What is the cargo flag requirement when a load extends more than 4 feet behind your vehicle's rear bumper?",
+      "options": [
+        "No flag is required under 6 feet",
+        "A white reflective triangle",
+        "A 6-inch yellow ribbon only",
+        "A 12-inch red or fluorescent orange square flag (or two red lights at night)"
+      ],
+      "a": "A 12-inch red or fluorescent orange square flag (or two red lights at night)"
+    },
+    {
+      "q": "Where on a vehicle may stickers or signs legally be placed without blocking your view?",
+      "options": [
+        "Across the bottom strip of the entire windshield",
+        "Directly behind the rearview mirror up to 12 inches wide",
+        "Anywhere on the driver's side windshield as long as it is clear",
+        "7-inch square on lower passenger windshield or rear window corner; 5-inch square on lower driver's windshield or center-top for a toll tag"
+      ],
+      "a": "7-inch square on lower passenger windshield or rear window corner; 5-inch square on lower driver's windshield or center-top for a toll tag"
+    },
+    {
+      "q": "What should you do when approaching a funeral procession led by a traffic officer?",
+      "options": [
+        "Pass on the shoulder using hazard lights",
+        "Do not interfere; it has the right-of-way",
+        "Yield only if they have red flashing roof lights",
+        "Merge between procession cars if your exit is near"
+      ],
+      "a": "Do not interfere; it has the right-of-way"
+    },
+    {
+      "q": "How must children under 2 years old (under 40 lbs and under 3 ft 4 in) be secured in California?",
+      "options": [
+        "In either front or rear seat facing forward",
+        "In a forward-facing booster seat in the front seat",
+        "With a regular lap belt in the rear seat",
+        "In a rear-facing child passenger restraint system (never in front of an active airbag)"
+      ],
+      "a": "In a rear-facing child passenger restraint system (never in front of an active airbag)"
+    },
+    {
+      "q": "At what age or height may a child transition from a child passenger restraint system to a regular safety belt?",
+      "options": [
+        "At least 5 years old OR 40 pounds",
+        "At least 10 years old OR 5 feet tall",
+        "At least 8 years old OR at least 4 feet 9 inches tall",
+        "At least 6 years old OR 4 feet tall"
+      ],
+      "a": "At least 8 years old OR at least 4 feet 9 inches tall"
+    },
+    {
+      "q": "How far from the steering wheel airbag cover should drivers sit (measured from center of steering wheel to breastbone)?",
+      "options": [
+        "At least 15 inches",
+        "At least 10 inches",
+        "At least 6 inches",
+        "At least 20 inches"
+      ],
+      "a": "At least 10 inches"
+    },
+    {
+      "q": "What is California's law about leaving a child unattended in a vehicle?",
+      "options": [
+        "Illegal for any child under 10 unless supervised by an adult 18+",
+        "Illegal only when outdoor temperature exceeds 85°F",
+        "Illegal for a child age 6 or younger unless supervised by someone at least 12 years old",
+        "Allowed if a window is cracked 2 inches for under 10 minutes"
+      ],
+      "a": "Illegal for a child age 6 or younger unless supervised by someone at least 12 years old"
+    },
+    {
+      "q": "When is a minor legally allowed to use a cell phone while driving in California?",
+      "options": [
+        "When using hands-free Bluetooth",
+        "When stopped at a red light",
+        "To follow GPS directions by tapping the screen",
+        "Only to make a call for emergency assistance"
+      ],
+      "a": "Only to make a call for emergency assistance"
+    },
+    {
+      "q": "What is the legal BAC limit for drivers 21 years old or older in California?",
+      "options": [
+        "0.01% or higher",
+        "0.10% or higher",
+        "0.08% or higher",
+        "0.05% or higher"
+      ],
+      "a": "0.08% or higher"
+    },
+    {
+      "q": "What is the legal BAC limit for drivers under 21 years old in California?",
+      "options": [
+        "0.02% or higher",
+        "0.05% or higher",
+        "0.04% or higher",
+        "0.01% or higher"
+      ],
+      "a": "0.01% or higher"
+    },
+    {
+      "q": "What is the legal BAC limit for a driver of ANY age who is on DUI probation?",
+      "options": [
+        "0.05% or higher",
+        "0.01% or higher",
+        "0.04% or higher",
+        "0.08% or higher"
+      ],
+      "a": "0.01% or higher"
+    },
+    {
+      "q": "How long does a DUI conviction remain on your California driver's record?",
+      "options": [
+        "3 years",
+        "5 years",
+        "7 years",
+        "10 years"
+      ],
+      "a": "10 years"
+    },
+    {
+      "q": "If you refuse to take a blood, breath, or urine test when suspected of DUI, what happens?",
+      "options": [
+        "You receive a 30-day warning",
+        "You receive a $100 fine with no suspension",
+        "Nothing happens unless you are convicted in court",
+        "DMV will suspend or revoke your driving privilege for 1 year"
+      ],
+      "a": "DMV will suspend or revoke your driving privilege for 1 year"
+    },
+    {
+      "q": "Where may an OPEN container of alcohol be kept in a passenger vehicle?",
+      "options": [
+        "Behind the front passenger seat",
+        "In the center console if capped",
+        "Inside the locked glove box",
+        "In the trunk or a place where passengers do not sit (never in the glove box)"
+      ],
+      "a": "In the trunk or a place where passengers do not sit (never in the glove box)"
+    },
+    {
+      "q": "Does California's DUI law treat prescription and over-the-counter drugs differently from illegal drugs?",
+      "options": [
+        "Only controlled substances can result in DUI",
+        "Yes, over-the-counter cold medicines are always exempt",
+        "No, the law does not distinguish between them if they impair your ability to drive safely",
+        "Yes, prescription drugs are exempt if prescribed by a doctor"
+      ],
+      "a": "No, the law does not distinguish between them if they impair your ability to drive safely"
+    },
+    {
+      "q": "What are California's minimum liability insurance requirements?",
+      "options": [
+        "$15,000 single injury/death, $30,000 multiple injury/death, and $5,000 property damage",
+        "$50,000 single injury/death, $100,000 multiple injury/death, and $25,000 property damage",
+        "$30,000 single injury/death, $60,000 multiple injury/death, and $15,000 property damage",
+        "$25,000 single injury/death, $50,000 multiple injury/death, and $10,000 property damage"
+      ],
+      "a": "$30,000 single injury/death, $60,000 multiple injury/death, and $15,000 property damage"
+    },
+    {
+      "q": "When must you report a collision to the California DMV using Form SR 1?",
+      "options": [
+        "Within 24 hours only if police did not show up",
+        "Within 30 days only if you caused the crash",
+        "Within 10 days if damage exceeds $1,000 OR anyone was injured or killed (regardless of fault)",
+        "Only if property damage exceeds $5,000"
+      ],
+      "a": "Within 10 days if damage exceeds $1,000 OR anyone was injured or killed (regardless of fault)"
+    },
+    {
+      "q": "Within how many hours must you report a collision to law enforcement if anyone is injured or killed?",
+      "options": [
+        "Within 10 days",
+        "Within 48 hours",
+        "Within 12 hours",
+        "Within 24 hours"
+      ],
+      "a": "Within 24 hours"
+    },
+    {
+      "q": "What happens if you are in a collision without proper insurance coverage, even if it wasn't your fault?",
+      "options": [
+        "Your license is suspended for 30 days",
+        "Your driving privilege will be suspended for up to 4 years",
+        "Only the at-fault driver loses their license",
+        "You get a 1-point warning on your record"
+      ],
+      "a": "Your driving privilege will be suspended for up to 4 years"
+    },
+    {
+      "q": "For a minor with a provisional California driver's license, what are the nighttime and passenger restrictions during the first 12 months?",
+      "options": [
+        "No driving between 10 p.m. and 6 a.m., and no passengers under 18",
+        "No driving between midnight and 5 a.m., and maximum 1 passenger",
+        "No restrictions during the first 12 months if driving a family car",
+        "No driving between 11 p.m. and 5 a.m., and no passengers under 20 unless accompanied by a licensed parent/guardian or driver 25+"
+      ],
+      "a": "No driving between 11 p.m. and 5 a.m., and no passengers under 20 unless accompanied by a licensed parent/guardian or driver 25+"
+    },
+    {
+      "q": "How many supervised practice hours (including night hours) must a driver under 18 complete before taking the behind-the-wheel test?",
+      "options": [
+        "40 hours, including 10 hours at night",
+        "30 hours, including 5 hours at night",
+        "60 hours, including 15 hours at night",
+        "50 hours, including 10 hours at night, with a CA-licensed driver at least 25 years old"
+      ],
+      "a": "50 hours, including 10 hours at night, with a CA-licensed driver at least 25 years old"
+    },
+    {
+      "q": "How long must a minor hold an instruction permit before scheduling the behind-the-wheel drive test?",
+      "options": [
+        "At least 3 months",
+        "At least 12 months",
+        "At least 9 months",
+        "At least 6 months (or until turning 18)"
+      ],
+      "a": "At least 6 months (or until turning 18)"
+    }
+  ],
+  "hard": [
+    {
+      "q": "How many points on an adult's California driver's record can result in license suspension?",
+      "options": [
+        "6 points in 12 months, 9 points in 24 months, or 12 points in 36 months",
+        "5 points in 12 months, 8 points in 24 months, or 10 points in 36 months",
+        "3 points in 12 months, 5 points in 24 months, or 7 points in 36 months",
+        "4 points in 12 months, 6 points in 24 months, or 8 points in 36 months"
+      ],
+      "a": "4 points in 12 months, 6 points in 24 months, or 8 points in 36 months"
+    },
+    {
+      "q": "How often can you attend Traffic Violator School to mask a one-point citation from your insurance company?",
+      "options": [
+        "Twice in any 36-month period",
+        "Once in any 24-month period",
+        "Once in any 18-month period",
+        "Once in any 12-month period"
+      ],
+      "a": "Once in any 18-month period"
+    },
+    {
+      "q": "If you receive a DMV notice of proposed action against your license, how many days do you have to request an administrative hearing?",
+      "options": [
+        "5 days from being served, or 10 days from mailing",
+        "30 days from receipt",
+        "10 days from being served, or 14 days from the date the notice was mailed",
+        "15 days from being served, or 30 days from mailing"
+      ],
+      "a": "10 days from being served, or 14 days from the date the notice was mailed"
+    },
+    {
+      "q": "If a minor (first 12 months of provisional license) gets 2 at-fault collisions or traffic convictions (or one of each), what is the consequence?",
+      "options": [
+        "License is immediately revoked until age 18",
+        "Suspended for 6 months with 1 year probation",
+        "Cannot drive for 30 days unless a licensed adult at least 25 years old rides with them",
+        "Only required to retake the written test"
+      ],
+      "a": "Cannot drive for 30 days unless a licensed adult at least 25 years old rides with them"
+    },
+    {
+      "q": "If a minor gets 3 at-fault collisions or traffic convictions (or a combination) in the first 12 months, what happens?",
+      "options": [
+        "License is suspended for 30 days only",
+        "License is suspended for 2 years",
+        "License is suspended for 6 months and placed on probation for 1 year",
+        "Fined $500 with no suspension"
+      ],
+      "a": "License is suspended for 6 months and placed on probation for 1 year"
+    },
+    {
+      "q": "When a minor turns 18, do existing provisional restrictions, suspensions, or probation sentences automatically end?",
+      "options": [
+        "Only suspensions under 30 days are erased",
+        "No; turning 18 does not erase existing restrictions, suspensions, or probation sentences",
+        "Yes, except DUI suspensions",
+        "Yes, all DMV actions clear automatically on your 18th birthday"
+      ],
+      "a": "No; turning 18 does not erase existing restrictions, suspensions, or probation sentences"
+    },
+    {
+      "q": "For a locked-wheel skid, how should you brake with FOUR-wheel ABS vs. NON-ABS brakes?",
+      "options": [
+        "Four-wheel ABS: apply firm pressure; non-ABS: quickly pump the brakes",
+        "Four-wheel ABS: pump rapidly; non-ABS: hold firmly to the floor",
+        "Both systems require holding the emergency brake",
+        "Both systems require shifting to reverse"
+      ],
+      "a": "Four-wheel ABS: apply firm pressure; non-ABS: quickly pump the brakes"
+    },
+    {
+      "q": "How should you handle a locked-wheel skid with REAR-wheel ABS (common in light trucks)?",
+      "options": [
+        "Pull the parking brake immediately",
+        "Slam firmly down on the brake pedal until stopped",
+        "Turn sharply opposite the skid while accelerating",
+        "Ease up just enough to let front wheels roll so you can steer, stop braking, and steer into the skid"
+      ],
+      "a": "Ease up just enough to let front wheels roll so you can steer, stop braking, and steer into the skid"
+    },
+    {
+      "q": "How can you dry wet brakes after driving through deep water?",
+      "options": [
+        "Turn off the engine while coasting downhill",
+        "Drive in low gear without braking for 10 miles",
+        "Pump the parking brake repeatedly at high speed",
+        "Lightly press the accelerator and brake pedals at the same time until dry"
+      ],
+      "a": "Lightly press the accelerator and brake pedals at the same time until dry"
+    },
+    {
+      "q": "When driving in heavy fog or smoke, why should you use low-beam headlights instead of high beams?",
+      "options": [
+        "High beams overheat inside fog lamps",
+        "Low beams shine twice as far in fog",
+        "High-beam headlights reflect back off the fog/smoke and cause glare",
+        "High beams are illegal in California outside of mountains"
+      ],
+      "a": "High-beam headlights reflect back off the fog/smoke and cause glare"
+    },
+    {
+      "q": "In California, how far can cargo extend beyond the fenders on the left side and on the right side of a passenger vehicle?",
+      "options": [
+        "Not beyond the fenders on the left side; no more than 6 inches beyond on the right side",
+        "Not beyond either fender on either side",
+        "Up to 6 inches on both sides",
+        "Up to 12 inches on the right side and 6 inches on the left"
+      ],
+      "a": "Not beyond the fenders on the left side; no more than 6 inches beyond on the right side"
+    },
+    {
+      "q": "What is the penalty for abandoning or dumping an animal on a California highway?",
+      "options": [
+        "Fine of up to $1,000, up to 6 months in jail, or both",
+        "Fine of up to $2,500 and mandatory 1-year suspension",
+        "A $250 traffic citation only",
+        "1 point on your driver's record"
+      ],
+      "a": "Fine of up to $1,000, up to 6 months in jail, or both"
+    },
+    {
+      "q": "How long may your vehicle be impounded if an unlicensed person is caught driving it?",
+      "options": [
+        "7 days",
+        "60 days",
+        "14 days",
+        "30 days"
+      ],
+      "a": "30 days"
+    },
+    {
+      "q": "What happens to the driving privilege of a person aged 13 to 20 convicted of operating a BICYCLE under the influence of alcohol or drugs?",
+      "options": [
+        "Their driving privilege may be suspended or delayed for 1 year once eligible to drive",
+        "Only a $50 municipal fine applies",
+        "Nothing, because bicycles do not require a license",
+        "A 6-month delay applies only if a crash occurred"
+      ],
+      "a": "Their driving privilege may be suspended or delayed for 1 year once eligible to drive"
+    },
+    {
+      "q": "If you are under 21 and a PAS (preliminary alcohol screening) test shows a BAC of 0.05% or higher, what may happen?",
+      "options": [
+        "You receive only a 24-hour impound warning",
+        "The officer may require a breath or blood test, and you may be arrested for DUI and have your license suspended",
+        "You are automatically sentenced to 6 months in jail",
+        "Nothing happens unless the BAC reaches 0.08%"
+      ],
+      "a": "The officer may require a breath or blood test, and you may be arrested for DUI and have your license suspended"
+    },
+    {
+      "q": "What is California's 'Administrative Per Se' temporary license period after an officer takes your license during a DUI arrest?",
+      "options": [
+        "30 days",
+        "10 days",
+        "14 days",
+        "60 days"
+      ],
+      "a": "30 days"
+    },
+    {
+      "q": "After an officer gives you a temporary license during a DUI arrest, how many days do you have to request a DMV administrative hearing?",
+      "options": [
+        "5 days from the date of arrest",
+        "14 days from the date of arrest",
+        "30 days from the date of arrest",
+        "10 days from the date of arrest"
+      ],
+      "a": "10 days from the date of arrest"
+    },
+    {
+      "q": "On the handbook's BAC estimate table, roughly how much BAC is subtracted for each 40 minutes that lapse between drinks?",
+      "options": [
+        "0.02%",
+        "0.05%",
+        "0.03%",
+        "0.01%"
+      ],
+      "a": "0.01%"
+    },
+    {
+      "q": "When you are convicted of driving under the influence, what insurance proof certificate must you file with DMV?",
+      "options": [
+        "Form DL 62",
+        "SR 22 / SR 1P (California Insurance Proof Certificate)",
+        "Form DS 699",
+        "Form SR 1"
+      ],
+      "a": "SR 22 / SR 1P (California Insurance Proof Certificate)"
+    },
+    {
+      "q": "What happens if a driver gets a traffic ticket and fails to appear (FTA) in court?",
+      "options": [
+        "DMV may suspend your driving privilege until you appear, and the FTA goes on your driver's record",
+        "Nothing happens until you renew your license",
+        "The fine simply doubles after 6 months with no suspension",
+        "It only affects commercial driver's licenses"
+      ],
+      "a": "DMV may suspend your driving privilege until you appear, and the FTA goes on your driver's record"
+    },
+    {
+      "q": "What is the maximum penalty for assaulting a highway worker in a construction zone?",
+      "options": [
+        "Fine of up to $2,000 and imprisonment for up to 1 year",
+        "Fine of up to $1,000 and 30 days in jail",
+        "A 1-point violation and traffic school",
+        "Fine of up to $500 only"
+      ],
+      "a": "Fine of up to $2,000 and imprisonment for up to 1 year"
+    },
+    {
+      "q": "Under what three conditions may you overtake and pass a light rail vehicle or streetcar on the LEFT side?",
+      "options": [
+        "Anytime it is stopped at a crosswalk, on highways, or at night",
+        "Whenever there is no oncoming traffic within 200 feet",
+        "Tracks too close to the right side, on a one-way street, or when a traffic officer directs you",
+        "Never under any circumstances"
+      ],
+      "a": "Tracks too close to the right side, on a one-way street, or when a traffic officer directs you"
+    },
+    {
+      "q": "Which law enforcement officers are permitted in California to ask a driver or passenger about their immigration status?",
+      "options": [
+        "City police during felony stops only",
+        "Any California Highway Patrol officer",
+        "No officers at any level of government",
+        "Only federal law enforcement officers; state and local California officers are prohibited from asking"
+      ],
+      "a": "Only federal law enforcement officers; state and local California officers are prohibited from asking"
+    },
+    {
+      "q": "What is the minimum age for a minor to apply for a California Class C instruction permit?",
+      "options": [
+        "15½ years old",
+        "16 years old",
+        "14½ years old",
+        "15 years old"
+      ],
+      "a": "15½ years old"
+    },
+    {
+      "q": "How long must a minor wait before retaking a failed knowledge test vs. a failed behind-the-wheel drive test?",
+      "options": [
+        "Both require a 7-day wait",
+        "Knowledge test: 3 days; behind-the-wheel test: 7 days",
+        "Knowledge test: 14 days; behind-the-wheel test: 30 days",
+        "Knowledge test: 7 days; behind-the-wheel test: 14 days (not counting the day of failure)"
+      ],
+      "a": "Knowledge test: 7 days; behind-the-wheel test: 14 days (not counting the day of failure)"
+    },
+    {
+      "q": "How many attempts are allowed to pass the original California knowledge test before you must reapply?",
+      "options": [
+        "4 attempts",
+        "2 attempts",
+        "3 attempts",
+        "5 attempts"
+      ],
+      "a": "3 attempts"
+    },
+    {
+      "q": "For the behind-the-wheel drive test vehicle check, from how far away must the horn be audible?",
+      "options": [
+        "At least 200 feet",
+        "At least 100 feet",
+        "At least 500 feet",
+        "At least 50 feet"
+      ],
+      "a": "At least 200 feet"
+    },
+    {
+      "q": "For the behind-the-wheel drive test, what is the minimum required tire tread depth?",
+      "options": [
+        "At least 2/32-inch uniform tread depth",
+        "At least 1/8-inch uniform tread depth",
+        "At least 1/32-inch uniform tread depth (and no donut tire allowed)",
+        "At least 1/16-inch uniform tread depth"
+      ],
+      "a": "At least 1/32-inch uniform tread depth (and no donut tire allowed)"
+    },
+    {
+      "q": "When braking during a behind-the-wheel drive test, what minimum clearance is required between the brake pedal bottom and the floorboard?",
+      "options": [
+        "At least 3 inches",
+        "At least 2 inches",
+        "At least 1 inch",
+        "At least ½ inch"
+      ],
+      "a": "At least 1 inch"
+    },
+    {
+      "q": "Which vehicle technologies are NOT permitted during the California behind-the-wheel drive test?",
+      "options": [
+        "Automated parallel parking, lane departure, and adaptive cruise control",
+        "Cruise control is allowed but backup cameras are banned",
+        "Backup cameras and blind spot monitors",
+        "Power steering and ABS brakes"
+      ],
+      "a": "Automated parallel parking, lane departure, and adaptive cruise control"
+    },
+    {
+      "q": "In a straight-line backing maneuver, how far should you back up and how close to the curb?",
+      "options": [
+        "5 vehicle lengths within 2 feet of the curb",
+        "3 vehicle lengths while remaining within 3 feet of the curb",
+        "2 vehicle lengths within 18 inches of the curb",
+        "1 vehicle length within 12 inches of the curb"
+      ],
+      "a": "3 vehicle lengths while remaining within 3 feet of the curb"
+    },
+    {
+      "q": "When starting to parallel park, about how much space should you leave alongside the vehicle in front of the parking space?",
+      "options": [
+        "About 4 feet",
+        "About 6 inches",
+        "About 2 feet between your vehicle and the vehicle beside you",
+        "About 5 feet"
+      ],
+      "a": "About 2 feet between your vehicle and the vehicle beside you"
+    },
+    {
+      "q": "When an oncoming vehicle's right turn signal is on as you prepare to turn left, what should you do?",
+      "options": [
+        "Do not assume they are turning before reaching you; wait for them to start turning first",
+        "Turn left immediately since they signaled first",
+        "Flash your lights to confirm their turn",
+        "Proceed because turning vehicles always yield"
+      ],
+      "a": "Do not assume they are turning before reaching you; wait for them to start turning first"
+    },
+    {
+      "q": "What is the maximum speed limit when driving through a safety zone or near a pedestrian waiting for a trolley?",
+      "options": [
+        "10 mph maximum",
+        "15 mph maximum",
+        "5 mph maximum",
+        "Never drive through a safety zone under any condition"
+      ],
+      "a": "Never drive through a safety zone under any condition"
+    },
+    {
+      "q": "If you get into an uninsured collision and lose your license for up to 4 years, when can you regain it using SR 22/SR 1P?",
+      "options": [
+        "After 6 months",
+        "After 30 days",
+        "During the last 3 years of the suspension if you maintain SR 22/SR 1P",
+        "Only after the full 4 years expire"
+      ],
+      "a": "During the last 3 years of the suspension if you maintain SR 22/SR 1P"
+    },
+    {
+      "q": "What are the four exceptions to a minor's provisional license restrictions (requiring a signed note)?",
+      "options": [
+        "Church, evening jobs, college visits, or emergency car repairs",
+        "Any trip under 10 miles with verbal parent permission",
+        "Sports practice, grocery shopping, tutoring, or visiting grandparents",
+        "Medical need (physician), school/school activity (principal/dean), work (employer), or immediate family member (parent/guardian)"
+      ],
+      "a": "Medical need (physician), school/school activity (principal/dean), work (employer), or immediate family member (parent/guardian)"
+    },
+    {
+      "q": "On a divided highway with 4 or more lanes in one direction, which lanes may a vehicle towing a trailer use?",
+      "options": [
+        "Any lane except the HOV lane",
+        "All three right lanes",
+        "Only the far-left passing lane when passing",
+        "The two lanes farthest to the right (or the far-right/slower lane if marked)"
+      ],
+      "a": "The two lanes farthest to the right (or the far-right/slower lane if marked)"
+    },
+    {
+      "q": "For bicycles riding at night, what pedal/shoe/ankle reflector visibility distance is required?",
+      "options": [
+        "White or yellow reflectors visible from 200 feet",
+        "Red reflectors visible from 100 feet",
+        "Yellow reflectors visible from 300 feet",
+        "White reflectors visible from 500 feet"
+      ],
+      "a": "White or yellow reflectors visible from 200 feet"
+    },
+    {
+      "q": "Which type of vehicle has a specific rule in the handbook warning that blind pedestrians rely on sound to detect them?",
+      "options": [
+        "Hybrid or electric vehicles",
+        "Large diesel trucks",
+        "Motorcycles with lane splitting",
+        "Golf carts and NEVs"
+      ],
+      "a": "Hybrid or electric vehicles"
+    },
+    {
+      "q": "When a physician treats a patient age 14 or older for a medical condition such as a lapse of consciousness, what are they required to do in California?",
+      "options": [
+        "Confiscate the patient's driver's license",
+        "Notify the patient's insurance company immediately",
+        "Report only if the patient drives professionally",
+        "Report the patient to the DMV"
+      ],
+      "a": "Report the patient to the DMV"
+    }
+  ]
+}
