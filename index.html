@@ -1027,20 +1027,31 @@
                 if (!everyoneFinished) return;
 
 
-                // In survival mode when only 1 player remains alive, continue their rounds automatically with no reward modal or RPS tiebreaker
+                // In survival mode when only 1 player remains alive after the round ends, award +3 bonus pts per remaining heart and end the match
                 if (room.subMode === 'versus_survival' && alivePlayers.length === 1) {
+                    if (room.lastPlayerStandingBonusApplied) return;
                     const updatedPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
-                    Object.keys(updatedPlayers).forEach(id => {
-                        updatedPlayers[id].roundStreak = 0;
-                        updatedPlayers[id].roundScore = 0;
-                        updatedPlayers[id].cycleStep = 0;
-                        updatedPlayers[id].pendingBonusChoice = false;
-                        updatedPlayers[id].pendingBonusHard = false;
-                        updatedPlayers[id].finishedRound = updatedPlayers[id].forfeited ? true : (updatedPlayers[id].lives <= 0);
-                    });
+                    const survivor = updatedPlayers[alivePlayers[0].id];
+                    const heartsLeft = Math.max(0, Number(survivor?.lives || 0));
+                    const bonusPoints = heartsLeft * 3;
+                    if (survivor) {
+                        survivor.totalScore = (survivor.totalScore || 0) + bonusPoints;
+                    }
+                    const finalPlayersArr = Object.values(updatedPlayers);
+                    const maxScore = Math.max(...finalPlayersArr.map(p => p.totalScore || 0));
+                    const winners = finalPlayersArr.filter(p => (p.totalScore || 0) === maxScore);
                     transaction.update(roomRef, {
-                        status: 'playing',
-                        currentRound: (room.currentRound || 1) + 1,
+                        status: 'gameover',
+                        winnerId: winners[0] ? winners[0].id : (survivor ? survivor.id : null),
+                        winnerIds: winners.map(p => p.id),
+                        isTie: winners.length > 1,
+                        lastPlayerStandingBonusApplied: true,
+                        lastPlayerStandingBonus: {
+                            playerId: survivor ? survivor.id : null,
+                            playerName: survivor ? (survivor.name || 'Player') : 'Player',
+                            hearts: heartsLeft,
+                            bonusPoints: bonusPoints
+                        },
                         roundWinnerId: null,
                         tiebreakerPlayers: [],
                         rpsChoices: {},
@@ -1333,6 +1344,8 @@
                 const effectiveDiff = (newSubMode === 'versus_survival') ? 'all' : (newDifficulty || 'all');
                 transaction.update(roomRef, {
                     status: 'playing',
+                    lastPlayerStandingBonusApplied: false,
+                    lastPlayerStandingBonus: null,
                     subMode: newSubMode || 'versus_survival',
                     category: newCategory || 'all',
                     categories: Array.isArray(newCategories) && newCategories.length ? newCategories : [newCategory || 'all'],
@@ -1448,7 +1461,7 @@
             .nav-brand { font-size: 1.25rem; }
             .nav-controls { gap: 0.4rem; width: 100%; justify-content: flex-start; }
             .nav-controls button { padding: 0.5rem 0.7rem; font-size: 0.82rem; border-radius: 7px; }
-            #streak-counter { font-size: 0.85rem; }
+            #streak-counter { font-size: 0.85rem; white-space: nowrap; }
         }
         button { background-color: var(--accent-purple); color: white; border: none; padding: 0.8rem 1.25rem; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
         button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
@@ -1779,14 +1792,14 @@
     <header>
         <div class="nav-brand">DJ's Trivia Party</div>
         <div class="nav-controls">
-            <span id="streak-counter">🔥 Streak: 0</span>
+            <span id="streak-counter" class="hidden">🔥 Streak: 0</span>
             <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
-            <button type="button" id="update-app-btn" class="btn-secondary">↻ Update App</button>
             <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
             <button type="button" id="options-btn" class="btn-secondary">☰ Options</button>
             <button id="chat-btn">💬 Global Chat</button>
             <button id="leaderboard-btn">Leaderboard</button>
             <button id="home-btn" class="hidden">Home</button>
+            <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Update App" title="Update App" style="width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; margin-left: auto;">↻</button>
         </div>
     </header>
 
@@ -2054,6 +2067,16 @@
                 <h2 id="question-text">Loading Question...</h2>
                 <ul id="answer-options"></ul>
                 <p id="feedback-text" style="font-weight: bold; text-align: center; min-height: 1.5em;"></p>
+                <div id="question-source-wrap" class="hidden" style="text-align: center; margin: 0.45rem 0 0.75rem;">
+                    <button type="button" id="toggle-source-btn" class="btn-secondary" style="padding: 0.4rem 0.9rem; font-size: 0.85rem; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px;">📖 Source</button>
+                    <div id="question-source-card" class="hidden" style="margin-top: 0.6rem; background: #0f172a; border: 1px solid var(--accent-gold); border-radius: 10px; padding: 0.9rem 1rem; text-align: left; color: #e2e8f0; line-height: 1.5; font-size: 0.9rem;">
+                        <div id="question-source-meta" style="color: var(--accent-gold); font-weight: 700; font-size: 0.8rem; margin-bottom: 0.4rem;"></div>
+                        <div id="question-source-quote" style="color: #cbd5e1; font-style: italic;"></div>
+                        <div style="margin-top: 0.65rem; text-align: right;">
+                            <button type="button" id="close-source-btn" class="btn-secondary" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;">Hide Source</button>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Inline Bonus Hard Life Choice (after 3 Easy + 2 Medium) -->
                 <div id="inline-bonus-choice-panel" class="hidden" style="background: #0f172a; padding: 1.25rem; border-radius: 12px; border: 2px solid var(--accent-gold); text-align: center; margin-top: 0.75rem;">
@@ -2145,6 +2168,7 @@
                 </div>
 
                 <h2 id="results-headline">Run Complete!</h2>
+                <div id="last-player-standing-banner" class="hidden" style="width: 100%; max-width: 560px; background: rgba(250, 204, 21, 0.12); border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 10px; padding: 0.65rem 0.9rem; font-weight: 700; font-size: 0.95rem; text-align: center;"></div>
                 <div id="score-summary">
                     <div class="stat-box">
                         <span class="stat-value" id="final-score">0</span>
@@ -2589,7 +2613,6 @@
                         <input type="checkbox" id="options-alert-invites-toggle" checked>
                     </label>
                 </div>
-                <p style="font-size: 0.82rem; color: #94a3b8; margin: 0.5rem 0 0; line-height: 1.45;">OFF by default (opt-in). Shows high-level status updates only (never scores, streaks, or question numbers) with no timers or auto-skips.</p>
                 <p id="options-alerts-status" style="font-size: 0.8rem; color: var(--accent-gold); margin: 0.35rem 0 0; min-height: 1.1em;"></p>
             </div>
 
@@ -2629,6 +2652,12 @@
                 </div>
             </div>
 
+            <div id="options-guide-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
+                <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Game Guide</div>
+                <button type="button" id="open-game-guide-btn" style="width: 100%; background-color: var(--accent-purple); margin-bottom: 0.35rem;">📖 Open Game Guide</button>
+                <p style="font-size: 0.8rem; color: #94a3b8; margin: 0; line-height: 1.4;">Quick reference for modes, scoring, rewards, milestones, categories, and settings.</p>
+            </div>
+
             <div id="options-clear-data-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
                 <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Local Data</div>
                 <button type="button" id="options-clear-data-btn" style="width: 100%; background-color: #7f1d1d; color: #fecaca; border: 1px solid #ef4444;">Clear My Local Data</button>
@@ -2640,6 +2669,68 @@
             </div>
 
             <button type="button" id="close-options-btn" class="btn-secondary" style="width: 100%;">Close Options</button>
+        </div>
+    </div>
+
+
+    <!-- GAME GUIDE MODAL -->
+    <div id="game-guide-modal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left;">
+            <h2 style="text-align: center; color: var(--accent-gold); margin-bottom: 0.25rem;">📖 Game Guide</h2>
+            <p style="margin: 0 0 1.15rem; color: #94a3b8; text-align: center; font-size: 0.9rem;">DJ's Trivia Party — quick reference booklet</p>
+
+            <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-purple); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 0.85rem;">
+                <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Game Modes</h3>
+                <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
+                    <li><strong>Survival (Solo):</strong> 3 lives, progressive Easy → Medium → Hard questions.</li>
+                    <li><strong>Arcade (Solo):</strong> Standard score-building run for the Global Hall of Fame.</li>
+                    <li><strong>Local Versus (Pass &amp; Play):</strong> 2+ players on one device with randomized turn order; the starting player rotates each round in Survival mode.</li>
+                    <li><strong>Online Versus:</strong> Private room codes and shareable invite links with live sync.</li>
+                    <li><strong>Special Mode (3 Hearts):</strong> Round-based versus survival (Local &amp; Online) featuring Streak Shield, Sabotage, and Bonus Hard Life Choice. When only 1 player still has hearts remaining at the end of a round, they earn a <strong>Last Player Standing Bonus of +3 pts per remaining heart</strong> and the match ends.</li>
+                </ul>
+            </div>
+
+            <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-blue); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 0.85rem;">
+                <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Difficulty &amp; Scoring</h3>
+                <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
+                    <li><strong>Special Mode (3 Hearts):</strong> Easy = <strong>+1 pt</strong> (3 Qs), Medium = <strong>+2 pts</strong> (2 Qs), Hard = <strong>+3 pts</strong> (Bonus Hard / Sabotage).</li>
+                    <li><strong>Versus Arcade (Point Race):</strong> Easy = <strong>+10 pts</strong>, Medium = <strong>+15 pts</strong>, Hard = <strong>+20 pts</strong>. Default target score is <strong>100 pts</strong>.</li>
+                    <li><strong>Round Ties:</strong> Tied round leaders in Special Mode settle the round with a blind Rock-Paper-Scissors tiebreaker.</li>
+                </ul>
+            </div>
+
+            <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-gold); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 0.85rem;">
+                <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Round Winner Rewards (Special Mode)</h3>
+                <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
+                    <li><strong>🛡️ Streak Shield:</strong> Absorbs your next wrong answer without losing a heart or ending your round (even while sabotaged).</li>
+                    <li><strong>💣 Sabotage Opponent:</strong> Forces a target opponent's next <strong>2 questions</strong> to be <strong>Hard</strong> (the sabotaged player chooses the category).</li>
+                </ul>
+            </div>
+
+            <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-green); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 0.85rem;">
+                <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Milestones &amp; Streaks</h3>
+                <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
+                    <li><strong>Special Mode Cycle:</strong> After 3 Easy + 2 Medium correct answers, choose the <strong>Bonus Hard Life Choice</strong> (risk it for <strong>+1 heart &amp; +3 pts</strong>) or return to Easy.</li>
+                    <li><strong>Solo Milestone Routes:</strong> <strong>Safe Route</strong> (no risk/reward), <strong>Medium Gauntlet</strong> (5 Medium Qs for <strong>+50 pts</strong>), or <strong>Hard Gauntlet</strong> (5 Hard Qs for <strong>+1 Extra Life</strong>).</li>
+                    <li><strong>Versus Milestone Choice:</strong> <strong>Safe Route</strong> (continue turn) or <strong>Gauntlet</strong> (risk 1 life: 2 Hard Qs in a row = <strong>+1 Bonus Life</strong>).</li>
+                </ul>
+            </div>
+
+            <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-purple); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.1rem;">
+                <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Categories &amp; Options</h3>
+                <p style="margin: 0 0 0.45rem; color: #cbd5e1; font-size: 0.86rem; line-height: 1.45;">
+                    <strong>13 Categories:</strong> All Categories (Randomized Mix), Culinary Master, Medical Pro, Video Games: Old School, Video Games: New School, Science &amp; Technology, History &amp; Geography, Society &amp; Culture, Arts &amp; Literature, Film &amp; TV, General Knowledge, Sports, and <strong>CA DMV Permit Test</strong>.
+                </p>
+                <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.85rem; line-height: 1.45;">
+                    <li><strong>Alerts &amp; Notification Sound:</strong> Opt-in browser alerts showing high-level status only (no scores, streaks, or question numbers).</li>
+                    <li><strong>Per-Type Alert Toggles:</strong> Individually enable Nudges, Next round started, Reward turn, and Rematch invites.</li>
+                    <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
+                    <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
+                    <li><strong>Recent Opponents &amp; Clear My Local Data:</strong> Locally stored quick-invite list and two-step inline data reset.</li>
+                </ul>
+            </div>
+
+            <button type="button" id="close-game-guide-btn" class="btn-secondary" style="width: 100%;">Close Game Guide</button>
         </div>
     </div>
 
@@ -2659,6 +2750,18 @@
                 </div>
                 <p style="font-size: 0.78rem; color: #94a3b8; margin: 0.3rem 0 0.5rem;">Stored privately on this device only (never sent to Firebase).</p>
                 <div id="profile-history-list" class="history-list"></div>
+            </div>
+
+            <div id="profile-dmv-review-section" class="hidden" style="background: #0f172a; border: 1px solid var(--accent-gold); border-radius: 10px; padding: 0.85rem; margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                    <h3 id="profile-dmv-review-heading" style="margin: 0; font-size: 0.98rem; color: var(--accent-gold);">DMV Review (0)</h3>
+                    <label for="dmv-review-enabled-toggle" style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; color: #e2e8f0; cursor: pointer; user-select: none;">
+                        <input type="checkbox" id="dmv-review-enabled-toggle" checked style="width: 16px; height: 16px; accent-color: #22c55e; cursor: pointer;">
+                        <span>Save missed DMV questions</span>
+                    </label>
+                </div>
+                <p id="profile-dmv-review-note" style="font-size: 0.78rem; color: #94a3b8; margin: 0.35rem 0 0.65rem;">Saved only on this device (never synced to Firebase or other players).</p>
+                <div id="profile-dmv-review-list" style="display: flex; flex-direction: column; gap: 0.7rem; max-height: 280px; overflow-y: auto; padding-right: 0.15rem;"></div>
             </div>
 
             <div style="display: flex; gap: 1rem;">
@@ -2829,6 +2932,7 @@
             questionText.textContent = 'Bonus Hard Life Choice';
             answerOptions.innerHTML = '';
             feedbackText.textContent = '';
+            resetQuestionSourceUI();
             const victimPanel = document.getElementById('inline-victim-sabotage-panel');
             if (victimPanel) victimPanel.classList.add('hidden');
             const bonusPanel = document.getElementById('inline-bonus-choice-panel');
@@ -2845,6 +2949,7 @@
             questionText.textContent = 'Sabotage Active — Choose Your Category';
             answerOptions.innerHTML = '';
             feedbackText.textContent = '';
+            resetQuestionSourceUI();
             const bonusPanel = document.getElementById('inline-bonus-choice-panel');
             if (bonusPanel) bonusPanel.classList.add('hidden');
             const victimPanel = document.getElementById('inline-victim-sabotage-panel');
@@ -2881,6 +2986,7 @@
         let localRoundWinnerIndex = null;
         let localRoundStartingIndex = 0;
         let localTransitionTimerId = null;
+        let localLastPlayerStandingBonus = null;
         let localTiebreakerIndices = [];
         function clearLocalTransitionTimer() {
             if (localTransitionTimerId !== null) {
@@ -2927,6 +3033,299 @@
         const livesDisplay = document.getElementById('lives-display');
         const questionCountDisplay = document.getElementById('question-count-display');
         const streakCounter = document.getElementById('streak-counter');
+
+        function syncStreakCounterVisibility() {
+            if (!streakCounter) return;
+            const gameEl = document.getElementById('game-container');
+            const isGameVisible = Boolean(gameEl && !gameEl.classList.contains('hidden'));
+            streakCounter.classList.toggle('hidden', !isGameVisible);
+        }
+
+        (function initStreakCounterVisibilityObserver() {
+            const gameEl = document.getElementById('game-container');
+            if (gameEl && typeof MutationObserver !== 'undefined') {
+                const observer = new MutationObserver(syncStreakCounterVisibility);
+                observer.observe(gameEl, { attributes: true, attributeFilter: ['class'] });
+            }
+            syncStreakCounterVisibility();
+        })();
+
+        const questionSourceWrap = document.getElementById('question-source-wrap');
+        const toggleSourceBtn = document.getElementById('toggle-source-btn');
+        const questionSourceCard = document.getElementById('question-source-card');
+        const questionSourceMeta = document.getElementById('question-source-meta');
+        const questionSourceQuote = document.getElementById('question-source-quote');
+        const closeSourceBtn = document.getElementById('close-source-btn');
+
+        function resetQuestionSourceUI() {
+            if (!questionSourceWrap) return;
+            questionSourceWrap.classList.add('hidden');
+            if (questionSourceCard) questionSourceCard.classList.add('hidden');
+            if (toggleSourceBtn) toggleSourceBtn.textContent = '📖 Source';
+            if (questionSourceMeta) questionSourceMeta.textContent = '';
+            if (questionSourceQuote) questionSourceQuote.textContent = '';
+        }
+
+        function showQuestionSourceButton(qObj) {
+            if (isDmvPermitQuestion(qObj)) markDmvQuestionSeen(qObj);
+            if (!questionSourceWrap || !questionSourceCard || !toggleSourceBtn) return;
+            const src = qObj && qObj.source;
+            if (!src || !src.quote) {
+                resetQuestionSourceUI();
+                return;
+            }
+            const handbook = src.handbook || "California Driver's Handbook (DL 600, rev. 6/2025)";
+            const sec = src.section ? ` · ${src.section}` : '';
+            const page = src.page ? `, p. ${src.page}` : '';
+            questionSourceMeta.textContent = `${handbook}${sec}${page}`;
+            questionSourceQuote.textContent = `"${src.quote}"`;
+            questionSourceCard.classList.add('hidden');
+            toggleSourceBtn.textContent = '📖 Source';
+            questionSourceWrap.classList.remove('hidden');
+        }
+
+        if (toggleSourceBtn && questionSourceCard) {
+            toggleSourceBtn.addEventListener('click', () => {
+                const isHidden = questionSourceCard.classList.contains('hidden');
+                questionSourceCard.classList.toggle('hidden', !isHidden);
+                toggleSourceBtn.textContent = isHidden ? 'Hide Source' : '📖 Source';
+            });
+        }
+        if (closeSourceBtn && questionSourceCard && toggleSourceBtn) {
+            closeSourceBtn.addEventListener('click', () => {
+                questionSourceCard.classList.add('hidden');
+                toggleSourceBtn.textContent = '📖 Source';
+            });
+        }
+
+        // Private, device-only CA DMV missed question tracker (never synced to Firebase)
+        const DMV_MISSED_KEY = 'dj_trivia_dmv_missed';
+        const DMV_REVIEW_ENABLED_KEY = 'dj_trivia_dmv_review_enabled';
+        const DMV_SEEN_KEY = 'dj_trivia_dmv_seen';
+        const profileDmvReviewSection = document.getElementById('profile-dmv-review-section');
+        const profileDmvReviewHeading = document.getElementById('profile-dmv-review-heading');
+        const profileDmvReviewNote = document.getElementById('profile-dmv-review-note');
+        const profileDmvReviewList = document.getElementById('profile-dmv-review-list');
+        const dmvReviewEnabledToggle = document.getElementById('dmv-review-enabled-toggle');
+
+        function isDmvReviewEnabled() {
+            try {
+                const raw = localStorage.getItem(DMV_REVIEW_ENABLED_KEY);
+                return raw === null ? true : raw === 'true';
+            } catch (e) {
+                return true;
+            }
+        }
+
+        function setDmvReviewEnabled(enabled) {
+            try {
+                localStorage.setItem(DMV_REVIEW_ENABLED_KEY, enabled ? 'true' : 'false');
+            } catch (e) {}
+        }
+
+        function isDmvCategorySeen() {
+            try {
+                return localStorage.getItem(DMV_SEEN_KEY) === '1';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function markDmvQuestionSeen(qObj) {
+            if (!isDmvPermitQuestion(qObj)) return false;
+            try {
+                localStorage.setItem(DMV_SEEN_KEY, '1');
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function normalizeDmvQuestionKey(qText) {
+            return String(qText || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function isDmvPermitQuestion(qObj) {
+            if (!qObj || typeof qObj !== 'object') return false;
+            const hasDmvSource = Boolean(
+                qObj.source &&
+                typeof qObj.source === 'object' &&
+                qObj.source.quote &&
+                /California Driver/i.test(String(qObj.source.handbook || ''))
+            );
+            return hasDmvSource || qObj.categoryTitle === 'CA DMV Permit Test';
+        }
+
+        function loadDmvMissedQuestions() {
+            try {
+                const raw = localStorage.getItem(DMV_MISSED_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveDmvMissedQuestions(list) {
+            try {
+                if (!Array.isArray(list) || list.length === 0) {
+                    localStorage.removeItem(DMV_MISSED_KEY);
+                } else {
+                    localStorage.setItem(DMV_MISSED_KEY, JSON.stringify(list));
+                }
+            } catch (e) {}
+        }
+
+        function recordDmvMissedQuestion(qObj, correctAnswer) {
+            if (!isDmvPermitQuestion(qObj)) return false;
+            markDmvQuestionSeen(qObj);
+            if (!isDmvReviewEnabled()) return false;
+            const qText = String(qObj.q || qObj.question || '').trim();
+            if (!qText) return false;
+            const key = normalizeDmvQuestionKey(qText);
+            const list = loadDmvMissedQuestions();
+            if (list.some(item => normalizeDmvQuestionKey(item.q) === key)) {
+                return false;
+            }
+            const src = qObj.source && typeof qObj.source === 'object'
+                ? {
+                    handbook: String(qObj.source.handbook || "California Driver's Handbook (DL 600, rev. 6/2025)"),
+                    section: String(qObj.source.section || ''),
+                    page: qObj.source.page || null,
+                    quote: String(qObj.source.quote || '')
+                }
+                : null;
+            list.unshift({
+                q: qText,
+                a: String(correctAnswer || qObj.a || '').trim(),
+                source: src,
+                savedAt: Date.now()
+            });
+            saveDmvMissedQuestions(list);
+            return true;
+        }
+
+        function removeDmvMissedQuestion(qText) {
+            const key = normalizeDmvQuestionKey(qText);
+            const nextList = loadDmvMissedQuestions().filter(item => normalizeDmvQuestionKey(item.q) !== key);
+            saveDmvMissedQuestions(nextList);
+            renderDmvReviewSection();
+        }
+
+        function renderDmvReviewSection() {
+            if (!profileDmvReviewSection || !profileDmvReviewList || !profileDmvReviewHeading) return;
+            const list = loadDmvMissedQuestions();
+            const seen = isDmvCategorySeen();
+            const enabled = isDmvReviewEnabled();
+            profileDmvReviewList.innerHTML = '';
+
+            if (!seen && list.length === 0) {
+                profileDmvReviewSection.classList.add('hidden');
+                profileDmvReviewHeading.textContent = 'DMV Review (0)';
+                return;
+            }
+
+            profileDmvReviewSection.classList.remove('hidden');
+            if (dmvReviewEnabledToggle) dmvReviewEnabledToggle.checked = enabled;
+
+            if (!enabled) {
+                profileDmvReviewHeading.textContent = 'DMV Review (Off)';
+                if (profileDmvReviewNote) {
+                    profileDmvReviewNote.textContent = list.length > 0
+                        ? 'Paused — already-saved items stay privately on this device until you turn this back ON.'
+                        : 'Paused — missed CA DMV questions will not be saved while this is OFF.';
+                }
+                profileDmvReviewList.classList.add('hidden');
+                return;
+            }
+
+            profileDmvReviewHeading.textContent = `DMV Review (${list.length})`;
+            if (profileDmvReviewNote) {
+                profileDmvReviewNote.textContent = list.length > 0
+                    ? 'Saved only on this device (never synced to Firebase or other players).'
+                    : 'No missed DMV questions saved yet. Saved only on this device.';
+            }
+            if (list.length === 0) {
+                profileDmvReviewList.classList.add('hidden');
+                return;
+            }
+            profileDmvReviewList.classList.remove('hidden');
+
+            list.forEach((item) => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 0.75rem 0.85rem;';
+
+                const qEl = document.createElement('div');
+                qEl.style.cssText = 'color: #f8fafc; font-weight: 700; font-size: 0.9rem; line-height: 1.4; margin-bottom: 0.4rem;';
+                qEl.textContent = item.q;
+                card.appendChild(qEl);
+
+                const aEl = document.createElement('div');
+                aEl.style.cssText = 'color: var(--accent-green); font-size: 0.85rem; line-height: 1.35; margin-bottom: 0.55rem;';
+                const aLabel = document.createElement('strong');
+                aLabel.textContent = 'Correct answer: ';
+                aEl.appendChild(aLabel);
+                aEl.appendChild(document.createTextNode(item.a || '—'));
+                card.appendChild(aEl);
+
+                const srcWrap = document.createElement('div');
+                let srcToggleBtn = null;
+                if (item.source && item.source.quote) {
+                    const srcCard = document.createElement('div');
+                    srcCard.className = 'hidden';
+                    srcCard.style.cssText = 'background: #0f172a; border: 1px solid var(--accent-gold); border-radius: 8px; padding: 0.6rem 0.75rem; margin-bottom: 0.55rem; font-size: 0.82rem; line-height: 1.45;';
+
+                    const metaEl = document.createElement('div');
+                    metaEl.style.cssText = 'color: var(--accent-gold); font-weight: 700; font-size: 0.76rem; margin-bottom: 0.25rem;';
+                    const hb = item.source.handbook || "California Driver's Handbook (DL 600, rev. 6/2025)";
+                    const sec = item.source.section ? ` · ${item.source.section}` : '';
+                    const pg = item.source.page ? `, p. ${item.source.page}` : '';
+                    metaEl.textContent = `${hb}${sec}${pg}`;
+                    srcCard.appendChild(metaEl);
+
+                    const quoteEl = document.createElement('div');
+                    quoteEl.style.cssText = 'color: #cbd5e1; font-style: italic;';
+                    quoteEl.textContent = `"${item.source.quote}"`;
+                    srcCard.appendChild(quoteEl);
+
+                    srcToggleBtn = document.createElement('button');
+                    srcToggleBtn.type = 'button';
+                    srcToggleBtn.className = 'btn-secondary';
+                    srcToggleBtn.style.cssText = 'padding: 0.3rem 0.65rem; font-size: 0.78rem; border: 1px solid var(--accent-gold); color: var(--accent-gold);';
+                    srcToggleBtn.textContent = '📖 Source';
+                    srcToggleBtn.addEventListener('click', () => {
+                        const isHidden = srcCard.classList.contains('hidden');
+                        srcCard.classList.toggle('hidden', !isHidden);
+                        srcToggleBtn.textContent = isHidden ? 'Hide Source' : '📖 Source';
+                    });
+
+                    srcWrap.appendChild(srcCard);
+                    card.appendChild(srcWrap);
+                }
+
+                const actions = document.createElement('div');
+                actions.style.cssText = 'display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; justify-content: flex-end;';
+                if (srcToggleBtn) actions.appendChild(srcToggleBtn);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'btn-secondary';
+                removeBtn.style.cssText = 'padding: 0.3rem 0.7rem; font-size: 0.78rem; background: #14532d; color: #dcfce7; border: 1px solid #22c55e;';
+                removeBtn.textContent = 'Got It — Remove';
+                removeBtn.addEventListener('click', () => removeDmvMissedQuestion(item.q));
+                actions.appendChild(removeBtn);
+
+                card.appendChild(actions);
+                profileDmvReviewList.appendChild(card);
+            });
+        }
+
+        if (dmvReviewEnabledToggle) {
+            dmvReviewEnabledToggle.addEventListener('change', () => {
+                setDmvReviewEnabled(Boolean(dmvReviewEnabledToggle.checked));
+                renderDmvReviewSection();
+            });
+        }
         const tierBadge = document.getElementById('tier-badge');
         const activeCategoryBadge = document.getElementById('active-category-badge');
         const questionText = document.getElementById('question-text');
@@ -3650,15 +4049,20 @@
                 }
             }
         }
+        const optionsInstallSection = document.getElementById('options-install-section');
         const optionsInstallBtn = document.getElementById('options-install-btn');
         const optionsInstallHint = document.getElementById('options-install-hint');
         const optionsShareBtn = document.getElementById('options-share-btn');
         const optionsShareStatus = document.getElementById('options-share-status');
+        const APP_INSTALLED_KEY = 'dj_trivia_app_installed';
 
         let deferredInstallPrompt = null;
 
         function isStandaloneApp() {
+            let storedInstalled = false;
+            try { storedInstalled = localStorage.getItem(APP_INSTALLED_KEY) === '1'; } catch (e) {}
             return Boolean(
+                storedInstalled ||
                 (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
                 window.navigator.standalone === true
             );
@@ -3672,10 +4076,12 @@
         function updateInstallAppUI() {
             if (!optionsInstallBtn || !optionsInstallHint) return;
             if (isStandaloneApp()) {
+                if (optionsInstallSection) optionsInstallSection.classList.add('hidden');
                 optionsInstallBtn.classList.add('hidden');
-                optionsInstallHint.textContent = 'Already installed on this device.';
+                optionsInstallHint.textContent = '';
                 return;
             }
+            if (optionsInstallSection) optionsInstallSection.classList.remove('hidden');
             if (deferredInstallPrompt) {
                 optionsInstallBtn.classList.remove('hidden');
                 optionsInstallHint.textContent = 'Install for quick, full-screen access from your Home Screen.';
@@ -3697,6 +4103,7 @@
 
         window.addEventListener('appinstalled', () => {
             deferredInstallPrompt = null;
+            try { localStorage.setItem(APP_INSTALLED_KEY, '1'); } catch (e) {}
             updateInstallAppUI();
         });
 
@@ -4288,6 +4695,7 @@
         profileBtn.addEventListener('click', () => {
             profileNameInput.value = window.getStoredUsername();
             renderProfileMatchHistory();
+            renderDmvReviewSection();
             profileModal.classList.remove('hidden');
         });
         closeProfileBtn.addEventListener('click', () => profileModal.classList.add('hidden'));
@@ -5150,6 +5558,8 @@
             versusConfigScreen.classList.add('hidden');
             dashboard.classList.remove('hidden');
             homeBtn.classList.add('hidden');
+            syncStreakCounterVisibility();
+            resetQuestionSourceUI();
         }
 
 
@@ -5583,6 +5993,7 @@
             questionCountDisplay.textContent = questionCount;
             awaitingAnswer = true;
             feedbackText.textContent = '';
+            resetQuestionSourceUI();
             nextBtn.disabled = true;
             nextBtn.textContent = 'Next Question';
 
@@ -5801,6 +6212,7 @@
                 });
 
 
+                recordDmvMissedQuestion(currentQuestionObj, correctAnswer);
                 currentStreak = 0;
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
@@ -5821,6 +6233,7 @@
                     feedbackText.textContent = "✗ Wrong Answer! Streak reset.";
                 }
             }
+            showQuestionSourceButton(currentQuestionObj);
 
 
             if (gauntletTargetCount > 0) {
@@ -5864,6 +6277,8 @@
             runSummarySection.classList.remove('hidden');
             resultsScreen.classList.remove('hidden');
             homeBtn.classList.remove('hidden');
+            const lpsBannerSolo = document.getElementById('last-player-standing-banner');
+            if (lpsBannerSolo) lpsBannerSolo.classList.add('hidden');
             document.getElementById('final-standings-container').classList.add('hidden');
             document.getElementById('rematch-controls-panel').classList.add('hidden');
             currentMatchHistoryPayload = {
@@ -6088,6 +6503,7 @@
                 questionText.textContent = "You've locked in your streak for this round! Waiting for remaining players to finish...";
                 answerOptions.innerHTML = '';
                 feedbackText.textContent = '';
+                resetQuestionSourceUI();
                 return;
             }
 
@@ -6104,6 +6520,7 @@
             hideInlineTurnChoicePanels();
             awaitingAnswer = true;
             feedbackText.textContent = '';
+            resetQuestionSourceUI();
             nextBtn.disabled = true;
             nextBtn.textContent = 'Next Question';
 
@@ -6182,6 +6599,10 @@
 
             if (!res) return;
 
+            if (!isCorrect) {
+                recordDmvMissedQuestion(currentQuestionObj, correctAnswer);
+            }
+
             if (isCorrect) {
                 feedbackText.style.color = "var(--accent-green)";
                 if (isSpecial) {
@@ -6209,6 +6630,7 @@
                     : `✗ Streak ended at ${res.updatedPlayer.roundStreak}! Waiting for other players...`;
                 nextBtn.disabled = true;
             }
+            showQuestionSourceButton(currentQuestionObj);
         }
 
 
@@ -6802,6 +7224,16 @@
             document.getElementById('results-headline').textContent = isTie
                 ? `🤝 Match Tie: ${tiedNames}!`
                 : `🏆 ${winner.name} Wins the Match!`;
+            const lpsBannerOnline = document.getElementById('last-player-standing-banner');
+            if (lpsBannerOnline) {
+                const lps = roomData.lastPlayerStandingBonus;
+                if (lps && lps.bonusPoints > 0) {
+                    lpsBannerOnline.textContent = `+${lps.bonusPoints} Last Player Standing Bonus (${lps.hearts} ${lps.hearts === 1 ? 'heart' : 'hearts'} × 3) — ${lps.playerName || winner.name}`;
+                    lpsBannerOnline.classList.remove('hidden');
+                } else {
+                    lpsBannerOnline.classList.add('hidden');
+                }
+            }
             document.getElementById('final-score-label').textContent = isTie ? 'Tied Winning Score' : `${winner.name}'s Score`;
             document.getElementById('final-score').textContent = displayScore;
             document.getElementById('final-streak').textContent = winner.maxStreak || 0;
@@ -6894,6 +7326,7 @@
             clearLocalTransitionTimer();
             vsCurrentTurn = 0;
             localRoundStartingIndex = 0;
+            localLastPlayerStandingBonus = null;
             vsWinnerIndex = null;
             vsWinnerIndices = [];
             vsIsTie = false;
@@ -7086,6 +7519,7 @@
 
             awaitingAnswer = true;
             feedbackText.textContent = '';
+            resetQuestionSourceUI();
             nextBtn.disabled = true;
 
 
@@ -7341,9 +7775,21 @@
 
             // All alive players finished the round
             if (alivePlayers.length === 1) {
-                // Only 1 player remains alive: auto-continue next round with no reward modal or RPS tiebreaker
-                setTimeout(() => {
-                    startNextLocalSurvivalRound(`${alivePlayers[0].name} is the last player standing — keep going!`);
+                // Only 1 player remains alive: award +3 bonus points per remaining heart and end the match
+                localTransitionTimerId = setTimeout(() => {
+                    localTransitionTimerId = null;
+                    if (localCurrentRound !== expectedRound || localMatchStatus !== 'playing' || localLastPlayerStandingBonus) return;
+                    const survivor = alivePlayers[0];
+                    const heartsLeft = Math.max(0, Number(survivor.lives || 0));
+                    const bonusPoints = heartsLeft * 3;
+                    survivor.score = (survivor.score || 0) + bonusPoints;
+                    localLastPlayerStandingBonus = {
+                        playerName: survivor.name || 'Player',
+                        hearts: heartsLeft,
+                        bonusPoints: bonusPoints
+                    };
+                    updateLocalVersusScoreboardUI();
+                    endLocalVersusSurvivalWithTally();
                 }, 1200);
                 return;
             }
@@ -7404,6 +7850,7 @@
             if (isCorrect) {
                 buttonElement.classList.add('correct');
             } else {
+                recordDmvMissedQuestion(currentQuestionObj, correctAnswer);
                 buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
@@ -7458,6 +7905,7 @@
                     feedbackText.style.color = "var(--accent-green)";
                     feedbackText.textContent = `✓ Correct! (+${formatPtsLabel(ptsEarned)})${bonusNote} | Round: ${activePlayer.roundScore} | Total: ${activePlayer.score}`;
                     updateLocalVersusScoreboardUI();
+                    showQuestionSourceButton(currentQuestionObj);
                     nextBtn.disabled = false;
                 } else if (activePlayer.activePerks?.streakShield) {
                     activePlayer.activePerks.streakShield = false;
@@ -7471,6 +7919,7 @@
                         ? "🛡️ STREAK SHIELD ACTIVATED! Bonus Hard miss absorbed (free try) — looping back to Easy!"
                         : "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
                     updateLocalVersusScoreboardUI();
+                    showQuestionSourceButton(currentQuestionObj);
                     nextBtn.disabled = false;
                 } else {
                     if (wasBonusHard) {
@@ -7491,6 +7940,7 @@
                         ? `✗ Streak ended at ${activePlayer.roundStreak}! (-1 ❤️)`
                         : `✗ Streak ended at ${activePlayer.roundStreak}! Lives update when round winner is decided.`;
                     updateLocalVersusScoreboardUI();
+                    showQuestionSourceButton(currentQuestionObj);
                     await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} finished Round ${localCurrentRound} (Streak: ${activePlayer.roundStreak}).`);
                 }
                 return;
@@ -7523,6 +7973,7 @@
 
 
             updateLocalVersusScoreboardUI();
+            showQuestionSourceButton(currentQuestionObj);
 
 
             if (activePlayer.score >= vsTargetScore) {
@@ -7588,6 +8039,15 @@
             document.getElementById('results-headline').textContent = (vsIsTie && vsWinnerIndices.length > 1)
                 ? `🤝 Match Tie: ${tiedNames}!`
                 : `🏆 ${winner.name} Wins the Match!`;
+            const lpsBannerLocal = document.getElementById('last-player-standing-banner');
+            if (lpsBannerLocal) {
+                if (localLastPlayerStandingBonus && localLastPlayerStandingBonus.bonusPoints > 0) {
+                    lpsBannerLocal.textContent = `+${localLastPlayerStandingBonus.bonusPoints} Last Player Standing Bonus (${localLastPlayerStandingBonus.hearts} ${localLastPlayerStandingBonus.hearts === 1 ? 'heart' : 'hearts'} × 3) — ${localLastPlayerStandingBonus.playerName}`;
+                    lpsBannerLocal.classList.remove('hidden');
+                } else {
+                    lpsBannerLocal.classList.add('hidden');
+                }
+            }
             document.getElementById('final-score-label').textContent = (vsIsTie && vsWinnerIndices.length > 1)
                 ? 'Tied Winning Score'
                 : `${winner.name}'s Score`;
@@ -7635,6 +8095,25 @@
             lbCategoryFilter.value = currentCategory;
             setLeaderboardGroup('versus');
         }
+
+        // Game Guide modal open/close wiring
+        (function initGameGuideModal() {
+            const openBtn = document.getElementById('open-game-guide-btn');
+            const closeBtn = document.getElementById('close-game-guide-btn');
+            const guideModal = document.getElementById('game-guide-modal');
+            if (!openBtn || !closeBtn || !guideModal) return;
+            openBtn.addEventListener('click', () => {
+                guideModal.classList.remove('hidden');
+            });
+            closeBtn.addEventListener('click', () => {
+                guideModal.classList.add('hidden');
+            });
+            guideModal.addEventListener('click', (e) => {
+                if (e.target === guideModal) {
+                    guideModal.classList.add('hidden');
+                }
+            });
+        })();
     </script>
 </body>
 </html>

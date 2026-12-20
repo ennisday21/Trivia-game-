@@ -8,7 +8,13 @@
         "Yield to cross traffic without stopping",
         "STOP completely before entering the crosswalk or intersection"
       ],
-      "a": "STOP completely before entering the crosswalk or intersection"
+      "a": "STOP completely before entering the crosswalk or intersection",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 33,
+        "quote": "A red traffic signal light means STOP. You can turn right at a red light, if: There is not a NO TURN ON RED sign posted. You stop at the stop or limit line, yield for pedestrians, and turn when it is safe."
+      }
     },
     {
       "q": "What does a red arrow traffic signal mean?",
@@ -18,7 +24,13 @@
         "Turn right after a complete stop",
         "Yield and turn when traffic clears"
       ],
-      "a": "STOP and do not turn until a green light or green arrow appears"
+      "a": "STOP and do not turn until a green light or green arrow appears",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 33,
+        "quote": "Do not turn at a red arrow. Remain stopped until a green traffic signal light or green arrow appears."
+      }
     },
     {
       "q": "What does a flashing red traffic signal light mean?",
@@ -28,7 +40,13 @@
         "Do not enter the road",
         "Slow down and proceed without stopping"
       ],
-      "a": "Stop, then go when it is safe"
+      "a": "Stop, then go when it is safe",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 33,
+        "quote": "Flashing Red Light A flashing red signal light means STOP. After stopping, you may go when it is safe."
+      }
     },
     {
       "q": "What should you do when you see a solid yellow traffic signal light?",
@@ -38,7 +56,13 @@
         "Stop immediately regardless of distance",
         "Stop if you can do so safely, otherwise cross cautiously"
       ],
-      "a": "Stop if you can do so safely, otherwise cross cautiously"
+      "a": "Stop if you can do so safely, otherwise cross cautiously",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 33,
+        "quote": "When you see a yellow traffic signal light, stop, if you can do so safely. If you cannot stop safely, cautiously cross the intersection."
+      }
     },
     {
       "q": "What does a flashing yellow traffic signal light mean?",
@@ -48,7 +72,13 @@
         "Stop only for emergency vehicles",
         "Proceed with caution; slow down and be alert without stopping"
       ],
-      "a": "Proceed with caution; slow down and be alert without stopping"
+      "a": "Proceed with caution; slow down and be alert without stopping",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 34,
+        "quote": "Flashing Yellow Light A flashing yellow traffic signal light is a warning to PROCEED WITH CAUTION. Slow down and be alert."
+      }
     },
     {
       "q": "What does a flashing yellow arrow mean for a left turn?",
@@ -58,7 +88,13 @@
         "You may turn left after yielding to oncoming traffic and proceeding with caution",
         "You have a protected left turn"
       ],
-      "a": "You may turn left after yielding to oncoming traffic and proceeding with caution"
+      "a": "You may turn left after yielding to oncoming traffic and proceeding with caution",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 34,
+        "quote": "Flashing Yellow Arrow You can turn, but your turn is not protected from other traffic. Proceed to turn left after yielding to oncoming traffic and proceed with caution."
+      }
     },
     {
       "q": "What does a green arrow mean?",
@@ -68,7 +104,13 @@
         "Go in the direction the arrow points; it is a protected turn",
         "Proceed only after stopping first"
       ],
-      "a": "Go in the direction the arrow points; it is a protected turn"
+      "a": "Go in the direction the arrow points; it is a protected turn",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 34,
+        "quote": "Green Arrow A green arrow means GO in the direction the arrow is pointing. The green arrow allows you to make a protected turn."
+      }
     },
     {
       "q": "What must you do when a traffic light is not working?",
@@ -78,7 +120,13 @@
         "Stop as if there are STOP signs in all directions, then proceed cautiously",
         "Treat it as a flashing yellow light"
       ],
-      "a": "Stop as if there are STOP signs in all directions, then proceed cautiously"
+      "a": "Stop as if there are STOP signs in all directions, then proceed cautiously",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 34,
+        "quote": "Traffic Light Not Working When a traffic light is not working, stop as if the intersection is controlled by STOP signs in all directions. Then proceed cautiously when it is safe to do so."
+      }
     },
     {
       "q": "What does a flashing DON'T WALK or flashing raised hand pedestrian signal mean?",
@@ -88,7 +136,13 @@
         "You may begin crossing if no cars are visible",
         "Do not start crossing the street; the signal is about to change"
       ],
-      "a": "Do not start crossing the street; the signal is about to change"
+      "a": "Do not start crossing the street; the signal is about to change",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 35,
+        "quote": "Flashing DON'T WALK or Flashing Raised Hand Do not start crossing the street. The traffic signal light is about to change."
+      }
     },
     {
       "q": "When there are no pedestrian signals at an intersection, what should pedestrians obey?",
@@ -98,7 +152,13 @@
         "The vehicle traffic signals",
         "Only the closest STOP sign"
       ],
-      "a": "The vehicle traffic signals"
+      "a": "The vehicle traffic signals",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 35,
+        "quote": "No Pedestrian Signals If there are no pedestrian signals, obey the vehicle traffic signals."
+      }
     },
     {
       "q": "What do countdown numbers on a pedestrian signal indicate?",
@@ -108,7 +168,13 @@
         "How long the next red light will last",
         "The seconds remaining to finish crossing the street"
       ],
-      "a": "The seconds remaining to finish crossing the street"
+      "a": "The seconds remaining to finish crossing the street",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 35,
+        "quote": "Numbers The numbers count down the seconds left for crossing the street."
+      }
     },
     {
       "q": "What does a red YIELD sign tell you to do?",
@@ -118,7 +184,13 @@
         "No turns allowed at the intersection",
         "Slow down and be ready to stop to let vehicles, bicyclists, or pedestrians pass"
       ],
-      "a": "Slow down and be ready to stop to let vehicles, bicyclists, or pedestrians pass"
+      "a": "Slow down and be ready to stop to let vehicles, bicyclists, or pedestrians pass",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 35,
+        "quote": "Red YIELD Sign Slow down and be ready to stop to let any vehicle, bicyclist, or pedestrian pass before you proceed."
+      }
     },
     {
       "q": "What does a red circle with a red diagonal line through it mean?",
@@ -128,7 +200,13 @@
         "Temporary detour in effect",
         "Watch out for the hazard pictured ahead"
       ],
-      "a": "The action pictured inside the circle is prohibited"
+      "a": "The action pictured inside the circle is prohibited",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "Red Circle with a Red Line Through It The picture inside the circle shows what you cannot do and may be shown with words."
+      }
     },
     {
       "q": "What color and shape is a standard school zone sign?",
@@ -138,7 +216,13 @@
         "A round red sign",
         "A white rectangular sign"
       ],
-      "a": "A five-sided (pentagon) sign"
+      "a": "A five-sided (pentagon) sign",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "5-sided Sign You are near a school."
+      }
     },
     {
       "q": "What does a diamond-shaped warning sign indicate?",
@@ -148,7 +232,13 @@
         "Specific road conditions and dangers ahead",
         "Directions to the nearest freeway exit"
       ],
-      "a": "Specific road conditions and dangers ahead"
+      "a": "Specific road conditions and dangers ahead",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "Diamond-shaped Sign Warns you of specific road conditions and dangers ahead."
+      }
     },
     {
       "q": "What do white rectangular signs communicate?",
@@ -158,7 +248,13 @@
         "Hospital and gas station locations",
         "Important traffic rules you must obey"
       ],
-      "a": "Important traffic rules you must obey"
+      "a": "Important traffic rules you must obey",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "White Rectangular Sign Communicates many important rules you must obey."
+      }
     },
     {
       "q": "What sign tells you that you are approaching a railroad crossing?",
@@ -168,7 +264,13 @@
         "An orange diamond sign with arrows",
         "A blue and white triangular sign"
       ],
-      "a": "A yellow and black circular sign or X-shaped sign"
+      "a": "A yellow and black circular sign or X-shaped sign",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "Yellow and Black Circular Sign or X-shaped Sign You are approaching a railroad crossing."
+      }
     },
     {
       "q": "If you see a DO NOT ENTER and WRONG WAY sign, what does it mean?",
@@ -178,7 +280,13 @@
         "The road ahead is a toll road",
         "You are entering or driving against oncoming traffic"
       ],
-      "a": "You are entering or driving against oncoming traffic"
+      "a": "You are entering or driving against oncoming traffic",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "WRONG WAY Sign If you enter a roadway against traffic, DO NOT ENTER and WRONG WAY signs may be posted."
+      }
     },
     {
       "q": "If you are driving at night, what color do road reflectors shine in your headlights if you are going the wrong way?",
@@ -188,7 +296,13 @@
         "Blue",
         "Yellow"
       ],
-      "a": "Red"
+      "a": "Red",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 38,
+        "quote": "If you are driving at night, you will know you are going the wrong way if the road reflectors shine red in your headlights."
+      }
     },
     {
       "q": "What color and shape is a slow-moving vehicle emblem on the back of farm or road maintenance vehicles?",
@@ -198,7 +312,13 @@
         "A yellow and black circle",
         "A blue and white rectangle"
       ],
-      "a": "An orange and red triangle"
+      "a": "An orange and red triangle",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 45,
+        "quote": "Some slow-moving vehicles have an orange and red triangle on their back, such as road maintenance vehicles, which usually travel at 25 mph or less."
+      }
     },
     {
       "q": "What does a diamond-shaped placard on a truck indicate?",
@@ -208,7 +328,13 @@
         "The truck is an oversized agricultural vehicle",
         "The truck is permitted to use the HOV lane"
       ],
-      "a": "The truck is carrying hazardous loads that may be dangerous"
+      "a": "The truck is carrying hazardous loads that may be dangerous",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 50,
+        "quote": "Vehicles with Hazardous Loads A diamond-shaped sign on a truck means that the truck's load may be dangerous (gas, explosives, etc.)."
+      }
     },
     {
       "q": "What color crosswalk lines are often used for school crossings?",
@@ -218,7 +344,13 @@
         "Blue",
         "Orange"
       ],
-      "a": "Yellow"
+      "a": "Yellow",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 41,
+        "quote": "School crossings may have yellow crosswalk lines."
+      }
     },
     {
       "q": "What does a broken yellow center line next to your lane mean?",
@@ -228,7 +360,13 @@
         "You may pass if it is safe to do so",
         "The road is one-way"
       ],
-      "a": "You may pass if it is safe to do so"
+      "a": "You may pass if it is safe to do so",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 13,
+        "quote": "Broken Yellow Line A broken yellow line indicates you may pass if the broken line is next to your driving lane. Only pass when it is safe."
+      }
     },
     {
       "q": "What do single solid white lines mark?",
@@ -238,7 +376,13 @@
         "Bike lanes painted for buses only",
         "No-passing zones for oncoming traffic"
       ],
-      "a": "Traffic lanes going in the same direction, including one-way streets"
+      "a": "Traffic lanes going in the same direction, including one-way streets",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 13,
+        "quote": "Single Solid White Line A single solid white line marks traffic lanes going in the same direction. This includes one-way streets."
+      }
     },
     {
       "q": "What do broken white lines separate?",
@@ -248,7 +392,13 @@
         "Regular lanes from HOV lanes you cannot cross",
         "Traffic lanes traveling in the same direction"
       ],
-      "a": "Traffic lanes traveling in the same direction"
+      "a": "Traffic lanes traveling in the same direction",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 14,
+        "quote": "Broken White Lines Broken white lines separate traffic lanes on roads with two or more lanes in the same direction."
+      }
     },
     {
       "q": "What road surface symbol marks a carpool/HOV lane?",
@@ -258,7 +408,13 @@
         "A diamond symbol and the words Carpool Lane",
         "A solid yellow circle"
       ],
-      "a": "A diamond symbol and the words Carpool Lane"
+      "a": "A diamond symbol and the words Carpool Lane",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 16,
+        "quote": "The road surface in an HOV lane is marked with a diamond symbol and the words Carpool Lane."
+      }
     },
     {
       "q": "What does a white curb mean?",
@@ -268,7 +424,13 @@
         "Stop only long enough to pick up or drop off passengers",
         "Park for a limited time only"
       ],
-      "a": "Stop only long enough to pick up or drop off passengers"
+      "a": "Stop only long enough to pick up or drop off passengers",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "White: Stop only long enough to pick up or drop off passengers."
+      }
     },
     {
       "q": "What does a green curb mean?",
@@ -278,7 +440,13 @@
         "Park for a limited time posted on signs or painted on the curb",
         "Stop only to drop off passengers"
       ],
-      "a": "Park for a limited time posted on signs or painted on the curb"
+      "a": "Park for a limited time posted on signs or painted on the curb",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Green: Park for a limited time. The time limit may be posted on signs or painted on the curb."
+      }
     },
     {
       "q": "What does a red curb mean?",
@@ -288,7 +456,13 @@
         "No stopping, standing, or parking",
         "Limited 15-minute parking"
       ],
-      "a": "No stopping, standing, or parking"
+      "a": "No stopping, standing, or parking",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Red: No stopping, standing, or parking."
+      }
     },
     {
       "q": "What does a blue curb mean?",
@@ -298,7 +472,13 @@
         "Parking for a disabled person or driver carrying one with a special placard or plate",
         "Short-term passenger pickup"
       ],
-      "a": "Parking for a disabled person or driver carrying one with a special placard or plate"
+      "a": "Parking for a disabled person or driver carrying one with a special placard or plate",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Blue: Parking for a disabled person or someone driving a disabled person with a special placard or special license plate. — To learn more about disabled parking placards and license plates, visit dmv.ca.gov/disabled-personparking."
+      }
     },
     {
       "q": "What does a yellow curb mean?",
@@ -308,7 +488,13 @@
         "Carpool vehicle staging zone",
         "Long-term overnight parking"
       ],
-      "a": "Load and unload passengers and freight within the posted time limit"
+      "a": "Load and unload passengers and freight within the posted time limit",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Yellow: Load and unload passengers and freight. Do not stop longer than the time posted."
+      }
     },
     {
       "q": "Unless otherwise posted, what is the maximum speed limit on most California highways?",
@@ -318,7 +504,13 @@
         "70 mph",
         "75 mph"
       ],
-      "a": "65 mph"
+      "a": "65 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 67,
+        "quote": "Unless otherwise posted, the ideal maximum speed limit on most California highways is 65 mph."
+      }
     },
     {
       "q": "What is the speed limit in a business or residential district unless otherwise posted?",
@@ -328,7 +520,13 @@
         "15 mph",
         "35 mph"
       ],
-      "a": "25 mph"
+      "a": "25 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 52,
+        "quote": "The speed limit is 25 mph, unless otherwise posted."
+      }
     },
     {
       "q": "What is the speed limit in an alley in California?",
@@ -338,7 +536,13 @@
         "10 mph",
         "20 mph"
       ],
-      "a": "15 mph"
+      "a": "15 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "The speed limit in an alley is 15 mph."
+      }
     },
     {
       "q": "What is the speed limit within 500 feet of a school while children are outside or crossing the street?",
@@ -348,7 +552,13 @@
         "20 mph at all times of day",
         "25 mph (some school zones may be as low as 15 mph)"
       ],
-      "a": "25 mph (some school zones may be as low as 15 mph)"
+      "a": "25 mph (some school zones may be as low as 15 mph)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 50,
+        "quote": "The speed limit is 25 mph within 500 feet of a school while children are outside or crossing the street. Some school zones may have speed limits as low as 15 mph."
+      }
     },
     {
       "q": "What is California's Basic Speed Law?",
@@ -358,7 +568,13 @@
         "You may never drive faster than is safe for current road conditions",
         "You must always drive exactly the posted speed limit"
       ],
-      "a": "You may never drive faster than is safe for current road conditions"
+      "a": "You may never drive faster than is safe for current road conditions",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 67,
+        "quote": "In California, you may never drive faster than is safe for the current road conditions. This is known as the Basic Speed Law."
+      }
     },
     {
       "q": "At least how many feet before you turn should you start signaling?",
@@ -368,7 +584,13 @@
         "300 feet",
         "100 feet"
       ],
-      "a": "100 feet"
+      "a": "100 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 19,
+        "quote": "Start signaling 100 feet before the turn."
+      }
     },
     {
       "q": "How much space should you leave between your vehicle and a bicyclist when passing in the same lane?",
@@ -378,7 +600,13 @@
         "At least 10 feet",
         "At least 3 feet"
       ],
-      "a": "At least 3 feet"
+      "a": "At least 3 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 48,
+        "quote": "When you cannot change lanes to pass a bicyclist, allow at least three feet between your vehicle and the bicyclist. If you cannot give three feet of space, do not pass the cyclist until three feet of clearance can be given."
+      }
     },
     {
       "q": "What is the standard safe following distance rule recommended by the California Driver's Handbook?",
@@ -388,7 +616,13 @@
         "The three-second rule",
         "One car length per 20 mph"
       ],
-      "a": "The three-second rule"
+      "a": "The three-second rule",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 57,
+        "quote": "Use the three-second rule to ensure a safe following distance and avoid a collision."
+      }
     },
     {
       "q": "Which lane is referred to as the Number 1 Lane on a multilane road?",
@@ -398,7 +632,13 @@
         "The HOV shoulder lane",
         "The far-right lane"
       ],
-      "a": "The far-left (fast) lane"
+      "a": "The far-left (fast) lane",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 15,
+        "quote": "The left (or fast) lane is called the Number 1 Lane."
+      }
     },
     {
       "q": "Who has the right-of-way at both marked and unmarked crosswalks?",
@@ -408,7 +648,13 @@
         "Bicyclists only",
         "Vehicles going straight on a through road"
       ],
-      "a": "Pedestrians"
+      "a": "Pedestrians",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 41,
+        "quote": "Pedestrians have the right-of-way in marked or unmarked crosswalks."
+      }
     },
     {
       "q": "What must you do when an emergency vehicle approaches using a siren and red lights?",
@@ -418,7 +664,13 @@
         "Speed up to stay ahead of it",
         "Pull to the left shoulder regardless of traffic"
       ],
-      "a": "Drive to the right edge of the road and stop until it passes"
+      "a": "Drive to the right edge of the road and stop until it passes",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 45,
+        "quote": "Drive to the right edge of the road and stop until the emergency vehicle(s) have passed."
+      }
     },
     {
       "q": "What does the law require regarding headsets or earplugs while driving?",
@@ -428,7 +680,13 @@
         "It is illegal to wear a headset or earplugs in both ears while driving",
         "Only drivers under 18 are barred from wearing them"
       ],
-      "a": "It is illegal to wear a headset or earplugs in both ears while driving"
+      "a": "It is illegal to wear a headset or earplugs in both ears while driving",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 9,
+        "quote": "It is illegal to wear a headset or earplugs in both ears while driving."
+      }
     },
     {
       "q": "When driving a vehicle, when is it legal to drive using only your parking lights?",
@@ -438,7 +696,13 @@
         "At dusk before it is completely dark",
         "In light fog or drizzle"
       ],
-      "a": "It is illegal at all times"
+      "a": "It is illegal at all times",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "It is illegal to drive using only parking lights."
+      }
     },
     {
       "q": "If you must use your windshield wipers due to fog, rain, or snow, what lights must you turn on?",
@@ -448,7 +712,13 @@
         "Low-beam headlights",
         "Parking lights only"
       ],
-      "a": "Low-beam headlights"
+      "a": "Low-beam headlights",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "If you need to use your windshield wipers due to fog, rain, or snow, you must turn on your low-beam headlights."
+      }
     },
     {
       "q": "In a roundabout, which direction does traffic travel?",
@@ -458,7 +728,13 @@
         "Alternating by lane",
         "Counterclockwise"
       ],
-      "a": "Counterclockwise"
+      "a": "Counterclockwise",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 40,
+        "quote": "Travel in a counterclockwise direction."
+      }
     },
     {
       "q": "When you are stopped behind another vehicle, how much space should you leave?",
@@ -468,7 +744,13 @@
         "Enough space to see their rear wheels",
         "Enough space for two motorcycles"
       ],
-      "a": "Enough space to see their rear wheels"
+      "a": "Enough space to see their rear wheels",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 22,
+        "quote": "If stopping behind a vehicle, leave enough space to see their rear wheels."
+      }
     },
     {
       "q": "What must you do if you hit a parked car and cannot find the owner?",
@@ -478,7 +760,13 @@
         "Only report it if the damage looks over $1,000",
         "Leave a note with your name, phone number, and address, and report the collision to law enforcement"
       ],
-      "a": "Leave a note with your name, phone number, and address, and report the collision to law enforcement"
+      "a": "Leave a note with your name, phone number, and address, and report the collision to law enforcement",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 77,
+        "quote": "If you cannot find the owner, leave a note with your name, phone number, and address."
+      }
     },
     {
       "q": "What must you do if you are in a collision?",
@@ -488,7 +776,13 @@
         "Stop; leaving the scene is a hit-and-run",
         "Keep driving to the nearest gas station before stopping"
       ],
-      "a": "Stop; leaving the scene is a hit-and-run"
+      "a": "Stop; leaving the scene is a hit-and-run",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 77,
+        "quote": "Failing to stop or leaving the scene of an accident is called a hit-and-run."
+      }
     },
     {
       "q": "Which gas-powered vehicle exhaust gas is deadly and odorless?",
@@ -498,7 +792,13 @@
         "Carbon dioxide",
         "Carbon monoxide"
       ],
-      "a": "Carbon monoxide"
+      "a": "Carbon monoxide",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 71,
+        "quote": "All gas-powered vehicles produce carbon monoxide. Carbon monoxide is a deadly odorless gas released from a vehicle's exhaust pipe."
+      }
     },
     {
       "q": "When should you never start your gas-powered vehicle?",
@@ -508,7 +808,13 @@
         "With the headlights turned on",
         "Inside a garage with the door closed"
       ],
-      "a": "Inside a garage with the door closed"
+      "a": "Inside a garage with the door closed",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 71,
+        "quote": "Never start your vehicle inside the garage with the door closed."
+      }
     },
     {
       "q": "Which hand position is recommended for starting hand-to-hand (push/pull) steering?",
@@ -518,7 +824,13 @@
         "9 and 3 o'clock or 8 and 4 o'clock",
         "12 and 6 o'clock"
       ],
-      "a": "9 and 3 o'clock or 8 and 4 o'clock"
+      "a": "9 and 3 o'clock or 8 and 4 o'clock",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 9,
+        "quote": "Hand-to-Hand Steering (Push/Pull) To use this steering wheel method: 1. Start with your hands at 9 and 3 o'clock or 8 and 4 o'clock."
+      }
     },
     {
       "q": "What must you do with your cell phone if you are an adult driver who wants to use it?",
@@ -528,7 +840,13 @@
         "Use it only in hands-free mode and mounted where it does not block your view",
         "Hold it below the steering wheel while stopped at red lights"
       ],
-      "a": "Use it only in hands-free mode and mounted where it does not block your view"
+      "a": "Use it only in hands-free mode and mounted where it does not block your view",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 70,
+        "quote": "Adult drivers should only use a cell phone in hands-free mode when necessary."
+      }
     },
     {
       "q": "Where should the shoulder strap of a seat belt rest on your body?",
@@ -538,7 +856,13 @@
         "Loosely over your neck",
         "Across your shoulder and chest with little to no slack"
       ],
-      "a": "Across your shoulder and chest with little to no slack"
+      "a": "Across your shoulder and chest with little to no slack",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 65,
+        "quote": "Wear the shoulder harness across your shoulder and chest. There should be little to no slack."
+      }
     },
     {
       "q": "How should the lap belt of a seat belt be positioned?",
@@ -548,7 +872,13 @@
         "High across your stomach",
         "Loose enough to slide your hand under freely"
       ],
-      "a": "Snug and low across your hips"
+      "a": "Snug and low across your hips",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 65,
+        "quote": "Adjust the lap belt so that it is snug and lies low across your hips."
+      }
     },
     {
       "q": "What color are flashing lights on top of a school bus when you MUST stop from either direction (unless on a divided/multilane highway)?",
@@ -558,7 +888,13 @@
         "Flashing white strobe lights",
         "Flashing amber hazard lights"
       ],
-      "a": "Flashing red lights"
+      "a": "Flashing red lights",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "— When the bus flashes red lights (located at the top, front, and back of the bus), you must stop from either direction until the children are safely across the street and the lights stop flashing. Remain stopped while the red lights are flashing."
+      }
     },
     {
       "q": "What do flashing yellow lights on a school bus mean?",
@@ -568,7 +904,13 @@
         "The bus has broken down in the lane",
         "The bus is preparing to stop; slow down and prepare to stop"
       ],
-      "a": "The bus is preparing to stop; slow down and prepare to stop"
+      "a": "The bus is preparing to stop; slow down and prepare to stop",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 50,
+        "quote": "Stopped school buses and children crossing the street. — Some school buses flash yellow lights when preparing to stop to let children off the bus. The yellow flashing lights warn you to slow down and prepare to stop."
+      }
     },
     {
       "q": "Are you allowed to pass a vehicle stopped at a crosswalk?",
@@ -578,7 +920,13 @@
         "Yes, if there is a broken white line next to you",
         "Yes, as long as you stay under 15 mph"
       ],
-      "a": "No, because you may not be able to see a pedestrian crossing"
+      "a": "No, because you may not be able to see a pedestrian crossing",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 41,
+        "quote": "Do not pass a vehicle stopped at a crosswalk. You may not be able to see a pedestrian crossing the street."
+      }
     },
     {
       "q": "When turning right at a red light, what must you do before turning?",
@@ -588,7 +936,13 @@
         "Wait for the light to flash yellow",
         "Make a complete stop, yield to pedestrians, and ensure there is no NO TURN ON RED sign"
       ],
-      "a": "Make a complete stop, yield to pedestrians, and ensure there is no NO TURN ON RED sign"
+      "a": "Make a complete stop, yield to pedestrians, and ensure there is no NO TURN ON RED sign",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 18,
+        "quote": "Right Turn Against a Red Light You may turn right at a red light after a complete stop unless there is a NO TURN ON RED sign."
+      }
     },
     {
       "q": "Can you drive with an expired California driver's license?",
@@ -598,7 +952,13 @@
         "Yes, only within your home city",
         "No, it is against the law"
       ],
-      "a": "No, it is against the law"
+      "a": "No, it is against the law",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 4: Changing, Replacing, and Renewing Your Driver's License",
+        "page": 8,
+        "quote": "It is against the law to drive with an expired driver's license."
+      }
     },
     {
       "q": "Can you hang objects from your rearview mirror while driving?",
@@ -608,7 +968,13 @@
         "Yes, if they are smaller than 5 inches",
         "No, do not hang objects on the mirror that could block your view"
       ],
-      "a": "No, do not hang objects on the mirror that could block your view"
+      "a": "No, do not hang objects on the mirror that could block your view",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 53,
+        "quote": "windows that block your view. Do not hang objects on the mirror."
+      }
     },
     {
       "q": "Where should you stop at an intersection with a limit line?",
@@ -618,7 +984,13 @@
         "Behind the wide white limit line",
         "Directly on top of the limit line"
       ],
-      "a": "Behind the wide white limit line"
+      "a": "Behind the wide white limit line",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 18,
+        "quote": "Stop behind the limit line. A limit line is a wide white line that shows the drivers where to stop before an intersection or crosswalk."
+      }
     },
     {
       "q": "What is the maximum speed limit on a two-lane undivided California highway unless otherwise posted?",
@@ -628,7 +1000,13 @@
         "55 mph",
         "65 mph"
       ],
-      "a": "55 mph"
+      "a": "55 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 67,
+        "quote": "Unless otherwise posted, the ideal maximum speed limit on most California highways is 65 mph. It is 55 mph on a two-lane undivided highway and for vehicles towing trailers."
+      }
     },
     {
       "q": "What is the maximum speed limit for a vehicle towing a trailer in California unless otherwise posted?",
@@ -638,7 +1016,13 @@
         "65 mph",
         "45 mph"
       ],
-      "a": "55 mph"
+      "a": "55 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 67,
+        "quote": "Unless otherwise posted, the ideal maximum speed limit on most California highways is 65 mph. It is 55 mph on a two-lane undivided highway and for vehicles towing trailers."
+      }
     },
     {
       "q": "What is a common safe way to avoid staying in another driver's blind spot?",
@@ -648,7 +1032,13 @@
         "Turn on your high beams so they notice you",
         "Tap your horn every time you approach"
       ],
-      "a": "Avoid driving directly alongside other vehicles"
+      "a": "Avoid driving directly alongside other vehicles",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 58,
+        "quote": "Avoid driving directly alongside other vehicles."
+      }
     },
     {
       "q": "When approaching a crosswalk with flashing lights, what should you do?",
@@ -658,7 +1048,13 @@
         "Only yield if a crossing guard is present",
         "Stop only when the lights are actively flashing"
       ],
-      "a": "Look for pedestrians and be prepared to stop, whether or not the lights are flashing"
+      "a": "Look for pedestrians and be prepared to stop, whether or not the lights are flashing",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 41,
+        "quote": "Whether or not the lights are flashing, look for pedestrians and be prepared to stop."
+      }
     },
     {
       "q": "In California, is smoking allowed inside a vehicle when a minor is present?",
@@ -668,7 +1064,13 @@
         "Yes, as long as the minor is over age 12",
         "Yes, only for passengers in the back seat"
       ],
-      "a": "No, you can be fined for smoking when a minor is in the vehicle"
+      "a": "No, you can be fined for smoking when a minor is in the vehicle",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 52,
+        "quote": "Not smoke when a minor is in the vehicle. You can be fined."
+      }
     },
     {
       "q": "When is it safe to enter an intersection on a green light?",
@@ -678,7 +1080,13 @@
         "Only if you have enough space to cross completely before the light turns red",
         "Whenever pedestrians have already stepped onto the curb"
       ],
-      "a": "Only if you have enough space to cross completely before the light turns red"
+      "a": "Only if you have enough space to cross completely before the light turns red",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 39,
+        "quote": "It is against the law to stop or block an intersection where there is not enough space to completely cross before the traffic signal light turns red."
+      }
     },
     {
       "q": "When parking near a fire hydrant, how far away must your vehicle be?",
@@ -688,7 +1096,13 @@
         "At least 20 feet",
         "At least 10 feet"
       ],
-      "a": "At least 15 feet"
+      "a": "At least 15 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Within 15 feet of a fire hydrant or fire station driveway."
+      }
     },
     {
       "q": "When parking near a fire station driveway, how far away must you stay?",
@@ -698,7 +1112,13 @@
         "At least 15 feet",
         "At least 50 feet"
       ],
-      "a": "At least 15 feet"
+      "a": "At least 15 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Within 15 feet of a fire hydrant or fire station driveway."
+      }
     },
     {
       "q": "When parallel parking, how close to the curb should your vehicle end up?",
@@ -708,7 +1128,13 @@
         "Within 24 inches of the curb",
         "Parallel and within 18 inches of the curb"
       ],
-      "a": "Parallel and within 18 inches of the curb"
+      "a": "Parallel and within 18 inches of the curb",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 26,
+        "quote": "Your vehicle should now be parallel and within 18 inches of the curb."
+      }
     },
     {
       "q": "What should you do when you are stopped at a law enforcement traffic stop?",
@@ -718,7 +1144,13 @@
         "Keep driving until you reach your home driveway",
         "Turn on your right signal, pull onto the right shoulder, roll down your window, turn off your radio, and keep hands in clear view"
       ],
-      "a": "Turn on your right signal, pull onto the right shoulder, roll down your window, turn off your radio, and keep hands in clear view"
+      "a": "Turn on your right signal, pull onto the right shoulder, roll down your window, turn off your radio, and keep hands in clear view",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 29,
+        "quote": "Turn on your right turn signal to acknowledge that you see the officer. Move completely onto the right shoulder, even if in the carpool/HOV lane. Stop in a well-lit area when possible. Turn off your radio. Remain inside your vehicle unless directed to get out. The driver and all passengers should place their hands in clear view before the officer makes contact with them."
+      }
     },
     {
       "q": "What three documents must a driver produce when stopped by law enforcement?",
@@ -728,7 +1160,13 @@
         "Driver's license, passport, and smog certificate",
         "Driver's license, proof of insurance, and vehicle registration"
       ],
-      "a": "Driver's license, proof of insurance, and vehicle registration"
+      "a": "Driver's license, proof of insurance, and vehicle registration",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 30,
+        "quote": "The driver of a stopped vehicle must produce a driver's license, proof of insurance, and vehicle registration when stopped by law enforcement."
+      }
     },
     {
       "q": "At a railroad crossing, what must you do when red warning lights are flashing?",
@@ -738,7 +1176,13 @@
         "Look left and right and cross slowly if no train is visible",
         "Proceed as soon as the gate starts moving upward"
       ],
-      "a": "Stop and wait until the lights stop flashing, even if the gate rises"
+      "a": "Stop and wait until the lights stop flashing, even if the gate rises",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "Flashing red warning lights indicate you must stop and wait. Do not proceed over the railroad tracks until the red lights stop flashing, even if the gate rises."
+      }
     },
     {
       "q": "Can you stop your vehicle on railroad tracks while waiting for traffic ahead?",
@@ -748,7 +1192,13 @@
         "Yes, for up to 30 seconds",
         "No, never stop on railroad tracks"
       ],
-      "a": "No, never stop on railroad tracks"
+      "a": "No, never stop on railroad tracks",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 52,
+        "quote": "Never stop on the railroad tracks."
+      }
     },
     {
       "q": "Who has the right-of-way when a pedestrian is using a guide dog or white cane?",
@@ -758,7 +1208,13 @@
         "Only when the pedestrian signal says WALK",
         "Only when inside a painted crosswalk"
       ],
-      "a": "The blind pedestrian at all times"
+      "a": "The blind pedestrian at all times",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "Pedestrians Who Are Blind Pedestrians using guide dogs or white canes have the right-of-way at all times."
+      }
     },
     {
       "q": "Should you honk your horn at a blind pedestrian?",
@@ -768,7 +1224,13 @@
         "No, never honk your horn at a blind person",
         "Yes, two short taps when turning right"
       ],
-      "a": "No, never honk your horn at a blind person"
+      "a": "No, never honk your horn at a blind person",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "Do not honk your horn at a blind person."
+      }
     },
     {
       "q": "What does it mean to drive defensively around a tailgater behind you?",
@@ -778,7 +1240,13 @@
         "Maintain your course and speed, then merge right when safe to let them pass",
         "Weave slightly within your lane"
       ],
-      "a": "Maintain your course and speed, then merge right when safe to let them pass"
+      "a": "Maintain your course and speed, then merge right when safe to let them pass",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 57,
+        "quote": "Maintain your course and speed. Then, when safe to do so, merge right to change into another lane and allow the tailgater to pass."
+      }
     },
     {
       "q": "When you are being passed by another vehicle, what should you do?",
@@ -788,7 +1256,13 @@
         "Speed up so they cannot cut in front of you",
         "Allow the vehicle to pass by maintaining your lane position and speed"
       ],
-      "a": "Allow the vehicle to pass by maintaining your lane position and speed"
+      "a": "Allow the vehicle to pass by maintaining your lane position and speed",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 25,
+        "quote": "If a vehicle is passing you or signals that they plan on passing, allow the vehicle to pass. Maintain your lane position and your speed."
+      }
     }
   ],
   "medium": [
@@ -800,7 +1274,13 @@
         "Up to 500 feet",
         "Up to 300 feet"
       ],
-      "a": "Up to 200 feet"
+      "a": "Up to 200 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 16,
+        "quote": "You may only drive for 200 feet in the center left turn lane."
+      }
     },
     {
       "q": "How are the lines of a center left turn lane painted?",
@@ -810,7 +1290,13 @@
         "Two lines on each side: the inner line is broken and the outer line is solid",
         "A single broken white line on each side"
       ],
-      "a": "Two lines on each side: the inner line is broken and the outer line is solid"
+      "a": "Two lines on each side: the inner line is broken and the outer line is solid",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 16,
+        "quote": "It is marked on both sides by two painted lines. The inner line is broken and the outer line is solid."
+      }
     },
     {
       "q": "Within how many feet of an intersection may you enter a bicycle lane to make a right turn?",
@@ -820,7 +1306,13 @@
         "Within 500 feet",
         "Within 50 feet"
       ],
-      "a": "Within 200 feet"
+      "a": "Within 200 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 17,
+        "quote": "Turning (within 200 feet of an intersection)."
+      }
     },
     {
       "q": "At least how many seconds before changing lanes on a freeway should you signal?",
@@ -830,7 +1322,13 @@
         "At least 10 seconds",
         "At least 3 seconds"
       ],
-      "a": "At least 5 seconds"
+      "a": "At least 5 seconds",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "At least five seconds before you change lanes on a freeway."
+      }
     },
     {
       "q": "When exiting a highway, how far in advance should you signal once in the proper lane?",
@@ -840,7 +1338,13 @@
         "10 seconds (approximately 1,000 feet) before exiting",
         "2 seconds (approximately 100 feet) before exiting"
       ],
-      "a": "5 seconds (approximately 400 feet) before exiting"
+      "a": "5 seconds (approximately 400 feet) before exiting",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 23,
+        "quote": "When in the proper lane, signal five seconds (approximately 400 feet) before you exit."
+      }
     },
     {
       "q": "When may you make a left turn against a red light in California?",
@@ -850,7 +1354,13 @@
         "From a one-way street onto a one-way street, if no sign prohibits it",
         "At any intersection after midnight"
       ],
-      "a": "From a one-way street onto a one-way street, if no sign prohibits it"
+      "a": "From a one-way street onto a one-way street, if no sign prohibits it",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 22,
+        "quote": "Left turn from a one-way street onto a one-way street."
+      }
     },
     {
       "q": "While waiting to turn left in an intersection, how should you keep your front wheels pointed?",
@@ -860,7 +1370,13 @@
         "Turned slightly right toward the curb",
         "Turned to the left toward the target lane"
       ],
-      "a": "Straight ahead until it is safe to start your turn"
+      "a": "Straight ahead until it is safe to start your turn",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 19,
+        "quote": "Do not turn the steering wheel too soon and enter the lane of oncoming vehicles. — Keep your wheels pointed straight ahead until it is safe to start your turn."
+      }
     },
     {
       "q": "When turning left from a two-way street onto a one-way street with three or more lanes, where may you end your turn?",
@@ -870,7 +1386,13 @@
         "In any open lane going in your direction",
         "Only in the center lane"
       ],
-      "a": "In any open lane going in your direction"
+      "a": "In any open lane going in your direction",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 21,
+        "quote": "Left turn from a two-way street onto a one-way street."
+      }
     },
     {
       "q": "When making a right turn from a two-way street, where must you begin and end the turn?",
@@ -880,7 +1402,13 @@
         "Begin in the center lane if turning into a multilane road",
         "Begin and end in the lane closest to the right edge of the road"
       ],
-      "a": "Begin and end in the lane closest to the right edge of the road"
+      "a": "Begin and end in the lane closest to the right edge of the road",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 21,
+        "quote": "Begin and end the turn in the lane closest to the right edge of the road."
+      }
     },
     {
       "q": "When making a right turn onto a road with a dedicated right turn lane (that does not merge), must you stop for a red light controlling straight-through traffic?",
@@ -890,7 +1418,13 @@
         "Only if you signal for at least 5 seconds",
         "Yes, you must always come to a full stop first"
       ],
-      "a": "No, you may turn without stopping unless a light or sign on the right curb says otherwise"
+      "a": "No, you may turn without stopping unless a light or sign on the right curb says otherwise",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 19,
+        "quote": "Right Turn onto a Road with a Dedicated Lane A dedicated right turn lane does not merge into another lane and allows you to make a right turn without stopping. You may make your turn even if there is a red light for vehicles going straight through the intersection."
+      }
     },
     {
       "q": "In a residential district, when is a U-turn legal?",
@@ -900,7 +1434,13 @@
         "When no vehicles are approaching you within 200 feet (and no NO U-TURN sign is posted)",
         "Only if visibility is at least 100 feet"
       ],
-      "a": "When no vehicles are approaching you within 200 feet (and no NO U-TURN sign is posted)"
+      "a": "When no vehicles are approaching you within 200 feet (and no NO U-TURN sign is posted)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 20,
+        "quote": "In a residential district if no vehicles are approaching you within 200 feet."
+      }
     },
     {
       "q": "Where is a U-turn strictly prohibited?",
@@ -910,7 +1450,13 @@
         "Across a single set of double yellow lines",
         "On a green traffic arrow with no prohibiting sign"
       ],
-      "a": "At or on a railroad crossing, on a one-way street, or in front of a fire station"
+      "a": "At or on a railroad crossing, on a one-way street, or in front of a fire station",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 20,
+        "quote": "In front of a fire station. Never use a fire station driveway to turn around."
+      }
     },
     {
       "q": "In a business district, where are U-turns permitted?",
@@ -920,7 +1466,13 @@
         "Anywhere mid-block when traffic is clear",
         "Only at an intersection or on a divided highway where an opening is provided"
       ],
-      "a": "Only at an intersection or on a divided highway where an opening is provided"
+      "a": "Only at an intersection or on a divided highway where an opening is provided",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 20,
+        "quote": "In business districts (the part of a city or town where most offices and businesses are). — Except at an intersection, or on a divided highway where an opening has been provided."
+      }
     },
     {
       "q": "When may you cross double solid yellow lines?",
@@ -930,7 +1482,13 @@
         "Whenever you are passing a slow bicycle or truck",
         "Never under any circumstances"
       ],
-      "a": "To turn left into a driveway or private road, make a U-turn, use an HOV entrance on the left, or when signs direct you"
+      "a": "To turn left into a driveway or private road, make a U-turn, use an HOV entrance on the left, or when signs direct you",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 13,
+        "quote": "Turning left across a single set of double yellow lines to enter or exit a driveway or private road or make a U-turn."
+      }
     },
     {
       "q": "Two sets of double solid yellow lines spaced two or more feet apart represent what?",
@@ -940,7 +1498,13 @@
         "A center left turn lane",
         "A barrier that you may not drive on, over, turn left across, or U-turn across except at designated openings"
       ],
-      "a": "A barrier that you may not drive on, over, turn left across, or U-turn across except at designated openings"
+      "a": "A barrier that you may not drive on, over, turn left across, or U-turn across except at designated openings",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 13,
+        "quote": "Two sets of solid double yellow lines spaced two or more feet apart are considered a barrier. Do not drive on or over this barrier, make a left turn, or make a U-turn across it, except at designated openings."
+      }
     },
     {
       "q": "What do double solid white lines indicate?",
@@ -950,7 +1514,13 @@
         "A lane where passing is permitted on the right",
         "A lane barrier between a regular lane and a preferential lane (such as HOV) or near ramps; never cross them"
       ],
-      "a": "A lane barrier between a regular lane and a preferential lane (such as HOV) or near ramps; never cross them"
+      "a": "A lane barrier between a regular lane and a preferential lane (such as HOV) or near ramps; never cross them",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 14,
+        "quote": "Double Solid White Lines Double solid white lines indicate a lane barrier between a regular use and a preferential use lane, such as a carpool (HOV) lane."
+      }
     },
     {
       "q": "What is a yield line on the pavement?",
@@ -960,7 +1530,13 @@
         "A row of yellow squares marking a bus zone",
         "Diagonal white stripes showing parking space"
       ],
-      "a": "A line of solid white triangles pointing toward approaching vehicles showing where to yield or stop"
+      "a": "A line of solid white triangles pointing toward approaching vehicles showing where to yield or stop",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 14,
+        "quote": "Yield Line A yield line is a line of solid white triangles that shows approaching vehicles where to yield or stop."
+      }
     },
     {
       "q": "On a two-lane road where passing is unsafe, when MUST you use a turnout area or lane to let vehicles behind you pass?",
@@ -970,7 +1546,13 @@
         "When two or more vehicles are following you",
         "When driving slowly with five or more vehicles following you"
       ],
-      "a": "When driving slowly with five or more vehicles following you"
+      "a": "When driving slowly with five or more vehicles following you",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 16,
+        "quote": "You must use a turnout area or lane to let other vehicles pass when you are driving slowly on a two-lane road, where passing is unsafe, and there are five or more vehicles following you."
+      }
     },
     {
       "q": "When may you legally pass another vehicle on the right?",
@@ -980,7 +1562,13 @@
         "On a one-way street, an open highway with two or more lanes in your direction, or when the driver ahead is turning left",
         "Never in California"
       ],
-      "a": "On a one-way street, an open highway with two or more lanes in your direction, or when the driver ahead is turning left"
+      "a": "On a one-way street, an open highway with two or more lanes in your direction, or when the driver ahead is turning left",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 25,
+        "quote": "An open highway has two or more lanes going in your direction."
+      }
     },
     {
       "q": "To safely pass on a hill or curve, how far ahead must you be able to see?",
@@ -990,7 +1578,13 @@
         "At least 1 mile",
         "At least 200 feet"
       ],
-      "a": "At least one-third of a mile"
+      "a": "At least one-third of a mile",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 24,
+        "quote": "To safely pass, the hill or curve should be at least one-third of a mile ahead."
+      }
     },
     {
       "q": "Within how many feet of an intersection, bridge, tunnel, or railroad crossing is passing prohibited?",
@@ -1000,7 +1594,13 @@
         "Within 200 feet",
         "Within 50 feet"
       ],
-      "a": "Within 100 feet"
+      "a": "Within 100 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 24,
+        "quote": "Within 100 feet of an intersection, bridge, tunnel, railroad crossing, or other hazardous area."
+      }
     },
     {
       "q": "When entering or crossing traffic from a full stop, how large a gap do you need on city streets vs. on a highway?",
@@ -1010,7 +1610,13 @@
         "100 feet in both situations",
         "Half a block (about 150 feet) on city streets; a full block (about 300 feet) on highways"
       ],
-      "a": "Half a block (about 150 feet) on city streets; a full block (about 300 feet) on highways"
+      "a": "Half a block (about 150 feet) on city streets; a full block (about 300 feet) on highways",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 24,
+        "quote": "To merge, enter, or exit traffic, you need a space that is: Half a block on city streets, which is about 150 feet. A full block on the highway, which is about 300 feet."
+      }
     },
     {
       "q": "At an uncontrolled intersection (no STOP or YIELD signs) where two vehicles arrive at the exact same time, who has the right-of-way?",
@@ -1020,7 +1626,13 @@
         "The vehicle on your left",
         "The larger vehicle"
       ],
-      "a": "The vehicle, pedestrian, or bicyclist on your right"
+      "a": "The vehicle, pedestrian, or bicyclist on your right",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 39,
+        "quote": "Without STOP or YIELD signs: The vehicle that arrives to the intersection first has the right-of-way. However, if a vehicle, pedestrian, or bicyclist gets to the intersection at the same time as you, give the right-of-way to the vehicle, pedestrian, or bicyclist on your right."
+      }
     },
     {
       "q": "At a T-intersection without STOP or YIELD signs, who has the right-of-way?",
@@ -1030,7 +1642,13 @@
         "The vehicle turning left from the through road",
         "The vehicle on the terminating street turning right"
       ],
-      "a": "Vehicles, bicyclists, and pedestrians on the through road going straight"
+      "a": "Vehicles, bicyclists, and pedestrians on the through road going straight",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 39,
+        "quote": "T intersections without STOP or YIELD signs: Vehicles, bicyclists, and pedestrians on the through road (continuing to go straight) have the right-of-way."
+      }
     },
     {
       "q": "When two vehicles meet on a steep, narrow mountain road and neither can pass, which vehicle has the right-of-way?",
@@ -1040,7 +1658,13 @@
         "The smaller vehicle",
         "The vehicle facing uphill"
       ],
-      "a": "The vehicle facing uphill"
+      "a": "The vehicle facing uphill",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "If two vehicles meet on a steep narrow road and neither vehicle can pass, the vehicle facing uphill has the right-of-way."
+      }
     },
     {
       "q": "When a blind pedestrian pulls in their cane and steps away from an intersection, what does this gesture usually mean?",
@@ -1050,7 +1674,13 @@
         "You may proceed",
         "Traffic signals are out of service"
       ],
-      "a": "You may proceed"
+      "a": "You may proceed",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "When a blind person pulls in their cane and steps away from the intersection, this gesture usually means you may go."
+      }
     },
     {
       "q": "In a multilane roundabout, which lane should you choose if you want to turn right at the first exit?",
@@ -1060,7 +1690,13 @@
         "Choose the right lane and exit in the right lane",
         "Choose either lane and exit in the left lane"
       ],
-      "a": "Choose the right lane and exit in the right lane"
+      "a": "Choose the right lane and exit in the right lane",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 40,
+        "quote": "Turn right (yellow car): Choose the right lane and exit in the right lane."
+      }
     },
     {
       "q": "In a roundabout, what should you do if you miss your exit?",
@@ -1070,7 +1706,13 @@
         "Stop and carefully reverse to the exit",
         "Put on hazard lights and wait for a gap"
       ],
-      "a": "Continue driving around the circle until you return to your exit"
+      "a": "Continue driving around the circle until you return to your exit",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 40,
+        "quote": "If you miss your exit, continue around until you return to your exit."
+      }
     },
     {
       "q": "How should you turn your front wheels when parking downhill against a curb?",
@@ -1080,7 +1722,13 @@
         "Away from the curb (left)",
         "Straight ahead"
       ],
-      "a": "Toward the curb (right)"
+      "a": "Toward the curb (right)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 27,
+        "quote": "Headed downhill: Turn your Downhill: turn the wheels toward the curb. front wheels into the curb or Uphill: turn the wheels away from the curb. No Curb: turn the wheels toward the right toward the side of the shoulder of the road. road."
+      }
     },
     {
       "q": "How should you turn your front wheels when parking uphill against a curb?",
@@ -1090,7 +1738,13 @@
         "Toward the curb (right)",
         "Away from the curb (left) and let the wheel gently touch the curb"
       ],
-      "a": "Away from the curb (left) and let the wheel gently touch the curb"
+      "a": "Away from the curb (left) and let the wheel gently touch the curb",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 27,
+        "quote": "Turn your front wheels away from the curb (left towards the center of the road) and let your vehicle roll back a few inches. The wheel should gently touch the curb."
+      }
     },
     {
       "q": "How should you turn your front wheels when parking uphill OR downhill with NO curb?",
@@ -1100,7 +1754,13 @@
         "Toward the left (center of the road)",
         "Toward the right (shoulder/edge of the road)"
       ],
-      "a": "Toward the right (shoulder/edge of the road)"
+      "a": "Toward the right (shoulder/edge of the road)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 27,
+        "quote": "Headed downhill: Turn your Downhill: turn the wheels toward the curb. front wheels into the curb or Uphill: turn the wheels away from the curb. No Curb: turn the wheels toward the right toward the side of the shoulder of the road. road."
+      }
     },
     {
       "q": "Under California parking laws, how close to a marked or unmarked crosswalk is parking prohibited (daylighting)?",
@@ -1110,7 +1770,13 @@
         "Within 5 feet if there is no red paint",
         "Within 20 feet (or within 15 feet where a curb extension is present)"
       ],
-      "a": "Within 20 feet (or within 15 feet where a curb extension is present)"
+      "a": "Within 20 feet (or within 15 feet where a curb extension is present)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Within 20 feet of an unmarked or marked crosswalk, or within 15 feet of a crosswalk where a curb extension is present."
+      }
     },
     {
       "q": "How far from a disabled sidewalk ramp must you avoid parking?",
@@ -1120,7 +1786,13 @@
         "Within 15 feet",
         "Within 3 feet"
       ],
-      "a": "Within 3 feet"
+      "a": "Within 3 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 28,
+        "quote": "Within three feet of a sidewalk ramp for disabled persons."
+      }
     },
     {
       "q": "How long may a vehicle be left stopped, parked, or standing on a freeway before it may be removed?",
@@ -1130,7 +1802,13 @@
         "More than 24 hours",
         "More than 4 hours"
       ],
-      "a": "More than 4 hours"
+      "a": "More than 4 hours",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 29,
+        "quote": "A vehicle that is stopped, parked, or left standing on a freeway for more than four hours may be removed."
+      }
     },
     {
       "q": "When must you dim your high-beam headlights for an oncoming vehicle?",
@@ -1140,7 +1818,13 @@
         "Within 500 feet",
         "Within 300 feet"
       ],
-      "a": "Within 500 feet"
+      "a": "Within 500 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "Dim your high-beam headlights to low beams within 500 feet of a vehicle coming toward you or within 300 feet of a vehicle you are following."
+      }
     },
     {
       "q": "When must you dim your high-beam headlights when following behind another vehicle?",
@@ -1150,7 +1834,13 @@
         "Within 100 feet",
         "Within 500 feet"
       ],
-      "a": "Within 300 feet"
+      "a": "Within 300 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "Dim your high-beam headlights to low beams within 500 feet of a vehicle coming toward you or within 300 feet of a vehicle you are following."
+      }
     },
     {
       "q": "When is it required to turn on your headlights related to sunset and sunrise?",
@@ -1160,7 +1850,13 @@
         "From 30 minutes after sunset until 30 minutes before sunrise",
         "From sunset until sunrise exactly"
       ],
-      "a": "From 30 minutes after sunset until 30 minutes before sunrise"
+      "a": "From 30 minutes after sunset until 30 minutes before sunrise",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "Use your headlights: Beginning 30 minutes after sunset. Until 30 minutes before sunrise."
+      }
     },
     {
       "q": "When visibility drops so you cannot see from how far away, must you turn on your headlights?",
@@ -1170,7 +1866,13 @@
         "300 feet",
         "500 feet"
       ],
-      "a": "1,000 feet"
+      "a": "1,000 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "When it is too dark to see from 1,000 feet away."
+      }
     },
     {
       "q": "On a narrow mountain road where you cannot see at least 200 feet ahead, what should you use to warn oncoming traffic?",
@@ -1180,7 +1882,13 @@
         "High-beam headlights flashed repeatedly",
         "Your parking lights"
       ],
-      "a": "Your vehicle's horn"
+      "a": "Your vehicle's horn",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 11,
+        "quote": "Alert oncoming traffic on narrow mountain roads where you cannot see at least 200 feet ahead."
+      }
     },
     {
       "q": "When is it legal to use one-hand steering?",
@@ -1190,7 +1898,13 @@
         "On straight stretches of freeway",
         "When turning while backing up (hand at 12 o'clock) or operating vehicle controls"
       ],
-      "a": "When turning while backing up (hand at 12 o'clock) or operating vehicle controls"
+      "a": "When turning while backing up (hand at 12 o'clock) or operating vehicle controls",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 10,
+        "quote": "When you are turning while backing up to see where you are going behind you. Place your hand at the 12 o'clock position on the steering wheel."
+      }
     },
     {
       "q": "When looking for a parallel parking space, how long should the space be relative to your vehicle?",
@@ -1200,7 +1914,13 @@
         "At least twice your vehicle's length",
         "At least 3 feet longer than your vehicle"
       ],
-      "a": "At least 3 feet longer than your vehicle"
+      "a": "At least 3 feet longer than your vehicle",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 26,
+        "quote": "Look for a space at least three feet longer than your vehicle."
+      }
     },
     {
       "q": "If you cannot see a large truck's side mirrors, what does that mean?",
@@ -1210,7 +1930,13 @@
         "You are at a safe following distance",
         "The truck is about to change lanes to the left"
       ],
-      "a": "You are in the truck's blind spot (No Zone) and the driver cannot see you"
+      "a": "You are in the truck's blind spot (No Zone) and the driver cannot see you",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "If you cannot see the truck's side mirrors, the truck driver cannot see you."
+      }
     },
     {
       "q": "About how far does an average passenger vehicle vs. a large truck take to stop at 55 mph?",
@@ -1220,7 +1946,13 @@
         "Passenger vehicle: within 300 feet; large truck: up to 400 feet",
         "Passenger vehicle: 150 feet; large truck: 250 feet"
       ],
-      "a": "Passenger vehicle: within 300 feet; large truck: up to 400 feet"
+      "a": "Passenger vehicle: within 300 feet; large truck: up to 400 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "The average passenger vehicle traveling at 55 mph can stop within 300 feet. A large vehicle traveling at the same speed can take up to 400 feet to stop."
+      }
     },
     {
       "q": "What is the maximum speed you may pass a bus, streetcar, or trolley stopped at a safety zone or traffic light?",
@@ -1230,7 +1962,13 @@
         "No more than 10 mph",
         "No more than 5 mph"
       ],
-      "a": "No more than 10 mph"
+      "a": "No more than 10 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 43,
+        "quote": "When a bus, streetcar, or trolley is Safety zones are marked by dotted stopped at a safety zone or traffic light, white lines. you may pass at no more than 10 mph."
+      }
     },
     {
       "q": "When approaching a stationary emergency vehicle, tow truck, or road work vehicle with flashing lights, what must you do?",
@@ -1240,7 +1978,13 @@
         "Speed up to clear the scene quickly",
         "Stop completely in the lane behind it"
       ],
-      "a": "Move over and slow down"
+      "a": "Move over and slow down",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 45,
+        "quote": "When approaching a stationary emergency vehicle with flashing emergency signal lights (hazard lights), move over and slow down."
+      }
     },
     {
       "q": "How far behind a fire engine, ambulance, or police vehicle with siren or flashing lights is it illegal to follow?",
@@ -1250,7 +1994,13 @@
         "Within 100 feet",
         "Within 500 feet"
       ],
-      "a": "Within 300 feet"
+      "a": "Within 300 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 45,
+        "quote": "It is against the law to follow within 300 feet of any fire engine, law enforcement vehicle, ambulance, or other emergency vehicle when their siren or flashing lights are on."
+      }
     },
     {
       "q": "What is the maximum speed of Neighborhood Electric Vehicles (NEVs) and Low-Speed Vehicles (LSVs)?",
@@ -1260,7 +2010,13 @@
         "20 mph (restricted from roads over 25 mph)",
         "30 mph (allowed on any city street)"
       ],
-      "a": "25 mph (restricted from roads with speed limits over 35 mph)"
+      "a": "25 mph (restricted from roads with speed limits over 35 mph)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 46,
+        "quote": "NEV ROUTE NEVs and LSVs reach a maximum speed of 25 mph. They are restricted from roads where the speed limit is greater than 35 mph."
+      }
     },
     {
       "q": "At night, what front light must a bicycle have?",
@@ -1270,7 +2026,13 @@
         "A yellow light visible from 100 feet",
         "A flashing white light visible from 500 feet"
       ],
-      "a": "A white light visible from 300 feet"
+      "a": "A white light visible from 300 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 47,
+        "quote": "A front lamp with a white light visible from 300 feet."
+      }
     },
     {
       "q": "At night, from how far away must a bicycle's rear red reflector or light be visible?",
@@ -1280,7 +2042,13 @@
         "300 feet",
         "200 feet"
       ],
-      "a": "500 feet"
+      "a": "500 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 47,
+        "quote": "This must be visible from 500 feet."
+      }
     },
     {
       "q": "Is it legal for motorcycles to share lanes with cars (lane splitting) in California?",
@@ -1290,7 +2058,13 @@
         "Yes, but only on city streets under 25 mph",
         "No, it is illegal on all California roads"
       ],
-      "a": "Yes, lane splitting is legal in California"
+      "a": "Yes, lane splitting is legal in California",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 44,
+        "quote": "It is legal to share lanes with motorcycles, this is known as lane splitting."
+      }
     },
     {
       "q": "When a school bus flashes red lights on the opposite side of a divided or multilane highway (two or more lanes in each direction), must you stop?",
@@ -1300,7 +2074,13 @@
         "Yes, unless you are in the far-right lane",
         "No, only commercial trucks must stop"
       ],
-      "a": "No, you do not need to stop on the other side of a divided or multilane highway"
+      "a": "No, you do not need to stop on the other side of a divided or multilane highway",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "If you fail to stop, you may be fined up to $1,000 and your driving privilege could be suspended for one year. — If the school bus is on the other side of a divided or multilane highway (two or more lanes in each direction), you do not need to stop."
+      }
     },
     {
       "q": "What is the penalty for failing to stop for a school bus with flashing red lights?",
@@ -1310,7 +2090,13 @@
         "A $100 warning ticket only",
         "Up to a $1,000 fine and your driving privilege could be suspended for 1 year"
       ],
-      "a": "Up to a $1,000 fine and your driving privilege could be suspended for 1 year"
+      "a": "Up to a $1,000 fine and your driving privilege could be suspended for 1 year",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "Remain stopped while the red lights are flashing. If you fail to stop, you may be fined up to $1,000 and your driving privilege could be suspended for one year. — If the school bus is on the other side of a divided or multilane highway (two or more lanes in each direction), you do not need to stop."
+      }
     },
     {
       "q": "What is the speed limit in a blind intersection (no stop signs at any corner and blocked view)?",
@@ -1320,7 +2106,13 @@
         "10 mph",
         "15 mph"
       ],
-      "a": "15 mph"
+      "a": "15 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "The speed limit for a blind intersection is 15 mph."
+      }
     },
     {
       "q": "What is the speed limit within 100 feet of a railroad crossing when you cannot see the tracks for 400 feet in both directions?",
@@ -1330,7 +2122,13 @@
         "20 mph",
         "15 mph"
       ],
-      "a": "15 mph"
+      "a": "15 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "The speed limit is 15 mph within 100 feet of a railroad crossing and you cannot see the tracks for 400 feet in both directions."
+      }
     },
     {
       "q": "When a warning device or person signals a train is coming, at least how far from the nearest track must you stop?",
@@ -1340,7 +2138,13 @@
         "At least 50 feet",
         "At least 5 feet"
       ],
-      "a": "At least 15 feet"
+      "a": "At least 15 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 51,
+        "quote": "When the crossing devices or a person warns you a train is coming, stop at least 15 feet from the nearest track."
+      }
     },
     {
       "q": "What is true about traffic fines in highway construction/maintenance zones when workers are present and in Safety Enhanced-Double Fine Zones?",
@@ -1350,7 +2154,13 @@
         "Fines are doubled",
         "Only speeding fines are doubled"
       ],
-      "a": "Fines are doubled"
+      "a": "Fines are doubled",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 49,
+        "quote": "Fines are doubled in these zones. Fines are also doubled in highway construction or maintenance zones when workers are present."
+      }
     },
     {
       "q": "How far ahead should you scan the road to spot hazards early?",
@@ -1360,7 +2170,13 @@
         "At least 10 seconds ahead",
         "At least 5 seconds ahead"
       ],
-      "a": "At least 10 seconds ahead"
+      "a": "At least 10 seconds ahead",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 57,
+        "quote": "To give yourself time to react, avoid last minute moves and hazards, always keep your eyes moving and scan the road at least 10 seconds ahead of your vehicle."
+      }
     },
     {
       "q": "If you must drive in a heavy rainstorm or snowstorm and cannot see farther than 100 feet ahead, what is the maximum safe speed?",
@@ -1370,7 +2186,13 @@
         "15 mph",
         "45 mph"
       ],
-      "a": "30 mph"
+      "a": "30 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 62,
+        "quote": "In a heavy rainstorm or snowstorm, you may not be able to see more than 100 feet in front of your vehicle. If you cannot see farther than 100 feet, it is not safe to drive faster than 30 mph."
+      }
     },
     {
       "q": "How much should you reduce your speed on a wet road, on packed snow, and on ice?",
@@ -1380,7 +2202,13 @@
         "Wet road: by 15 mph; packed snow: by 10 mph; ice: to 10 mph",
         "Wet road: by 5 to 10 mph; packed snow: by half; ice: to no more than 5 mph"
       ],
-      "a": "Wet road: by 5 to 10 mph; packed snow: by half; ice: to no more than 5 mph"
+      "a": "Wet road: by 5 to 10 mph; packed snow: by half; ice: to no more than 5 mph",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 61,
+        "quote": "Wet road: Reduce your speed by 5 to 10 mph."
+      }
     },
     {
       "q": "If your vehicle starts to hydroplane, what should you do?",
@@ -1390,7 +2218,13 @@
         "Shift into reverse immediately",
         "Steer sharply left and right to push water away"
       ],
-      "a": "Slow down gradually and do NOT use the brakes"
+      "a": "Slow down gradually and do NOT use the brakes",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 62,
+        "quote": "If your vehicle starts to hydroplane: Slow down gradually. Do not use the brakes. Sudden braking may cause you to lose control of your vehicle."
+      }
     },
     {
       "q": "If you start to skid on a slippery surface, which direction should you turn the steering wheel?",
@@ -1400,7 +2234,13 @@
         "Opposite the direction of the skid",
         "In the direction of the skid"
       ],
-      "a": "In the direction of the skid"
+      "a": "In the direction of the skid",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 60,
+        "quote": "Turn the steering wheel in the direction of the skid."
+      }
     },
     {
       "q": "If you have a tire blowout, what should you NOT do?",
@@ -1410,7 +2250,13 @@
         "Do not brake suddenly or abruptly take your foot off the accelerator",
         "Gradually release the accelerator"
       ],
-      "a": "Do not brake suddenly or abruptly take your foot off the accelerator"
+      "a": "Do not brake suddenly or abruptly take your foot off the accelerator",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 68,
+        "quote": "If you have a tire blowout, do not panic or overreact. Suddenly braking or abruptly removing your foot from the accelerator can result in a loss of control over the vehicle."
+      }
     },
     {
       "q": "If your vehicle stalls on railroad tracks with a train approaching and lights flashing, which way should you run after exiting?",
@@ -1420,7 +2266,13 @@
         "Back toward your vehicle to grab personal items",
         "Directly down the tracks away from the train"
       ],
-      "a": "Away from the tracks diagonally in the direction the train is coming from"
+      "a": "Away from the tracks diagonally in the direction the train is coming from",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 70,
+        "quote": "Run away from the tracks diagonally in the direction the train is coming from."
+      }
     },
     {
       "q": "How should you handle oncoming headlights that are too bright at night?",
@@ -1430,7 +2282,13 @@
         "Look toward the right edge of your lane and watch the vehicle out of the corner of your eye",
         "Stare directly at the center of the oncoming lights"
       ],
-      "a": "Look toward the right edge of your lane and watch the vehicle out of the corner of your eye"
+      "a": "Look toward the right edge of your lane and watch the vehicle out of the corner of your eye",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 59,
+        "quote": "Watch the oncoming vehicle out of the corner of your eye."
+      }
     },
     {
       "q": "When you see a vehicle with one headlight approaching at night, what should you do?",
@@ -1440,7 +2298,13 @@
         "Flash your emergency flashers",
         "Speed up to pass it quickly"
       ],
-      "a": "Drive as far to the right as possible (it could be a motorcycle, bicycle, or car missing a headlight)"
+      "a": "Drive as far to the right as possible (it could be a motorcycle, bicycle, or car missing a headlight)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 59,
+        "quote": "When a vehicle with one light drives toward you, drive as far to the right as possible. It could be a bicyclist, motorcyclist, or vehicle with a missing headlight."
+      }
     },
     {
       "q": "What should you do during a law enforcement traffic break?",
@@ -1450,7 +2314,13 @@
         "Ignore it unless sirens are also sounding",
         "Pass the weaving patrol car carefully on the right"
       ],
-      "a": "Turn on emergency flashers, slow to the officer's speed, and do NOT pass the patrol vehicle"
+      "a": "Turn on emergency flashers, slow to the officer's speed, and do NOT pass the patrol vehicle",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 64,
+        "quote": "Turn on your emergency flashers to warn other drivers. Slowly decrease your speed to the same speed as the officer. Do not brake suddenly unless necessary to avoid a collision. Keep a safe distance from the patrol vehicle ahead of you."
+      }
     },
     {
       "q": "What is the cargo flag requirement when a load extends more than 4 feet behind your vehicle's rear bumper?",
@@ -1460,7 +2330,13 @@
         "A 6-inch yellow ribbon only",
         "A 12-inch red or fluorescent orange square flag (or two red lights at night)"
       ],
-      "a": "A 12-inch red or fluorescent orange square flag (or two red lights at night)"
+      "a": "A 12-inch red or fluorescent orange square flag (or two red lights at night)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 52,
+        "quote": "Not carry anything in or on a passenger vehicle which extends beyond the fenders on the left side or more than 6-inches beyond the fenders on the right side. — Cargo that extends more than 4 feet from the back-rear bumper of the vehicle must display a 12-inch red or fluorescent orange square flag. — At night, this cargo must be marked with two red lights."
+      }
     },
     {
       "q": "Where on a vehicle may stickers or signs legally be placed without blocking your view?",
@@ -1470,7 +2346,13 @@
         "Anywhere on the driver's side windshield as long as it is clear",
         "7-inch square on lower passenger windshield or rear window corner; 5-inch square on lower driver's windshield or center-top for a toll tag"
       ],
-      "a": "7-inch square on lower passenger windshield or rear window corner; 5-inch square on lower driver's windshield or center-top for a toll tag"
+      "a": "7-inch square on lower passenger windshield or rear window corner; 5-inch square on lower driver's windshield or center-top for a toll tag",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 53,
+        "quote": "Objects may only be affixed in these locations: — A 7-inch square on the lower corner of the passenger's side windshield or the lower corner of the rear window. — A 5-inch square on the lower corner of the driver's side window. — A 5-inch square located in the center uppermost portion of your windshield for an electronic toll payment device. — On the side windows behind the driver."
+      }
     },
     {
       "q": "What should you do when approaching a funeral procession led by a traffic officer?",
@@ -1480,7 +2362,13 @@
         "Yield only if they have red flashing roof lights",
         "Merge between procession cars if your exit is near"
       ],
-      "a": "Do not interfere; it has the right-of-way"
+      "a": "Do not interfere; it has the right-of-way",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 53,
+        "quote": "Not interfere with a funeral procession. A funeral procession is led by a traffic officer and has the right-of-way."
+      }
     },
     {
       "q": "How must children under 2 years old (under 40 lbs and under 3 ft 4 in) be secured in California?",
@@ -1490,7 +2378,13 @@
         "With a regular lap belt in the rear seat",
         "In a rear-facing child passenger restraint system (never in front of an active airbag)"
       ],
-      "a": "In a rear-facing child passenger restraint system (never in front of an active airbag)"
+      "a": "In a rear-facing child passenger restraint system (never in front of an active airbag)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 66,
+        "quote": "Children who are under 2 years old, under 40 pounds, and under 3 feet 4 inches tall: Secure in a rear-facing child passenger restraint system. NOTE: A child in a rear-facing child passenger restraint system may not ride in the front seat of an airbag-equipped vehicle."
+      }
     },
     {
       "q": "At what age or height may a child transition from a child passenger restraint system to a regular safety belt?",
@@ -1500,7 +2394,13 @@
         "At least 8 years old OR at least 4 feet 9 inches tall",
         "At least 6 years old OR 4 feet tall"
       ],
-      "a": "At least 8 years old OR at least 4 feet 9 inches tall"
+      "a": "At least 8 years old OR at least 4 feet 9 inches tall",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 66,
+        "quote": "Children who are under 8 years old, or who are less than 4 feet 9 inches tall: Secure in a child passenger restraint system in a rear seat."
+      }
     },
     {
       "q": "How far from the steering wheel airbag cover should drivers sit (measured from center of steering wheel to breastbone)?",
@@ -1510,7 +2410,13 @@
         "At least 6 inches",
         "At least 20 inches"
       ],
-      "a": "At least 10 inches"
+      "a": "At least 10 inches",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 67,
+        "quote": "Ride at least 10 inches from the airbag cover, as long as you can maintain full control of your vehicle. Measure from the center of the steering wheel to your breastbone."
+      }
     },
     {
       "q": "What is California's law about leaving a child unattended in a vehicle?",
@@ -1520,7 +2426,13 @@
         "Illegal for a child age 6 or younger unless supervised by someone at least 12 years old",
         "Allowed if a window is cracked 2 inches for under 10 minutes"
       ],
-      "a": "Illegal for a child age 6 or younger unless supervised by someone at least 12 years old"
+      "a": "Illegal for a child age 6 or younger unless supervised by someone at least 12 years old",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 67,
+        "quote": "It is illegal to leave a child who is six years old or younger unattended in a vehicle. A child may be left under the supervision of a person who is at least 12 years old."
+      }
     },
     {
       "q": "When is a minor legally allowed to use a cell phone while driving in California?",
@@ -1530,7 +2442,13 @@
         "To follow GPS directions by tapping the screen",
         "Only to make a call for emergency assistance"
       ],
-      "a": "Only to make a call for emergency assistance"
+      "a": "Only to make a call for emergency assistance",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 71,
+        "quote": "EXCEPTION: Minors may use a cell phone to make a call for emergency assistance."
+      }
     },
     {
       "q": "What is the legal BAC limit for drivers 21 years old or older in California?",
@@ -1540,7 +2458,13 @@
         "0.08% or higher",
         "0.05% or higher"
       ],
-      "a": "0.08% or higher"
+      "a": "0.08% or higher",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 73,
+        "quote": "0.08% or higher if you are over 21 years old."
+      }
     },
     {
       "q": "What is the legal BAC limit for drivers under 21 years old in California?",
@@ -1550,7 +2474,13 @@
         "0.04% or higher",
         "0.01% or higher"
       ],
-      "a": "0.01% or higher"
+      "a": "0.01% or higher",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 73,
+        "quote": "0.01% or higher if you are under 21 years old."
+      }
     },
     {
       "q": "What is the legal BAC limit for a driver of ANY age who is on DUI probation?",
@@ -1560,7 +2490,13 @@
         "0.04% or higher",
         "0.08% or higher"
       ],
-      "a": "0.01% or higher"
+      "a": "0.01% or higher",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 73,
+        "quote": "0.01% or higher at any age if you are on DUI probation."
+      }
     },
     {
       "q": "How long does a DUI conviction remain on your California driver's record?",
@@ -1570,7 +2506,13 @@
         "7 years",
         "10 years"
       ],
-      "a": "10 years"
+      "a": "10 years",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 74,
+        "quote": "All DUI convictions remain on your driver's record for 10 years."
+      }
     },
     {
       "q": "If you refuse to take a blood, breath, or urine test when suspected of DUI, what happens?",
@@ -1580,7 +2522,13 @@
         "Nothing happens unless you are convicted in court",
         "DMV will suspend or revoke your driving privilege for 1 year"
       ],
-      "a": "DMV will suspend or revoke your driving privilege for 1 year"
+      "a": "DMV will suspend or revoke your driving privilege for 1 year",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 72,
+        "quote": "If you refuse to take one, DMV will suspend or revoke your driving privilege for one year."
+      }
     },
     {
       "q": "Where may an OPEN container of alcohol be kept in a passenger vehicle?",
@@ -1590,7 +2538,13 @@
         "Inside the locked glove box",
         "In the trunk or a place where passengers do not sit (never in the glove box)"
       ],
-      "a": "In the trunk or a place where passengers do not sit (never in the glove box)"
+      "a": "In the trunk or a place where passengers do not sit (never in the glove box)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 72,
+        "quote": "If it is open, you must keep the container in the trunk or place where passengers do not sit. It is also illegal to keep an open container of alcohol in your glove box."
+      }
     },
     {
       "q": "Does California's DUI law treat prescription and over-the-counter drugs differently from illegal drugs?",
@@ -1600,7 +2554,13 @@
         "No, the law does not distinguish between them if they impair your ability to drive safely",
         "Yes, prescription drugs are exempt if prescribed by a doctor"
       ],
-      "a": "No, the law does not distinguish between them if they impair your ability to drive safely"
+      "a": "No, the law does not distinguish between them if they impair your ability to drive safely",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 72,
+        "quote": "The law does not see a difference between illegal drugs and medications you get from a doctor or pharmacy. They can all affect your ability to drive safely and react to what you see and hear."
+      }
     },
     {
       "q": "What are California's minimum liability insurance requirements?",
@@ -1610,7 +2570,13 @@
         "$30,000 single injury/death, $60,000 multiple injury/death, and $15,000 property damage",
         "$25,000 single injury/death, $50,000 multiple injury/death, and $10,000 property damage"
       ],
-      "a": "$30,000 single injury/death, $60,000 multiple injury/death, and $15,000 property damage"
+      "a": "$30,000 single injury/death, $60,000 multiple injury/death, and $15,000 property damage",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 76,
+        "quote": "Your insurance must cover at least: $30,000 for a single death or injury. $60,000 for death or injury to more than one person. $15,000 for property damage."
+      }
     },
     {
       "q": "When must you report a collision to the California DMV using Form SR 1?",
@@ -1620,7 +2586,13 @@
         "Within 10 days if damage exceeds $1,000 OR anyone was injured or killed (regardless of fault)",
         "Only if property damage exceeds $5,000"
       ],
-      "a": "Within 10 days if damage exceeds $1,000 OR anyone was injured or killed (regardless of fault)"
+      "a": "Within 10 days if damage exceeds $1,000 OR anyone was injured or killed (regardless of fault)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 78,
+        "quote": "If you are in a collision, you must report it to DMV within 10 days if: The collision caused more than $1,000 in damage to property. Anyone was injured or killed."
+      }
     },
     {
       "q": "Within how many hours must you report a collision to law enforcement if anyone is injured or killed?",
@@ -1630,7 +2602,13 @@
         "Within 12 hours",
         "Within 24 hours"
       ],
-      "a": "Within 24 hours"
+      "a": "Within 24 hours",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 77,
+        "quote": "You must make a report to law enforcement within 24 hours of the collision if anyone is injured or killed."
+      }
     },
     {
       "q": "What happens if you are in a collision without proper insurance coverage, even if it wasn't your fault?",
@@ -1640,7 +2618,13 @@
         "Only the at-fault driver loses their license",
         "You get a 1-point warning on your record"
       ],
-      "a": "Your driving privilege will be suspended for up to 4 years"
+      "a": "Your driving privilege will be suspended for up to 4 years",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 76,
+        "quote": "Your driving privilege will be suspended for up to four years if you are in a collision and do not have proper insurance coverage."
+      }
     },
     {
       "q": "For a minor with a provisional California driver's license, what are the nighttime and passenger restrictions during the first 12 months?",
@@ -1650,7 +2634,13 @@
         "No restrictions during the first 12 months if driving a family car",
         "No driving between 11 p.m. and 5 a.m., and no passengers under 20 unless accompanied by a licensed parent/guardian or driver 25+"
       ],
-      "a": "No driving between 11 p.m. and 5 a.m., and no passengers under 20 unless accompanied by a licensed parent/guardian or driver 25+"
+      "a": "No driving between 11 p.m. and 5 a.m., and no passengers under 20 unless accompanied by a licensed parent/guardian or driver 25+",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 2: Getting an Instruction Permit and Driver's License",
+        "page": 4,
+        "quote": "As a provisional driver, you cannot drive: Between 11 p.m. and 5 a.m. during the first 12 months you have your license. With passengers under 20 years old, unless your parent or guardian or other California-licensed driver (at least 25 years old) rides with you."
+      }
     },
     {
       "q": "How many supervised practice hours (including night hours) must a driver under 18 complete before taking the behind-the-wheel test?",
@@ -1660,7 +2650,13 @@
         "60 hours, including 15 hours at night",
         "50 hours, including 10 hours at night, with a CA-licensed driver at least 25 years old"
       ],
-      "a": "50 hours, including 10 hours at night, with a CA-licensed driver at least 25 years old"
+      "a": "50 hours, including 10 hours at night, with a CA-licensed driver at least 25 years old",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 2: Getting an Instruction Permit and Driver's License",
+        "page": 3,
+        "quote": "Practice driving for at least 50 hours with a California-licensed driver who is at least 25 years old. Ten hours must be at night."
+      }
     },
     {
       "q": "How long must a minor hold an instruction permit before scheduling the behind-the-wheel drive test?",
@@ -1670,7 +2666,13 @@
         "At least 9 months",
         "At least 6 months (or until turning 18)"
       ],
-      "a": "At least 6 months (or until turning 18)"
+      "a": "At least 6 months (or until turning 18)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 2: Getting an Instruction Permit and Driver's License",
+        "page": 3,
+        "quote": "Have an instruction permit from California or another state for at least 6 months (or turn 18 years old) before scheduling your behind-thewheel drive test."
+      }
     }
   ],
   "hard": [
@@ -1682,7 +2684,13 @@
         "3 points in 12 months, 5 points in 24 months, or 7 points in 36 months",
         "4 points in 12 months, 6 points in 24 months, or 8 points in 36 months"
       ],
-      "a": "4 points in 12 months, 6 points in 24 months, or 8 points in 36 months"
+      "a": "4 points in 12 months, 6 points in 24 months, or 8 points in 36 months",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 54,
+        "quote": "As an adult, your license may be suspended if your driver's record shows one of the following point totals: 4 points in 12 months. 6 points in 24 months. 8 points in 36 months."
+      }
     },
     {
       "q": "How often can you attend Traffic Violator School to mask a one-point citation from your insurance company?",
@@ -1692,7 +2700,13 @@
         "Once in any 18-month period",
         "Once in any 12-month period"
       ],
-      "a": "Once in any 18-month period"
+      "a": "Once in any 18-month period",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 54,
+        "quote": "You can do this once in any 18-month period."
+      }
     },
     {
       "q": "If you receive a DMV notice of proposed action against your license, how many days do you have to request an administrative hearing?",
@@ -1702,7 +2716,13 @@
         "10 days from being served, or 14 days from the date the notice was mailed",
         "15 days from being served, or 30 days from mailing"
       ],
-      "a": "10 days from being served, or 14 days from the date the notice was mailed"
+      "a": "10 days from being served, or 14 days from the date the notice was mailed",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 55,
+        "quote": "If you received notification that a proposed action is being taken against your driving privilege, you must request a hearing within 10 days of being served or 14 days from the date the notice is mailed."
+      }
     },
     {
       "q": "If a minor (first 12 months of provisional license) gets 2 at-fault collisions or traffic convictions (or one of each), what is the consequence?",
@@ -1712,7 +2732,13 @@
         "Cannot drive for 30 days unless a licensed adult at least 25 years old rides with them",
         "Only required to retake the written test"
       ],
-      "a": "Cannot drive for 30 days unless a licensed adult at least 25 years old rides with them"
+      "a": "Cannot drive for 30 days unless a licensed adult at least 25 years old rides with them",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 55,
+        "quote": "Two at fault collisions, two traffic violation convictions, or one of each: You cannot drive for 30 days unless a licensed adult, at least 25 years old, rides with you."
+      }
     },
     {
       "q": "If a minor gets 3 at-fault collisions or traffic convictions (or a combination) in the first 12 months, what happens?",
@@ -1722,7 +2748,13 @@
         "License is suspended for 6 months and placed on probation for 1 year",
         "Fined $500 with no suspension"
       ],
-      "a": "License is suspended for 6 months and placed on probation for 1 year"
+      "a": "License is suspended for 6 months and placed on probation for 1 year",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 55,
+        "quote": "Three at fault collisions, three traffic violation convictions, or a combination: Your driving privilege will be suspended for six months. You will be on probation for one year. — If you have more at fault collisions or traffic violation convictions while on probation, your license will be suspended again."
+      }
     },
     {
       "q": "When a minor turns 18, do existing provisional restrictions, suspensions, or probation sentences automatically end?",
@@ -1732,7 +2764,13 @@
         "Yes, except DUI suspensions",
         "Yes, all DMV actions clear automatically on your 18th birthday"
       ],
-      "a": "No; turning 18 does not erase existing restrictions, suspensions, or probation sentences"
+      "a": "No; turning 18 does not erase existing restrictions, suspensions, or probation sentences",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 55,
+        "quote": "NOTE: Turning 18 years old does not erase or end existing restrictions, suspensions, or probation sentences."
+      }
     },
     {
       "q": "For a locked-wheel skid, how should you brake with FOUR-wheel ABS vs. NON-ABS brakes?",
@@ -1742,7 +2780,13 @@
         "Both systems require holding the emergency brake",
         "Both systems require shifting to reverse"
       ],
-      "a": "Four-wheel ABS: apply firm pressure; non-ABS: quickly pump the brakes"
+      "a": "Four-wheel ABS: apply firm pressure; non-ABS: quickly pump the brakes",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 60,
+        "quote": "Four-wheel antilock braking system (ABS), apply firm pressure on the brake pedal."
+      }
     },
     {
       "q": "How should you handle a locked-wheel skid with REAR-wheel ABS (common in light trucks)?",
@@ -1752,7 +2796,13 @@
         "Turn sharply opposite the skid while accelerating",
         "Ease up just enough to let front wheels roll so you can steer, stop braking, and steer into the skid"
       ],
-      "a": "Ease up just enough to let front wheels roll so you can steer, stop braking, and steer into the skid"
+      "a": "Ease up just enough to let front wheels roll so you can steer, stop braking, and steer into the skid",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 61,
+        "quote": "— Ease up on the brake pedal while maintaining just enough pressure to allow the front wheels to roll again so you can steer. — Stop braking and turn the steering wheel into the direction of the skid."
+      }
     },
     {
       "q": "How can you dry wet brakes after driving through deep water?",
@@ -1762,7 +2812,13 @@
         "Pump the parking brake repeatedly at high speed",
         "Lightly press the accelerator and brake pedals at the same time until dry"
       ],
-      "a": "Lightly press the accelerator and brake pedals at the same time until dry"
+      "a": "Lightly press the accelerator and brake pedals at the same time until dry",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 61,
+        "quote": "If your brakes get wet, you can dry them by lightly pressing the accelerator and brake pedals at the same time. Only do this until the brakes dry."
+      }
     },
     {
       "q": "When driving in heavy fog or smoke, why should you use low-beam headlights instead of high beams?",
@@ -1772,7 +2828,13 @@
         "High-beam headlights reflect back off the fog/smoke and cause glare",
         "High beams are illegal in California outside of mountains"
       ],
-      "a": "High-beam headlights reflect back off the fog/smoke and cause glare"
+      "a": "High-beam headlights reflect back off the fog/smoke and cause glare",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 8: Safe Driving",
+        "page": 64,
+        "quote": "Use your low-beam headlights. High-beam headlights will reflect back and cause glare."
+      }
     },
     {
       "q": "In California, how far can cargo extend beyond the fenders on the left side and on the right side of a passenger vehicle?",
@@ -1782,7 +2844,13 @@
         "Up to 6 inches on both sides",
         "Up to 12 inches on the right side and 6 inches on the left"
       ],
-      "a": "Not beyond the fenders on the left side; no more than 6 inches beyond on the right side"
+      "a": "Not beyond the fenders on the left side; no more than 6 inches beyond on the right side",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 52,
+        "quote": "Not carry anything in or on a passenger vehicle which extends beyond the fenders on the left side or more than 6-inches beyond the fenders on the right side. — Cargo that extends more than 4 feet from the back-rear bumper of the vehicle must display a 12-inch red or fluorescent orange square flag. — At night, this cargo must be marked with two red lights."
+      }
     },
     {
       "q": "What is the penalty for abandoning or dumping an animal on a California highway?",
@@ -1792,7 +2860,13 @@
         "A $250 traffic citation only",
         "1 point on your driver's record"
       ],
-      "a": "Fine of up to $1,000, up to 6 months in jail, or both"
+      "a": "Fine of up to $1,000, up to 6 months in jail, or both",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 52,
+        "quote": "This crime is punishable by a fine of up to $1,000, six months in jail, or both."
+      }
     },
     {
       "q": "How long may your vehicle be impounded if an unlicensed person is caught driving it?",
@@ -1802,7 +2876,13 @@
         "14 days",
         "30 days"
       ],
-      "a": "30 days"
+      "a": "30 days",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 53,
+        "quote": "If an unlicensed person is caught driving your vehicle, it may be impounded for 30 days."
+      }
     },
     {
       "q": "What happens to the driving privilege of a person aged 13 to 20 convicted of operating a BICYCLE under the influence of alcohol or drugs?",
@@ -1812,7 +2892,13 @@
         "Nothing, because bicycles do not require a license",
         "A 6-month delay applies only if a crash occurred"
       ],
-      "a": "Their driving privilege may be suspended or delayed for 1 year once eligible to drive"
+      "a": "Their driving privilege may be suspended or delayed for 1 year once eligible to drive",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 72,
+        "quote": "IMPORTANT: If you are 13 to 20 years old and convicted of operating a bicycle while under the influence of alcohol or drugs, your driving privilege may be suspended or delayed for one year once you are eligible to drive."
+      }
     },
     {
       "q": "If you are under 21 and a PAS (preliminary alcohol screening) test shows a BAC of 0.05% or higher, what may happen?",
@@ -1822,7 +2908,13 @@
         "You are automatically sentenced to 6 months in jail",
         "Nothing happens unless the BAC reaches 0.08%"
       ],
-      "a": "The officer may require a breath or blood test, and you may be arrested for DUI and have your license suspended"
+      "a": "The officer may require a breath or blood test, and you may be arrested for DUI and have your license suspended",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 75,
+        "quote": "If your PAS shows a BAC of 0.05% or higher, the officer may require you to take a breath or blood test."
+      }
     },
     {
       "q": "What is California's 'Administrative Per Se' temporary license period after an officer takes your license during a DUI arrest?",
@@ -1832,7 +2924,13 @@
         "14 days",
         "60 days"
       ],
-      "a": "30 days"
+      "a": "30 days",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 74,
+        "quote": "The law enforcement officer may take your driver's license and give you a temporary driver's license for 30 days."
+      }
     },
     {
       "q": "After an officer gives you a temporary license during a DUI arrest, how many days do you have to request a DMV administrative hearing?",
@@ -1842,7 +2940,13 @@
         "30 days from the date of arrest",
         "10 days from the date of arrest"
       ],
-      "a": "10 days from the date of arrest"
+      "a": "10 days from the date of arrest",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 74,
+        "quote": "You may request a DMV administrative hearing within 10 days from the date of your arrest."
+      }
     },
     {
       "q": "On the handbook's BAC estimate table, roughly how much BAC is subtracted for each 40 minutes that lapse between drinks?",
@@ -1852,7 +2956,13 @@
         "0.03%",
         "0.01%"
       ],
-      "a": "0.01%"
+      "a": "0.01%",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 73,
+        "quote": "Subtract 0.01% for each 40 minutes that lapse between drinks."
+      }
     },
     {
       "q": "When you are convicted of driving under the influence, what insurance proof certificate must you file with DMV?",
@@ -1862,7 +2972,13 @@
         "Form DS 699",
         "Form SR 1"
       ],
-      "a": "SR 22 / SR 1P (California Insurance Proof Certificate)"
+      "a": "SR 22 / SR 1P (California Insurance Proof Certificate)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 9: Alcohol and Drugs",
+        "page": 74,
+        "quote": "Must file a California Insurance Proof Certificate (SR 22/SR 1P)."
+      }
     },
     {
       "q": "What happens if a driver gets a traffic ticket and fails to appear (FTA) in court?",
@@ -1872,7 +2988,13 @@
         "The fine simply doubles after 6 months with no suspension",
         "It only affects commercial driver's licenses"
       ],
-      "a": "DMV may suspend your driving privilege until you appear, and the FTA goes on your driver's record"
+      "a": "DMV may suspend your driving privilege until you appear, and the FTA goes on your driver's record",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 54,
+        "quote": "if you get a traffic ticket and fail to appear (FTA) in court, DMV may suspend your driving privilege until you appear. If you do not keep your promise to appear in court, the FTA goes on your driver's record."
+      }
     },
     {
       "q": "What is the maximum penalty for assaulting a highway worker in a construction zone?",
@@ -1882,7 +3004,13 @@
         "A 1-point violation and traffic school",
         "Fine of up to $500 only"
       ],
-      "a": "Fine of up to $2,000 and imprisonment for up to 1 year"
+      "a": "Fine of up to $2,000 and imprisonment for up to 1 year",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 49,
+        "quote": "Fines and Double Fine Zones Fines for traffic violations in a work zone can be $1,000 or more. Anyone convicted of assaulting a highway worker faces fines of up to $2,000 and imprisonment for up to one year."
+      }
     },
     {
       "q": "Under what three conditions may you overtake and pass a light rail vehicle or streetcar on the LEFT side?",
@@ -1892,7 +3020,13 @@
         "Tracks too close to the right side, on a one-way street, or when a traffic officer directs you",
         "Never under any circumstances"
       ],
-      "a": "Tracks too close to the right side, on a one-way street, or when a traffic officer directs you"
+      "a": "Tracks too close to the right side, on a one-way street, or when a traffic officer directs you",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 44,
+        "quote": "A traffic officer directs you to pass on the left."
+      }
     },
     {
       "q": "Which law enforcement officers are permitted in California to ask a driver or passenger about their immigration status?",
@@ -1902,7 +3036,13 @@
         "No officers at any level of government",
         "Only federal law enforcement officers; state and local California officers are prohibited from asking"
       ],
-      "a": "Only federal law enforcement officers; state and local California officers are prohibited from asking"
+      "a": "Only federal law enforcement officers; state and local California officers are prohibited from asking",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 30,
+        "quote": "In California, only federal law enforcement officers can ask you about your immigration status. California law prohibits state and local officers from asking drivers or passengers about their immigration status."
+      }
     },
     {
       "q": "What is the minimum age for a minor to apply for a California Class C instruction permit?",
@@ -1912,7 +3052,13 @@
         "14½ years old",
         "15 years old"
       ],
-      "a": "15½ years old"
+      "a": "15½ years old",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 2: Getting an Instruction Permit and Driver's License",
+        "page": 3,
+        "quote": "If you are under 18 years old, you will also need to: Be at least 15½ years old."
+      }
     },
     {
       "q": "How long must a minor wait before retaking a failed knowledge test vs. a failed behind-the-wheel drive test?",
@@ -1922,7 +3068,13 @@
         "Knowledge test: 14 days; behind-the-wheel test: 30 days",
         "Knowledge test: 7 days; behind-the-wheel test: 14 days (not counting the day of failure)"
       ],
-      "a": "Knowledge test: 7 days; behind-the-wheel test: 14 days (not counting the day of failure)"
+      "a": "Knowledge test: 7 days; behind-the-wheel test: 14 days (not counting the day of failure)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 3: The Testing Process",
+        "page": 5,
+        "quote": "Minors must wait seven days to retake a failed knowledge test, not including the day of the failure."
+      }
     },
     {
       "q": "How many attempts are allowed to pass the original California knowledge test before you must reapply?",
@@ -1932,7 +3084,13 @@
         "3 attempts",
         "5 attempts"
       ],
-      "a": "3 attempts"
+      "a": "3 attempts",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 3: The Testing Process",
+        "page": 5,
+        "quote": "You are allowed three attempts to pass before you must reapply."
+      }
     },
     {
       "q": "For the behind-the-wheel drive test vehicle check, from how far away must the horn be audible?",
@@ -1942,7 +3100,13 @@
         "At least 500 feet",
         "At least 50 feet"
       ],
-      "a": "At least 200 feet"
+      "a": "At least 200 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 3: The Testing Process",
+        "page": 6,
+        "quote": "Horn – Designed for the vehicle, in proper working condition, and loud enough to be heard from a distance of at least 200 feet."
+      }
     },
     {
       "q": "For the behind-the-wheel drive test, what is the minimum required tire tread depth?",
@@ -1952,7 +3116,13 @@
         "At least 1/32-inch uniform tread depth (and no donut tire allowed)",
         "At least 1/16-inch uniform tread depth"
       ],
-      "a": "At least 1/32-inch uniform tread depth (and no donut tire allowed)"
+      "a": "At least 1/32-inch uniform tread depth (and no donut tire allowed)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 3: The Testing Process",
+        "page": 6,
+        "quote": "Tires – The tires must have at least 1/32-inch of uniformed tread depth. The use of a donut tire is not allowed during a drive test."
+      }
     },
     {
       "q": "When braking during a behind-the-wheel drive test, what minimum clearance is required between the brake pedal bottom and the floorboard?",
@@ -1962,7 +3132,13 @@
         "At least 1 inch",
         "At least ½ inch"
       ],
-      "a": "At least 1 inch"
+      "a": "At least 1 inch",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 3: The Testing Process",
+        "page": 6,
+        "quote": "Foot brake – There must be at least one inch of clearance between the bottom of the brake pedal and the floorboard when depressed."
+      }
     },
     {
       "q": "Which vehicle technologies are NOT permitted during the California behind-the-wheel drive test?",
@@ -1972,7 +3148,13 @@
         "Backup cameras and blind spot monitors",
         "Power steering and ABS brakes"
       ],
-      "a": "Automated parallel parking, lane departure, and adaptive cruise control"
+      "a": "Automated parallel parking, lane departure, and adaptive cruise control",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 3: The Testing Process",
+        "page": 7,
+        "quote": "Therefore, advanced driver assistance systems technologies, such as automated parallel parking, lane departure, and adaptive cruise control, are not permitted during the drive test."
+      }
     },
     {
       "q": "In a straight-line backing maneuver, how far should you back up and how close to the curb?",
@@ -1982,7 +3164,13 @@
         "2 vehicle lengths within 18 inches of the curb",
         "1 vehicle length within 12 inches of the curb"
       ],
-      "a": "3 vehicle lengths while remaining within 3 feet of the curb"
+      "a": "3 vehicle lengths while remaining within 3 feet of the curb",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 27,
+        "quote": "Back in a straight line for three vehicle lengths while remaining within three feet of the curb."
+      }
     },
     {
       "q": "When starting to parallel park, about how much space should you leave alongside the vehicle in front of the parking space?",
@@ -1992,7 +3180,13 @@
         "About 2 feet between your vehicle and the vehicle beside you",
         "About 5 feet"
       ],
-      "a": "About 2 feet between your vehicle and the vehicle beside you"
+      "a": "About 2 feet between your vehicle and the vehicle beside you",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 26,
+        "quote": "2. Pull up alongside the vehicle in front of the space."
+      }
     },
     {
       "q": "When an oncoming vehicle's right turn signal is on as you prepare to turn left, what should you do?",
@@ -2002,7 +3196,13 @@
         "Flash your lights to confirm their turn",
         "Proceed because turning vehicles always yield"
       ],
-      "a": "Do not assume they are turning before reaching you; wait for them to start turning first"
+      "a": "Do not assume they are turning before reaching you; wait for them to start turning first",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 6: Navigating the Roads",
+        "page": 24,
+        "quote": "When turning left, do not assume that an oncoming vehicle with its right turn signal on is turning before it reaches you."
+      }
     },
     {
       "q": "What is the maximum speed limit when driving through a safety zone or near a pedestrian waiting for a trolley?",
@@ -2012,7 +3212,13 @@
         "5 mph maximum",
         "Never drive through a safety zone under any condition"
       ],
-      "a": "Never drive through a safety zone under any condition"
+      "a": "Never drive through a safety zone under any condition",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 43,
+        "quote": "Do not drive through a safety zone under any condition."
+      }
     },
     {
       "q": "If you get into an uninsured collision and lose your license for up to 4 years, when can you regain it using SR 22/SR 1P?",
@@ -2022,7 +3228,13 @@
         "During the last 3 years of the suspension if you maintain SR 22/SR 1P",
         "Only after the full 4 years expire"
       ],
-      "a": "During the last 3 years of the suspension if you maintain SR 22/SR 1P"
+      "a": "During the last 3 years of the suspension if you maintain SR 22/SR 1P",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 10: Financial Responsibility, Insurance Requirements, and Collisions",
+        "page": 76,
+        "quote": "You can get your driver's license back during the last three years of the suspension if you provide a California Insurance Proof Certificate (SR 22/ SR 1P) and maintain it during the three-year period."
+      }
     },
     {
       "q": "What are the four exceptions to a minor's provisional license restrictions (requiring a signed note)?",
@@ -2032,7 +3244,13 @@
         "Sports practice, grocery shopping, tutoring, or visiting grandparents",
         "Medical need (physician), school/school activity (principal/dean), work (employer), or immediate family member (parent/guardian)"
       ],
-      "a": "Medical need (physician), school/school activity (principal/dean), work (employer), or immediate family member (parent/guardian)"
+      "a": "Medical need (physician), school/school activity (principal/dean), work (employer), or immediate family member (parent/guardian)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 2: Getting an Instruction Permit and Driver's License",
+        "page": 4,
+        "quote": "Drive for schooling or a school activity. You must carry a note signed by your school principal, dean, or designee."
+      }
     },
     {
       "q": "On a divided highway with 4 or more lanes in one direction, which lanes may a vehicle towing a trailer use?",
@@ -2042,7 +3260,13 @@
         "Only the far-left passing lane when passing",
         "The two lanes farthest to the right (or the far-right/slower lane if marked)"
       ],
-      "a": "The two lanes farthest to the right (or the far-right/slower lane if marked)"
+      "a": "The two lanes farthest to the right (or the far-right/slower lane if marked)",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 43,
+        "quote": "On a divided highway with four or more traffic lanes in one direction, they may be driven in the two lanes farthest to the right."
+      }
     },
     {
       "q": "For bicycles riding at night, what pedal/shoe/ankle reflector visibility distance is required?",
@@ -2052,7 +3276,13 @@
         "Yellow reflectors visible from 300 feet",
         "White reflectors visible from 500 feet"
       ],
-      "a": "White or yellow reflectors visible from 200 feet"
+      "a": "White or yellow reflectors visible from 200 feet",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 47,
+        "quote": "A white or yellow reflector on each pedal, the bicyclist's shoes, or their ankles. These must be visible from 200 feet."
+      }
     },
     {
       "q": "Which type of vehicle has a specific rule in the handbook warning that blind pedestrians rely on sound to detect them?",
@@ -2062,7 +3292,13 @@
         "Motorcycles with lane splitting",
         "Golf carts and NEVs"
       ],
-      "a": "Hybrid or electric vehicles"
+      "a": "Hybrid or electric vehicles",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 7: Laws and Rules of the Road",
+        "page": 42,
+        "quote": "This is particularly important if you are driving a hybrid or electric vehicle because blind pedestrians rely on sound to know there is a vehicle nearby."
+      }
     },
     {
       "q": "When a physician treats a patient age 14 or older for a medical condition such as a lapse of consciousness, what are they required to do in California?",
@@ -2072,7 +3308,13 @@
         "Report only if the patient drives professionally",
         "Report the patient to the DMV"
       ],
-      "a": "Report the patient to the DMV"
+      "a": "Report the patient to the DMV",
+      "source": {
+        "handbook": "California Driver's Handbook (DL 600, rev. 6/2025)",
+        "section": "Section 5: An Introduction to Driving",
+        "page": 9,
+        "quote": "Health – Physicians are required to report patients, who are at least 14 years old, to DMV for medical conditions that may affect your ability to drive safely, such as lapse of consciousness."
+      }
     }
   ]
 }
