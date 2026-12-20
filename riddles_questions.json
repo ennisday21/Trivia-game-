@@ -1,0 +1,602 @@
+[
+  {
+    "difficulty": "easy",
+    "riddle": "What has hands, but can't clap?",
+    "hint": "It hangs on a wall or sits on your wrist.",
+    "answer": "A clock"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has keys that can't open locks?",
+    "hint": "You make music with it.",
+    "answer": "A piano"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has to be broken before you can use it?",
+    "hint": "You often eat it for breakfast.",
+    "answer": "An egg"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What gets wetter the more it dries?",
+    "hint": "You reach for it after a shower.",
+    "answer": "A towel"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has one eye, but can't see?",
+    "hint": "It's used for sewing.",
+    "answer": "A needle"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has many teeth, but can't bite?",
+    "hint": "You use it on your hair.",
+    "answer": "A comb"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What can travel around the world while staying in one corner?",
+    "hint": "It goes on an envelope.",
+    "answer": "A stamp"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a neck, but no head?",
+    "hint": "You pour drinks out of it.",
+    "answer": "A bottle"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has four wheels and flies?",
+    "hint": "It collects neighborhood waste.",
+    "answer": "A garbage truck"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a thumb and four fingers, but isn't alive?",
+    "hint": "You wear it in cold weather.",
+    "answer": "A glove"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What goes up but never comes down?",
+    "hint": "You gain one every birthday.",
+    "answer": "Your age"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has legs, but doesn't walk?",
+    "hint": "You eat dinner on it.",
+    "answer": "A table"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a bed, but never sleeps?",
+    "hint": "Water flows along it.",
+    "answer": "A river"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a face, tells you when to wake up, and never blinks?",
+    "hint": "Sits on a nightstand.",
+    "answer": "An alarm clock"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What can you catch, but not throw?",
+    "hint": "It makes you sneeze.",
+    "answer": "A cold"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What runs, but never walks?",
+    "hint": "You see it in faucets and streams.",
+    "answer": "Water"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has ears, but can't hear?",
+    "hint": "It grows tall in summer fields.",
+    "answer": "Corn"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What is full of holes, yet still holds water?",
+    "hint": "You use it to wash dishes.",
+    "answer": "A sponge"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a head and a tail, but no body?",
+    "hint": "You flip it to decide.",
+    "answer": "A coin"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What kind of room has no doors or windows?",
+    "hint": "It grows on forest floors and pizza.",
+    "answer": "A mushroom"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What kind of tree can you carry in your hand?",
+    "hint": "Look at the inside of your hand.",
+    "answer": "A palm"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has words, but never speaks?",
+    "hint": "You turn its pages.",
+    "answer": "A book"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What starts with T, ends with T, and has T in it?",
+    "hint": "It holds a warm drink.",
+    "answer": "A teapot"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What is always in front of you, but can't be seen?",
+    "hint": "It hasn't happened yet.",
+    "answer": "The future"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What goes up and down without moving?",
+    "hint": "They connect two floors.",
+    "answer": "Stairs"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a ring, but no finger?",
+    "hint": "It buzzes when someone calls.",
+    "answer": "A telephone"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What is black when it's clean and white when it's dirty?",
+    "hint": "Used in old classrooms.",
+    "answer": "A chalkboard"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What tastes better than it smells?",
+    "hint": "It's inside your mouth.",
+    "answer": "Your tongue"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has a bark, but no bite?",
+    "hint": "It grows outdoors.",
+    "answer": "A tree"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What falls, but never gets hurt?",
+    "hint": "You use an umbrella for it.",
+    "answer": "Rain"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What building has the most stories?",
+    "hint": "You can check items out of it.",
+    "answer": "A library"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What can fill a room, but takes up no space?",
+    "hint": "Flip a switch to get it.",
+    "answer": "Light"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What has cities, but no houses; mountains, but no trees; and water, but no fish?",
+    "hint": "You use it to navigate.",
+    "answer": "A map"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What loses its head in the morning and gets it back at night?",
+    "hint": "It's on your bed.",
+    "answer": "A pillow"
+  },
+  {
+    "difficulty": "easy",
+    "riddle": "What is easy to lift, but hard to throw?",
+    "hint": "Birds drop them.",
+    "answer": "A feather"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",
+    "hint": "Shout in a canyon to meet me.",
+    "answer": "An echo"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "The more you take, the more you leave behind. What are they?",
+    "hint": "Think about walking on sand.",
+    "answer": "Footsteps"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I'm tall when I'm young, and I'm short when I'm old. What am I?",
+    "hint": "I melt as I glow.",
+    "answer": "A candle"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What disappears as soon as you say its name?",
+    "hint": "It's the opposite of noise.",
+    "answer": "Silence"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I have branches, but no fruit, trunk, or leaves. What am I?",
+    "hint": "You deposit money here.",
+    "answer": "A bank"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What month of the year has 28 days?",
+    "hint": "Don't overthink the calendar.",
+    "answer": "All of them"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What can you hold in your left hand, but not in your right?",
+    "hint": "Look at your arms.",
+    "answer": "Your right elbow"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What is always coming, but never actually arrives?",
+    "hint": "Wait 24 hours and it's still a day away.",
+    "answer": "Tomorrow"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "The more of this there is, the less you see. What is it?",
+    "hint": "It arrives when the sun sets.",
+    "answer": "Darkness"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I follow you all the time and copy your every move, but you can't touch or catch me. What am I?",
+    "hint": "You need light to make me.",
+    "answer": "Your shadow"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What belongs to you, but other people use it more than you do?",
+    "hint": "People call you by it.",
+    "answer": "Your name"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I have a spine, but no bones. What am I?",
+    "hint": "You can stack me on a shelf.",
+    "answer": "A hardcover book"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What is lighter than a feather, yet even the strongest person can't hold it for five minutes?",
+    "hint": "You need it every few seconds.",
+    "answer": "Your breath"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What has lots of eyes, but can't see?",
+    "hint": "You can mash or bake it.",
+    "answer": "A potato"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I shave every day, but my beard stays the same. What am I?",
+    "hint": "It's my job.",
+    "answer": "A barber"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "You see a boat filled with people. It hasn't sunk, yet you don't see a single person on board. Why?",
+    "hint": "Wordplay on 'single'.",
+    "answer": "Everyone on board is married"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "A man stands in the rain with no umbrella or hat, and not a single hair on his head gets wet. Why?",
+    "hint": "Think about his haircut.",
+    "answer": "He is bald"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What goes through cities and fields, but never moves?",
+    "hint": "Cars drive on it.",
+    "answer": "A road"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What breaks yet never falls, and what falls yet never breaks?",
+    "hint": "Think about dawn and dusk.",
+    "answer": "Day and night"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "If you drop me, I'm sure to crack. Smile at me, and I'll smile back. What am I?",
+    "hint": "Found above a bathroom sink.",
+    "answer": "A mirror"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I have lakes with no water, mountains with no stone, and roads with no cars. What am I?",
+    "hint": "You open me on a table during a trip.",
+    "answer": "An atlas"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I'm always hungry and will die if not fed, but whatever I touch will soon turn red. What am I?",
+    "hint": "Add logs to keep me going.",
+    "answer": "Fire"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What can run but never walks, has a mouth but never talks, and heads toward the sea?",
+    "hint": "Smaller than a river.",
+    "answer": "A stream"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What is black and white and read all over?",
+    "hint": "It lands on doorsteps.",
+    "answer": "A newspaper"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What word is spelled incorrectly in every single dictionary?",
+    "hint": "Read the clue literally.",
+    "answer": "Incorrectly"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What five-letter word becomes shorter when you add two letters to it?",
+    "hint": "Think literally about its spelling.",
+    "answer": "Short"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What has thirteen hearts, but no other organs?",
+    "hint": "You shuffle it before playing.",
+    "answer": "A deck of cards"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "I have one head, one foot, and four legs. What am I?",
+    "hint": "You sleep on me.",
+    "answer": "A bed"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "Where does today come before yesterday?",
+    "hint": "It's alphabetical.",
+    "answer": "In a dictionary"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What goes up when rain comes down?",
+    "hint": "You open it above your head.",
+    "answer": "An umbrella"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What can you keep after giving it to someone?",
+    "hint": "It's about trust.",
+    "answer": "Your word"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What has a bottom at the top?",
+    "hint": "Part of your body.",
+    "answer": "Your legs"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "Two in a corner, one in a room, zero in a house, but one in a shelter. What am I?",
+    "hint": "Look at the letters.",
+    "answer": "The letter R"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What kind of band never plays music?",
+    "hint": "It stretches.",
+    "answer": "A rubber band"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What has no life, but can die?",
+    "hint": "Plug it in to bring it back.",
+    "answer": "A battery"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What is made of water, but if you put it into water it will die?",
+    "hint": "It keeps your drink cold.",
+    "answer": "An ice cube"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What goes all the way around a backyard, yet never moves?",
+    "hint": "It marks the property line.",
+    "answer": "A fence"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What opens a lot of doors when you travel across borders?",
+    "hint": "Stamped at airports.",
+    "answer": "A passport"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What gets sharper the more you use it?",
+    "hint": "It's inside your skull.",
+    "answer": "Your mind"
+  },
+  {
+    "difficulty": "medium",
+    "riddle": "What comes once in a minute, twice in a moment, but never in a thousand years?",
+    "hint": "Count the letters.",
+    "answer": "The letter M"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "The person who makes it doesn't want it. The person who buys it doesn't use it. The person who uses it doesn't know they're using it. What is it?",
+    "hint": "Think about a funeral.",
+    "answer": "A coffin"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I have no doors, no windows, and no roof, yet I hold golden treasure inside. What am I?",
+    "hint": "Crack my white shell.",
+    "answer": "An eggshell"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "Feed me and I live, yet give me a drink and I die. What am I?",
+    "hint": "Water is my enemy.",
+    "answer": "A flame"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I can be cracked, made, told, and played. What am I?",
+    "hint": "It makes people laugh.",
+    "answer": "A joke"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "Forward I am heavy, backward I am not. What am I?",
+    "hint": "Spell it in reverse.",
+    "answer": "A ton"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What word in English has three consecutive double letters?",
+    "hint": "They track finances.",
+    "answer": "Bookkeeper"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What is the end of everything?",
+    "hint": "Look at the last letter.",
+    "answer": "The letter G"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I am an odd number. Take away a letter and I become even. What number am I?",
+    "hint": "Single-digit number.",
+    "answer": "Seven"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I have keys that open no doors, space with no room, and you can enter, but you can't go outside. What am I?",
+    "hint": "Used to type.",
+    "answer": "A keyboard"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I have no voice, yet I tell you stories from hundreds of years ago. What am I?",
+    "hint": "You can find me on dusty shelves.",
+    "answer": "A history book"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What begins with an E, ends with an E, and usually contains one letter?",
+    "hint": "You put mail inside it.",
+    "answer": "An envelope"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "Which word keeps the exact same pronunciation when you remove four of its five letters?",
+    "hint": "Think of a waiting line.",
+    "answer": "Queue"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What has four legs in the morning, two legs at noon, and three legs in the evening?",
+    "hint": "The classic Sphinx riddle about a person's life.",
+    "answer": "A human (crawling, walking, using a cane)"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I can be long, or I can be short. I can be grown, and I can be bought. I can be painted, or left bare. What am I?",
+    "hint": "Found at the tips of your fingers.",
+    "answer": "Fingernails"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "A girl has as many brothers as sisters, but each brother has only half as many brothers as sisters. How many siblings are there?",
+    "hint": "Try small numbers.",
+    "answer": "4 sisters and 3 brothers"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What can you put in a bucket to make it weigh less?",
+    "hint": "Not an object—an absence of material.",
+    "answer": "A hole"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What gets bigger the more you take away from it?",
+    "hint": "Dig with a shovel.",
+    "answer": "A pit"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I have cities of wax and rivers of gold, and thousands of workers who never grow old. What am I?",
+    "hint": "Listen for the buzz.",
+    "answer": "A beehive"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What word becomes a palindrome when flipped upside down and rotated 180 degrees?",
+    "hint": "Think of paddling across water.",
+    "answer": "SWIMS"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "If two's company, and three's a crowd, what are four and five?",
+    "hint": "Basic math.",
+    "answer": "Nine"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I have no wings, but I can fly. I have no eyes, yet I can cry. Whenever I go, darkness flies. What am I?",
+    "hint": "Look up on a rainy day.",
+    "answer": "A cloud"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "First you eat me, then you get eaten. What am I?",
+    "hint": "Attached to a fishing line.",
+    "answer": "Bait"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "I am taken from a mine and shut up in a wooden case, from which I am never released, yet I am used by almost every person. What am I?",
+    "hint": "You sharpen my tip.",
+    "answer": "Pencil lead (graphite)"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What can be driven although it doesn't have wheels, and sliced although it doesn't have blades?",
+    "hint": "Played on a green course.",
+    "answer": "A golf ball"
+  },
+  {
+    "difficulty": "hard",
+    "riddle": "What goes in dry and comes out wet, and the longer it's in, the stronger it gets?",
+    "hint": "Dunked in a mug of hot water.",
+    "answer": "A tea bag"
+  }
+]

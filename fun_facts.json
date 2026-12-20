@@ -1,0 +1,402 @@
+[
+  {
+    "topic": "Space",
+    "fact": "A day on Venus (one full rotation on its axis) is longer than a year on Venus (one orbit around the Sun)."
+  },
+  {
+    "topic": "Space",
+    "fact": "Neutron stars can spin at rates of hundreds of rotations per second and are so dense that a teaspoon of their material would weigh billions of tons on Earth."
+  },
+  {
+    "topic": "Space",
+    "fact": "Olympus Mons on Mars is the tallest known volcano in the solar system, rising roughly three times as high as Mount Everest."
+  },
+  {
+    "topic": "Space",
+    "fact": "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth."
+  },
+  {
+    "topic": "Space",
+    "fact": "Saturn's average density is lower than that of liquid water."
+  },
+  {
+    "topic": "Space",
+    "fact": "There are more stars in the observable universe than grains of sand on all of Earth's beaches."
+  },
+  {
+    "topic": "Space",
+    "fact": "Footprints left by Apollo astronauts on the Moon could last millions of years because there is no wind or liquid water to erode them."
+  },
+  {
+    "topic": "Space",
+    "fact": "Jupiter's Great Red Spot is a giant storm larger than Earth that has been observed for over 300 years."
+  },
+  {
+    "topic": "Space",
+    "fact": "Uranus rotates almost completely on its side, with an axial tilt of about 98 degrees."
+  },
+  {
+    "topic": "Space",
+    "fact": "The Moon is slowly drifting away from Earth at a rate of about 3.8 centimeters (1.5 inches) per year."
+  },
+  {
+    "topic": "Space",
+    "fact": "Mercury is the closest planet to the Sun, yet Venus is the hottest planet in our solar system because of its thick carbon dioxide atmosphere."
+  },
+  {
+    "topic": "Space",
+    "fact": "The International Space Station orbits Earth roughly every 90 minutes, giving astronauts about 16 sunrises and sunsets each day."
+  },
+  {
+    "topic": "Space",
+    "fact": "Halley's Comet becomes visible from Earth roughly every 75 to 76 years."
+  },
+  {
+    "topic": "Space",
+    "fact": "The Milky Way is a barred spiral galaxy estimated to contain between 100 and 400 billion stars."
+  },
+  {
+    "topic": "Space",
+    "fact": "Space is virtually a vacuum, so sound waves cannot travel through it the way they do through air on Earth."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Octopuses have three hearts: two pump blood to the gills, and one pumps blood to the rest of the body."
+  },
+  {
+    "topic": "Animals",
+    "fact": "A group of flamingos is called a flamboyance."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Honeybees communicate the distance and direction of nearby food sources using a movement pattern called the waggle dance."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Sea otters often hold hands while sleeping in groups so they don't drift apart in ocean currents."
+  },
+  {
+    "topic": "Animals",
+    "fact": "The blue whale is the largest animal known to have ever lived on Earth."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Crows can recognize and remember individual human faces for years."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Sharks do not have bones; their skeletons are made entirely of cartilage."
+  },
+  {
+    "topic": "Animals",
+    "fact": "A hummingbird is the only bird that can sustain hovering flight and fly backward."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Polar bears have black skin underneath their translucent, hollow fur to help absorb and retain heat."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Dolphins sleep with one half of their brain at a time so they can keep swimming and surfacing to breathe."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Giraffes have the same number of neck vertebrae (seven) as humans; each vertebra is simply much longer."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Koalas have fingerprints so similar to human fingerprints that they can look nearly identical even under a microscope."
+  },
+  {
+    "topic": "Animals",
+    "fact": "The mantis shrimp has complex eyes capable of detecting polarized light and multiple wavelengths beyond human vision."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Wombats produce cube-shaped droppings, which helps prevent them from rolling away when marking territory."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Penguins have a special gland above their eyes that filters excess salt from seawater so they can stay hydrated."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Butterflies taste with sensors located on their feet."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Elephants are the only mammals that cannot jump."
+  },
+  {
+    "topic": "Animals",
+    "fact": "A group of owls is called a parliament."
+  },
+  {
+    "topic": "Animals",
+    "fact": "The wandering albatross has the largest wingspan of any living bird, reaching over 11 feet (3.4 meters)."
+  },
+  {
+    "topic": "Animals",
+    "fact": "Axolotls can regenerate lost limbs, parts of their heart, and even sections of their spinal cord."
+  },
+  {
+    "topic": "Science",
+    "fact": "Water is one of the very few substances that expands when it freezes, which is why ice floats."
+  },
+  {
+    "topic": "Science",
+    "fact": "Bananas are botanically classified as berries, while strawberries are aggregate accessory fruits rather than true berries."
+  },
+  {
+    "topic": "Science",
+    "fact": "A single bolt of lightning can heat the surrounding air to temperatures hotter than the surface of the Sun."
+  },
+  {
+    "topic": "Science",
+    "fact": "Honey stored properly in sealed containers can remain edible for thousands of years because of its low moisture content and natural acidity."
+  },
+  {
+    "topic": "Science",
+    "fact": "Sound travels more than four times faster through water than it does through air."
+  },
+  {
+    "topic": "Science",
+    "fact": "Earth's inner core is mostly solid iron and nickel, kept solid by extreme pressure despite temperatures comparable to the Sun's surface."
+  },
+  {
+    "topic": "Science",
+    "fact": "The human body contains roughly 37 trillion cells."
+  },
+  {
+    "topic": "Science",
+    "fact": "Bamboo is actually a giant grass, and some species can grow up to nearly 3 feet (91 cm) in a single day."
+  },
+  {
+    "topic": "Science",
+    "fact": "Pure oxygen is colorless as a gas, but liquid oxygen has a pale blue color."
+  },
+  {
+    "topic": "Science",
+    "fact": "Hot water and cold water can freeze at surprising relative speeds under certain lab conditions—a phenomenon called the Mpemba effect."
+  },
+  {
+    "topic": "Science",
+    "fact": "The smell of rain hitting dry soil is called petrichor."
+  },
+  {
+    "topic": "Science",
+    "fact": "A cumulus cloud can weigh more than a million pounds because of the huge amount of tiny water droplets it holds."
+  },
+  {
+    "topic": "Science",
+    "fact": "DNA in a single human cell, if uncoiled and stretched end to end, would measure roughly 2 meters (about 6.5 feet) long."
+  },
+  {
+    "topic": "Science",
+    "fact": "The element gallium is a solid metal at cool room temperature, but it melts in your hand at about 29.8°C (85.6°F)."
+  },
+  {
+    "topic": "Science",
+    "fact": "Corals are animals, not plants, even though they stay anchored in place like underwater gardens."
+  },
+  {
+    "topic": "Science",
+    "fact": "Venus flytraps snap shut using rapid changes in water pressure inside their leaf cells—they don't have muscles."
+  },
+  {
+    "topic": "Science",
+    "fact": "Glass is an amorphous solid, not a slow-flowing liquid; older windows are uneven mainly due to historical manufacturing methods."
+  },
+  {
+    "topic": "Science",
+    "fact": "Human stomach acid is strong enough to dissolve zinc, though a thick mucus lining protects the stomach wall."
+  },
+  {
+    "topic": "Science",
+    "fact": "Diamonds and pencil graphite are both made entirely of carbon atoms arranged in different crystal structures."
+  },
+  {
+    "topic": "Science",
+    "fact": "Plants release oxygen during photosynthesis, and ocean phytoplankton produce a large share of Earth's oxygen supply."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Canada has more natural lakes than all other countries in the world combined."
+  },
+  {
+    "topic": "Geography",
+    "fact": "The Pacific Ocean is larger than all of Earth's continents combined."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Istanbul is the only major city in the world that straddles two continents: Europe and Asia."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Antarctica is technically the world's largest desert because it receives very little precipitation each year."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Russia spans 11 time zones from its western border to its eastern coast."
+  },
+  {
+    "topic": "Geography",
+    "fact": "The Dead Sea is so salty that its high water density allows people to float easily on the surface."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Mount Everest continues to grow very slowly each year because of the ongoing collision between the Indian and Eurasian tectonic plates."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Africa is the only continent located in all four hemispheres (Northern, Southern, Eastern, and Western)."
+  },
+  {
+    "topic": "Geography",
+    "fact": "The Sahara Desert covers roughly the same land area as the entire United States."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Iceland sits directly on top of the Mid-Atlantic Ridge, where the North American and Eurasian tectonic plates are pulling apart."
+  },
+  {
+    "topic": "Geography",
+    "fact": "The Amazon River discharges more fresh water into the ocean than the next several largest rivers combined."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Lake Baikal in Siberia is the deepest freshwater lake in the world, reaching over 5,300 feet (1,642 meters) deep."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Greenland is the world's largest island that is not classified as a continent."
+  },
+  {
+    "topic": "Geography",
+    "fact": "The shortest international land border in the world is between Spain and Morocco at Peñón de Vélez de la Gomera, measuring about 85 meters."
+  },
+  {
+    "topic": "Geography",
+    "fact": "Point Nemo in the South Pacific is the oceanic point farthest from any land—closer at times to astronauts aboard the ISS than to people on Earth."
+  },
+  {
+    "topic": "History",
+    "fact": "Oxford University began teaching in the late 11th century, making it centuries older than the Aztec Empire."
+  },
+  {
+    "topic": "History",
+    "fact": "The shortest war in recorded history was the Anglo-Zanzibar War of 1896, which lasted around 38 to 45 minutes."
+  },
+  {
+    "topic": "History",
+    "fact": "Ancient Romans used concrete made with volcanic ash that actually grows stronger over time when exposed to seawater."
+  },
+  {
+    "topic": "History",
+    "fact": "The printing press with movable metal type, popularized in Europe by Johannes Gutenberg around 1440, dramatically lowered the cost of books."
+  },
+  {
+    "topic": "History",
+    "fact": "Nintendo was founded in Kyoto, Japan, in 1889 as a company that made handmade hanafuda playing cards."
+  },
+  {
+    "topic": "History",
+    "fact": "Cleopatra lived closer in time to the invention of the smartphone than to the construction of the Great Pyramid of Giza."
+  },
+  {
+    "topic": "History",
+    "fact": "The first email was sent by engineer Ray Tomlinson in 1971, who also chose the '@' symbol to separate the user from the host computer."
+  },
+  {
+    "topic": "History",
+    "fact": "Bubble wrap was originally invented in 1957 by Alfred Fielding and Marc Chavannes as textured plastic wallpaper."
+  },
+  {
+    "topic": "History",
+    "fact": "Woolly mammoths still lived on Wrangel Island in the Arctic Ocean about 4,000 years ago, when Egypt's Great Pyramid was already standing."
+  },
+  {
+    "topic": "History",
+    "fact": "The Rosetta Stone helped scholars decipher Egyptian hieroglyphs because it contained the same decree in three different scripts."
+  },
+  {
+    "topic": "History",
+    "fact": "The world's oldest known surviving written recipe is a Babylonian clay tablet dating back nearly 4,000 years."
+  },
+  {
+    "topic": "History",
+    "fact": "The Wright brothers' first powered, controlled flight in 1903 lasted 12 seconds and covered 120 feet—shorter than the wingspan of a Boeing 747."
+  },
+  {
+    "topic": "History",
+    "fact": "The modern Olympic Games were revived in Athens, Greece, in 1896."
+  },
+  {
+    "topic": "History",
+    "fact": "Post-it Notes were invented accidentally in 1968 when a 3M scientist developed a weak, reusable adhesive instead of a super-strong glue."
+  },
+  {
+    "topic": "History",
+    "fact": "The Library of Congress in Washington, D.C., is the largest library in the world by cataloged items."
+  },
+  {
+    "topic": "Technology",
+    "fact": "The word 'robot' comes from the Czech word 'robota', meaning forced labor, popularized by Karel Čapek's 1920 play R.U.R."
+  },
+  {
+    "topic": "Technology",
+    "fact": "The first computer mouse, built by Douglas Engelbart's team in the 1960s, had a wooden shell and two metal wheels."
+  },
+  {
+    "topic": "Technology",
+    "fact": "The 'bug' term in computing became famous in 1947 after engineers found a real moth stuck inside a relay of the Harvard Mark II computer."
+  },
+  {
+    "topic": "Technology",
+    "fact": "GPS satellites have to adjust their onboard clocks for Einstein's theory of relativity because time ticks slightly faster in weaker gravity."
+  },
+  {
+    "topic": "Technology",
+    "fact": "QR codes were originally invented in 1994 in Japan by Denso Wave to track automobile parts during manufacturing."
+  },
+  {
+    "topic": "Food",
+    "fact": "Peanuts are not true nuts; they are legumes that grow underground in pods."
+  },
+  {
+    "topic": "Food",
+    "fact": "White chocolate contains cocoa butter, sugar, and milk solids, but no non-fat cocoa solids."
+  },
+  {
+    "topic": "Food",
+    "fact": "Carrots were historically grown in purple and yellow varieties before orange carrots became widespread in Europe."
+  },
+  {
+    "topic": "Food",
+    "fact": "Saffron is harvested from the delicate stigmas of the crocus flower and takes tens of thousands of flowers to produce a single pound."
+  },
+  {
+    "topic": "Food",
+    "fact": "Pineapples contain bromelain, an enzyme that breaks down proteins—which is why fresh pineapple can make your tongue tingle."
+  },
+  {
+    "topic": "Language",
+    "fact": "A sentence that uses every letter of the English alphabet at least once, like 'The quick brown fox jumps over the lazy dog,' is called a pangram."
+  },
+  {
+    "topic": "Language",
+    "fact": "The word 'alphabet' comes from the first two letters of the Greek alphabet: alpha and beta."
+  },
+  {
+    "topic": "Language",
+    "fact": "The longest English word with no repeated letters in common usage is 'uncopyrightable' (15 letters)."
+  },
+  {
+    "topic": "Language",
+    "fact": "The dot over the lowercase letters 'i' and 'j' is officially called a tittle."
+  },
+  {
+    "topic": "Language",
+    "fact": "English borrows words from dozens of languages; 'tsunami' comes from Japanese, 'safari' from Swahili, and 'algebra' from Arabic."
+  }
+]

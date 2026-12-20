@@ -508,6 +508,79 @@
         }
 
 
+        const GLOBAL_CHAT_LAST_SEEN_KEY = 'dj_trivia_global_chat_last_seen';
+        let latestGlobalChatTimestamp = 0;
+
+        function extractChatTimestampMs(ts) {
+            if (!ts) return 0;
+            if (typeof ts.toMillis === 'function') return Number(ts.toMillis()) || 0;
+            if (typeof ts === 'object' && typeof ts.seconds === 'number') return Math.floor(ts.seconds * 1000);
+            if (typeof ts === 'number' && Number.isFinite(ts)) return ts;
+            const parsed = Date.parse(ts);
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function getStoredGlobalChatLastSeen() {
+            try {
+                const raw = localStorage.getItem(GLOBAL_CHAT_LAST_SEEN_KEY);
+                if (raw === null || raw === '') return null;
+                const num = Number(raw);
+                return Number.isFinite(num) ? num : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setStoredGlobalChatLastSeen(ms) {
+            try {
+                if (typeof ms === 'number' && Number.isFinite(ms) && ms >= 0) {
+                    localStorage.setItem(GLOBAL_CHAT_LAST_SEEN_KEY, String(Math.floor(ms)));
+                }
+            } catch (e) {}
+        }
+
+        function evaluateGlobalChatUnread(messages, lastSeenMs, isChatOpen, myUsername) {
+            const me = String(myUsername || '').trim().toLowerCase();
+            let newestTs = 0;
+            let hasUnread = false;
+
+            (messages || []).forEach((msg) => {
+                const ts = extractChatTimestampMs(msg && msg.timestamp);
+                if (ts > newestTs) newestTs = ts;
+            });
+
+            if (lastSeenMs === null) {
+                return { showDot: false, nextLastSeen: newestTs, newestTs };
+            }
+
+            if (isChatOpen) {
+                return { showDot: false, nextLastSeen: Math.max(lastSeenMs, newestTs), newestTs };
+            }
+
+            (messages || []).forEach((msg) => {
+                const ts = extractChatTimestampMs(msg && msg.timestamp);
+                const sender = String((msg && msg.sender) || '').trim().toLowerCase();
+                const isMine = Boolean(me && sender && sender === me);
+                if (ts > lastSeenMs && !isMine) {
+                    hasUnread = true;
+                }
+            });
+
+            return { showDot: hasUnread, nextLastSeen: lastSeenMs, newestTs };
+        }
+
+        function updateChatUnreadDotUI(show) {
+            const dot = document.getElementById('chat-unread-dot');
+            if (dot) dot.classList.toggle('hidden', !show);
+        }
+
+        window.markGlobalChatSeen = function () {
+            const prev = getStoredGlobalChatLastSeen();
+            const target = Math.max(prev !== null ? prev : 0, latestGlobalChatTimestamp || 0);
+            setStoredGlobalChatLastSeen(target > 0 ? target : Date.now());
+            updateChatUnreadDotUI(false);
+        };
+
         function initChatListener() {
             const chatMessagesContainer = document.getElementById('chat-messages-container');
             if (!chatMessagesContainer) return;
@@ -519,8 +592,10 @@
             onSnapshot(q, (snapshot) => {
                 chatMessagesContainer.innerHTML = '';
                 const docs = [...snapshot.docs].reverse();
+                const messagesForUnread = [];
                 docs.forEach((docSnap) => {
                     const data = docSnap.data();
+                    messagesForUnread.push(data);
                     const msgDiv = document.createElement('div');
                     msgDiv.className = 'chat-message';
 
@@ -540,6 +615,16 @@
                     chatMessagesContainer.appendChild(msgDiv);
                 });
                 chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+                const chatModalEl = document.getElementById('chat-modal');
+                const isChatOpen = Boolean(chatModalEl && !chatModalEl.classList.contains('hidden'));
+                const storedLastSeen = getStoredGlobalChatLastSeen();
+                const myName = typeof getStoredUsername === 'function' ? getStoredUsername() : '';
+                const unreadRes = evaluateGlobalChatUnread(messagesForUnread, storedLastSeen, isChatOpen, myName);
+                latestGlobalChatTimestamp = Math.max(latestGlobalChatTimestamp, unreadRes.newestTs);
+                if (unreadRes.nextLastSeen !== storedLastSeen) {
+                    setStoredGlobalChatLastSeen(unreadRes.nextLastSeen);
+                }
+                updateChatUnreadDotUI(unreadRes.showDot);
             }, (error) => {
                 console.error("Chat listener error:", error);
                 chatMessagesContainer.innerHTML = '';
@@ -1462,6 +1547,7 @@
             .nav-controls { gap: 0.4rem; width: 100%; justify-content: flex-start; }
             .nav-controls button { padding: 0.5rem 0.7rem; font-size: 0.82rem; border-radius: 7px; }
             #streak-counter { font-size: 0.85rem; white-space: nowrap; }
+        .chat-unread-dot { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 999px; background: var(--accent-gold); border: 2px solid #0f172a; pointer-events: none; }
         }
         button { background-color: var(--accent-purple); color: white; border: none; padding: 0.8rem 1.25rem; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
         button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
@@ -1796,7 +1882,7 @@
             <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
             <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
             <button type="button" id="options-btn" class="btn-secondary">☰ Options</button>
-            <button id="chat-btn">💬 Global Chat</button>
+            <button id="chat-btn" style="position: relative;">💬 Global Chat<span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span></button>
             <button id="leaderboard-btn">Leaderboard</button>
             <button id="home-btn" class="hidden">Home</button>
             <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Update App" title="Update App" style="width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; margin-left: auto;">↻</button>
@@ -2032,6 +2118,7 @@
                     <option value="general">General Knowledge</option>
                     <option value="sports">Sports</option>
                     <option value="dmv_ca">CA DMV Permit Test</option>
+                            <option value="anagrams">Anagrams</option>
                 </select>
                 <button id="confirm-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage Challenge</button>
             </div>
@@ -2078,6 +2165,30 @@
                     </div>
                 </div>
 
+                <!-- Local Downtime Activity: Riddles & Fun Facts (Online Versus Waiting Screen) -->
+                <div id="waiting-activity-panel" class="hidden" style="margin: 0.75rem 0; background: #0f172a; border: 1px solid var(--accent-purple); border-radius: 12px; padding: 0.9rem 1rem; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="color: var(--accent-gold); font-weight: 700; font-size: 0.92rem;">✨ While you wait...</span>
+                        <button type="button" id="waiting-activity-toggle-btn" class="btn-secondary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">Collapse</button>
+                    </div>
+                    <div id="waiting-activity-body" style="margin-top: 0.65rem;">
+                        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                            <button type="button" id="wait-tab-riddles" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; border: 1px solid var(--accent-gold); color: var(--accent-gold);">Riddles</button>
+                            <button type="button" id="wait-tab-facts" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Fun Facts</button>
+                            <button type="button" id="wait-tab-mix" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Mix</button>
+                        </div>
+                        <div id="waiting-activity-badge-row" style="margin-bottom: 0.4rem;"></div>
+                        <div id="waiting-activity-text" style="color: #f8fafc; font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.6rem;">Loading...</div>
+                        <div id="waiting-activity-hint" class="hidden" style="color: #cbd5e1; font-size: 0.85rem; background: #1e293b; border-left: 3px solid var(--accent-purple); border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.5rem;"></div>
+                        <div id="waiting-activity-answer" class="hidden" style="color: var(--accent-green); font-size: 0.9rem; font-weight: 700; background: #1e293b; border-left: 3px solid var(--accent-green); border-radius: 6px; padding: 0.5rem 0.7rem; margin-bottom: 0.6rem;"></div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+                            <button type="button" id="wait-show-hint-btn" class="btn-secondary hidden" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;">Show Hint</button>
+                            <button type="button" id="wait-reveal-answer-btn" class="btn-secondary hidden" style="padding: 0.35rem 0.7rem; font-size: 0.8rem; border: 1px solid var(--accent-gold); color: var(--accent-gold);">Reveal Answer</button>
+                            <button type="button" id="wait-next-btn" class="btn-secondary" style="padding: 0.35rem 0.8rem; font-size: 0.8rem; margin-left: auto;">Next →</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Inline Bonus Hard Life Choice (after 3 Easy + 2 Medium) -->
                 <div id="inline-bonus-choice-panel" class="hidden" style="background: #0f172a; padding: 1.25rem; border-radius: 12px; border: 2px solid var(--accent-gold); text-align: center; margin-top: 0.75rem;">
                     <h3 style="color: var(--accent-gold); margin-bottom: 0.4rem;">⚡ 3 Easy + 2 Medium Complete!</h3>
@@ -2111,6 +2222,7 @@
                         <option value="general">General Knowledge</option>
                         <option value="sports">Sports</option>
                         <option value="dmv_ca">CA DMV Permit Test</option>
+                            <option value="anagrams">Anagrams</option>
                     </select>
                     <button type="button" id="confirm-victim-sabotage-cat-btn" class="btn-gold" style="width: 100%;">Lock In Category &amp; Start Hard Questions</button>
                     <div id="victim-sabotage-safety-row" class="waiting-modal-actions hidden" style="margin-top: 0.85rem;">
@@ -2256,6 +2368,7 @@
                             <option value="general">General Knowledge</option>
                             <option value="sports">Sports</option>
                             <option value="dmv_ca">CA DMV Permit Test</option>
+                            <option value="anagrams">Anagrams</option>
                     </select>
                 </div>
                 <ul id="global-scores-list">
@@ -2719,7 +2832,7 @@
             <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-purple); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.1rem;">
                 <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Categories &amp; Options</h3>
                 <p style="margin: 0 0 0.45rem; color: #cbd5e1; font-size: 0.86rem; line-height: 1.45;">
-                    <strong>13 Categories:</strong> All Categories (Randomized Mix), Culinary Master, Medical Pro, Video Games: Old School, Video Games: New School, Science &amp; Technology, History &amp; Geography, Society &amp; Culture, Arts &amp; Literature, Film &amp; TV, General Knowledge, Sports, and <strong>CA DMV Permit Test</strong>.
+                    <strong>14 Categories:</strong> All Categories (Randomized Mix), Culinary Master, Medical Pro, Video Games: Old School, Video Games: New School, Science &amp; Technology, History &amp; Geography, Society &amp; Culture, Arts &amp; Literature, Film &amp; TV, General Knowledge, Sports, <strong>CA DMV Permit Test</strong>, and <strong>Anagrams</strong>.
                 </p>
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.85rem; line-height: 1.45;">
                     <li><strong>Alerts &amp; Notification Sound:</strong> Opt-in browser alerts showing high-level status only (no scores, streaks, or question numbers).</li>
@@ -2727,6 +2840,7 @@
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
                     <li><strong>Recent Opponents &amp; Clear My Local Data:</strong> Locally stored quick-invite list and two-step inline data reset.</li>
+                    <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally while waiting for opponents—zero impact on match scores or timers.</li>
                 </ul>
             </div>
 
@@ -2853,7 +2967,8 @@
             film: { title: "Film & TV", url: "./film_questions.json" },
             general: { title: "General Knowledge", url: "./general_questions.json" },
             sports: { title: "Sports", url: "./sports_questions.json" },
-            dmv_ca: { title: "CA DMV Permit Test", url: "./dmv_ca_questions.json" }
+            dmv_ca: { title: "CA DMV Permit Test", url: "./dmv_ca_questions.json" },
+            anagrams: { title: "Anagrams", url: "./anagrams_questions.json" }
         };
 
 
@@ -2871,7 +2986,8 @@
             { value: 'film', label: 'Film & TV' },
             { value: 'general', label: 'General Knowledge' },
             { value: 'sports', label: 'Sports' },
-            { value: 'dmv_ca', label: 'CA DMV Permit Test' }
+            { value: 'dmv_ca', label: 'CA DMV Permit Test' },
+            { value: 'anagrams', label: 'Anagrams' }
         ];
 
         // Shared State
@@ -2933,6 +3049,7 @@
             answerOptions.innerHTML = '';
             feedbackText.textContent = '';
             resetQuestionSourceUI();
+            hideWaitingActivityPanel();
             const victimPanel = document.getElementById('inline-victim-sabotage-panel');
             if (victimPanel) victimPanel.classList.add('hidden');
             const bonusPanel = document.getElementById('inline-bonus-choice-panel');
@@ -2950,6 +3067,7 @@
             answerOptions.innerHTML = '';
             feedbackText.textContent = '';
             resetQuestionSourceUI();
+            hideWaitingActivityPanel();
             const bonusPanel = document.getElementById('inline-bonus-choice-panel');
             if (bonusPanel) bonusPanel.classList.add('hidden');
             const victimPanel = document.getElementById('inline-victim-sabotage-panel');
@@ -3326,6 +3444,175 @@
                 renderDmvReviewSection();
             });
         }
+
+        // Local-only downtime Riddles & Fun Facts for Online Versus waiting screen
+        const waitingActivityPanel = document.getElementById('waiting-activity-panel');
+        const waitingActivityBody = document.getElementById('waiting-activity-body');
+        const waitingActivityToggleBtn = document.getElementById('waiting-activity-toggle-btn');
+        const waitTabRiddles = document.getElementById('wait-tab-riddles');
+        const waitTabFacts = document.getElementById('wait-tab-facts');
+        const waitTabMix = document.getElementById('wait-tab-mix');
+        const waitingActivityBadgeRow = document.getElementById('waiting-activity-badge-row');
+        const waitingActivityText = document.getElementById('waiting-activity-text');
+        const waitingActivityHint = document.getElementById('waiting-activity-hint');
+        const waitingActivityAnswer = document.getElementById('waiting-activity-answer');
+        const waitShowHintBtn = document.getElementById('wait-show-hint-btn');
+        const waitRevealAnswerBtn = document.getElementById('wait-reveal-answer-btn');
+        const waitNextBtn = document.getElementById('wait-next-btn');
+
+        let waitRiddlesData = null;
+        let waitFactsData = null;
+        let waitFetchPromise = null;
+        let waitMode = 'riddles'; // 'riddles' | 'facts' | 'mix'
+        let waitQueue = [];
+        let waitIdx = 0;
+
+        function shuffleLocalCopy(arr) {
+            const copy = Array.isArray(arr) ? arr.slice() : [];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        async function ensureWaitingActivityLoaded() {
+            if (waitRiddlesData !== null && waitFactsData !== null) return true;
+            if (waitFetchPromise) return waitFetchPromise;
+            waitFetchPromise = (async () => {
+                try {
+                    const [rRes, fRes] = await Promise.all([
+                        fetch('./riddles_questions.json'),
+                        fetch('./fun_facts.json')
+                    ]);
+                    waitRiddlesData = rRes.ok ? await rRes.json() : [];
+                    waitFactsData = fRes.ok ? await fRes.json() : [];
+                    if (!Array.isArray(waitRiddlesData)) waitRiddlesData = [];
+                    if (!Array.isArray(waitFactsData)) waitFactsData = [];
+                    return waitRiddlesData.length > 0 || waitFactsData.length > 0;
+                } catch (e) {
+                    waitRiddlesData = [];
+                    waitFactsData = [];
+                    return false;
+                } finally {
+                    waitFetchPromise = null;
+                }
+            })();
+            return waitFetchPromise;
+        }
+
+        function rebuildWaitQueue() {
+            const rItems = (waitRiddlesData || []).map(r => ({ type: 'riddle', ...r }));
+            const fItems = (waitFactsData || []).map(f => ({ type: 'fact', ...f }));
+            if (waitMode === 'riddles') waitQueue = shuffleLocalCopy(rItems);
+            else if (waitMode === 'facts') waitQueue = shuffleLocalCopy(fItems);
+            else waitQueue = shuffleLocalCopy([...rItems, ...fItems]);
+            waitIdx = 0;
+        }
+
+        function updateWaitTabStyles() {
+            [
+                [waitTabRiddles, waitMode === 'riddles'],
+                [waitTabFacts, waitMode === 'facts'],
+                [waitTabMix, waitMode === 'mix']
+            ].forEach(([btn, active]) => {
+                if (!btn) return;
+                btn.style.border = active ? '1px solid var(--accent-gold)' : '';
+                btn.style.color = active ? 'var(--accent-gold)' : '';
+            });
+        }
+
+        function renderCurrentWaitItem() {
+            if (!waitingActivityText || !waitingActivityBadgeRow) return;
+            waitingActivityHint.classList.add('hidden');
+            waitingActivityAnswer.classList.add('hidden');
+            waitingActivityHint.textContent = '';
+            waitingActivityAnswer.textContent = '';
+            waitingActivityBadgeRow.innerHTML = '';
+
+            if (!waitQueue.length) {
+                waitShowHintBtn.classList.add('hidden');
+                waitRevealAnswerBtn.classList.add('hidden');
+                waitingActivityText.textContent = 'Riddles & Fun Facts are unavailable right now. You can still wait safely for your turn.';
+                return;
+            }
+
+            if (waitIdx >= waitQueue.length) rebuildWaitQueue();
+            const item = waitQueue[waitIdx];
+            const badge = document.createElement('span');
+            badge.style.cssText = 'display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.15rem 0.5rem; border-radius: 999px;';
+
+            if (item.type === 'riddle') {
+                badge.style.background = 'rgba(139, 92, 246, 0.22)';
+                badge.style.color = '#c4b5fd';
+                badge.style.border = '1px solid rgba(139, 92, 246, 0.5)';
+                badge.textContent = `🧩 Riddle • ${item.difficulty || 'medium'}`;
+                waitingActivityBadgeRow.appendChild(badge);
+                waitingActivityText.textContent = item.riddle || '';
+                waitingActivityHint.textContent = `Hint: ${item.hint || ''}`;
+                waitingActivityAnswer.textContent = `Answer: ${item.answer || ''}`;
+                waitShowHintBtn.textContent = 'Show Hint';
+                waitRevealAnswerBtn.textContent = 'Reveal Answer';
+                waitShowHintBtn.classList.toggle('hidden', !item.hint);
+                waitRevealAnswerBtn.classList.remove('hidden');
+            } else {
+                badge.style.background = 'rgba(245, 158, 11, 0.18)';
+                badge.style.color = 'var(--accent-gold)';
+                badge.style.border = '1px solid rgba(245, 158, 11, 0.45)';
+                badge.textContent = `💡 Fun Fact • ${item.topic || 'Trivia'}`;
+                waitingActivityBadgeRow.appendChild(badge);
+                waitingActivityText.textContent = item.fact || '';
+                waitShowHintBtn.classList.add('hidden');
+                waitRevealAnswerBtn.classList.add('hidden');
+            }
+        }
+
+        function hideWaitingActivityPanel() {
+            if (waitingActivityPanel) waitingActivityPanel.classList.add('hidden');
+        }
+
+        async function showWaitingActivityPanel() {
+            if (!waitingActivityPanel) return;
+            const wasHidden = waitingActivityPanel.classList.contains('hidden');
+            waitingActivityPanel.classList.remove('hidden');
+            if (!wasHidden && waitQueue.length > 0) return;
+            updateWaitTabStyles();
+            const ok = await ensureWaitingActivityLoaded();
+            if (!ok) {
+                waitQueue = [];
+                renderCurrentWaitItem();
+                return;
+            }
+            if (!waitQueue.length) rebuildWaitQueue();
+            renderCurrentWaitItem();
+        }
+
+        if (waitingActivityToggleBtn && waitingActivityBody) {
+            waitingActivityToggleBtn.addEventListener('click', () => {
+                const isHidden = waitingActivityBody.classList.contains('hidden');
+                waitingActivityBody.classList.toggle('hidden', !isHidden);
+                waitingActivityToggleBtn.textContent = isHidden ? 'Collapse' : 'Expand';
+            });
+        }
+        if (waitTabRiddles) waitTabRiddles.addEventListener('click', () => { waitMode = 'riddles'; updateWaitTabStyles(); rebuildWaitQueue(); renderCurrentWaitItem(); });
+        if (waitTabFacts) waitTabFacts.addEventListener('click', () => { waitMode = 'facts'; updateWaitTabStyles(); rebuildWaitQueue(); renderCurrentWaitItem(); });
+        if (waitTabMix) waitTabMix.addEventListener('click', () => { waitMode = 'mix'; updateWaitTabStyles(); rebuildWaitQueue(); renderCurrentWaitItem(); });
+        if (waitShowHintBtn) waitShowHintBtn.addEventListener('click', () => {
+            const isHidden = waitingActivityHint.classList.contains('hidden');
+            waitingActivityHint.classList.toggle('hidden', !isHidden);
+            waitShowHintBtn.textContent = isHidden ? 'Hide Hint' : 'Show Hint';
+        });
+        if (waitRevealAnswerBtn) waitRevealAnswerBtn.addEventListener('click', () => {
+            const isHidden = waitingActivityAnswer.classList.contains('hidden');
+            waitingActivityAnswer.classList.toggle('hidden', !isHidden);
+            waitRevealAnswerBtn.textContent = isHidden ? 'Hide Answer' : 'Reveal Answer';
+        });
+        if (waitNextBtn) waitNextBtn.addEventListener('click', () => {
+            waitIdx++;
+            renderCurrentWaitItem();
+        });
         const tierBadge = document.getElementById('tier-badge');
         const activeCategoryBadge = document.getElementById('active-category-badge');
         const questionText = document.getElementById('question-text');
@@ -4710,7 +4997,10 @@
         });
 
 
-        chatBtn.addEventListener('click', () => chatModal.classList.remove('hidden'));
+        chatBtn.addEventListener('click', () => {
+            chatModal.classList.remove('hidden');
+            if (typeof window.markGlobalChatSeen === 'function') window.markGlobalChatSeen();
+        });
         closeChatBtn.addEventListener('click', () => chatModal.classList.add('hidden'));
 
 
@@ -5560,6 +5850,7 @@
             homeBtn.classList.add('hidden');
             syncStreakCounterVisibility();
             resetQuestionSourceUI();
+            hideWaitingActivityPanel();
         }
 
 
@@ -6504,6 +6795,7 @@
                 answerOptions.innerHTML = '';
                 feedbackText.textContent = '';
                 resetQuestionSourceUI();
+                showWaitingActivityPanel();
                 return;
             }
 
@@ -6518,6 +6810,7 @@
             }
 
             hideInlineTurnChoicePanels();
+            hideWaitingActivityPanel();
             awaitingAnswer = true;
             feedbackText.textContent = '';
             resetQuestionSourceUI();
