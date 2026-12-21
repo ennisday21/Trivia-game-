@@ -3046,7 +3046,7 @@
 
 
     <!-- ONLINE VERSUS QUICK TEXT & EMOTICONS (PRESET-ONLY, NO FREE TEXT) -->
-    <div id="qt-toast" class="hidden" style="position: fixed; left: 50%; transform: translateX(-50%); top: 1rem; z-index: 1200; max-width: 90vw; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent-gold); color: #f8fafc; padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.45); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+    <div id="qt-toast" class="hidden" style="position: fixed; left: 50%; transform: translateX(-50%); top: 1rem; z-index: 3050; max-width: 90vw; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent-gold); color: #f8fafc; padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.45); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
 
     <div id="qt-widget" class="hidden" style="position: fixed; right: 14px; bottom: 64px; z-index: 1150;">
         <div id="qt-popover" class="hidden" style="position: fixed; width: min(320px, 92vw); max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 0.8rem; box-shadow: 0 16px 40px rgba(0,0,0,0.55); color: #e2e8f0; z-index: 1160;">
@@ -6295,10 +6295,12 @@
                 vsUnsubscribe = null;
             }
             vsUnsubscribe = window.listenToOnlineVersusRoom(code, async (roomData) => {
+                const prevSnapRoom = latestOnlineRoomData;
                 latestOnlineRoomData = roomData;
                 if (typeof syncQuickTextFromRoom === 'function') syncQuickTextFromRoom(roomData);
                 if (typeof syncQuickTextWidgetVisibility === 'function') syncQuickTextWidgetVisibility();
                 if (typeof syncWaitAlertBtnUI === 'function') syncWaitAlertBtnUI(roomData);
+                if (typeof checkIncomingWaitAlertFromRoom === 'function') checkIncomingWaitAlertFromRoom(prevSnapRoom, roomData);
                 if (typeof waitMode !== 'undefined' && waitMode === 'watch' && typeof waitingActivityPanel !== 'undefined' && waitingActivityPanel && !waitingActivityPanel.classList.contains('hidden')) {
                     renderWatchOpponentView();
                 }
@@ -10463,6 +10465,7 @@
         const WAIT_ALERT_PUSH_COOLDOWN_MS = 60000;
         const qtPushLastSentMap = {};
         const waitAlertPushLastSentMap = {};
+        const waitAlertInAppLastShownMap = {};
 
         function buildQuickTextPushPayload(senderName, roomCode = '') {
             const cleanName = String(senderName || 'An opponent').trim() || 'An opponent';
@@ -10502,16 +10505,83 @@
             return { allowed: true, nextState: true, hint: '' };
         }
 
-        function notifyOptedInWaitersOfMove(roomData, actorId, roomCode) {
+        function resolveOpponentIds(roomData, myPlayerId) {
+            const seen = new Set();
+            const out = [];
+            const pushId = (pid) => {
+                const clean = String(pid || '').trim();
+                if (!clean || clean === myPlayerId || seen.has(clean)) return;
+                seen.add(clean);
+                out.push(clean);
+            };
+            if (roomData && Array.isArray(roomData.playerOrder)) {
+                roomData.playerOrder.forEach(pushId);
+            }
+            if (roomData && roomData.playersMap && typeof roomData.playersMap === 'object') {
+                Object.keys(roomData.playersMap).forEach(pushId);
+            }
+            return out;
+        }
+
+        function dispatchQuickTextPush(roomData, myPlayerId, senderName, roomCode, nowMs = Date.now()) {
+            if (!roomCode || !myPlayerId || typeof window.sendPushNotificationToPlayers !== 'function') return false;
+            const pushKey = `${roomCode}_${myPlayerId}`;
+            if (!canFireCooldownPush(qtPushLastSentMap, pushKey, nowMs, QT_PUSH_COOLDOWN_MS)) return false;
+            const oppIds = resolveOpponentIds(roomData, myPlayerId);
+            if (!oppIds.length) return false;
+            qtPushLastSentMap[pushKey] = nowMs;
+            const payload = buildQuickTextPushPayload(senderName, roomCode);
+            window.sendPushNotificationToPlayers(oppIds, payload.title, payload.body, payload.roomCode, payload.alertType);
+            return true;
+        }
+
+        function detectOpponentMoveWhileWaiting(prevRoom, roomData, myPlayerId) {
+            if (!prevRoom || !roomData || !myPlayerId) return null;
+            if (!roomData.playersMap?.[myPlayerId]?.waitAlertOptIn) return null;
+            const oppIds = resolveOpponentIds(roomData, myPlayerId);
+            for (const pid of oppIds) {
+                const prevP = prevRoom.playersMap?.[pid];
+                const curP = roomData.playersMap?.[pid];
+                if (!prevP || !curP) continue;
+                const qdMoved = curP.qdActiveQIndex !== undefined && curP.qdActiveQIndex !== prevP.qdActiveQIndex;
+                const stdPrevQ = prevP.activeQuestion?.q || '';
+                const stdCurQ = curP.activeQuestion?.q || '';
+                const stdMoved = Boolean(stdCurQ) && stdCurQ !== stdPrevQ;
+                if (qdMoved || stdMoved) {
+                    return { id: pid, name: curP.name || 'An opponent' };
+                }
+            }
+            return null;
+        }
+
+        function checkIncomingWaitAlertFromRoom(prevRoom, roomData) {
+            if (!vsRoomCode || !vsMyPlayerId) return false;
+            const mover = detectOpponentMoveWhileWaiting(prevRoom, roomData, vsMyPlayerId);
+            if (!mover) return false;
+            const now = Date.now();
+            const key = `${vsRoomCode}_${mover.id}`;
+            if (!canFireCooldownPush(waitAlertInAppLastShownMap, key, now, WAIT_ALERT_PUSH_COOLDOWN_MS)) return false;
+            waitAlertInAppLastShownMap[key] = now;
+            const payload = buildWaitAlertMovePayload(mover.name, vsRoomCode);
+            if (typeof showSilentInAppNudgeToast === 'function') {
+                showSilentInAppNudgeToast(payload.body, null);
+            }
+            if (typeof showSilentLocalBrowserNotification === 'function') {
+                showSilentLocalBrowserNotification(payload.title, payload.body, "(1) Match Update - DJ's Trivia Party", payload.alertType);
+            }
+            return true;
+        }
+
+        function notifyOptedInWaitersOfMove(roomData, actorId, roomCode, nowMs = Date.now()) {
             if (!roomData || !roomData.playersMap || !actorId || !roomCode) return false;
             if (typeof window.sendPushNotificationToPlayers !== 'function') return false;
-            const now = Date.now();
-            if (!canFireCooldownPush(waitAlertPushLastSentMap, roomCode, now, WAIT_ALERT_PUSH_COOLDOWN_MS)) return false;
-            const targets = Object.keys(roomData.playersMap).filter(pid => (
-                pid && pid !== actorId && Boolean(roomData.playersMap[pid]?.waitAlertOptIn)
+            const key = `${roomCode}_${actorId}`;
+            if (!canFireCooldownPush(waitAlertPushLastSentMap, key, nowMs, WAIT_ALERT_PUSH_COOLDOWN_MS)) return false;
+            const targets = resolveOpponentIds(roomData, actorId).filter(pid => (
+                Boolean(roomData.playersMap[pid]?.waitAlertOptIn)
             ));
             if (!targets.length) return false;
-            waitAlertPushLastSentMap[roomCode] = now;
+            waitAlertPushLastSentMap[key] = nowMs;
             const actorName = roomData.playersMap[actorId]?.name || 'An opponent';
             const payload = buildWaitAlertMovePayload(actorName, roomCode);
             window.sendPushNotificationToPlayers(targets, payload.title, payload.body, payload.roomCode, payload.alertType);
@@ -10595,6 +10665,7 @@
             const clean = {
                 id: String(entry.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
                 from: String(entry.from || 'Player').slice(0, 32),
+                fromId: entry.fromId ? String(entry.fromId) : '',
                 text: entry.text,
                 isEmote: Boolean(entry.isEmote),
                 ts: Number(entry.ts) || Date.now()
@@ -10805,25 +10876,40 @@
             }
         }
 
+        function shouldTriggerQuickTextToast(prevRoomCode, curRoomCode, prevMsgId, newest) {
+            if (!newest) return { seedOnly: prevRoomCode !== curRoomCode, show: false, id: '', ts: 0 };
+            const nId = String(newest.id || '');
+            const nTs = Number(newest.ts) || 0;
+            if (prevRoomCode !== curRoomCode) {
+                return { seedOnly: true, show: false, id: nId, ts: nTs };
+            }
+            if (nId && nId !== prevMsgId) {
+                return { seedOnly: false, show: true, id: nId, ts: nTs };
+            }
+            return { seedOnly: false, show: false, id: nId, ts: nTs };
+        }
+
         function syncQuickTextFromRoom(roomData) {
             if (!roomData) return;
             populateQuickTextPresets();
             const list = Array.isArray(roomData.quickMessages) ? roomData.quickMessages : [];
             renderQuickTextRecent(list);
             const newest = list.length ? list[list.length - 1] : null;
-            if (qtLastSeenRoomCode !== vsRoomCode) {
+            const decision = shouldTriggerQuickTextToast(qtLastSeenRoomCode, vsRoomCode, qtLastSeenMsgId, newest);
+            if (decision.seedOnly) {
                 qtLastSeenRoomCode = vsRoomCode;
-                qtLastSeenMsgId = newest ? String(newest.id || '') : '';
-                qtLastSeenMsgTs = newest ? (Number(newest.ts) || 0) : 0;
+                qtLastSeenMsgId = decision.id;
+                qtLastSeenMsgTs = decision.ts;
                 return;
             }
-            if (newest) {
-                const nId = String(newest.id || '');
-                const nTs = Number(newest.ts) || 0;
-                if (nId !== qtLastSeenMsgId && nTs >= qtLastSeenMsgTs) {
-                    qtLastSeenMsgId = nId;
-                    qtLastSeenMsgTs = nTs;
-                    showQuickTextToast(newest);
+            if (decision.show) {
+                qtLastSeenMsgId = decision.id;
+                qtLastSeenMsgTs = decision.ts;
+                showQuickTextToast(newest);
+                const fromOther = !newest.fromId || newest.fromId !== vsMyPlayerId;
+                if (fromOther && typeof showSilentLocalBrowserNotification === 'function') {
+                    const payload = buildQuickTextPushPayload(newest.from || 'An opponent', vsRoomCode);
+                    showSilentLocalBrowserNotification(payload.title, payload.body, "(1) Quick Text - DJ's Trivia Party", payload.alertType);
                 }
             }
         }
@@ -10848,27 +10934,17 @@
             const nextList = appendQuickMessage(existing, {
                 id: `${now}_${Math.random().toString(36).slice(2, 7)}`,
                 from: senderName,
+                fromId: vsMyPlayerId || '',
                 text,
                 isEmote: Boolean(isEmote),
                 ts: now
             }, QT_MAX_MESSAGES);
             try {
                 await window.updateOnlineVersusRoom(vsRoomCode, { quickMessages: nextList });
-                const pushKey = `${vsRoomCode}_${vsMyPlayerId}`;
-                if (typeof window.sendPushNotificationToPlayers === 'function' && canFireCooldownPush(qtPushLastSentMap, pushKey, now, QT_PUSH_COOLDOWN_MS)) {
-                    const order = (latestOnlineRoomData && Array.isArray(latestOnlineRoomData.playerOrder))
-                        ? latestOnlineRoomData.playerOrder
-                        : Object.keys((latestOnlineRoomData && latestOnlineRoomData.playersMap) || {});
-                    const oppIds = order.filter(pid => pid && pid !== vsMyPlayerId);
-                    if (oppIds.length) {
-                        qtPushLastSentMap[pushKey] = now;
-                        const payload = buildQuickTextPushPayload(senderName, vsRoomCode);
-                        window.sendPushNotificationToPlayers(oppIds, payload.title, payload.body, payload.roomCode, payload.alertType);
-                    }
-                }
             } catch (e) {
                 console.error('Quick text send failed:', e);
             }
+            dispatchQuickTextPush(latestOnlineRoomData, vsMyPlayerId, senderName, vsRoomCode, now);
         }
 
         function resetQuickTextUI() {
