@@ -1349,6 +1349,436 @@
         "Sextant"
       ],
       "a": "Autopilot"
+    },
+    {
+      "q": "How many bones are in the typical adult human body?",
+      "options": [
+        "186",
+        "242",
+        "218",
+        "206"
+      ],
+      "a": "206"
+    },
+    {
+      "q": "Which organ pumps blood throughout the human body?",
+      "options": [
+        "Heart",
+        "Kidneys",
+        "Lungs",
+        "Liver"
+      ],
+      "a": "Heart"
+    },
+    {
+      "q": "Which human organ is responsible for filtering waste from the blood to produce urine?",
+      "options": [
+        "Kidneys",
+        "Spleen",
+        "Pancreas",
+        "Stomach"
+      ],
+      "a": "Kidneys"
+    },
+    {
+      "q": "What is the largest organ on the outside of the human body?",
+      "options": [
+        "Liver",
+        "Lungs",
+        "Brain",
+        "Skin"
+      ],
+      "a": "Skin"
+    },
+    {
+      "q": "Which vitamin is primarily produced by human skin when exposed to sunlight?",
+      "options": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin B12",
+        "Vitamin D"
+      ],
+      "a": "Vitamin D"
+    },
+    {
+      "q": "Which part of the human eye controls the amount of light entering it?",
+      "options": [
+        "Retina",
+        "Optic nerve",
+        "Iris",
+        "Cornea"
+      ],
+      "a": "Iris"
+    },
+    {
+      "q": "Which sense is most closely linked to the olfactory nerve?",
+      "options": [
+        "Hearing",
+        "Touch",
+        "Smell",
+        "Taste"
+      ],
+      "a": "Smell"
+    },
+    {
+      "q": "What is the main gas that humans breathe in to stay alive?",
+      "options": [
+        "Nitrogen",
+        "Carbon dioxide",
+        "Oxygen",
+        "Argon"
+      ],
+      "a": "Oxygen"
+    },
+    {
+      "q": "Which blood cells carry oxygen from the lungs to the rest of the body?",
+      "options": [
+        "White blood cells",
+        "Plasma cells",
+        "Platelets",
+        "Red blood cells"
+      ],
+      "a": "Red blood cells"
+    },
+    {
+      "q": "Which blood cells help the body fight off infections?",
+      "options": [
+        "Stem cells",
+        "Platelets",
+        "White blood cells",
+        "Red blood cells"
+      ],
+      "a": "White blood cells"
+    },
+    {
+      "q": "Which body part helps maintain balance inside the human head?",
+      "options": [
+        "Tonsils",
+        "Jawbone",
+        "Sinuses",
+        "Inner ear"
+      ],
+      "a": "Inner ear"
+    },
+    {
+      "q": "What connects muscles to bones in the human body?",
+      "options": [
+        "Ligaments",
+        "Cartilage",
+        "Arteries",
+        "Tendons"
+      ],
+      "a": "Tendons"
+    },
+    {
+      "q": "Which animal is the fastest land animal on Earth?",
+      "options": [
+        "Lion",
+        "Cheetah",
+        "Greyhound",
+        "Pronghorn"
+      ],
+      "a": "Cheetah"
+    },
+    {
+      "q": "Which bird is known as the largest living bird on Earth by height and weight?",
+      "options": [
+        "Condor",
+        "Ostrich",
+        "Emu",
+        "Albatross"
+      ],
+      "a": "Ostrich"
+    },
+    {
+      "q": "How many legs does a spider typically have?",
+      "options": [
+        "12",
+        "6",
+        "8",
+        "10"
+      ],
+      "a": "8"
+    },
+    {
+      "q": "How many legs do insects have?",
+      "options": [
+        "10",
+        "8",
+        "4",
+        "6"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "Which mammal is capable of true sustained flight?",
+      "options": [
+        "Sugar glider",
+        "Bat",
+        "Colugo",
+        "Flying squirrel"
+      ],
+      "a": "Bat"
+    },
+    {
+      "q": "What is a group of lions called?",
+      "options": [
+        "Herd",
+        "Pod",
+        "Pack",
+        "Pride"
+      ],
+      "a": "Pride"
+    },
+    {
+      "q": "Which sea creature is famous for having three hearts and blue blood?",
+      "options": [
+        "Octopus",
+        "Starfish",
+        "Seahorse",
+        "Jellyfish"
+      ],
+      "a": "Octopus"
+    },
+    {
+      "q": "What term describes animals that eat both plants and meat?",
+      "options": [
+        "Decomposers",
+        "Omnivores",
+        "Herbivores",
+        "Carnivores"
+      ],
+      "a": "Omnivores"
+    },
+    {
+      "q": "Which type of tree loses its leaves every autumn?",
+      "options": [
+        "Evergreen",
+        "Deciduous",
+        "Succulent",
+        "Coniferous"
+      ],
+      "a": "Deciduous"
+    },
+    {
+      "q": "What hard outer layer covers and protects the trunk of a tree?",
+      "options": [
+        "Canopy",
+        "Bark",
+        "Pith",
+        "Phloem"
+      ],
+      "a": "Bark"
+    },
+    {
+      "q": "Which part of a flower produces pollen?",
+      "options": [
+        "Petal",
+        "Ovary",
+        "Anther",
+        "Sepal"
+      ],
+      "a": "Anther"
+    },
+    {
+      "q": "What is the solid state of water called?",
+      "options": [
+        "Steam",
+        "Ice",
+        "Fog",
+        "Vapor"
+      ],
+      "a": "Ice"
+    },
+    {
+      "q": "At what temperature does water boil at sea level on the Celsius scale?",
+      "options": [
+        "90°C",
+        "80°C",
+        "110°C",
+        "100°C"
+      ],
+      "a": "100°C"
+    },
+    {
+      "q": "At what temperature does water freeze on the Fahrenheit scale?",
+      "options": [
+        "40°F",
+        "24°F",
+        "32°F",
+        "0°F"
+      ],
+      "a": "32°F"
+    },
+    {
+      "q": "Which metal is attracted to a standard household magnet?",
+      "options": [
+        "Aluminum",
+        "Gold",
+        "Iron",
+        "Copper"
+      ],
+      "a": "Iron"
+    },
+    {
+      "q": "Which gas gives carbonated sodas their fizzy bubbles?",
+      "options": [
+        "Oxygen",
+        "Hydrogen",
+        "Carbon dioxide",
+        "Nitrogen"
+      ],
+      "a": "Carbon dioxide"
+    },
+    {
+      "q": "Which planet in our solar system is the smallest?",
+      "options": [
+        "Earth",
+        "Mars",
+        "Mercury",
+        "Venus"
+      ],
+      "a": "Mercury"
+    },
+    {
+      "q": "What is the name of the galaxy closest to the Milky Way among major spiral galaxies?",
+      "options": [
+        "Sombrero",
+        "Whirlpool",
+        "Andromeda",
+        "Triangulum"
+      ],
+      "a": "Andromeda"
+    },
+    {
+      "q": "What is the name of the star closest to Earth?",
+      "options": [
+        "The Sun",
+        "Proxima Centauri",
+        "Polaris",
+        "Sirius"
+      ],
+      "a": "The Sun"
+    },
+    {
+      "q": "Which phase of the Moon occurs when its entire sunlit side faces Earth?",
+      "options": [
+        "New Moon",
+        "Full Moon",
+        "First Quarter",
+        "Crescent Moon"
+      ],
+      "a": "Full Moon"
+    },
+    {
+      "q": "What happens during a lunar eclipse?",
+      "options": [
+        "Mars blocks the Sun's light",
+        "Earth passes between the Sun and the Moon",
+        "The Moon passes between Earth and the Sun",
+        "The Moon turns completely away from the Sun"
+      ],
+      "a": "Earth passes between the Sun and the Moon"
+    },
+    {
+      "q": "Which season occurs in the Northern Hemisphere during June, July, and August?",
+      "options": [
+        "Summer",
+        "Autumn",
+        "Winter",
+        "Spring"
+      ],
+      "a": "Summer"
+    },
+    {
+      "q": "What causes ocean tides to rise and fall twice a day in most coastal areas?",
+      "options": [
+        "Deep ocean currents",
+        "Earth's volcanoes",
+        "Atmospheric winds",
+        "Gravitational pull of the Moon and Sun"
+      ],
+      "a": "Gravitational pull of the Moon and Sun"
+    },
+    {
+      "q": "Which rock type is formed when layers of sand, mud, and pebbles are pressed together over time?",
+      "options": [
+        "Metamorphic rock",
+        "Basalt",
+        "Sedimentary rock",
+        "Igneous rock"
+      ],
+      "a": "Sedimentary rock"
+    },
+    {
+      "q": "What is the deepest part of Earth's interior at the very center of the planet?",
+      "options": [
+        "Lithosphere",
+        "Mantle",
+        "Asthenosphere",
+        "Inner core"
+      ],
+      "a": "Inner core"
+    },
+    {
+      "q": "Which storm system is characterized by a rapidly spinning funnel cloud that touches the ground?",
+      "options": [
+        "Hurricane",
+        "Blizzard",
+        "Monsoon",
+        "Tornado"
+      ],
+      "a": "Tornado"
+    },
+    {
+      "q": "What is the bright flash of electricity seen in the sky during a thunderstorm?",
+      "options": [
+        "Thunder",
+        "Sheet ice",
+        "Lightning",
+        "Aurora"
+      ],
+      "a": "Lightning"
+    },
+    {
+      "q": "Which tool is commonly used to measure wind speed?",
+      "options": [
+        "Anemometer",
+        "Hygrometer",
+        "Seismograph",
+        "Barometer"
+      ],
+      "a": "Anemometer"
+    },
+    {
+      "q": "What does the abbreviation 'UV' stand for in UV rays from the Sun?",
+      "options": [
+        "Ultra Voltage",
+        "Ultraviolet",
+        "Upper Velocity",
+        "Universal Vapor"
+      ],
+      "a": "Ultraviolet"
+    },
+    {
+      "q": "Which energy source is considered renewable?",
+      "options": [
+        "Natural gas",
+        "Solar power",
+        "Coal",
+        "Petroleum"
+      ],
+      "a": "Solar power"
+    },
+    {
+      "q": "Which everyday gadget uses a stylus or finger on a capacitive screen to register input?",
+      "options": [
+        "Cathode ray tube",
+        "Trackball",
+        "Touchscreen",
+        "Optical drive"
+      ],
+      "a": "Touchscreen"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Unmanned vehicle"
       ],
       "a": "Unmanned vehicle"
+    },
+    {
+      "q": "What is the normal resting average body temperature of a healthy human adult in Fahrenheit?",
+      "options": [
+        "98.6°F",
+        "95.0°F",
+        "96.4°F",
+        "100.2°F"
+      ],
+      "a": "98.6°F"
+    },
+    {
+      "q": "Which blood type is commonly known as the universal red blood cell donor?",
+      "options": [
+        "B negative",
+        "AB positive",
+        "O negative",
+        "A positive"
+      ],
+      "a": "O negative"
+    },
+    {
+      "q": "Which blood type is commonly known as the universal red blood cell recipient?",
+      "options": [
+        "O negative",
+        "O positive",
+        "A negative",
+        "AB positive"
+      ],
+      "a": "AB positive"
+    },
+    {
+      "q": "Which hormone produced by the pancreas helps regulate blood sugar levels?",
+      "options": [
+        "Melatonin",
+        "Adrenaline",
+        "Insulin",
+        "Cortisol"
+      ],
+      "a": "Insulin"
+    },
+    {
+      "q": "Which part of the brain primarily coordinates balance and smooth muscle movement?",
+      "options": [
+        "Hippocampus",
+        "Amygdala",
+        "Thalamus",
+        "Cerebellum"
+      ],
+      "a": "Cerebellum"
+    },
+    {
+      "q": "What is the largest bone in the human body?",
+      "options": [
+        "Humerus",
+        "Pelvis",
+        "Femur",
+        "Tibia"
+      ],
+      "a": "Femur"
+    },
+    {
+      "q": "What are the smallest bones in the human body, located inside the middle ear?",
+      "options": [
+        "Phalanges",
+        "Metacarpals",
+        "Tarsals",
+        "Ossicles"
+      ],
+      "a": "Ossicles"
+    },
+    {
+      "q": "Which organ produces bile to help break down fats during digestion?",
+      "options": [
+        "Kidney",
+        "Stomach",
+        "Appendix",
+        "Liver"
+      ],
+      "a": "Liver"
+    },
+    {
+      "q": "Which human muscle never stops working from birth until death?",
+      "options": [
+        "Quadriceps",
+        "Diaphragm",
+        "Heart",
+        "Biceps"
+      ],
+      "a": "Heart"
+    },
+    {
+      "q": "What is the medical term for high blood pressure?",
+      "options": [
+        "Asthma",
+        "Anemia",
+        "Hypertension",
+        "Hypotension"
+      ],
+      "a": "Hypertension"
+    },
+    {
+      "q": "Which part of the cell holds most of a eukaryotic organism's genetic material?",
+      "options": [
+        "Lysosome",
+        "Vacuole",
+        "Golgi apparatus",
+        "Nucleus"
+      ],
+      "a": "Nucleus"
+    },
+    {
+      "q": "What term describes animals that are mainly active at night?",
+      "options": [
+        "Arboreal",
+        "Nocturnal",
+        "Diurnal",
+        "Crepuscular"
+      ],
+      "a": "Nocturnal"
+    },
+    {
+      "q": "Which mammal lays eggs instead of giving birth to live young?",
+      "options": [
+        "Koala",
+        "Platypus",
+        "Otter",
+        "Beaver"
+      ],
+      "a": "Platypus"
+    },
+    {
+      "q": "What is the largest species of shark alive today?",
+      "options": [
+        "Basking shark",
+        "Tiger shark",
+        "Great white shark",
+        "Whale shark"
+      ],
+      "a": "Whale shark"
+    },
+    {
+      "q": "Which flightless bird native to Antarctica is the largest of all penguin species?",
+      "options": [
+        "Adelie penguin",
+        "Emperor penguin",
+        "King penguin",
+        "Gentoo penguin"
+      ],
+      "a": "Emperor penguin"
+    },
+    {
+      "q": "What process allows bats and dolphins to locate objects using reflected sound waves?",
+      "options": [
+        "Bioluminescence",
+        "Phototropism",
+        "Chemosynthesis",
+        "Echolocation"
+      ],
+      "a": "Echolocation"
+    },
+    {
+      "q": "Which element has the chemical symbol Ca?",
+      "options": [
+        "Carbon",
+        "Cadmium",
+        "Cobalt",
+        "Calcium"
+      ],
+      "a": "Calcium"
+    },
+    {
+      "q": "Which element has the chemical symbol Mg?",
+      "options": [
+        "Manganese",
+        "Molybdenum",
+        "Mercury",
+        "Magnesium"
+      ],
+      "a": "Magnesium"
+    },
+    {
+      "q": "Which gas makes up roughly 21% of Earth's atmosphere?",
+      "options": [
+        "Argon",
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen"
+      ],
+      "a": "Oxygen"
+    },
+    {
+      "q": "What is the most abundant chemical element in the entire universe?",
+      "options": [
+        "Helium",
+        "Oxygen",
+        "Hydrogen",
+        "Carbon"
+      ],
+      "a": "Hydrogen"
+    },
+    {
+      "q": "What is the second most abundant element in the universe?",
+      "options": [
+        "Oxygen",
+        "Helium",
+        "Nitrogen",
+        "Iron"
+      ],
+      "a": "Helium"
+    },
+    {
+      "q": "What common acid is naturally found in citrus fruits like lemons and oranges?",
+      "options": [
+        "Lactic acid",
+        "Citric acid",
+        "Sulfuric acid",
+        "Acetic acid"
+      ],
+      "a": "Citric acid"
+    },
+    {
+      "q": "Which chemical element is essential for thyroid hormone production and is often added to table salt?",
+      "options": [
+        "Chlorine",
+        "Iodine",
+        "Sodium",
+        "Fluorine"
+      ],
+      "a": "Iodine"
+    },
+    {
+      "q": "What is the term for a substance made of two or more different elements chemically bonded together?",
+      "options": [
+        "Compound",
+        "Mixture",
+        "Suspension",
+        "Alloy"
+      ],
+      "a": "Compound"
+    },
+    {
+      "q": "Which scientist is famous for formulating the three laws of motion and the law of universal gravitation?",
+      "options": [
+        "Galileo Galilei",
+        "Albert Einstein",
+        "Isaac Newton",
+        "Niels Bohr"
+      ],
+      "a": "Isaac Newton"
+    },
+    {
+      "q": "Which physicist developed the theory of general relativity?",
+      "options": [
+        "Albert Einstein",
+        "Stephen Hawking",
+        "Richard Feynman",
+        "Max Planck"
+      ],
+      "a": "Albert Einstein"
+    },
+    {
+      "q": "Which type of simple machine is a screw technically derived from?",
+      "options": [
+        "Pulley",
+        "Wheel and axle",
+        "Inclined plane",
+        "Wedge"
+      ],
+      "a": "Inclined plane"
+    },
+    {
+      "q": "What color has the shortest wavelength in the visible light spectrum?",
+      "options": [
+        "Green",
+        "Red",
+        "Yellow",
+        "Violet"
+      ],
+      "a": "Violet"
+    },
+    {
+      "q": "What type of electromagnetic wave is used by microwave ovens to heat food?",
+      "options": [
+        "X-rays",
+        "Radio waves",
+        "Gamma rays",
+        "Microwaves"
+      ],
+      "a": "Microwaves"
+    },
+    {
+      "q": "What unit is used to measure electric voltage?",
+      "options": [
+        "Ampere",
+        "Watt",
+        "Ohm",
+        "Volt"
+      ],
+      "a": "Volt"
+    },
+    {
+      "q": "Which moon of Earth is responsible for total solar eclipses because it appears roughly the same size as the Sun?",
+      "options": [
+        "The Moon",
+        "Europa",
+        "Titan",
+        "Phobos"
+      ],
+      "a": "The Moon"
+    },
+    {
+      "q": "What do astronomers call a rocky object orbiting the Sun mainly between Mars and Jupiter?",
+      "options": [
+        "Nebula",
+        "Comet",
+        "Quasar",
+        "Asteroid"
+      ],
+      "a": "Asteroid"
+    },
+    {
+      "q": "What is the vast region between Mars and Jupiter where most solar system asteroids orbit?",
+      "options": [
+        "Asteroid belt",
+        "Van Allen belt",
+        "Oort Cloud",
+        "Kuiper Belt"
+      ],
+      "a": "Asteroid belt"
+    },
+    {
+      "q": "What instrument measures the magnitude of seismic waves during an earthquake?",
+      "options": [
+        "Barometer",
+        "Hygrometer",
+        "Seismograph",
+        "Thermometer"
+      ],
+      "a": "Seismograph"
+    },
+    {
+      "q": "Which atmospheric layer sits directly above the stratosphere?",
+      "options": [
+        "Exosphere",
+        "Troposphere",
+        "Mesosphere",
+        "Biosphere"
+      ],
+      "a": "Mesosphere"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Relational database"
       ],
       "a": "Large language model (LLM)"
+    },
+    {
+      "q": "Which famous Polish-French scientist won two Nobel Prizes in two different sciences (Physics and Chemistry)?",
+      "options": [
+        "Dorothy Hodgkin",
+        "Lise Meitner",
+        "Rosalind Franklin",
+        "Marie Curie"
+      ],
+      "a": "Marie Curie"
+    },
+    {
+      "q": "What term describes a sudden, temporary loss of blood flow to part of the brain?",
+      "options": [
+        "Seizure",
+        "Stroke",
+        "Migraine",
+        "Concussion"
+      ],
+      "a": "Stroke"
+    },
+    {
+      "q": "Which everyday spice gets its signature bright yellow color from the compound curcumin?",
+      "options": [
+        "Saffron",
+        "Cumin",
+        "Turmeric",
+        "Paprika"
+      ],
+      "a": "Turmeric"
+    },
+    {
+      "q": "Why does a metal spoon feel colder than a wooden spoon at the same room temperature?",
+      "options": [
+        "Wood absorbs cold from the air",
+        "Metal conducts heat away from your hand faster",
+        "Metal reflects room light",
+        "Metal is naturally colder than wood"
+      ],
+      "a": "Metal conducts heat away from your hand faster"
+    },
+    {
+      "q": "Which planet in our solar system has the shortest day, rotating once in under 10 hours?",
+      "options": [
+        "Mercury",
+        "Jupiter",
+        "Venus",
+        "Mars"
+      ],
+      "a": "Jupiter"
+    },
+    {
+      "q": "What is the main reason Earth has four distinct seasons?",
+      "options": [
+        "Variations in ocean currents",
+        "The tilt of Earth's axis as it orbits the Sun",
+        "Changes in the Moon's orbit",
+        "Earth getting closer to and farther from the Sun"
+      ],
+      "a": "The tilt of Earth's axis as it orbits the Sun"
+    },
+    {
+      "q": "What is the hottest part of a typical wood campfire or candle flame?",
+      "options": [
+        "The rising smoke",
+        "The bright yellow middle",
+        "The blue base",
+        "The orange tip"
+      ],
+      "a": "The blue base"
+    },
+    {
+      "q": "Which common household liquid can dissolve limestone or chalky mineral deposits because it is mildly acidic?",
+      "options": [
+        "Vinegar",
+        "Baking soda paste",
+        "Distilled water",
+        "Olive oil"
+      ],
+      "a": "Vinegar"
+    },
+    {
+      "q": "Why do onions make your eyes water when you chop them?",
+      "options": [
+        "They absorb moisture directly from the air",
+        "They spray tiny droplets of citric acid",
+        "They release a sulfur-containing gas that irritates the eyes",
+        "Their skin contains capsaicin"
+      ],
+      "a": "They release a sulfur-containing gas that irritates the eyes"
+    },
+    {
+      "q": "What makes chili peppers taste spicy or 'hot' to humans?",
+      "options": [
+        "Tannin",
+        "Menthol",
+        "Caffeine",
+        "Capsaicin"
+      ],
+      "a": "Capsaicin"
+    },
+    {
+      "q": "Which mineral makes up most of the structure of human bones and teeth?",
+      "options": [
+        "Calcium",
+        "Potassium",
+        "Magnesium",
+        "Iron"
+      ],
+      "a": "Calcium"
+    },
+    {
+      "q": "Why does ice float on top of liquid water instead of sinking?",
+      "options": [
+        "Cold water pushes ice upward by magnetism",
+        "Ice traps oxygen gas from the air",
+        "Ice is less dense than liquid water",
+        "Ice weighs less after freezing"
+      ],
+      "a": "Ice is less dense than liquid water"
+    },
+    {
+      "q": "What is the common name for the phenomenon where sunlight is scattered more in the blue range, making daytime skies look blue?",
+      "options": [
+        "Rayleigh scattering",
+        "Photoelectric effect",
+        "Refraction",
+        "Total internal reflection"
+      ],
+      "a": "Rayleigh scattering"
+    },
+    {
+      "q": "Why does bread dough rise when yeast is mixed into it?",
+      "options": [
+        "Yeast pulls nitrogen directly from the bowl",
+        "Yeast heats the flour through friction",
+        "Yeast melts gluten into air pockets",
+        "Yeast releases carbon dioxide gas as it eats sugars"
+      ],
+      "a": "Yeast releases carbon dioxide gas as it eats sugars"
+    },
+    {
+      "q": "Which organ in the human body can regenerate large portions of its tissue after injury?",
+      "options": [
+        "Liver",
+        "Lungs",
+        "Heart",
+        "Brain"
+      ],
+      "a": "Liver"
+    },
+    {
+      "q": "What is the only planet in our solar system whose name does not come from Roman or Greek mythology?",
+      "options": [
+        "Neptune",
+        "Uranus",
+        "Saturn",
+        "Earth"
+      ],
+      "a": "Earth"
+    },
+    {
+      "q": "Which type of cloud is tall, towering, and commonly brings thunderstorms and heavy rain?",
+      "options": [
+        "Cirrus",
+        "Cumulus",
+        "Altostratus",
+        "Cumulonimbus"
+      ],
+      "a": "Cumulonimbus"
+    },
+    {
+      "q": "What is the name for the line around the globe where one calendar day officially ends and the next begins?",
+      "options": [
+        "International Date Line",
+        "Tropic of Cancer",
+        "Prime Meridian",
+        "Equator"
+      ],
+      "a": "International Date Line"
+    },
+    {
+      "q": "Which scientist famously used a kite experiment in 1752 to help show that lightning is a form of electricity?",
+      "options": [
+        "Nikola Tesla",
+        "Michael Faraday",
+        "Thomas Edison",
+        "Benjamin Franklin"
+      ],
+      "a": "Benjamin Franklin"
+    },
+    {
+      "q": "Why do airplane cabins feel dry and slightly pressurize at high altitude?",
+      "options": [
+        "Oxygen masks absorb cabin water vapor",
+        "Engines pump out all humidity during takeoff",
+        "Air outside is much thinner and colder with less moisture",
+        "Sunlight evaporates cabin air through the windows"
+      ],
+      "a": "Air outside is much thinner and colder with less moisture"
+    },
+    {
+      "q": "What is the main difference between a solar panel and a typical battery?",
+      "options": [
+        "A solar panel generates electricity from light while a battery stores it",
+        "A solar panel stores energy overnight without sunlight",
+        "A battery creates electricity using wind",
+        "A battery only works outdoors in daylight"
+      ],
+      "a": "A solar panel generates electricity from light while a battery stores it"
+    },
+    {
+      "q": "What everyday physics principle explains why wearing a seatbelt helps protect you in a sudden car stop?",
+      "options": [
+        "Diffraction",
+        "Inertia",
+        "Magnetic induction",
+        "Buoyancy"
+      ],
+      "a": "Inertia"
     }
   ]
 }

@@ -1349,6 +1349,436 @@
         "Milkshake"
       ],
       "a": "Root beer float"
+    },
+    {
+      "q": "Which small round green citrus fruit is traditionally squeezed over tacos and used to make guacamole?",
+      "options": [
+        "Yuzu",
+        "Lime",
+        "Lemon",
+        "Grapefruit"
+      ],
+      "a": "Lime"
+    },
+    {
+      "q": "Which main ingredient gives classic guacamole its creamy green base?",
+      "options": [
+        "Green bell pepper",
+        "Zucchini",
+        "Cucumber",
+        "Avocado"
+      ],
+      "a": "Avocado"
+    },
+    {
+      "q": "Which Italian flat pasta looks like wide, thick ribbons and is famously served with creamy Alfredo sauce?",
+      "options": [
+        "Penne",
+        "Macaroni",
+        "Fettuccine",
+        "Orzo"
+      ],
+      "a": "Fettuccine"
+    },
+    {
+      "q": "Which short, tube-shaped pasta with ridged sides is commonly baked or tossed with meat sauce?",
+      "options": [
+        "Penne",
+        "Angel hair",
+        "Lasagna",
+        "Linguine"
+      ],
+      "a": "Penne"
+    },
+    {
+      "q": "Which classic Italian pasta dish layers wide flat noodles with ricotta, mozzarella, and tomato meat sauce?",
+      "options": [
+        "Risotto",
+        "Lasagna",
+        "Ravioli",
+        "Gnocchi"
+      ],
+      "a": "Lasagna"
+    },
+    {
+      "q": "Which small, pillow-shaped Italian pasta dumplings are typically filled with cheese, meat, or spinach?",
+      "options": [
+        "Fusilli",
+        "Farfalle",
+        "Ravioli",
+        "Spaghetti"
+      ],
+      "a": "Ravioli"
+    },
+    {
+      "q": "Which bowtie-shaped Italian pasta is literally named after the Italian word for 'butterflies'?",
+      "options": [
+        "Farfalle",
+        "Rigatoni",
+        "Bucatini",
+        "Penne"
+      ],
+      "a": "Farfalle"
+    },
+    {
+      "q": "Which spiral-shaped pasta twists tightly to trap chunky sauces and bits of vegetables?",
+      "options": [
+        "Capellini",
+        "Fettuccine",
+        "Lasagna",
+        "Fusilli"
+      ],
+      "a": "Fusilli"
+    },
+    {
+      "q": "Which staple grain is used to make traditional oatmeal for breakfast?",
+      "options": [
+        "Oats",
+        "Rye",
+        "Cornmeal",
+        "Barley"
+      ],
+      "a": "Oats"
+    },
+    {
+      "q": "Which breakfast dish beats eggs together and cooks them gently in a pan while stirring into soft curds?",
+      "options": [
+        "Sunny-side-up eggs",
+        "Scrambled eggs",
+        "Poached eggs",
+        "Hard-boiled eggs"
+      ],
+      "a": "Scrambled eggs"
+    },
+    {
+      "q": "Which breakfast favorite cooks a flat round batter on a hot griddle and is often stacked with butter and maple syrup?",
+      "options": [
+        "Scones",
+        "Croissants",
+        "Pancakes",
+        "Muffins"
+      ],
+      "a": "Pancakes"
+    },
+    {
+      "q": "Which sweet brown syrup tapped from trees is traditionally poured over pancakes and waffles?",
+      "options": [
+        "Worcestershire sauce",
+        "Soy sauce",
+        "Balsamic vinegar",
+        "Maple syrup"
+      ],
+      "a": "Maple syrup"
+    },
+    {
+      "q": "Which crispy cured pork breakfast staple is traditionally pan-fried in thin strips until golden?",
+      "options": [
+        "Brie",
+        "Bacon",
+        "Pastrami",
+        "Tofu"
+      ],
+      "a": "Bacon"
+    },
+    {
+      "q": "Which toasted bread classic layers crispy bacon, lettuce, and sliced tomato with mayonnaise?",
+      "options": [
+        "Reuben",
+        "Grilled cheese",
+        "Cubano",
+        "BLT sandwich"
+      ],
+      "a": "BLT sandwich"
+    },
+    {
+      "q": "Which comfort sandwich melts sliced cheddar or American cheese between buttered bread toasted in a skillet?",
+      "options": [
+        "Egg salad sandwich",
+        "Caprese sandwich",
+        "Grilled cheese",
+        "Po' boy"
+      ],
+      "a": "Grilled cheese"
+    },
+    {
+      "q": "Which Mexican dip mashes ripe avocados with lime juice, salt, onion, and cilantro?",
+      "options": [
+        "Guacamole",
+        "Ranch",
+        "Hummus",
+        "Tzatziki"
+      ],
+      "a": "Guacamole"
+    },
+    {
+      "q": "Which popular Middle Eastern dip blends cooked chickpeas with tahini, olive oil, lemon juice, and garlic?",
+      "options": [
+        "Pesto",
+        "Hummus",
+        "Salsa",
+        "Guacamole"
+      ],
+      "a": "Hummus"
+    },
+    {
+      "q": "Which classic Italian green sauce blends fresh basil, garlic, pine nuts, Parmesan, and olive oil?",
+      "options": [
+        "Pesto",
+        "Alfredo",
+        "Tartar sauce",
+        "Marinara"
+      ],
+      "a": "Pesto"
+    },
+    {
+      "q": "Which white, creamy pasta sauce is traditionally made with butter, heavy cream, and Parmesan cheese?",
+      "options": [
+        "Arrabbiata sauce",
+        "Soy glaze",
+        "Alfredo sauce",
+        "Marinara sauce"
+      ],
+      "a": "Alfredo sauce"
+    },
+    {
+      "q": "Which sweet-and-tangy red American condiment is made primarily from tomatoes, vinegar, and sugar?",
+      "options": [
+        "Relish",
+        "Tartar sauce",
+        "Mustard",
+        "Ketchup"
+      ],
+      "a": "Ketchup"
+    },
+    {
+      "q": "Which yellow or brown tangy condiment made from ground seeds is a staple on hot dogs and deli sandwiches?",
+      "options": [
+        "Teriyaki",
+        "Mustard",
+        "Pesto",
+        "Mayonnaise"
+      ],
+      "a": "Mustard"
+    },
+    {
+      "q": "Which rich, pale sauce made from oil, egg yolks, and vinegar or lemon juice is the base for tartar sauce and coleslaw dressing?",
+      "options": [
+        "Hoisin",
+        "Vinaigrette",
+        "Mayonnaise",
+        "Salsa"
+      ],
+      "a": "Mayonnaise"
+    },
+    {
+      "q": "Which simple kitchen appliance pops dry corn kernels into a fluffy movie-night snack?",
+      "options": [
+        "Popcorn maker",
+        "Rice cooker",
+        "Toaster",
+        "Waffle iron"
+      ],
+      "a": "Popcorn maker"
+    },
+    {
+      "q": "Which small countertop appliance browns sliced bread using glowing electric heating coils?",
+      "options": [
+        "Blender",
+        "Slow cooker",
+        "Food processor",
+        "Toaster"
+      ],
+      "a": "Toaster"
+    },
+    {
+      "q": "Which appliance uses spinning blades in a tall pitcher to turn fruit, ice, and yogurt into smoothies?",
+      "options": [
+        "Colander",
+        "Mandoline",
+        "Rolling pin",
+        "Blender"
+      ],
+      "a": "Blender"
+    },
+    {
+      "q": "Which heavy wooden cylinder is rolled back and forth to flatten pie dough and cookie dough evenly?",
+      "options": [
+        "Ladle",
+        "Whisk",
+        "Rolling pin",
+        "Tongs"
+      ],
+      "a": "Rolling pin"
+    },
+    {
+      "q": "Which long-handled, deep cup spoon is designed for serving soups, stews, and punches?",
+      "options": [
+        "Zester",
+        "Ladle",
+        "Strainer",
+        "Peeler"
+      ],
+      "a": "Ladle"
+    },
+    {
+      "q": "Which spring-loaded pair of arms lets cooks grab and flip hot food like chicken wings or pasta safely?",
+      "options": [
+        "Tongs",
+        "Measuring spoons",
+        "Whisk",
+        "Skewers"
+      ],
+      "a": "Tongs"
+    },
+    {
+      "q": "Which balloon-shaped wire utensil beats air into eggs, cream, and pancake batter?",
+      "options": [
+        "Grater",
+        "Whisk",
+        "Spatula",
+        "Meat mallet"
+      ],
+      "a": "Whisk"
+    },
+    {
+      "q": "Which multi-sided metal kitchen tool shreds blocks of cheese and grates carrots?",
+      "options": [
+        "Potato masher",
+        "Colander",
+        "Box grater",
+        "Steamer basket"
+      ],
+      "a": "Box grater"
+    },
+    {
+      "q": "Which crisp, mildly sweet red-or-green fruit is famously baked into America's classic lattice-crust pie?",
+      "options": [
+        "Apple",
+        "Avocado",
+        "Plum",
+        "Banana"
+      ],
+      "a": "Apple"
+    },
+    {
+      "q": "Which long yellow tropical fruit turns sweeter and develops brown speckles as it ripens on the counter?",
+      "options": [
+        "Papaya",
+        "Lemon",
+        "Pear",
+        "Banana"
+      ],
+      "a": "Banana"
+    },
+    {
+      "q": "Which bright orange crunchy root vegetable is famous for both salads and roasting with butter and honey?",
+      "options": [
+        "Carrot",
+        "Turnip",
+        "Beet",
+        "Radish"
+      ],
+      "a": "Carrot"
+    },
+    {
+      "q": "Which layered vegetable makes many cooks' eyes water when sliced raw because it releases irritating sulfur compounds?",
+      "options": [
+        "Cucumber",
+        "Zucchini",
+        "Onion",
+        "Celery"
+      ],
+      "a": "Onion"
+    },
+    {
+      "q": "Which dark, earthy root vegetable is famous for staining cutting boards and hands bright magenta-red?",
+      "options": [
+        "Potato",
+        "Parsnip",
+        "Ginger",
+        "Beet"
+      ],
+      "a": "Beet"
+    },
+    {
+      "q": "Which green flower-head vegetable looks like tiny trees and is commonly steamed or roasted with olive oil?",
+      "options": [
+        "Spinach",
+        "Broccoli",
+        "Celery",
+        "Asparagus"
+      ],
+      "a": "Broccoli"
+    },
+    {
+      "q": "Which pale, white-floret cousin of broccoli can be roasted whole or mashed as a lighter alternative to potatoes?",
+      "options": [
+        "Cabbage",
+        "Fennel",
+        "Leek",
+        "Cauliflower"
+      ],
+      "a": "Cauliflower"
+    },
+    {
+      "q": "Which leafy green salad vegetable turns deep bright green and shrinks dramatically in volume when sautéed?",
+      "options": [
+        "Iceberg lettuce",
+        "Spinach",
+        "Cabbage",
+        "Celery"
+      ],
+      "a": "Spinach"
+    },
+    {
+      "q": "Which sweet red-or-green salad fruit grows on vines and is sliced onto burgers and BLTs?",
+      "options": [
+        "Tomato",
+        "Radish",
+        "Bell pepper",
+        "Strawberry"
+      ],
+      "a": "Tomato"
+    },
+    {
+      "q": "Which sweet, juicy summer fruit has thick green striped rind, bright pink flesh, and mostly water?",
+      "options": [
+        "Mango",
+        "Papaya",
+        "Watermelon",
+        "Pineapple"
+      ],
+      "a": "Watermelon"
+    },
+    {
+      "q": "Which yellow, spiky tropical fruit has sweet-tart golden flesh and a leafy crown on top?",
+      "options": [
+        "Kiwi",
+        "Peach",
+        "Pineapple",
+        "Pear"
+      ],
+      "a": "Pineapple"
+    },
+    {
+      "q": "Which creamy, sweet dessert flavor comes from the cured seed pods of a tropical climbing orchid?",
+      "options": [
+        "Vanilla",
+        "Clove",
+        "Cinnamon",
+        "Nutmeg"
+      ],
+      "a": "Vanilla"
+    },
+    {
+      "q": "Which warm baking spice comes from the dried inner bark of trees and is sprinkled on oatmeal and snickerdoodles?",
+      "options": [
+        "Oregano",
+        "Cumin",
+        "Paprika",
+        "Cinnamon"
+      ],
+      "a": "Cinnamon"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Oolong tea"
       ],
       "a": "Hibiscus tea"
+    },
+    {
+      "q": "Which classic Italian appetizer tops toasted slices of rustic bread rubbed with garlic with diced tomatoes, basil, and olive oil?",
+      "options": [
+        "Focaccia",
+        "Bruschetta",
+        "Carpaccio",
+        "Arancini"
+      ],
+      "a": "Bruschetta"
+    },
+    {
+      "q": "Which classic Italian salad alternates slices of ripe tomato, fresh mozzarella, and basil leaves drizzled with olive oil?",
+      "options": [
+        "Cobb salad",
+        "Waldorf salad",
+        "Caprese salad",
+        "Caesar salad"
+      ],
+      "a": "Caprese salad"
+    },
+    {
+      "q": "Which crisp Mexican street food fries thick masa dough into pocketed rounds stuffed with beans, cheese, or meat?",
+      "options": [
+        "Tamale",
+        "Empanada",
+        "Churro",
+        "Gordita"
+      ],
+      "a": "Gordita"
+    },
+    {
+      "q": "Which baked or fried Latin American and Spanish pastry folds savory meat, cheese, or sweet fillings inside a half-moon dough pocket?",
+      "options": [
+        "Empanada",
+        "Taco",
+        "Tostada",
+        "Arepa"
+      ],
+      "a": "Empanada"
+    },
+    {
+      "q": "Which classic Spanish cold soup blends ripe tomatoes, cucumber, bell pepper, garlic, olive oil, and bread?",
+      "options": [
+        "Pho",
+        "Vichyssoise",
+        "Gazpacho",
+        "Minestrone"
+      ],
+      "a": "Gazpacho"
+    },
+    {
+      "q": "Which hearty Italian vegetable soup combines beans, pasta or rice, tomatoes, and seasonal vegetables in a savory broth?",
+      "options": [
+        "Chowder",
+        "Minestrone",
+        "Bisque",
+        "Gumbo"
+      ],
+      "a": "Minestrone"
+    },
+    {
+      "q": "Which rich, classic French soup simmers caramelized onions in beef broth and tops each bowl with toasted bread and melted Gruyère?",
+      "options": [
+        "Clam chowder",
+        "Egg drop soup",
+        "Borscht",
+        "French onion soup"
+      ],
+      "a": "French onion soup"
+    },
+    {
+      "q": "Which vivid magenta-red Eastern European soup is built around earthy cooked beets and often topped with sour cream?",
+      "options": [
+        "Borscht",
+        "Ramen",
+        "Gazpacho",
+        "Miso soup"
+      ],
+      "a": "Borscht"
+    },
+    {
+      "q": "Which fragrant Vietnamese noodle soup simmers charred ginger, star anise, and cinnamon with rice noodles and thinly sliced beef or chicken?",
+      "options": [
+        "Pho",
+        "Laksa",
+        "Udon",
+        "Ramen"
+      ],
+      "a": "Pho"
+    },
+    {
+      "q": "Which Japanese wheat noodle soup is served in savory broths such as miso, shoyu, or creamy pork-bone tonkotsu?",
+      "options": [
+        "Congee",
+        "Ramen",
+        "Bibimbap",
+        "Pad Thai"
+      ],
+      "a": "Ramen"
+    },
+    {
+      "q": "Which classic Thai stir-fried rice noodle dish balances tamarind, fish sauce, lime, eggs, and crushed peanuts?",
+      "options": [
+        "Biryani",
+        "Japchae",
+        "Lo mein",
+        "Pad Thai"
+      ],
+      "a": "Pad Thai"
+    },
+    {
+      "q": "Which traditional Chinese stir-fry dish combines diced chicken, peanuts, dried chili peppers, and a glossy sweet-savory sauce?",
+      "options": [
+        "Coq au vin",
+        "Chicken piccata",
+        "Kung Pao chicken",
+        "Butter chicken"
+      ],
+      "a": "Kung Pao chicken"
+    },
+    {
+      "q": "Which rich, mildly spiced Indian dish simmers marinated chicken in a creamy tomato-and-butter sauce?",
+      "options": [
+        "Vindaloo",
+        "Chana masala",
+        "Butter chicken (murgh makhani)",
+        "Tandoori fish"
+      ],
+      "a": "Butter chicken (murgh makhani)"
+    },
+    {
+      "q": "Which classic Indian vegetarian dish simmers tender chickpeas in a fragrant onion, tomato, and garam masala gravy?",
+      "options": [
+        "Saag paneer",
+        "Chana masala",
+        "Dal makhani",
+        "Raita"
+      ],
+      "a": "Chana masala"
+    },
+    {
+      "q": "Which popular soft, blistered flatbread from South Asia is traditionally slapped onto the walls of a blazing-hot tandoor oven?",
+      "options": [
+        "Naan",
+        "Pita",
+        "Tortilla",
+        "Focaccia"
+      ],
+      "a": "Naan"
+    },
+    {
+      "q": "Which hollow, pocket-forming Middle Eastern flatbread puffs up with steam when baked at high heat?",
+      "options": [
+        "Brioche",
+        "Sourdough",
+        "Ciabatta",
+        "Pita"
+      ],
+      "a": "Pita"
+    },
+    {
+      "q": "Which classic Greek cucumber-yogurt sauce flavored with garlic, dill, and lemon juice is served with gyros and pita?",
+      "options": [
+        "Romesco",
+        "Tzatziki",
+        "Baba ghanoush",
+        "Tahini"
+      ],
+      "a": "Tzatziki"
+    },
+    {
+      "q": "Which smooth, nutty Middle Eastern paste is made purely from ground toasted sesame seeds?",
+      "options": [
+        "Pesto",
+        "Harissa",
+        "Gochujang",
+        "Tahini"
+      ],
+      "a": "Tahini"
+    },
+    {
+      "q": "Which spicy, smoky Korean chili paste fermented with glutinous rice and soybeans adds heat and depth to marinades and stews?",
+      "options": [
+        "Miso",
+        "Hoisin",
+        "Gochujang",
+        "Sriracha"
+      ],
+      "a": "Gochujang"
+    },
+    {
+      "q": "Which classic French toasted ham-and-cheese sandwich is topped with creamy béchamel sauce and melted cheese under the broiler?",
+      "options": [
+        "Croque monsieur",
+        "Monte Cristo",
+        "Reuben",
+        "Cubano"
+      ],
+      "a": "Croque monsieur"
+    },
+    {
+      "q": "Which classic French pastry shaped like a crescent gets its flaky, honeycomb layers from folding butter repeatedly into yeast dough?",
+      "options": [
+        "Croissant",
+        "Eclair",
+        "Baguette",
+        "Madeleine"
+      ],
+      "a": "Croissant"
+    },
+    {
+      "q": "Which long, thin French bread loaf is famous for its crisp golden crust and soft, airy interior?",
+      "options": [
+        "Pumpernickel",
+        "Focaccia",
+        "Baguette",
+        "Brioche"
+      ],
+      "a": "Baguette"
+    },
+    {
+      "q": "Which rich, tender French bread gets its golden color and cake-like crumb from generous amounts of butter and eggs?",
+      "options": [
+        "Ciabatta",
+        "Brioche",
+        "Soda bread",
+        "Rye bread"
+      ],
+      "a": "Brioche"
+    },
+    {
+      "q": "Which tangy, naturally leavened bread uses wild yeast and friendly bacteria in a fermented 'starter' instead of commercial yeast?",
+      "options": [
+        "Cornbread",
+        "Pita",
+        "Naan",
+        "Sourdough"
+      ],
+      "a": "Sourdough"
+    },
+    {
+      "q": "Which classic Italian coffee-based breakfast drink combines one shot of espresso with equal parts steamed milk and thick velvety foam?",
+      "options": [
+        "Americano",
+        "Espresso tonic",
+        "Cold brew",
+        "Cappuccino"
+      ],
+      "a": "Cappuccino"
+    },
+    {
+      "q": "Which creamy coffee drink uses more steamed milk than a cappuccino with just a thin layer of foam on top?",
+      "options": [
+        "Affogato",
+        "Caffè latte",
+        "Cortado",
+        "Macchiato"
+      ],
+      "a": "Caffè latte"
+    },
+    {
+      "q": "Which nutty, pale-yellow Italian hard cheese from Emilia-Romagna is aged for months or years and grated over pasta?",
+      "options": [
+        "Gouda",
+        "Feta",
+        "Parmigiano-Reggiano (Parmesan)",
+        "Ricotta"
+      ],
+      "a": "Parmigiano-Reggiano (Parmesan)"
+    },
+    {
+      "q": "Which salty, crumbly Greek brined cheese—traditionally made from sheep's or goat's milk—is topped on Greek salads?",
+      "options": [
+        "Feta",
+        "Swiss",
+        "Cheddar",
+        "Brie"
+      ],
+      "a": "Feta"
+    },
+    {
+      "q": "Which mild, creamy Italian whey cheese is commonly layered into lasagna and piped into crisp cannoli shells?",
+      "options": [
+        "Manchego",
+        "Gorgonzola",
+        "Ricotta",
+        "Gruyère"
+      ],
+      "a": "Ricotta"
+    },
+    {
+      "q": "Which semi-hard Spanish cheese made from sheep's milk in La Mancha has a distinctive zigzag rind pattern?",
+      "options": [
+        "Manchego",
+        "Edam",
+        "Mozzarella",
+        "Havarti"
+      ],
+      "a": "Manchego"
+    },
+    {
+      "q": "Which classic French method cooks a pot of food very gently at just below a boil, with tiny lazy bubbles rising slowly?",
+      "options": [
+        "Deep-frying",
+        "Broiling",
+        "Charring",
+        "Simmering"
+      ],
+      "a": "Simmering"
+    },
+    {
+      "q": "What is the cooking term for rapidly boiling down a sauce or liquid so water evaporates and the flavor concentrates?",
+      "options": [
+        "Poaching",
+        "Reducing",
+        "Proofing",
+        "Pickling"
+      ],
+      "a": "Reducing"
+    },
+    {
+      "q": "Which bread-baking step lets shaped yeast dough rest and rise in a warm place before going into the oven?",
+      "options": [
+        "Deglazing",
+        "Braising",
+        "Proofing",
+        "Searing"
+      ],
+      "a": "Proofing"
+    },
+    {
+      "q": "Which stovetop technique adds a splash of wine, broth, or water to a hot pan to loosen the flavorful browned bits stuck to the bottom?",
+      "options": [
+        "Deglazing",
+        "Tempering",
+        "Curing",
+        "Blanching"
+      ],
+      "a": "Deglazing"
+    },
+    {
+      "q": "What is the browned, flavorful residue stuck to the bottom of a pan after searing meat or vegetables called?",
+      "options": [
+        "Pith",
+        "Fond",
+        "Zest",
+        "Slurry"
+      ],
+      "a": "Fond"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "The expediting counter where finished plates are checked"
       ],
       "a": "The cold kitchen station for salads, charcuterie, and cold appetizers"
+    },
+    {
+      "q": "Which classic French aromatic trio—equal parts celery and carrots with twice as much onion—forms the flavor base of countless soups and stews?",
+      "options": [
+        "Mirepoix",
+        "Bouquet garni",
+        "Soffritto",
+        "Holy trinity"
+      ],
+      "a": "Mirepoix"
+    },
+    {
+      "q": "Which traditional Italian cooking term means pasta cooked until it is tender yet still has a slight, pleasant firmness in the center?",
+      "options": [
+        "Mise en place",
+        "Al dente",
+        "Sous vide",
+        "Flambé"
+      ],
+      "a": "Al dente"
+    },
+    {
+      "q": "Which traditional French term refers to pouring a splash of high-proof alcohol into a hot pan and briefly igniting it for flavor and drama?",
+      "options": [
+        "Braise",
+        "Confit",
+        "Flambé",
+        "Deglaze"
+      ],
+      "a": "Flambé"
+    },
+    {
+      "q": "What is the classic equal-parts cooked paste of flour and fat (usually butter) used to thicken sauces like béchamel and gumbo?",
+      "options": [
+        "Emulsion",
+        "Ganache",
+        "Slurry",
+        "Roux"
+      ],
+      "a": "Roux"
+    },
+    {
+      "q": "Which rich, glossy chocolate mixture combines warm heavy cream and chopped chocolate and is used for truffles, glazes, and cake fillings?",
+      "options": [
+        "Ganache",
+        "Meringue",
+        "Marzipan",
+        "Caramel"
+      ],
+      "a": "Ganache"
+    },
+    {
+      "q": "What is the name of the golden-brown, deeply nutty flavor created when sugar melts and breaks down under high dry heat?",
+      "options": [
+        "Coagulation",
+        "Fermentation",
+        "Emulsification",
+        "Caramelization"
+      ],
+      "a": "Caramelization"
+    },
+    {
+      "q": "Which classic Japanese cooking technique skewers bite-sized pieces of chicken, grills them over charcoal, and brushes them with savory-sweet glaze?",
+      "options": [
+        "Sashimi",
+        "Tempura",
+        "Yakitori",
+        "Katsu"
+      ],
+      "a": "Yakitori"
+    },
+    {
+      "q": "Which delicate Japanese dish dips seafood and vegetables in a light, ice-cold batter and deep-fries them until airy and crisp?",
+      "options": [
+        "Okonomiyaki",
+        "Tempura",
+        "Gyoza",
+        "Teriyaki"
+      ],
+      "a": "Tempura"
+    },
+    {
+      "q": "Which classic Italian dessert fries crisp tube-shaped pastry shells and fills them with sweetened ricotta cheese?",
+      "options": [
+        "Tiramisu",
+        "Affogato",
+        "Panna cotta",
+        "Cannoli"
+      ],
+      "a": "Cannoli"
+    },
+    {
+      "q": "Which small, shell-shaped French sponge cake baked in scalloped tins is famously referenced by Marcel Proust?",
+      "options": [
+        "Madeleine",
+        "Macaron",
+        "Financier",
+        "Palmier"
+      ],
+      "a": "Madeleine"
+    },
+    {
+      "q": "Which colorful, crisp French meringue sandwich cookie is made from almond flour, egg whites, and sugar with buttercream or jam inside?",
+      "options": [
+        "Brioche",
+        "Éclair",
+        "Macaron",
+        "Croissant"
+      ],
+      "a": "Macaron"
+    },
+    {
+      "q": "Which aromatic green herb is the star of classic chimichurri, the vibrant Argentine sauce poured over grilled steak?",
+      "options": [
+        "Dill",
+        "Parsley",
+        "Rosemary",
+        "Tarragon"
+      ],
+      "a": "Parsley"
+    },
+    {
+      "q": "Which fragrant, anise- or licorice-scented green herb is a signature ingredient in classic French béarnaise sauce?",
+      "options": [
+        "Thyme",
+        "Cilantro",
+        "Sage",
+        "Tarragon"
+      ],
+      "a": "Tarragon"
+    },
+    {
+      "q": "Which pungent, spiky green-leaf herb is traditionally paired with roast potatoes, lamb, and focaccia bread?",
+      "options": [
+        "Rosemary",
+        "Mint",
+        "Chives",
+        "Basil"
+      ],
+      "a": "Rosemary"
+    },
+    {
+      "q": "Which classic Swiss dish melts Gruyère and Emmental cheese with white wine and garlic in a communal pot for dipping bread?",
+      "options": [
+        "Quiche",
+        "Fondue",
+        "Gratin",
+        "Raclette"
+      ],
+      "a": "Fondue"
+    },
+    {
+      "q": "Which famous French savory pie bakes a rich egg-and-cream custard with cheese and bacon inside a crisp pastry crust?",
+      "options": [
+        "Pot-au-feu",
+        "Ratatouille",
+        "Quiche Lorraine",
+        "Cassoulet"
+      ],
+      "a": "Quiche Lorraine"
+    },
+    {
+      "q": "Which classic Peruvian dish 'cooks' raw white fish using the acidity of citrus juice?",
+      "options": [
+        "Ceviche",
+        "Carpaccio",
+        "Tartare",
+        "Poke"
+      ],
+      "a": "Ceviche"
+    },
+    {
+      "q": "Which classic Hawaiian diced raw-fish bowl is tossed with seasonings like soy sauce, sesame oil, scallions, and seaweed over rice?",
+      "options": [
+        "Ramen",
+        "Ceviche",
+        "Gyudon",
+        "Poke"
+      ],
+      "a": "Poke"
+    },
+    {
+      "q": "Which dark, aged, syrupy Italian vinegar from Modena is traditionally aged in wooden barrels for years?",
+      "options": [
+        "Malt vinegar",
+        "Balsamic vinegar",
+        "Apple cider vinegar",
+        "Rice vinegar"
+      ],
+      "a": "Balsamic vinegar"
+    },
+    {
+      "q": "Which pungent, sweet-spicy condiment made from grated Japanese root—often served as green paste with sushi—is commonly imitated with horseradish?",
+      "options": [
+        "Tahini",
+        "Hoisin",
+        "Wasabi",
+        "Gochujang"
+      ],
+      "a": "Wasabi"
+    },
+    {
+      "q": "Which classic Italian rice variety is short, plump, and high in starch, making it the traditional choice for creamy risotto?",
+      "options": [
+        "Basmati rice",
+        "Jasmine rice",
+        "Arborio rice",
+        "Wild rice"
+      ],
+      "a": "Arborio rice"
+    },
+    {
+      "q": "Which bright, tangy spice made from dried ground berries gives Middle Eastern fattoush salads and grilled meats a ruby-red color and lemony taste?",
+      "options": [
+        "Sumac",
+        "Cardamom",
+        "Saffron",
+        "Paprika"
+      ],
+      "a": "Sumac"
     }
   ]
 }

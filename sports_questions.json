@@ -1349,6 +1349,436 @@
         "Backgammon"
       ],
       "a": "Poker"
+    },
+    {
+      "q": "Which sport is played at Wimbledon?",
+      "options": [
+        "Golf",
+        "Tennis",
+        "Cricket",
+        "Rugby"
+      ],
+      "a": "Tennis"
+    },
+    {
+      "q": "How many points is a three-pointer worth in basketball?",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In which sport do players try to hit a small white ball into a hole using clubs?",
+      "options": [
+        "Golf",
+        "Baseball",
+        "Tennis",
+        "Hockey"
+      ],
+      "a": "Golf"
+    },
+    {
+      "q": "What color jersey does the leader of the Tour de France wear?",
+      "options": [
+        "Blue",
+        "Green",
+        "Yellow",
+        "Red"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "How many players from one team are on the ice at a time in standard hockey (excluding penalties)?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "In bowling, what is it called when a player knocks down all 10 pins on their first roll?",
+      "options": [
+        "Split",
+        "Turkey",
+        "Strike",
+        "Spare"
+      ],
+      "a": "Strike"
+    },
+    {
+      "q": "In bowling, what is it called when a player knocks down all remaining pins on their second roll?",
+      "options": [
+        "Turkey",
+        "Spare",
+        "Gutter",
+        "Strike"
+      ],
+      "a": "Spare"
+    },
+    {
+      "q": "Which sport uses a net, a hoop, and an orange ball?",
+      "options": [
+        "Volleyball",
+        "Handball",
+        "Basketball",
+        "Soccer"
+      ],
+      "a": "Basketball"
+    },
+    {
+      "q": "In baseball, which player stands behind home plate to catch pitches?",
+      "options": [
+        "Shortstop",
+        "Catcher",
+        "Center fielder",
+        "First baseman"
+      ],
+      "a": "Catcher"
+    },
+    {
+      "q": "In basketball, what do you call the round metal circle that the net hangs from?",
+      "options": [
+        "Paint",
+        "Rim",
+        "Backboard",
+        "Key"
+      ],
+      "a": "Rim"
+    },
+    {
+      "q": "Which city is home to the NFL's Kansas City Chiefs?",
+      "options": [
+        "Indianapolis",
+        "Denver",
+        "Kansas City",
+        "St. Louis"
+      ],
+      "a": "Kansas City"
+    },
+    {
+      "q": "In soccer, what body part are outfield players NOT allowed to intentionally use to play the ball?",
+      "options": [
+        "Feet",
+        "Hands and arms",
+        "Chest",
+        "Head"
+      ],
+      "a": "Hands and arms"
+    },
+    {
+      "q": "Which sport is known as 'America's Pastime'?",
+      "options": [
+        "Football",
+        "Basketball",
+        "Baseball",
+        "Hockey"
+      ],
+      "a": "Baseball"
+    },
+    {
+      "q": "In tennis, what equipment do players use to hit the ball?",
+      "options": [
+        "Racket",
+        "Paddle",
+        "Bat",
+        "Stick"
+      ],
+      "a": "Racket"
+    },
+    {
+      "q": "Which NFL team is nicknamed 'America's Team'?",
+      "options": [
+        "Pittsburgh Steelers",
+        "Green Bay Packers",
+        "Dallas Cowboys",
+        "New England Patriots"
+      ],
+      "a": "Dallas Cowboys"
+    },
+    {
+      "q": "How many quarters are played in a standard NFL football game?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "How many quarters are played in a regulation NBA basketball game?",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "2"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "In basketball, what is it called when a player stops dribbling, holds the ball, and then starts dribbling again?",
+      "options": [
+        "Traveling",
+        "Charging",
+        "Backcourt",
+        "Double dribble"
+      ],
+      "a": "Double dribble"
+    },
+    {
+      "q": "Which sport takes place inside a squared ring with ropes around the edges?",
+      "options": [
+        "Fencing",
+        "Boxing",
+        "Swimming",
+        "Tennis"
+      ],
+      "a": "Boxing"
+    },
+    {
+      "q": "In baseball, what happens when a batter hits a fair ball that rolls over the outfield wall on one bounce?",
+      "options": [
+        "Foul ball",
+        "Ground-rule double",
+        "Home run",
+        "Triple"
+      ],
+      "a": "Ground-rule double"
+    },
+    {
+      "q": "What is the nickname of the MLB team based in Los Angeles that wears blue and white?",
+      "options": [
+        "Angels",
+        "Padres",
+        "Giants",
+        "Dodgers"
+      ],
+      "a": "Dodgers"
+    },
+    {
+      "q": "What is the nickname of the NFL team based in San Francisco?",
+      "options": [
+        "Raiders",
+        "Rams",
+        "49ers",
+        "Seahawks"
+      ],
+      "a": "49ers"
+    },
+    {
+      "q": "Which sport uses a bat, a ball, and bases shaped like a diamond?",
+      "options": [
+        "Baseball",
+        "Lacrosse",
+        "Golf",
+        "Cricket"
+      ],
+      "a": "Baseball"
+    },
+    {
+      "q": "In American football, how many points is a kicked extra point (PAT) worth after a touchdown?",
+      "options": [
+        "3",
+        "2",
+        "6",
+        "1"
+      ],
+      "a": "1"
+    },
+    {
+      "q": "In American football, how many points is a two-point conversion worth?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "6"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "What is the nickname of the NHL team based in Boston?",
+      "options": [
+        "Celtics",
+        "Bruins",
+        "Red Sox",
+        "Patriots"
+      ],
+      "a": "Bruins"
+    },
+    {
+      "q": "Which city is home to the NBA's Miami Heat?",
+      "options": [
+        "Tampa",
+        "Miami",
+        "Orlando",
+        "Jacksonville"
+      ],
+      "a": "Miami"
+    },
+    {
+      "q": "In swimming, which stroke is commonly called the 'front crawl'?",
+      "options": [
+        "Freestyle",
+        "Breaststroke",
+        "Backstroke",
+        "Butterfly"
+      ],
+      "a": "Freestyle"
+    },
+    {
+      "q": "In soccer, what is a score of zero goals called in British English?",
+      "options": [
+        "Love",
+        "Blank",
+        "Duck",
+        "Nil"
+      ],
+      "a": "Nil"
+    },
+    {
+      "q": "Which major U.S. horse race is nicknamed 'The Run for the Roses'?",
+      "options": [
+        "Preakness Stakes",
+        "Belmont Stakes",
+        "Kentucky Derby",
+        "Breeders' Cup"
+      ],
+      "a": "Kentucky Derby"
+    },
+    {
+      "q": "In golf, what is a hole-in-one also known as?",
+      "options": [
+        "Eagle",
+        "Ace",
+        "Albatross",
+        "Birdie"
+      ],
+      "a": "Ace"
+    },
+    {
+      "q": "Which city is home to the MLB's Chicago Cubs?",
+      "options": [
+        "Milwaukee",
+        "Chicago",
+        "St. Louis",
+        "Detroit"
+      ],
+      "a": "Chicago"
+    },
+    {
+      "q": "What is a common nickname for an American football?",
+      "options": [
+        "Puck",
+        "Sphere",
+        "Pigskin",
+        "Shuttle"
+      ],
+      "a": "Pigskin"
+    },
+    {
+      "q": "Which sport is played on a rink covered in ice with players wearing skates?",
+      "options": [
+        "Polo",
+        "Soccer",
+        "Field hockey",
+        "Ice hockey"
+      ],
+      "a": "Ice hockey"
+    },
+    {
+      "q": "In basketball, what is it called when a player forcefully pushes the ball down through the hoop with one or two hands?",
+      "options": [
+        "Hook shot",
+        "Fadeaway",
+        "Layup",
+        "Slam dunk"
+      ],
+      "a": "Slam dunk"
+    },
+    {
+      "q": "In baseball, how many outfielders are typically on the field for the defensive team?",
+      "options": [
+        "4",
+        "5",
+        "2",
+        "3"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "Which sport is famous for the Olympic 'relay' races where runners pass a baton?",
+      "options": [
+        "Gymnastics",
+        "Track and field",
+        "Rowing",
+        "Cycling"
+      ],
+      "a": "Track and field"
+    },
+    {
+      "q": "In soccer, how many halves make up a standard match?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "Which color medal is awarded for finishing first in an Olympic event?",
+      "options": [
+        "Gold",
+        "Silver",
+        "Platinum",
+        "Bronze"
+      ],
+      "a": "Gold"
+    },
+    {
+      "q": "Which color medal is awarded for finishing third in an Olympic event?",
+      "options": [
+        "Silver",
+        "Copper",
+        "Gold",
+        "Bronze"
+      ],
+      "a": "Bronze"
+    },
+    {
+      "q": "What is the nickname of the NFL team based in Seattle?",
+      "options": [
+        "Seahawks",
+        "Kraken",
+        "Mariners",
+        "Supersonics"
+      ],
+      "a": "Seahawks"
+    },
+    {
+      "q": "In baseball, what happens when a batter hits a ball outside the foul lines and it is not caught?",
+      "options": [
+        "Foul ball",
+        "Strikeout",
+        "Balk",
+        "Home run"
+      ],
+      "a": "Foul ball"
+    },
+    {
+      "q": "Which global sports event features both a Summer and a Winter edition?",
+      "options": [
+        "Olympic Games",
+        "Super Bowl",
+        "FIFA World Cup",
+        "Tour de France"
+      ],
+      "a": "Olympic Games"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Greece"
       ],
       "a": "Greece"
+    },
+    {
+      "q": "Who won the MVP award in Super Bowl LX (February 2026) as the Seahawks defeated the Patriots?",
+      "options": [
+        "Sam Darnold",
+        "Drake Maye",
+        "Kenneth Walker III",
+        "DK Metcalf"
+      ],
+      "a": "Kenneth Walker III"
+    },
+    {
+      "q": "Who headlined the Super Bowl LX Halftime Show in Santa Clara in February 2026?",
+      "options": [
+        "Taylor Swift",
+        "Kendrick Lamar",
+        "Bad Bunny",
+        "Drake"
+      ],
+      "a": "Bad Bunny"
+    },
+    {
+      "q": "Which Milwaukee Brewers catcher was named MVP of the 2026 World Series?",
+      "options": [
+        "Jackson Chourio",
+        "Willy Adames",
+        "William Contreras",
+        "Christian Yelich"
+      ],
+      "a": "William Contreras"
+    },
+    {
+      "q": "Which Carolina Hurricanes captain won the 2026 Conn Smythe Trophy as NHL playoffs MVP?",
+      "options": [
+        "Andrei Svechnikov",
+        "Jordan Staal",
+        "Jaccob Slavin",
+        "Sebastian Aho"
+      ],
+      "a": "Jordan Staal"
+    },
+    {
+      "q": "Which golfer won back-to-back Masters Tournaments in 2025 and 2026?",
+      "options": [
+        "Rory McIlroy",
+        "Jon Rahm",
+        "Scottie Scheffler",
+        "Xander Schauffele"
+      ],
+      "a": "Rory McIlroy"
+    },
+    {
+      "q": "In which U.S. state is Super Bowl LX's venue, Levi's Stadium, located?",
+      "options": [
+        "Arizona",
+        "Texas",
+        "Nevada",
+        "California"
+      ],
+      "a": "California"
+    },
+    {
+      "q": "Which NBA team plays its home games at the Chase Center in San Francisco?",
+      "options": [
+        "Golden State Warriors",
+        "Los Angeles Clippers",
+        "Utah Jazz",
+        "Sacramento Kings"
+      ],
+      "a": "Golden State Warriors"
+    },
+    {
+      "q": "Which city is home to the MLB's San Diego Padres?",
+      "options": [
+        "San Diego",
+        "Anaheim",
+        "Oakland",
+        "Phoenix"
+      ],
+      "a": "San Diego"
+    },
+    {
+      "q": "In baseball, what is the name of the trophy-free designation given when a pitcher throws a complete game with zero baserunners allowed?",
+      "options": [
+        "No-hitter",
+        "Perfect game",
+        "Shutout",
+        "Save"
+      ],
+      "a": "Perfect game"
+    },
+    {
+      "q": "Which tennis Grand Slam is played in New York City every late summer?",
+      "options": [
+        "Wimbledon",
+        "Australian Open",
+        "French Open",
+        "US Open"
+      ],
+      "a": "US Open"
+    },
+    {
+      "q": "Which NFL quarterback won four Super Bowls with the Pittsburgh Steelers in the 1970s?",
+      "options": [
+        "Terry Bradshaw",
+        "Joe Montana",
+        "Bob Griese",
+        "Roger Staubach"
+      ],
+      "a": "Terry Bradshaw"
+    },
+    {
+      "q": "In basketball, how high is the free-throw line from the backboard?",
+      "options": [
+        "15 feet",
+        "18 feet",
+        "20 feet",
+        "12 feet"
+      ],
+      "a": "15 feet"
+    },
+    {
+      "q": "Which MLB team plays its home games at Petco Park?",
+      "options": [
+        "San Diego Padres",
+        "Arizona Diamondbacks",
+        "Colorado Rockies",
+        "San Francisco Giants"
+      ],
+      "a": "San Diego Padres"
+    },
+    {
+      "q": "What is the name of the annual college football championship trophy awarded since 2015?",
+      "options": [
+        "Stanley Cup",
+        "Lombardi Trophy",
+        "Heisman Trophy",
+        "College Football Playoff National Championship Trophy"
+      ],
+      "a": "College Football Playoff National Championship Trophy"
+    },
+    {
+      "q": "In golf, what is a score of three strokes under par on a single hole called?",
+      "options": [
+        "Albatross (double eagle)",
+        "Bogey",
+        "Par",
+        "Eagle"
+      ],
+      "a": "Albatross (double eagle)"
+    },
+    {
+      "q": "Which soccer player is famous for winning a record eight Ballon d'Or awards?",
+      "options": [
+        "Cristiano Ronaldo",
+        "Pele",
+        "Lionel Messi",
+        "Zinedine Zidane"
+      ],
+      "a": "Lionel Messi"
+    },
+    {
+      "q": "In hockey, what is the circle at the center of the rink called where the opening face-off takes place?",
+      "options": [
+        "Center ice circle",
+        "Penalty box",
+        "Crease",
+        "Slot"
+      ],
+      "a": "Center ice circle"
+    },
+    {
+      "q": "Which MLB franchise was originally founded as the Brooklyn Dodgers before moving west in 1958?",
+      "options": [
+        "San Francisco Giants",
+        "Los Angeles Dodgers",
+        "Los Angeles Angels",
+        "San Diego Padres"
+      ],
+      "a": "Los Angeles Dodgers"
+    },
+    {
+      "q": "Which city is home to the NBA's Denver Nuggets?",
+      "options": [
+        "Denver",
+        "Phoenix",
+        "Salt Lake City",
+        "Portland"
+      ],
+      "a": "Denver"
+    },
+    {
+      "q": "In tennis, what is it called when a player wins all four Grand Slam tournaments in the same calendar year?",
+      "options": [
+        "Grand Slam",
+        "Super Slam",
+        "Hat Trick",
+        "Triple Crown"
+      ],
+      "a": "Grand Slam"
+    },
+    {
+      "q": "Which legendary basketball player was known as 'Magic' while starring for the Los Angeles Lakers?",
+      "options": [
+        "Earvin Johnson",
+        "Isiah Thomas",
+        "Kareem Abdul-Jabbar",
+        "Larry Bird"
+      ],
+      "a": "Earvin Johnson"
+    },
+    {
+      "q": "In American football, what position snaps the ball to the quarterback at the start of a play?",
+      "options": [
+        "Center",
+        "Guard",
+        "Tight end",
+        "Tackle"
+      ],
+      "a": "Center"
+    },
+    {
+      "q": "Which NFL team is based in Las Vegas after relocating from Oakland in 2020?",
+      "options": [
+        "Raiders",
+        "Rams",
+        "Cardinals",
+        "Chargers"
+      ],
+      "a": "Raiders"
+    },
+    {
+      "q": "In baseball, what does the statistic 'ERA' stand for?",
+      "options": [
+        "Errors Ranked Annually",
+        "Earned Run Average",
+        "Expected Run Adjustment",
+        "Extra Runs Allowed"
+      ],
+      "a": "Earned Run Average"
+    },
+    {
+      "q": "Which famous soccer stadium in Barcelona is one of the largest in Europe?",
+      "options": [
+        "San Siro",
+        "Camp Nou",
+        "Santiago Bernabeu",
+        "Anfield"
+      ],
+      "a": "Camp Nou"
+    },
+    {
+      "q": "Which NBA player won back-to-back regular-season MVP awards in 2021 and 2022 with the Denver Nuggets?",
+      "options": [
+        "Giannis Antetokounmpo",
+        "Nikola Jokic",
+        "Luka Doncic",
+        "Joel Embiid"
+      ],
+      "a": "Nikola Jokic"
+    },
+    {
+      "q": "In bowling, what is three strikes in a row called?",
+      "options": [
+        "Hat trick",
+        "Turkey",
+        "Double",
+        "Spare"
+      ],
+      "a": "Turkey"
+    },
+    {
+      "q": "Which country hosted the 2022 FIFA Men's World Cup?",
+      "options": [
+        "Qatar",
+        "Brazil",
+        "Russia",
+        "Germany"
+      ],
+      "a": "Qatar"
+    },
+    {
+      "q": "In hockey, how many skaters (excluding the goalie) does each team normally have on the ice at full strength?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "a": "5"
+    },
+    {
+      "q": "Which boxing weight class sits directly above light heavyweight with no upper weight limit?",
+      "options": [
+        "Welterweight",
+        "Featherweight",
+        "Middleweight",
+        "Heavyweight"
+      ],
+      "a": "Heavyweight"
+    },
+    {
+      "q": "In track and field, how many hurdles are on the track for a standard 110-meter or 400-meter hurdles race?",
+      "options": [
+        "15",
+        "8",
+        "12",
+        "10"
+      ],
+      "a": "10"
+    },
+    {
+      "q": "Which NFL team plays its home games at Arrowhead Stadium?",
+      "options": [
+        "Kansas City Chiefs",
+        "Buffalo Bills",
+        "Cleveland Browns",
+        "Cincinnati Bengals"
+      ],
+      "a": "Kansas City Chiefs"
+    },
+    {
+      "q": "In volleyball, how many times may a team touch the ball before sending it back over the net (excluding a block)?",
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "Which baseball stadium is home to the New York Mets?",
+      "options": [
+        "Fenway Park",
+        "Citi Field",
+        "Yankee Stadium",
+        "Citizens Bank Park"
+      ],
+      "a": "Citi Field"
+    },
+    {
+      "q": "Which basketball player is nicknamed 'The Greek Freak'?",
+      "options": [
+        "Giannis Antetokounmpo",
+        "Luka Doncic",
+        "Nikola Jokic",
+        "Kristaps Porzingis"
+      ],
+      "a": "Giannis Antetokounmpo"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Canada"
       ],
       "a": "United States"
+    },
+    {
+      "q": "Which three countries co-hosted the 2026 FIFA Men's World Cup?",
+      "options": [
+        "United States, Canada, and Mexico",
+        "Spain, Portugal, and Morocco",
+        "United States, Brazil, and Argentina",
+        "England, France, and Germany"
+      ],
+      "a": "United States, Canada, and Mexico"
+    },
+    {
+      "q": "Which city hosted the first Super Bowl in January 1967?",
+      "options": [
+        "New Orleans",
+        "Miami",
+        "Dallas",
+        "Los Angeles"
+      ],
+      "a": "Los Angeles"
+    },
+    {
+      "q": "Which NFL quarterback led the Denver Broncos to their first two Super Bowl victories in the late 1990s?",
+      "options": [
+        "Peyton Manning",
+        "Troy Aikman",
+        "Steve Young",
+        "John Elway"
+      ],
+      "a": "John Elway"
+    },
+    {
+      "q": "Which NBA team drafted Kobe Bryant before immediately trading him to the Los Angeles Lakers in 1996?",
+      "options": [
+        "Boston Celtics",
+        "New Jersey Nets",
+        "Charlotte Hornets",
+        "Philadelphia 76ers"
+      ],
+      "a": "Charlotte Hornets"
+    },
+    {
+      "q": "Which MLB team won the 2005 World Series, ending an 88-year championship drought?",
+      "options": [
+        "Chicago Cubs",
+        "Detroit Tigers",
+        "Chicago White Sox",
+        "Houston Astros"
+      ],
+      "a": "Chicago White Sox"
+    },
+    {
+      "q": "Which MLB team ended a 108-year World Series drought in 2016?",
+      "options": [
+        "Boston Red Sox",
+        "Houston Astros",
+        "Chicago Cubs",
+        "Texas Rangers"
+      ],
+      "a": "Chicago Cubs"
+    },
+    {
+      "q": "Which quarterback was the first to win a Super Bowl with two different NFL franchises?",
+      "options": [
+        "Kurt Warner",
+        "Brett Favre",
+        "Peyton Manning",
+        "Tom Brady"
+      ],
+      "a": "Peyton Manning"
+    },
+    {
+      "q": "Which NFL running back broke the single-season rushing record in 1984 with 2,105 yards?",
+      "options": [
+        "Eric Dickerson",
+        "Walter Payton",
+        "Barry Sanders",
+        "Adrian Peterson"
+      ],
+      "a": "Eric Dickerson"
+    },
+    {
+      "q": "Which college basketball coach is the all-time winningest coach in NCAA Division I men's basketball history?",
+      "options": [
+        "Dean Smith",
+        "Bob Knight",
+        "Roy Williams",
+        "Mike Krzyzewski"
+      ],
+      "a": "Mike Krzyzewski"
+    },
+    {
+      "q": "Which NHL player won nine Hart Memorial Trophies as league MVP?",
+      "options": [
+        "Mario Lemieux",
+        "Wayne Gretzky",
+        "Sidney Crosby",
+        "Gordie Howe"
+      ],
+      "a": "Wayne Gretzky"
+    },
+    {
+      "q": "Which tennis player is famous for winning 14 French Open singles titles?",
+      "options": [
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Bjorn Borg",
+        "Roger Federer"
+      ],
+      "a": "Rafael Nadal"
+    },
+    {
+      "q": "Which golfer completed the career Grand Slam by winning the 2025 Masters in a playoff over Justin Rose?",
+      "options": [
+        "Jordan Spieth",
+        "Brooks Koepka",
+        "Jon Rahm",
+        "Rory McIlroy"
+      ],
+      "a": "Rory McIlroy"
+    },
+    {
+      "q": "Which country invented the modern sport of curling?",
+      "options": [
+        "Norway",
+        "Scotland",
+        "Canada",
+        "Switzerland"
+      ],
+      "a": "Scotland"
+    },
+    {
+      "q": "Which Olympic swimmer was nicknamed 'The Baltimore Bullet'?",
+      "options": [
+        "Caeleb Dressel",
+        "Mark Spitz",
+        "Michael Phelps",
+        "Ryan Lochte"
+      ],
+      "a": "Michael Phelps"
+    },
+    {
+      "q": "Which AFL team faced the Green Bay Packers in the first-ever Super Bowl in 1967?",
+      "options": [
+        "Kansas City Chiefs",
+        "New York Jets",
+        "Buffalo Bills",
+        "Oakland Raiders"
+      ],
+      "a": "Kansas City Chiefs"
+    },
+    {
+      "q": "Which baseball team is the only MLB franchise based in Canada?",
+      "options": [
+        "Toronto Blue Jays",
+        "Vancouver Canadians",
+        "Montreal Expos",
+        "Calgary Cannons"
+      ],
+      "a": "Toronto Blue Jays"
+    },
+    {
+      "q": "Which boxing match took place in 1971 and was billed as the 'Fight of the Century'?",
+      "options": [
+        "Tyson vs. Holyfield",
+        "Mayweather vs. Pacquiao",
+        "Ali vs. Frazier I",
+        "Ali vs. Foreman"
+      ],
+      "a": "Ali vs. Frazier I"
+    },
+    {
+      "q": "In basketball, what is the standard regulation distance of the NBA three-point line at the top of the arc?",
+      "options": [
+        "21 feet 6 inches",
+        "23 feet 9 inches",
+        "25 feet",
+        "22 feet"
+      ],
+      "a": "23 feet 9 inches"
+    },
+    {
+      "q": "Which famous soccer tournament is contested every four years by European national teams?",
+      "options": [
+        "Copa America",
+        "Champions League",
+        "UEFA European Championship (Euros)",
+        "FA Cup"
+      ],
+      "a": "UEFA European Championship (Euros)"
+    },
+    {
+      "q": "Which NBA player was nicknamed 'The Admiral' and played his entire career for the San Antonio Spurs?",
+      "options": [
+        "Patrick Ewing",
+        "David Robinson",
+        "Tim Duncan",
+        "Hakeem Olajuwon"
+      ],
+      "a": "David Robinson"
+    },
+    {
+      "q": "In football, what is it called when the quarterback throws a pass directly to an opposing defender?",
+      "options": [
+        "Interception",
+        "Fumble",
+        "Safety",
+        "Sack"
+      ],
+      "a": "Interception"
+    },
+    {
+      "q": "Which U.S. city is home to the annual Rose Bowl college football game?",
+      "options": [
+        "Santa Clara",
+        "Sacramento",
+        "San Diego",
+        "Pasadena"
+      ],
+      "a": "Pasadena"
     }
   ]
 }

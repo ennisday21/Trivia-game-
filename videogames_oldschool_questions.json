@@ -1349,6 +1349,436 @@
         "Subcon"
       ],
       "a": "Dinosaur Land"
+    },
+    {
+      "q": "What color are Mario's overalls in modern and classic Super Mario games like Super Mario World?",
+      "options": [
+        "Yellow",
+        "Green",
+        "Black",
+        "Blue"
+      ],
+      "a": "Blue"
+    },
+    {
+      "q": "What is the name of Mario's dinosaur companion's signature attack with his long tongue?",
+      "options": [
+        "Throwing golden hammers",
+        "Eating enemies and spitting them out",
+        "Breathing purple lightning",
+        "Spinning like a tornado"
+      ],
+      "a": "Eating enemies and spitting them out"
+    },
+    {
+      "q": "In Super Mario Bros., what enemy walks back and forth and can be squished with a single jump?",
+      "options": [
+        "Thwomp",
+        "Goomba",
+        "Chain Chomp",
+        "Lakitu"
+      ],
+      "a": "Goomba"
+    },
+    {
+      "q": "What classic green turtle enemy retreats into its shell when Mario jumps on it?",
+      "options": [
+        "Bob-omb",
+        "Hammer Bro",
+        "Blooper",
+        "Koopa Troopa"
+      ],
+      "a": "Koopa Troopa"
+    },
+    {
+      "q": "What do you hit from below in Super Mario Bros. to get coins or power-ups?",
+      "options": [
+        "Castle Door",
+        "Warp Pipe",
+        "Question Mark Block",
+        "Flagpole"
+      ],
+      "a": "Question Mark Block"
+    },
+    {
+      "q": "What does Mario slide down at the end of almost every regular stage in Super Mario Bros.?",
+      "options": [
+        "Rope Bridge",
+        "Ladder",
+        "Flagpole",
+        "Beanstalk"
+      ],
+      "a": "Flagpole"
+    },
+    {
+      "q": "What green object does Mario travel down to enter underground bonus rooms or Warp Zones?",
+      "options": [
+        "Tunnel Hatch",
+        "Warp Pipe",
+        "Chimney",
+        "Elevator"
+      ],
+      "a": "Warp Pipe"
+    },
+    {
+      "q": "Who is the princess Mario usually rescues in the original Super Mario Bros.?",
+      "options": [
+        "Princess Peach",
+        "Pauline",
+        "Princess Zelda",
+        "Princess Daisy"
+      ],
+      "a": "Princess Peach"
+    },
+    {
+      "q": "What is the name of Link's signature green outfit in classic Zelda games?",
+      "options": [
+        "Blue Robe",
+        "Fire Cape",
+        "Iron Armor",
+        "Green Tunic"
+      ],
+      "a": "Green Tunic"
+    },
+    {
+      "q": "What classic currency does Link collect by cutting grass and defeating enemies in The Legend of Zelda?",
+      "options": [
+        "Gems",
+        "Rings",
+        "Gold Coins",
+        "Rupees"
+      ],
+      "a": "Rupees"
+    },
+    {
+      "q": "What shape represents Link's health meter in The Legend of Zelda?",
+      "options": [
+        "Shields",
+        "Stars",
+        "Lightning bolts",
+        "Hearts"
+      ],
+      "a": "Hearts"
+    },
+    {
+      "q": "Who is the primary pig-like or sorcerer main villain of The Legend of Zelda series?",
+      "options": [
+        "Ridley",
+        "Bowser",
+        "Dr. Wily",
+        "Ganon"
+      ],
+      "a": "Ganon"
+    },
+    {
+      "q": "In Metroid, what shape does Samus Aran curl into to roll through narrow tunnels?",
+      "options": [
+        "Energy Orb",
+        "Screw Wheel",
+        "Spin Disc",
+        "Morph Ball"
+      ],
+      "a": "Morph Ball"
+    },
+    {
+      "q": "In Kirby's Dream Land, what happens when Kirby puffs himself up with air?",
+      "options": [
+        "He freezes enemies",
+        "He turns invisible",
+        "He floats upward",
+        "He shrinks to half size"
+      ],
+      "a": "He floats upward"
+    },
+    {
+      "q": "In Super Mario Kart and Mario Kart 64, what colorful outer-space track is famously the final course of the Special Cup?",
+      "options": [
+        "Sky Circuit",
+        "Rainbow Road",
+        "Star Highway",
+        "Galaxy Speedway"
+      ],
+      "a": "Rainbow Road"
+    },
+    {
+      "q": "In Sonic the Hedgehog, what glowing signpost spins at the end of most standard acts?",
+      "options": [
+        "Star Arch",
+        "Ring Portal",
+        "Goal Plate (Dr. Robotnik sign)",
+        "Checkered Arch"
+      ],
+      "a": "Goal Plate (Dr. Robotnik sign)"
+    },
+    {
+      "q": "What classic item in Sonic the Hedgehog protects Sonic from one hit with a shimmering bubble?",
+      "options": [
+        "Spring",
+        "Shield",
+        "Emerald",
+        "Star Ring"
+      ],
+      "a": "Shield"
+    },
+    {
+      "q": "What happens when Sonic loses all his rings and gets hit by an enemy?",
+      "options": [
+        "He turns into Tails",
+        "He loses a life",
+        "He warps back to Green Hill Zone",
+        "The game switches to slow motion"
+      ],
+      "a": "He loses a life"
+    },
+    {
+      "q": "In Pac-Man, what are the large flashing dots in the corners of the maze called?",
+      "options": [
+        "Bonus Orbs",
+        "Mega Cherries",
+        "Ghost Coins",
+        "Power Pellets"
+      ],
+      "a": "Power Pellets"
+    },
+    {
+      "q": "What is the name of Pac-Man's female arcade counterpart introduced in 1982?",
+      "options": [
+        "Pac-Girl",
+        "Lady Pac",
+        "Miss Pellet",
+        "Ms. Pac-Man"
+      ],
+      "a": "Ms. Pac-Man"
+    },
+    {
+      "q": "In Donkey Kong (1981 arcade), what objects does Donkey Kong roll down the girders toward Jumpman?",
+      "options": [
+        "Tires",
+        "Barrels",
+        "Boulders",
+        "Bananas"
+      ],
+      "a": "Barrels"
+    },
+    {
+      "q": "What classic arcade game lets you shoot centipede segments weaving down through mushrooms?",
+      "options": [
+        "Defender",
+        "Tempest",
+        "Centipede",
+        "Galaxian"
+      ],
+      "a": "Centipede"
+    },
+    {
+      "q": "In the arcade classic Breakout (1976), what do you bounce a ball into to clear the screen?",
+      "options": [
+        "Moving alien ships",
+        "Falling meteorites",
+        "A wall of colored bricks",
+        "Jumping frogs"
+      ],
+      "a": "A wall of colored bricks"
+    },
+    {
+      "q": "Which 1980s arcade game features a small yellow ship fighting waves of alien bugs in formation?",
+      "options": [
+        "Galaga",
+        "Q*bert",
+        "Tapper",
+        "Joust"
+      ],
+      "a": "Galaga"
+    },
+    {
+      "q": "Which classic 1983 arcade and computer puzzle-platformer stars a runner grabbing piles of gold while digging holes to trap pursuing guards?",
+      "options": [
+        "Zaxxon",
+        "Lode Runner",
+        "Spy Hunter",
+        "Sinistar"
+      ],
+      "a": "Lode Runner"
+    },
+    {
+      "q": "What does the 'P' button on an arcade cabinet labeled '1P START' stand for?",
+      "options": [
+        "Pause",
+        "Player",
+        "Power",
+        "Points"
+      ],
+      "a": "Player"
+    },
+    {
+      "q": "Which retro gaming term describes the flat screen message shown when you run out of lives?",
+      "options": [
+        "System Halt",
+        "Game Over",
+        "Try Again Soon",
+        "End Disc"
+      ],
+      "a": "Game Over"
+    },
+    {
+      "q": "Which directional input button cluster sits on the left side of a classic NES controller?",
+      "options": [
+        "Thumbwheel",
+        "D-pad (Control Pad)",
+        "Dual Analogs",
+        "Trackball"
+      ],
+      "a": "D-pad (Control Pad)"
+    },
+    {
+      "q": "Which classic button pauses almost every game on the NES, SNES, and Sega Genesis?",
+      "options": [
+        "Start",
+        "Power",
+        "Reset",
+        "Select"
+      ],
+      "a": "Start"
+    },
+    {
+      "q": "Which button on the front of the NES console resets the currently running game without turning it off?",
+      "options": [
+        "Eject",
+        "Reset",
+        "Turbo",
+        "Pause"
+      ],
+      "a": "Reset"
+    },
+    {
+      "q": "In Street Fighter II, what colorful character from Brazil attacks with electric shocks?",
+      "options": [
+        "E. Honda",
+        "Zangief",
+        "Dhalsim",
+        "Blanka"
+      ],
+      "a": "Blanka"
+    },
+    {
+      "q": "In Street Fighter II, which US Air Force fighter is famous for his flat-top haircut and Sonic Boom?",
+      "options": [
+        "Balrog",
+        "Vega",
+        "Ken",
+        "Guile"
+      ],
+      "a": "Guile"
+    },
+    {
+      "q": "In Street Fighter II, which fighter from China is famous for her rapid spinning kicks?",
+      "options": [
+        "Cammy",
+        "Rose",
+        "Sakura",
+        "Chun-Li"
+      ],
+      "a": "Chun-Li"
+    },
+    {
+      "q": "In Mortal Kombat, who is the movie-star fighter known for his sunglasses and green energy bolts?",
+      "options": [
+        "Johnny Cage",
+        "Kano",
+        "Jax",
+        "Liu Kang"
+      ],
+      "a": "Johnny Cage"
+    },
+    {
+      "q": "In Mortal Kombat, who is the Shaolin monk champion inspired by Bruce Lee?",
+      "options": [
+        "Kung Lao",
+        "Scorpion",
+        "Liu Kang",
+        "Baraka"
+      ],
+      "a": "Liu Kang"
+    },
+    {
+      "q": "What arcade fighting game by Midway let players use gruesome finishing moves that shocked parents in 1992?",
+      "options": [
+        "Fatal Fury",
+        "Virtua Fighter",
+        "Mortal Kombat",
+        "Killer Instinct"
+      ],
+      "a": "Mortal Kombat"
+    },
+    {
+      "q": "Which 1990s handheld console required four AA batteries and had a classic gray brick-like shape?",
+      "options": [
+        "Game Gear",
+        "Original Game Boy",
+        "Game Boy Pocket",
+        "Atari Lynx"
+      ],
+      "a": "Original Game Boy"
+    },
+    {
+      "q": "In Pokémon Red and Blue, what are the three starter Pokémon you can choose from Professor Oak?",
+      "options": [
+        "Pikachu, Eevee, and Meowth",
+        "Pidgey, Rattata, and Caterpie",
+        "Chikorita, Cyndaquil, and Totodile",
+        "Bulbasaur, Charmander, and Squirtle"
+      ],
+      "a": "Bulbasaur, Charmander, and Squirtle"
+    },
+    {
+      "q": "In Pokémon Red and Blue, which device do you throw to catch wild Pokémon?",
+      "options": [
+        "Poké Ball",
+        "Master Ring",
+        "Catch Cube",
+        "Trap Net"
+      ],
+      "a": "Poké Ball"
+    },
+    {
+      "q": "In Pokémon Red and Blue, what building heals your Pokémon back to full health for free?",
+      "options": [
+        "Gym Hall",
+        "Safari Zone",
+        "Poké Mart",
+        "Pokémon Center"
+      ],
+      "a": "Pokémon Center"
+    },
+    {
+      "q": "In Crash Bandicoot (PS1), what orange fruit does Crash collect—100 of which grant an extra life?",
+      "options": [
+        "Star Fruit",
+        "Golden Apple",
+        "Wumpa Fruit",
+        "Mango Berry"
+      ],
+      "a": "Wumpa Fruit"
+    },
+    {
+      "q": "In Spyro the Dragon (PS1), what tiny yellow dragonfly changes color to show Spyro's health?",
+      "options": [
+        "Sparx",
+        "Cinder",
+        "Pip",
+        "Navi"
+      ],
+      "a": "Sparx"
+    },
+    {
+      "q": "In Donkey Kong Country (SNES), what large yellow fruit do Donkey and Diddy Kong collect throughout every stage?",
+      "options": [
+        "Coconuts",
+        "Watermelons",
+        "Bananas",
+        "Pineapples"
+      ],
+      "a": "Bananas"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Wrecking Crew"
       ],
       "a": "Mario Bros."
+    },
+    {
+      "q": "What is the name of Mario's oversized greedy rival wearing yellow and purple overalls?",
+      "options": [
+        "Waluigi",
+        "Wario",
+        "Foreman Spike",
+        "Toadsworth"
+      ],
+      "a": "Wario"
+    },
+    {
+      "q": "Which 1990 SNES launch game introduced Yoshi to the Super Mario franchise?",
+      "options": [
+        "Super Mario Kart",
+        "Super Mario World",
+        "Yoshi's Island",
+        "Super Mario Bros. 3"
+      ],
+      "a": "Super Mario World"
+    },
+    {
+      "q": "In Super Mario World, what power-up lets Mario soar through the sky wearing a yellow cape?",
+      "options": [
+        "Cloud Flower",
+        "Wing Cap",
+        "Tanooki Leaf",
+        "Cape Feather"
+      ],
+      "a": "Cape Feather"
+    },
+    {
+      "q": "In Super Mario Bros. 3, what power-up gives Mario raccoon ears and a tail so he can fly briefly?",
+      "options": [
+        "Ice Flower",
+        "Frog Suit",
+        "Fire Flower",
+        "Super Leaf"
+      ],
+      "a": "Super Leaf"
+    },
+    {
+      "q": "Which iconic Donkey Kong Country animal buddy is a rhinoceros that rams through walls?",
+      "options": [
+        "Expresso",
+        "Rambi",
+        "Winky",
+        "Enguarde"
+      ],
+      "a": "Rambi"
+    },
+    {
+      "q": "Which Donkey Kong Country animal buddy is a swordfish used in underwater stages?",
+      "options": [
+        "Rattly",
+        "Squawks",
+        "Rambi",
+        "Enguarde"
+      ],
+      "a": "Enguarde"
+    },
+    {
+      "q": "In The Legend of Zelda: A Link to the Past (SNES), what iconic glowing blade does Link draw from the Lost Woods?",
+      "options": [
+        "Four Sword",
+        "Fairy Blade",
+        "Master Sword",
+        "Biggoron's Sword"
+      ],
+      "a": "Master Sword"
+    },
+    {
+      "q": "In Ocarina of Time, what item lets Link hook onto wooden targets and pull himself across gaps?",
+      "options": [
+        "Slingshot",
+        "Hookshot",
+        "Boomerang",
+        "Hammer"
+      ],
+      "a": "Hookshot"
+    },
+    {
+      "q": "In Mega Man, who is the mad scientist villain who creates Robot Masters to conquer the world?",
+      "options": [
+        "Dr. Light",
+        "Dr. Cortex",
+        "Dr. Wily",
+        "Dr. Robotnik"
+      ],
+      "a": "Dr. Wily"
+    },
+    {
+      "q": "Who is the kind scientist who built Mega Man in the classic NES series?",
+      "options": [
+        "Dr. Wily",
+        "Professor Oak",
+        "Dr. Cossack",
+        "Dr. Light"
+      ],
+      "a": "Dr. Light"
+    },
+    {
+      "q": "In classic Castlevania, what secondary weapon is known for flying forward and boomerang-returning like a spinning cross?",
+      "options": [
+        "Stopwatch",
+        "Dagger",
+        "Cross (Boomerang)",
+        "Holy Water"
+      ],
+      "a": "Cross (Boomerang)"
+    },
+    {
+      "q": "In Sonic the Hedgehog 2, how many main players can simultaneously control Sonic and Tails in the campaign?",
+      "options": [
+        "1",
+        "4",
+        "3",
+        "2"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "In the original Sonic the Hedgehog games, what classic stage theme appears in Sonic 2 featuring bright pink and purple casino slot machines?",
+      "options": [
+        "Aquatic Ruin Zone",
+        "Casino Night Zone",
+        "Chemical Plant Zone",
+        "Emerald Hill Zone"
+      ],
+      "a": "Casino Night Zone"
+    },
+    {
+      "q": "In Pac-Man, what are the names of all four ghosts in the original arcade game?",
+      "options": [
+        "Red, Blue, Pink, and Orange",
+        "Bashful, Speedy, Pokey, and Moody",
+        "Spooky, Shadow, Blink, and Dash",
+        "Blinky, Pinky, Inky, and Clyde"
+      ],
+      "a": "Blinky, Pinky, Inky, and Clyde"
+    },
+    {
+      "q": "Which 1981 arcade hit featured a jumping barrel-dodging carpenter who was originally called Jumpman?",
+      "options": [
+        "Crazy Climber",
+        "Popeye",
+        "Mario Bros.",
+        "Donkey Kong"
+      ],
+      "a": "Donkey Kong"
+    },
+    {
+      "q": "Which classic 1980s Konami arcade game had a green frog jumping across busy lanes of cars and logs?",
+      "options": [
+        "Yie Ar Kung-Fu",
+        "Scramble",
+        "Time Pilot",
+        "Frogger"
+      ],
+      "a": "Frogger"
+    },
+    {
+      "q": "In NBA Jam (1993 arcade), how many players per team are on the basketball court at the same time?",
+      "options": [
+        "5",
+        "4",
+        "2",
+        "3"
+      ],
+      "a": "2"
+    },
+    {
+      "q": "Which 1989 Sega Genesis fantasy beat-'em-up lets heroes ride beasts and cast screen-clearing magic spells against Death Adder?",
+      "options": [
+        "Altered Beast",
+        "Shinobi",
+        "Golden Axe",
+        "Vectorman"
+      ],
+      "a": "Golden Axe"
+    },
+    {
+      "q": "Which 1988 Sega Genesis launch game begins with the voice clip 'Rise from your grave!'?",
+      "options": [
+        "Phantasy Star II",
+        "Shinobi",
+        "Altered Beast",
+        "Alex Kidd"
+      ],
+      "a": "Altered Beast"
+    },
+    {
+      "q": "Which 1990s fighting game franchise by Midway featured a giant gorilla-like or dragon-like combo announcer saying 'C-C-C-Combo Breaker!'?",
+      "options": [
+        "Eternal Champions",
+        "ClayFighter",
+        "Primal Rage",
+        "Killer Instinct"
+      ],
+      "a": "Killer Instinct"
+    },
+    {
+      "q": "How many total playable racers are on the roster of Mario Kart 64?",
+      "options": [
+        "12",
+        "8",
+        "10",
+        "6"
+      ],
+      "a": "8"
+    },
+    {
+      "q": "Which 1998 N64 classic lets Link turn back and forth between being a child and an adult?",
+      "options": [
+        "Majora's Mask",
+        "Star Fox 64",
+        "Banjo-Kazooie",
+        "Ocarina of Time"
+      ],
+      "a": "Ocarina of Time"
+    },
+    {
+      "q": "Which 1999 N64 crossover fighter featured unlockable characters including Luigi, Captain Falcon, Ness, and Jigglypuff?",
+      "options": [
+        "Donkey Kong 64",
+        "Mario Party 2",
+        "Paper Mario",
+        "Super Smash Bros."
+      ],
+      "a": "Super Smash Bros."
+    },
+    {
+      "q": "On the health watch gauge in GoldenEye 007 (N64), what two colors represent your health bar and body armor?",
+      "options": [
+        "Green (health) and yellow (armor)",
+        "Purple (health) and silver (armor)",
+        "White (health) and orange (armor)",
+        "Red (health) and blue (armor)"
+      ],
+      "a": "Red (health) and blue (armor)"
+    },
+    {
+      "q": "In Final Fantasy VII (PS1), which giant yellow flightless birds can players ride across the world map?",
+      "options": [
+        "Cactuars",
+        "Tonberries",
+        "Moogles",
+        "Chocobos"
+      ],
+      "a": "Chocobos"
+    },
+    {
+      "q": "In Final Fantasy VII (PS1), what are the glowing colored orbs slotted into weapons and armor to cast spells?",
+      "options": [
+        "Crystals",
+        "Junction Orbs",
+        "Materia",
+        "Esper Stones"
+      ],
+      "a": "Materia"
+    },
+    {
+      "q": "In Resident Evil (1996 PS1), what is the name of the elite police rescue squad that Jill Valentine and Chris Redfield belong to?",
+      "options": [
+        "U.S.S.",
+        "SWAT-9",
+        "S.T.A.R.S.",
+        "B.S.A.A."
+      ],
+      "a": "S.T.A.R.S."
+    },
+    {
+      "q": "In Metal Gear Solid (PS1), what classic stealth gadget causes a loud exclamation mark (!) over a guard's head when you are spotted?",
+      "options": [
+        "Radar Jammer",
+        "Chaff Grenade",
+        "Alert sound effect (spotted)",
+        "Motion Sensor"
+      ],
+      "a": "Alert sound effect (spotted)"
+    },
+    {
+      "q": "In Tomb Raider (1996 PS1), what is Lara Croft's signature pair of weapons?",
+      "options": [
+        "Shotgun and bow",
+        "Submachine guns",
+        "Dual pistols",
+        "Throwing knives"
+      ],
+      "a": "Dual pistols"
+    },
+    {
+      "q": "In Crash Bandicoot (PS1), who is the mad scientist villain with a big 'N' stamped on his forehead?",
+      "options": [
+        "Dr. Nefarious",
+        "Dr. Neo Cortex",
+        "Dr. Wily",
+        "Dr. Robotnik"
+      ],
+      "a": "Dr. Neo Cortex"
+    },
+    {
+      "q": "In Gran Turismo (PS1), what do players have to pass before entering higher-tier racing championships?",
+      "options": [
+        "License tests",
+        "Time-trial duels",
+        "Pit-stop quizzes",
+        "Engine rebuilds"
+      ],
+      "a": "License tests"
+    },
+    {
+      "q": "Which 1995 PlayStation 1 console rival launched in North America at $399, $100 higher than the PlayStation?",
+      "options": [
+        "Neo Geo",
+        "Nintendo 64",
+        "Atari Jaguar",
+        "Sega Saturn"
+      ],
+      "a": "Sega Saturn"
+    },
+    {
+      "q": "What is the name of the classic white 1999 Sega console that featured a built-in modem and VMU memory screen?",
+      "options": [
+        "Sega CD",
+        "Sega Genesis",
+        "Sega Saturn",
+        "Sega Dreamcast"
+      ],
+      "a": "Sega Dreamcast"
+    },
+    {
+      "q": "Which 1999 Dreamcast action game starred Sonic running at high speed through Station Square?",
+      "options": [
+        "Sonic Mania",
+        "Sonic Heroes",
+        "Sonic Adventure",
+        "Sonic CD"
+      ],
+      "a": "Sonic Adventure"
+    },
+    {
+      "q": "In Tony Hawk's Pro Skater (1999 PS1), what famous rock-punk band performed the iconic song 'Superman'?",
+      "options": [
+        "Goldfinger",
+        "Primus",
+        "Blink-182",
+        "Bad Religion"
+      ],
+      "a": "Goldfinger"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "10"
       ],
       "a": "8"
+    },
+    {
+      "q": "In classic retro gaming, why did early arcade games often use simple pixel sprites on a black background?",
+      "options": [
+        "Early hardware had very limited memory and color palettes",
+        "Joysticks only worked on dark screens",
+        "CRT TVs could not display any other colors",
+        "Arcade cabinets banned bright backgrounds"
+      ],
+      "a": "Early hardware had very limited memory and color palettes"
+    },
+    {
+      "q": "What does the common retro gaming term '1-Up' mean?",
+      "options": [
+        "Double jump height",
+        "First-place trophy",
+        "One level skip",
+        "An extra life for the player"
+      ],
+      "a": "An extra life for the player"
+    },
+    {
+      "q": "Why did blowing into NES cartridges often appear to make games work again?",
+      "options": [
+        "Re-seating the cartridge improved the electrical connection on the pins",
+        "Moisture made the battery last longer",
+        "Air cooled down the console's main processor",
+        "It cleared out saved high scores"
+      ],
+      "a": "Re-seating the cartridge improved the electrical connection on the pins"
+    },
+    {
+      "q": "In Super Mario Bros. (1985), why was Mario originally drawn wearing a mustache and a cap?",
+      "options": [
+        "It helped save battery power on the NES",
+        "Limited pixels made drawing animated hair and a mouth very hard",
+        "Early arcade regulations required hats on heroes",
+        "Nintendo copied a famous Japanese TV chef"
+      ],
+      "a": "Limited pixels made drawing animated hair and a mouth very hard"
+    },
+    {
+      "q": "Why did the classic 1983 North American video game crash happen?",
+      "options": [
+        "An oversupply of rushed, low-quality games caused consumers to lose trust",
+        "Home TVs stopped working with consoles",
+        "Arcades banned home game makers from releasing ports",
+        "Cartridges became illegal to sell in toy stores"
+      ],
+      "a": "An oversupply of rushed, low-quality games caused consumers to lose trust"
+    },
+    {
+      "q": "What classic feature of the Nintendo Entertainment System (NES) did Nintendo use in its toy-like front-loading design to win back cautious US retailers in 1985?",
+      "options": [
+        "Adding a built-in cassette tape player",
+        "Including a full computer keyboard in the box",
+        "Pricing it lower than arcade tokens",
+        "Making it look like a VCR / Entertainment System instead of a game console"
+      ],
+      "a": "Making it look like a VCR / Entertainment System instead of a game console"
+    },
+    {
+      "q": "What original name did the classic Atari 2600 launch under in 1977 before being rebranded in 1982?",
+      "options": [
+        "Atari Home Arcades",
+        "Atari Pro 2000",
+        "Atari Cartridge One",
+        "Atari VCS (Video Computer System)"
+      ],
+      "a": "Atari VCS (Video Computer System)"
+    },
+    {
+      "q": "In classic arcade machines, what phrase appeared on screen asking you to keep playing after losing?",
+      "options": [
+        "Upgrade RAM",
+        "Continue? / Insert Coin",
+        "Switch Disc",
+        "Rewind Tape"
+      ],
+      "a": "Continue? / Insert Coin"
+    },
+    {
+      "q": "In Street Fighter II, what does the button combination for throwing a Hadouken look like on the joystick?",
+      "options": [
+        "Quarter-circle forward (Down, Down-Forward, Forward) + Punch",
+        "Back, Back, Down + Punch",
+        "Full 360-degree spin + Kick",
+        "Up, Up, Left, Right + Start"
+      ],
+      "a": "Quarter-circle forward (Down, Down-Forward, Forward) + Punch"
+    },
+    {
+      "q": "What classic Tetris mistake happens when a player leaves a tall empty column waiting for a long straight piece that never arrives?",
+      "options": [
+        "Getting topped out / stacking too high",
+        "Flipping the playfield upside down",
+        "Triggering a bonus warp",
+        "Speed-locking the hold slot"
+      ],
+      "a": "Getting topped out / stacking too high"
+    },
+    {
+      "q": "In The Legend of Zelda: Ocarina of Time, why was the song 'Zelda's Lullaby' important throughout the game?",
+      "options": [
+        "It defeats every boss in one hit",
+        "It lets Link fly over Hyrule Field",
+        "It unlocks royal doors, heals fairies, and activates Triforce symbols",
+        "It automatically buys potions from shops"
+      ],
+      "a": "It unlocks royal doors, heals fairies, and activates Triforce symbols"
+    },
+    {
+      "q": "In classic Pokémon Red and Blue, what is the maximum number of Pokémon a trainer can carry in their active party at once?",
+      "options": [
+        "8",
+        "4",
+        "10",
+        "6"
+      ],
+      "a": "6"
+    },
+    {
+      "q": "In Pokémon Red and Blue, what is the maximum number of moves a single Pokémon can know at the same time?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "In Mario Kart 64, what happens if you slip on a Banana Peel while driving?",
+      "options": [
+        "Your screen flips upside down",
+        "Your kart gets a temporary speed boost",
+        "You jump over the nearest wall",
+        "Your kart spins out and loses speed"
+      ],
+      "a": "Your kart spins out and loses speed"
+    },
+    {
+      "q": "In classic Donkey Kong Country on SNES, how did the game's impressive pseudo-3D visuals stand out from other 16-bit games?",
+      "options": [
+        "Every frame was hand-painted on film",
+        "The console used a hidden CD drive",
+        "Sprites were pre-rendered from 3D computer models",
+        "Players wore red-and-blue 3D glasses"
+      ],
+      "a": "Sprites were pre-rendered from 3D computer models"
+    },
+    {
+      "q": "Why were passwords used in many classic NES games like Metroid and Mega Man instead of saving directly?",
+      "options": [
+        "Password strings were cheaper to build than adding battery-backed RAM to cartridges",
+        "TVs could not display save menus",
+        "Passwords unlocked bonus arcade cabinets",
+        "Nintendo banned saved games until 1995"
+      ],
+      "a": "Password strings were cheaper to build than adding battery-backed RAM to cartridges"
+    },
+    {
+      "q": "What classic Nintendo accessory was required on the Game Boy to play head-to-head Tetris or trade Pokémon?",
+      "options": [
+        "Memory Card",
+        "Expansion Pak",
+        "Game Link Cable",
+        "Infrared Blaster"
+      ],
+      "a": "Game Link Cable"
+    },
+    {
+      "q": "Which classic 1990s console used small round CD discs while its main competitor Nintendo 64 stayed with cartridges?",
+      "options": [
+        "Game Boy Color",
+        "Sega Genesis",
+        "Sony PlayStation",
+        "Super Nintendo"
+      ],
+      "a": "Sony PlayStation"
+    },
+    {
+      "q": "What major advantage did cartridges (like the N64's) still have over CD-ROMs (like the PS1's) in the late 1990s?",
+      "options": [
+        "Virtually instant load times",
+        "Built-in internet access",
+        "Much larger video storage space",
+        "Cheaper manufacturing costs"
+      ],
+      "a": "Virtually instant load times"
+    },
+    {
+      "q": "In classic arcade games, why did Pac-Man, Space Invaders, and Donkey Kong track a 'High Score' table with 3-letter initials?",
+      "options": [
+        "Because arcade screens couldn't show full names legally",
+        "To encourage competition and keep players feeding quarters into the machine",
+        "To send free consoles to players every month",
+        "To save game progress overnight after unplugging"
+      ],
+      "a": "To encourage competition and keep players feeding quarters into the machine"
+    },
+    {
+      "q": "What iconic 1990s console launch date nickname did Sega use for Sonic the Hedgehog 2's worldwide Tuesday release?",
+      "options": [
+        "Speedy Sunday",
+        "Blast Tuesday",
+        "Sonic 2sday",
+        "Genesis Day"
+      ],
+      "a": "Sonic 2sday"
+    },
+    {
+      "q": "In classic video game history, what does the acronym 'RPG' stand for?",
+      "options": [
+        "Role-Playing Game",
+        "Rapid Pixel Graphics",
+        "Real-Time Player Guide",
+        "Retro Platform Generator"
+      ],
+      "a": "Role-Playing Game"
     }
   ]
 }

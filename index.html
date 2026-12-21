@@ -60,6 +60,7 @@
         function setStoredUsername(name) {
             if (name && name.trim()) {
                 localStorage.setItem('dj_trivia_username', name.trim());
+                localStorage.setItem('dj_trivia_welcome_dismissed', '1');
             }
         }
 
@@ -398,9 +399,9 @@
         }
 
 
-        async function submitGlobalScore(playerName, score, maxStreak, mode, category, questionsAttempted, correctAnswers) {
+        async function submitGlobalScore(playerName, score, maxStreak, mode, category, questionsAttempted, correctAnswers, extraFields = null) {
             try {
-                await addDoc(collection(db, "global_scores"), {
+                const payload = {
                     name: playerName,
                     score: Number(score) || 0,
                     maxStreak: Number(maxStreak) || 0,
@@ -409,7 +410,11 @@
                     mode: mode,
                     category: category,
                     timestamp: serverTimestamp()
-                });
+                };
+                if (extraFields && typeof extraFields === 'object') {
+                    Object.assign(payload, extraFields);
+                }
+                await addDoc(collection(db, "global_scores"), payload);
                 return true;
             } catch (e) {
                 console.error("Error adding score:", e);
@@ -437,18 +442,37 @@
                     const data = docSnap.data();
                     if (data.mode === mode) {
                         const hasQuestionStats = typeof data.questionsAttempted === 'number' && typeof data.correctAnswers === 'number';
+                        const tsMs = data.timestamp && typeof data.timestamp.toMillis === 'function' ? data.timestamp.toMillis() : 0;
                         scores.push({
                             name: data.name || data.playerName || 'Anonymous',
                             score: Number(data.score) || 0,
-                            maxStreak: Number(data.maxStreak) || 0,
+                            totalTimeMs: Number(data.totalTimeMs ?? data.score) || 0,
+                            maxStreak: Number(data.bestStreak ?? data.maxStreak) || 0,
                             questionsAttempted: hasQuestionStats ? data.questionsAttempted : null,
-                            correctAnswers: hasQuestionStats ? data.correctAnswers : null
+                            correctAnswers: hasQuestionStats ? data.correctAnswers : null,
+                            categoriesLabel: typeof data.categoriesLabel === 'string' && data.categoriesLabel.trim()
+                                ? data.categoriesLabel.trim()
+                                : (Array.isArray(data.categories) && data.categories.length
+                                    ? data.categories.join(', ')
+                                    : (data.category === 'all' || !data.category ? 'All Categories' : String(data.category))),
+                            categories: Array.isArray(data.categories) ? data.categories : (data.category ? [data.category] : ['all']),
+                            tsMs
                         });
                     }
                 });
 
 
-                scores.sort((a, b) => b.score - a.score);
+                if (mode === 'time_crunch') {
+                    scores.sort((a, b) => {
+                        if (a.totalTimeMs !== b.totalTimeMs) return a.totalTimeMs - b.totalTimeMs;
+                        const ac = a.correctAnswers ?? 0;
+                        const bc = b.correctAnswers ?? 0;
+                        if (ac !== bc) return bc - ac;
+                        return (a.tsMs || 0) - (b.tsMs || 0);
+                    });
+                } else {
+                    scores.sort((a, b) => b.score - a.score);
+                }
                 const topScores = scores.slice(0, 10);
 
 
@@ -478,9 +502,28 @@
 
                     const detailsSpan = document.createElement('span');
                     detailsSpan.className = 'global-score-badge';
-                    detailsSpan.innerHTML = isVersus
-                        ? `${entry.score} pts <small>(Win | Streak: ${entry.maxStreak} | ${accuracyText})</small>`
-                        : `${entry.score} pts <small>(Streak: ${entry.maxStreak} | ${accuracyText})</small>`;
+                    const fmtTc = (ms) => {
+                        const secTotal = Math.max(0, Number(ms) || 0) / 1000;
+                        if (secTotal >= 60) {
+                            const m = Math.floor(secTotal / 60);
+                            const s = (secTotal - m * 60).toFixed(2).padStart(5, '0');
+                            return `${m}:${s}`;
+                        }
+                        return `${secTotal.toFixed(2)}s`;
+                    };
+                    const tcScoreText = (entry.questionsAttempted !== null && entry.correctAnswers !== null)
+                        ? `${entry.correctAnswers}/${entry.questionsAttempted}`
+                        : 'N/A';
+                    if (mode === 'time_crunch') {
+                        detailsSpan.textContent = `${fmtTc(entry.totalTimeMs)} `;
+                        const metaSmall = document.createElement('small');
+                        metaSmall.textContent = `(${tcScoreText} | Best Streak: ${entry.maxStreak} | ${entry.categoriesLabel})`;
+                        detailsSpan.appendChild(metaSmall);
+                    } else {
+                        detailsSpan.innerHTML = isVersus
+                            ? `${entry.score} pts <small>(Win | Streak: ${entry.maxStreak} | ${accuracyText})</small>`
+                            : `${entry.score} pts <small>(Streak: ${entry.maxStreak} | ${accuracyText})</small>`;
+                    }
 
 
                     li.appendChild(nameSpan);
@@ -1537,17 +1580,18 @@
         body { background-color: var(--bg-primary); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
 
 
-        header { background-color: var(--bg-card); display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 2px solid var(--accent-purple); flex-wrap: wrap; gap: 1rem; }
+        header { background-color: var(--bg-card); display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.5rem; border-bottom: 2px solid var(--accent-purple); flex-wrap: wrap; gap: 0.75rem; }
         .nav-brand { font-size: 1.5rem; font-weight: bold; color: var(--accent-purple); }
-        .nav-controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
-        .nav-controls button { white-space: nowrap; }
-        @media (max-width: 600px) {
-            header { padding: 0.75rem 1rem; gap: 0.55rem; }
-            .nav-brand { font-size: 1.25rem; }
-            .nav-controls { gap: 0.4rem; width: 100%; justify-content: flex-start; }
-            .nav-controls button { padding: 0.5rem 0.7rem; font-size: 0.82rem; border-radius: 7px; }
-            #streak-counter { font-size: 0.85rem; white-space: nowrap; }
+        .nav-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+        .nav-controls button { white-space: nowrap; background-color: #1e293b; border: 1px solid #334155; color: #f8fafc; padding: 0.58rem 0.9rem; font-size: 0.88rem; border-radius: 8px; }
+        .nav-controls button:hover:not(:disabled) { background-color: #334155; border-color: #475569; filter: none; transform: translateY(-1px); }
         .chat-unread-dot { position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 999px; background: var(--accent-gold); border: 2px solid #0f172a; pointer-events: none; }
+        @media (max-width: 600px) {
+            header { padding: 0.75rem 0.9rem; gap: 0.55rem; justify-content: center; }
+            .nav-brand { font-size: 1.25rem; width: 100%; text-align: center; }
+            .nav-controls { gap: 8px; width: 100%; justify-content: center; }
+            .nav-controls button { padding: 0.48rem 0.72rem; font-size: 0.82rem; border-radius: 7px; }
+            #streak-counter { font-size: 0.85rem; white-space: nowrap; }
         }
         button { background-color: var(--accent-purple); color: white; border: none; padding: 0.8rem 1.25rem; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
         button:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
@@ -1885,7 +1929,7 @@
             <button id="chat-btn" style="position: relative;">💬 Global Chat<span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span></button>
             <button id="leaderboard-btn">Leaderboard</button>
             <button id="home-btn" class="hidden">Home</button>
-            <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Update App" title="Update App" style="width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; line-height: 1; margin-left: auto;">↻</button>
+            <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Update App" title="Update App" style="width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; line-height: 1;">↻</button>
         </div>
     </header>
 
@@ -1905,6 +1949,11 @@
                     <h3>Survival Mode</h3>
                     <p>Solo survival with 3 lives, difficulty scaling, and Milestone Choices.</p>
                     <button id="select-survival-btn">Select Survival</button>
+                </div>
+                <div class="mode-card" id="mode-timecrunch-card">
+                    <h3>⏱️ Time Crunch</h3>
+                    <p>Solo 20-question time trial (10 Easy → 7 Medium → 3 Hard). +3.0s per miss—lowest time wins!</p>
+                    <button id="select-timecrunch-btn">Select Time Crunch</button>
                 </div>
                 <div class="mode-card versus-card" id="mode-versus-card">
                     <h3>⚔️ Versus Mode</h3>
@@ -1933,6 +1982,9 @@
                         <option value="hard">Hard Only</option>
                     </select>
                 </div>
+                <div id="timecrunch-progression-note" class="hidden" style="background: #0f172a; border: 1px solid var(--accent-purple); border-radius: 10px; padding: 0.75rem 0.9rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.45;">
+                    <strong style="color: var(--accent-gold);">Fixed 20-Question Progression:</strong> 10 Easy → 7 Medium → 3 Hard. Timed locally with a stopwatch. Every wrong answer adds <strong>+3.0s</strong>. Lowest total time wins!
+                </div>
             </div>
             <button id="start-run-btn" style="width:100%; padding:1rem; font-size:1.1rem; background-color:var(--accent-green);">Initialize Run</button>
         </section>
@@ -1960,7 +2012,8 @@
                     <label>2. Versus Rule Set:</label>
                     <div class="toggle-row">
                         <button type="button" id="vs-type-survival" class="toggle-btn selected">🔥 Special Mode (3 Hearts)</button>
-                        <button type="button" id="vs-type-arcade" class="toggle-btn">🏆 Versus Arcade (Point Race)</button>
+                <button type="button" id="vs-type-arcade" class="toggle-btn">🏆 Versus Arcade (Point Race)</button>
+                        <button type="button" id="vs-type-quickdraw" class="toggle-btn hidden">⚡ Quick Draw (Time Trial)</button>
                     </div>
                 </div>
 
@@ -2023,12 +2076,42 @@
                             <option value="easy">Easy</option>
                             <option value="medium">Medium</option>
                             <option value="hard">Hard</option>
-                        </select>
+                                                <option value="special" class="hidden" disabled>Special (Progressive Cycle)</option>
+                    </select>
                         <small id="vs-difficulty-lock-note" class="hidden" style="color: var(--accent-gold); font-weight: 600;">🔒 Locked to All Difficulties (Randomized Mix) in Special Mode so Sabotage stays balanced.</small>
                     </div>
 
 
-                    <div id="vs-target-score-wrapper" class="form-group hidden">
+                    <div id="vs-quickdraw-settings-wrapper" class="form-group hidden" style="display: none; gap: 0.75rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 140px;">
+                        <label for="vs-qd-rounds-select">Rounds (1–10):</label>
+                        <select id="vs-qd-rounds-select" class="form-control">
+                            <option value="1">1 Round</option>
+                            <option value="2">2 Rounds</option>
+                            <option value="3" selected>3 Rounds</option>
+                            <option value="4">4 Rounds</option>
+                            <option value="5">5 Rounds</option>
+                            <option value="6">6 Rounds</option>
+                            <option value="7">7 Rounds</option>
+                            <option value="8">8 Rounds</option>
+                            <option value="9">9 Rounds</option>
+                            <option value="10">10 Rounds</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 140px;">
+                        <label for="vs-qd-qcount-select">Questions / Round (3–20):</label>
+                        <select id="vs-qd-qcount-select" class="form-control">
+                            <option value="3">3 Questions</option>
+                            <option value="5">5 Questions</option>
+                            <option value="7">7 Questions</option>
+                            <option value="10" selected>10 Questions</option>
+                            <option value="12">12 Questions</option>
+                            <option value="15">15 Questions</option>
+                            <option value="20">20 Questions</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="vs-target-score-wrapper" class="form-group hidden">
                         <label for="vs-target-score-select">Target Score to Win:</label>
                         <select id="vs-target-score-select" class="form-control">
                             <option value="100">100 Points</option>
@@ -2242,6 +2325,166 @@
         </section>
 
 
+        <!-- QUICK DRAW SCREEN (ONLINE VERSUS TIME TRIAL) -->
+        <section id="quickdraw-screen" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                <div>
+                    <h2 style="margin: 0; color: var(--accent-gold); font-size: 1.25rem;">⚡ Quick Draw</h2>
+                    <div id="qd-header-meta" style="color: #94a3b8; font-size: 0.84rem; margin-top: 0.15rem;">Round 1</div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                    <span id="qd-shield-pill" class="hidden" style="background: rgba(59, 130, 246, 0.2); border: 1px solid #60a5fa; color: #bfdbfe; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">🛡️ Shield</span>
+                    <span id="qd-bonus-pill" class="hidden" style="background: rgba(34, 197, 94, 0.18); border: 1px solid #22c55e; color: #bbf7d0; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">−0.0s</span>
+                    <span id="qd-stopwatch" style="background: #0f172a; border: 1px solid var(--accent-purple); color: var(--accent-gold); padding: 0.3rem 0.75rem; border-radius: 999px; font-family: monospace; font-size: 1rem; font-weight: 800;">0.00s</span>
+                </div>
+            </div>
+
+            <!-- Scoreboard strip -->
+            <div id="qd-players-bar" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;"></div>
+
+            <!-- Pre-round Challenge / Standard Sabotage panel -->
+            <div id="qd-preround-panel" class="hidden" style="background: #0f172a; border: 2px solid var(--accent-gold); border-radius: 12px; padding: 1rem; margin-bottom: 0.85rem; text-align: center;">
+                <h3 id="qd-preround-title" style="margin: 0 0 0.4rem; color: var(--accent-gold);">Pre-Round Decision</h3>
+                <p id="qd-preround-desc" style="color: #cbd5e1; font-size: 0.9rem; margin: 0 0 0.9rem; line-height: 1.45;"></p>
+                <div id="qd-challenge-buttons" class="hidden" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                    <button type="button" id="qd-accept-3s-btn" class="btn-danger" style="width: 100%; padding: 0.8rem;">Accept +3.0s Penalty</button>
+                    <button type="button" id="qd-start-gauntlet-btn" class="btn-gold" style="width: 100%; padding: 0.8rem;">🔥 Take 4 Hard Question Gauntlet (All 4 = −3.0s!)</button>
+                </div>
+                <div id="qd-sab-cat-picker" class="hidden" style="margin-top: 0.75rem;">
+                    <select id="qd-sab-cat-select" class="form-control" style="margin-bottom: 0.65rem;">
+                        <option value="all">🎲 All Categories (Randomized Mix)</option>
+                        <option value="culinary">Culinary Master</option>
+                        <option value="medical">Medical Pro</option>
+                        <option value="videogames_oldschool">Video Games: Old School</option>
+                        <option value="videogames_newschool">Video Games: New School</option>
+                        <option value="science">Science &amp; Technology</option>
+                        <option value="history">History &amp; Geography</option>
+                        <option value="society">Society &amp; Culture</option>
+                        <option value="arts">Arts &amp; Literature</option>
+                        <option value="film">Film &amp; TV</option>
+                        <option value="general">General Knowledge</option>
+                        <option value="sports">Sports</option>
+                        <option value="dmv_ca">CA DMV Permit Test</option>
+                        <option value="anagrams">Anagrams</option>
+                    </select>
+                    <button type="button" id="qd-lock-sab-cat-btn" class="btn-gold" style="width: 100%;">Lock Category &amp; Start Round</button>
+                </div>
+            </div>
+
+            <!-- Active Question / Gauntlet Card -->
+            <div id="qd-play-panel" class="hidden">
+                <div id="qd-progress-label" style="color: #cbd5e1; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.45rem;">Question 1 of 10</div>
+                <h3 id="qd-question-text" style="color: #f8fafc; font-size: 1.15rem; line-height: 1.45; margin: 0 0 0.85rem;"></h3>
+                <div id="qd-options-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+                <p id="qd-feedback-text" style="font-weight: 700; text-align: center; min-height: 1.4em; margin: 0.7rem 0 0.35rem;"></p>
+                <div id="qd-source-wrap" class="hidden" style="text-align: center; margin-bottom: 0.6rem;">
+                    <button type="button" id="qd-toggle-source-btn" class="btn-secondary" style="padding: 0.35rem 0.8rem; font-size: 0.82rem; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px;">📖 Source</button>
+                    <div id="qd-source-card" class="hidden" style="margin-top: 0.5rem; background: #0f172a; border: 1px solid var(--accent-gold); border-radius: 8px; padding: 0.75rem 0.9rem; text-align: left; font-size: 0.85rem; line-height: 1.45;">
+                        <div id="qd-source-meta" style="color: var(--accent-gold); font-weight: 700; font-size: 0.78rem; margin-bottom: 0.3rem;"></div>
+                        <div id="qd-source-quote" style="color: #cbd5e1; font-style: italic;"></div>
+                    </div>
+                </div>
+                <button type="button" id="qd-next-btn" class="btn-gold hidden" style="width: 100%; padding: 0.85rem; margin-top: 0.45rem;">Next Question →</button>
+            </div>
+
+            <!-- Waiting Panel (reuses local Riddles & Fun Facts!) -->
+            <div id="qd-waiting-panel" class="hidden" style="text-align: center;">
+                <h3 style="color: var(--accent-gold); margin: 0 0 0.35rem;">⏳ Round Finished!</h3>
+                <p id="qd-waiting-summary" style="color: #cbd5e1; font-size: 0.92rem; margin: 0 0 0.85rem;"></p>
+                <div id="qd-waiting-activity-mount"></div>
+            </div>
+
+            <!-- End-of-Round Recap -->
+            <div id="qd-recap-panel" class="hidden">
+                <h3 id="qd-recap-title" style="color: var(--accent-gold); margin: 0 0 0.5rem;">Round Recap</h3>
+                <div id="qd-recap-standings" style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.9rem;"></div>
+                <div style="font-size: 0.82rem; font-weight: 700; color: #94a3b8; margin-bottom: 0.35rem; text-transform: uppercase;">Fastest Correct Per Question</div>
+                <div id="qd-recap-questions" style="display: flex; flex-direction: column; gap: 0.4rem; max-height: 240px; overflow-y: auto; margin-bottom: 1rem;"></div>
+
+                <!-- Round Winner Reward Picker -->
+                <div id="qd-reward-box" class="hidden" style="background: #0f172a; border: 2px solid var(--accent-gold); border-radius: 12px; padding: 1rem; margin-top: 0.5rem;">
+                    <h4 id="qd-reward-heading" style="margin: 0 0 0.35rem; color: var(--accent-gold);">🏆 Round Winner Reward</h4>
+                    <p id="qd-reward-sub" style="margin: 0 0 0.75rem; color: #cbd5e1; font-size: 0.88rem;"></p>
+                    <div id="qd-reward-choices" style="display: flex; flex-direction: column; gap: 0.55rem;">
+                        <button type="button" id="qd-pick-shield-btn" class="milestone-btn safe">🛡️ Shield<br><small style="font-weight: normal;">Absorb your next +3s penalty or block the next incoming sabotage</small></button>
+                        <button type="button" id="qd-pick-bonus-btn" class="milestone-btn safe">⏱️ Time Bonus (−6.0s)<br><small style="font-weight: normal;">Stackable! Subtract 6.0 seconds from your final collective time</small></button>
+                        <button type="button" id="qd-pick-sabotage-btn" class="milestone-btn gauntlet">💣 Sabotage Opponent<br><small style="font-weight: normal;">Pick a target + Standard (2 Hard Qs) or +3s Challenge / 4-Q Gauntlet</small></button>
+                    </div>
+                    <div id="qd-sabotage-config" class="hidden" style="margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.55rem;">
+                        <label style="font-size: 0.82rem; color: #cbd5e1; font-weight: 700;">Target Player:</label>
+                        <select id="qd-sab-target-select" class="form-control"></select>
+                        <button type="button" id="qd-send-standard-sab-btn" class="btn-danger" style="width: 100%;">Standard Sabotage (Next 2 Qs = Hard)</button>
+                        <button type="button" id="qd-send-challenge-sab-btn" class="btn-gold" style="width: 100%;">+3s Challenge (Accept +3s or 4-Q Hard Gauntlet)</button>
+                    </div>
+                </div>
+                <p id="qd-recap-wait-note" class="hidden" style="color: #94a3b8; text-align: center; font-size: 0.88rem; margin-top: 0.5rem;"></p>
+            </div>
+
+            <!-- Final Match Results -->
+            <div id="qd-results-panel" class="hidden">
+                <h3 id="qd-final-winner-title" style="color: var(--accent-gold); text-align: center; margin: 0 0 0.4rem;">🏆 Quick Draw Champion</h3>
+                <p style="color: #94a3b8; text-align: center; font-size: 0.85rem; margin: 0 0 0.85rem;">Lowest collective total time wins (raw time + penalties − 6s bonuses + challenge/gauntlet).</p>
+                <div id="qd-final-standings" style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1rem;"></div>
+            </div>
+
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="button" id="qd-home-btn" class="btn-secondary" style="flex: 1;">🏠 Return Home</button>
+            </div>
+        </section>
+
+        <!-- TIME CRUNCH SCREEN (SOLO 20-QUESTION TIME TRIAL) -->
+        <section id="timecrunch-screen" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                <div>
+                    <h2 style="margin: 0; color: var(--accent-gold); font-size: 1.25rem;">⏱️ Time Crunch</h2>
+                    <div id="tc-meta" style="color: #94a3b8; font-size: 0.84rem; margin-top: 0.15rem;">Question 1 of 20</div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <span id="tc-penalty-badge" class="hidden" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">+0.0s pen</span>
+                    <span id="tc-stopwatch" style="background: #0f172a; border: 1px solid var(--accent-purple); color: var(--accent-gold); padding: 0.3rem 0.75rem; border-radius: 999px; font-family: monospace; font-size: 1rem; font-weight: 800;">0.00s</span>
+                </div>
+            </div>
+
+            <div id="tc-play-panel">
+                <div id="tc-diff-badge" style="display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); margin-bottom: 0.55rem;">Easy</div>
+                <h3 id="tc-question-text" style="color: #f8fafc; font-size: 1.15rem; line-height: 1.45; margin: 0 0 0.85rem;"></h3>
+                <div id="tc-options-list" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+                <p id="tc-feedback-text" style="font-weight: 700; text-align: center; min-height: 1.4em; margin: 0.7rem 0 0.35rem;"></p>
+                <div id="tc-source-wrap" class="hidden" style="text-align: center; margin-bottom: 0.6rem;">
+                    <button type="button" id="tc-toggle-source-btn" class="btn-secondary" style="padding: 0.35rem 0.8rem; font-size: 0.82rem; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px;">📖 Source</button>
+                    <div id="tc-source-card" class="hidden" style="margin-top: 0.5rem; background: #0f172a; border: 1px solid var(--accent-gold); border-radius: 8px; padding: 0.75rem 0.9rem; text-align: left; font-size: 0.85rem; line-height: 1.45;">
+                        <div id="tc-source-meta" style="color: var(--accent-gold); font-weight: 700; font-size: 0.78rem; margin-bottom: 0.3rem;"></div>
+                        <div id="tc-source-quote" style="color: #cbd5e1; font-style: italic;"></div>
+                    </div>
+                </div>
+                <button type="button" id="tc-next-btn" class="btn-gold hidden" style="width: 100%; padding: 0.85rem; margin-top: 0.45rem;">Next Question →</button>
+            </div>
+
+            <div id="tc-results-panel" class="hidden" style="text-align: center;">
+                <h3 style="color: var(--accent-gold); margin: 0 0 0.35rem;">🏁 Time Crunch Complete!</h3>
+                <div id="tc-final-time" style="font-family: monospace; font-size: 2.2rem; font-weight: 900; color: var(--accent-green); margin-bottom: 0.25rem;">0.00s</div>
+                <div id="tc-pb-badge" class="hidden" style="display: inline-block; background: rgba(245, 158, 11, 0.2); border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem;">🏆 New Personal Best!</div>
+                <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 1rem; text-align: left; font-size: 0.9rem; line-height: 1.7; margin: 0.6rem 0 1rem;">
+                    <div><strong>Raw Time:</strong> <span id="tc-res-raw" style="font-family: monospace;">0.00s</span></div>
+                    <div><strong>Wrong-Answer Penalties:</strong> <span id="tc-res-pen" style="font-family: monospace; color: #fca5a5;">0 × +3.0s = +0.00s</span></div>
+                    <div><strong>Final Total Time:</strong> <span id="tc-res-total" style="font-family: monospace; color: var(--accent-green); font-weight: 800;">0.00s</span></div>
+                    <div><strong>Category:</strong> <span id="tc-res-category" style="color: #e2e8f0;">—</span></div>
+                    <div><strong>Correct Answers:</strong> <span id="tc-res-correct">0/20</span></div>
+                    <div><strong>Highest Streak:</strong> <span id="tc-res-streak" style="color: var(--accent-gold); font-weight: 700;">0</span></div>
+                    <div id="tc-res-best-row" style="color: #94a3b8; font-size: 0.84rem;"><strong>Local Personal Best:</strong> <span id="tc-res-best">—</span></div>
+                </div>
+                <p id="tc-lb-status" style="color: #94a3b8; font-size: 0.82rem; margin: 0 0 0.85rem;"></p>
+                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                    <button type="button" id="tc-view-lb-btn" class="btn-secondary" style="flex: 1;">🏆 View Leaderboard</button>
+                    <button type="button" id="tc-play-again-btn" class="btn-gold" style="flex: 1;">Play Again</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 1rem;">
+                <button type="button" id="tc-home-btn" class="btn-secondary" style="width: 100%;">🏠 Return Home</button>
+            </div>
+        </section>
+
         <!-- RESULTS / LEADERBOARD SCREEN -->
         <section id="results-screen" class="card hidden">
                         <div id="run-summary-section" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.25rem;">
@@ -2344,6 +2587,7 @@
                     <select id="lb-solo-mode-filter" aria-label="Filter Solo Leaderboard">
                         <option value="survival">Survival Mode</option>
                         <option value="arcade">Endless Arcade</option>
+                        <option value="time_crunch">⏱️ Time Crunch</option>
                     </select>
 
 
@@ -2786,6 +3030,47 @@
     </div>
 
 
+    <!-- ONLINE VERSUS QUICK TEXT & EMOTICONS (PRESET-ONLY, NO FREE TEXT) -->
+    <div id="qt-toast" class="hidden" style="position: fixed; left: 50%; transform: translateX(-50%); top: 1rem; z-index: 1200; max-width: 90vw; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent-gold); color: #f8fafc; padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.45); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+
+    <div id="qt-widget" class="hidden" style="position: fixed; right: 1rem; bottom: 1rem; z-index: 1150; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+        <div id="qt-popover" class="hidden" style="width: min(320px, 92vw); max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 0.8rem; box-shadow: 0 16px 40px rgba(0,0,0,0.55); color: #e2e8f0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-weight: 800; font-size: 0.9rem; color: var(--accent-gold);">💬 Quick Text &amp; Emotes</span>
+                <button type="button" id="qt-close-btn" aria-label="Close quick text" style="background: transparent; border: none; color: #94a3b8; font-size: 1rem; cursor: pointer; padding: 0.1rem 0.35rem;">✕</button>
+            </div>
+            <div style="font-size: 0.72rem; color: #94a3b8; margin-bottom: 0.55rem;">Visible to everyone in this match • Presets only</div>
+
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-purple); margin: 0.35rem 0 0.3rem;">Away / Timing</div>
+            <div id="qt-away-list" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem;"></div>
+
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-blue); margin: 0.35rem 0 0.3rem;">Reactions / Banter</div>
+            <div id="qt-banter-list" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem;"></div>
+
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #f472b6; margin: 0.35rem 0 0.3rem;">Friendly / Warm</div>
+            <div id="qt-friendly-list" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem;"></div>
+
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-green); margin: 0.35rem 0 0.3rem;">Milestones &amp; Rewards</div>
+            <div id="qt-rewards-list" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem;"></div>
+
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #38bdf8; margin: 0.35rem 0 0.3rem;">Rematch / Next Game</div>
+            <div id="qt-rematch-list" style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem;"></div>
+
+            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-gold); margin: 0.35rem 0 0.3rem;">Quick Emoticons</div>
+            <div id="qt-emote-grid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3rem; margin-bottom: 0.6rem;"></div>
+
+            <div id="qt-cooldown-note" class="hidden" style="font-size: 0.75rem; color: #fde68a; text-align: center; margin-bottom: 0.45rem;">Hold on a moment before sending again…</div>
+
+            <div style="border-top: 1px solid #334155; padding-top: 0.5rem;">
+                <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; margin-bottom: 0.35rem;">Recent (Last 5)</div>
+                <div id="qt-recent-list" style="display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8rem;">
+                    <div style="color: #64748b; font-style: italic;">No quick messages yet.</div>
+                </div>
+            </div>
+        </div>
+        <button type="button" id="qt-toggle-btn" style="background: #1e293b; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px; padding: 0.55rem 0.95rem; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: pointer;">💬 Quick Text</button>
+    </div>
+
     <!-- GAME GUIDE MODAL -->
     <div id="game-guide-modal" class="modal-overlay hidden">
         <div class="modal-content" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left;">
@@ -2797,8 +3082,19 @@
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
                     <li><strong>Survival (Solo):</strong> 3 lives, progressive Easy → Medium → Hard questions.</li>
                     <li><strong>Arcade (Solo):</strong> Standard score-building run for the Global Hall of Fame.</li>
+                    <li><strong>⏱️ Time Crunch (Solo 20-Question Time Trial):</strong> Pick any of the 14 categories (including CA DMV Permit Test &amp; Anagrams) with a locked progression of <strong>10 Easy → 7 Medium → 3 Hard</strong> (no duplicates within a run). Plays with a local <code>performance.now()</code> stopwatch and no hard per-question countdown; the stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Each wrong answer adds a <strong>+3.0s penalty</strong>. Results, your local personal best, and the Time Crunch Leaderboard track your <strong>Total Time</strong> (lowest first), <strong>category/categories played</strong>, <strong>score out of 20</strong> (e.g., <code>18/20</code>), and <strong>Highest Streak</strong>. Tiebreakers: most correct answers, then earliest run.</li>
                     <li><strong>Local Versus (Pass &amp; Play):</strong> 2+ players on one device with randomized turn order; the starting player rotates each round in Survival mode.</li>
                     <li><strong>Online Versus:</strong> Private room codes and shareable invite links with live sync.</li>
+                    <li><strong>💬 Quick Text &amp; Emoticons (Online Versus):</strong> Both standard Online Versus and Quick Draw matches include a preset-only <strong>Quick Text</strong> dropdown (Away/Timing, Banter, Friendly/Warm, Milestones &amp; Rewards reactions, and emoji reactions) visible to all players in the match with a Recent mini-feed (last 5). There are no private chats or free-text typing inside matches, and quick messages never affect timers, turns, or scores.</li>
+                    <li><strong>⚡ Quick Draw (Online Versus Time Trial):</strong>
+                        <ul style="margin: 0.35rem 0 0; padding-left: 1.15rem; line-height: 1.45;">
+                            <li><strong>Host Setup:</strong> Pick Category (all 14 incl. CA DMV Permit Test &amp; Anagrams), Difficulty (Easy, Medium, Hard, or Special progressive cycle), Rounds (1–10, default 3), and Questions per Round (3–20, default 10). All players get the exact same question sequence per round.</li>
+                            <li><strong>Fair Local Timing &amp; Penalty:</strong> Uses a local <code>performance.now()</code> stopwatch (immune to network lag or clock skew). The stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Every wrong answer adds a <strong>+3.0s penalty</strong> (no hard per-question countdown). <strong>While You Wait</strong> Riddles/Fun Facts appear after you finish your round.</li>
+                            <li><strong>End-of-Round Recap &amp; Tiebreakers:</strong> Shows the fastest correct player per question, each player's round total (raw + penalties), and the round winner (lowest total time; tiebreaker: most correct answers, then player order).</li>
+                            <li><strong>Round Winner Rewards (non-final rounds):</strong> <strong>🛡️ Shield</strong> (absorbs next +3.0s wrong-answer penalty <em>or</em> blocks next incoming sabotage, whichever happens first) · <strong>⏱️ Time Bonus (−6.0s)</strong> (stackable off final total time) · <strong>💣 Sabotage</strong> (choose target + either <strong>Standard</strong> = next 2 questions Hard in target's chosen category, or <strong>+3s Challenge</strong> = target chooses Accept +3.0s or untimed <strong>4 Hard Question Gauntlet</strong> where 4/4 correct dodges +3s and earns <strong>−3.0s</strong> instead, while the first miss ends it and applies +3.0s).</li>
+                            <li><strong>Winning the Match:</strong> After the final round, all stackable <strong>−6.0s Time Bonuses</strong> and challenge/gauntlet adjustments are applied. <strong>Lowest collective total time wins</strong> (tiebreaker: most total correct answers).</li>
+                        </ul>
+                    </li>
                     <li><strong>Special Mode (3 Hearts):</strong> Round-based versus survival (Local &amp; Online) featuring Streak Shield, Sabotage, and Bonus Hard Life Choice. When only 1 player still has hearts remaining at the end of a round, they earn a <strong>Last Player Standing Bonus of +3 pts per remaining heart</strong> and the match ends.</li>
                 </ul>
             </div>
@@ -2849,7 +3145,37 @@
     </div>
 
 
-        <!-- PROFILE MODAL -->
+        <!-- NEW-PLAYER WELCOME / QUICK-START MODAL -->
+    <div id="welcome-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+        <div class="modal-content" style="position: relative; max-width: 440px; border: 1px solid var(--accent-gold);">
+            <button type="button" id="welcome-close-x" aria-label="Close welcome" style="position: absolute; top: 0.7rem; right: 0.75rem; background: transparent; border: none; color: #94a3b8; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 0.2rem 0.4rem;">×</button>
+            <h2 id="welcome-modal-title" style="text-align: center; color: var(--accent-gold); margin: 0 0 0.45rem; font-size: 1.35rem; padding-right: 1.25rem;">🎉 Welcome to DJ's Trivia Party!</h2>
+            <p style="margin: 0 0 0.9rem; color: #cbd5e1; text-align: center; font-size: 0.92rem; line-height: 1.45;">Thanks for checking it out! Jump into a game anytime, or take a quick second to get set up:</p>
+
+            <ul style="margin: 0 0 0.95rem; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.55; background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-gold); border-radius: 10px; padding-top: 0.75rem; padding-bottom: 0.75rem; padding-right: 0.85rem;">
+                <li style="margin-bottom: 0.45rem;"><strong>Add your name in Profile:</strong> Track your stats, save leaderboard scores, and hide this welcome pop-up for good.</li>
+                <li style="margin-bottom: 0.45rem;"><strong>Check Options:</strong> Turn on optional <strong>notifications</strong> (off by default) or open the <strong>Game Guide</strong> to see every mode, rule, and reward.</li>
+                <li><strong>Play your way:</strong> Try Solo (<strong>Endless Arcade</strong>, <strong>Survival Mode</strong>, <strong>Time Crunch</strong>), <strong>Local Versus</strong>, or <strong>Online Versus</strong> (including <strong>Quick Draw</strong>).</li>
+            </ul>
+
+            <p style="margin: 0 0 0.8rem; color: #94a3b8; text-align: center; font-size: 0.86rem;">Hope you enjoy playing!</p>
+
+            <label for="welcome-dont-show-cb" style="display: flex; align-items: center; justify-content: center; gap: 0.45rem; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 0.85rem; cursor: pointer;">
+                <input type="checkbox" id="welcome-dont-show-cb" style="width: auto; margin: 0; accent-color: var(--accent-gold);" />
+                <span>Don't show this again</span>
+            </label>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button type="button" id="welcome-go-profile-btn" class="btn-gold" style="width: 100%; padding: 0.75rem;">Go to Profile</button>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button type="button" id="welcome-open-options-btn" class="btn-secondary" style="flex: 1;">Open Options</button>
+                    <button type="button" id="welcome-start-playing-btn" class="btn-secondary" style="flex: 1; background: transparent; border: 1px solid #475569; color: #cbd5e1;">Start Playing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
     <div id="profile-modal" class="modal-overlay hidden">
         <div class="modal-content" style="max-width: 540px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left;">
             <h2 style="text-align: center;">Your Profile</h2>
@@ -3728,6 +4054,7 @@
         }
 
         function formatModeLabel(subMode) {
+            if (subMode === 'versus_quickdraw') return 'Quick Draw (Time Trial)';
             return subMode === 'versus_arcade'
                 ? 'Versus Arcade (Point Race)'
                 : 'Special Mode (3 Hearts)';
@@ -4989,6 +5316,9 @@
         saveProfileBtn.addEventListener('click', () => {
             const newName = profileNameInput.value;
             window.setStoredUsername(newName);
+            if (newName && newName.trim()) {
+                try { localStorage.setItem('dj_trivia_welcome_dismissed', '1'); } catch (e) {}
+            }
             playerNameInput.value = newName;
             const p1Input = document.getElementById('vs-p1-name');
             if (p1Input) p1Input.value = newName;
@@ -5041,17 +5371,25 @@
 
             isVersus = false;
             currentMode = selectedMode;
-            document.getElementById(selectedMode === 'arcade' ? 'mode-arcade-card' : 'mode-survival-card').classList.add('active');
+            const modeCardId = selectedMode === 'arcade' ? 'mode-arcade-card' : (selectedMode === 'time_crunch' ? 'mode-timecrunch-card' : 'mode-survival-card');
+            document.getElementById(modeCardId).classList.add('active');
             versusConfigScreen.classList.add('hidden');
             configScreen.classList.remove('hidden');
 
 
+            const tcNote = document.getElementById('timecrunch-progression-note');
             if (selectedMode === 'arcade') {
                 configTitle.textContent = 'Configure Endless Arcade';
                 tierSelectionWrapper.classList.remove('hidden');
+                if (tcNote) tcNote.classList.add('hidden');
+            } else if (selectedMode === 'time_crunch') {
+                configTitle.textContent = 'Configure Time Crunch';
+                tierSelectionWrapper.classList.add('hidden');
+                if (tcNote) tcNote.classList.remove('hidden');
             } else {
                 configTitle.textContent = 'Configure Survival Mode';
                 tierSelectionWrapper.classList.add('hidden');
+                if (tcNote) tcNote.classList.add('hidden');
             }
         }
 
@@ -5060,6 +5398,8 @@
         document.getElementById('mode-arcade-card').addEventListener('click', () => selectMode('arcade'));
         document.getElementById('select-survival-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('survival'); });
         document.getElementById('mode-survival-card').addEventListener('click', () => selectMode('survival'));
+        document.getElementById('select-timecrunch-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('time_crunch'); });
+        document.getElementById('mode-timecrunch-card').addEventListener('click', () => selectMode('time_crunch'));
         document.getElementById('select-versus-btn').addEventListener('click', (e) => { e.stopPropagation(); selectMode('versus'); });
         document.getElementById('mode-versus-card').addEventListener('click', () => selectMode('versus'));
 
@@ -5076,13 +5416,25 @@
 
 
         function syncVersusDifficultyLock() {
-            if (vsSubMode === 'versus_survival') {
+            const specialOpt = vsDiffSelect ? vsDiffSelect.querySelector('option[value="special"]') : null;
+            const qdWrap = document.getElementById('vs-quickdraw-settings-wrapper');
+            if (vsSubMode === 'versus_quickdraw') {
+                vsDiffSelect.disabled = false;
+                vsDiffLockNote.classList.add('hidden');
+                if (specialOpt) { specialOpt.classList.remove('hidden'); specialOpt.disabled = false; }
+                if (qdWrap) { qdWrap.classList.remove('hidden'); qdWrap.style.display = 'flex'; }
+            } else if (vsSubMode === 'versus_survival') {
                 vsDiffSelect.value = 'all';
                 vsDiffSelect.disabled = true;
                 vsDiffLockNote.classList.remove('hidden');
+                if (specialOpt) { specialOpt.classList.add('hidden'); specialOpt.disabled = true; }
+                if (qdWrap) { qdWrap.classList.add('hidden'); qdWrap.style.display = 'none'; }
             } else {
+                if (vsDiffSelect.value === 'special') vsDiffSelect.value = 'all';
                 vsDiffSelect.disabled = false;
                 vsDiffLockNote.classList.add('hidden');
+                if (specialOpt) { specialOpt.classList.add('hidden'); specialOpt.disabled = true; }
+                if (qdWrap) { qdWrap.classList.add('hidden'); qdWrap.style.display = 'none'; }
             }
         }
 
@@ -5306,6 +5658,15 @@
             vsConnection = 'local';
             vsConnLocalBtn.classList.add('selected');
             vsConnOnlineBtn.classList.remove('selected');
+            const qdTypeBtnLocal = document.getElementById('vs-type-quickdraw');
+            if (qdTypeBtnLocal) qdTypeBtnLocal.classList.add('hidden');
+            if (vsSubMode === 'versus_quickdraw') {
+                vsSubMode = 'versus_survival';
+                vsTypeSurvivalBtn.classList.add('selected');
+                if (qdTypeBtnLocal) qdTypeBtnLocal.classList.remove('selected');
+                const qdWrap = document.getElementById('vs-quickdraw-settings-wrapper');
+                if (qdWrap) { qdWrap.classList.add('hidden'); qdWrap.style.display = 'none'; }
+            }
             document.getElementById('vs-local-names-box').classList.remove('hidden');
             document.getElementById('vs-online-box').classList.add('hidden');
             document.getElementById('vs-match-settings-wrapper').classList.remove('hidden');
@@ -5415,6 +5776,10 @@
                 categories: currentCategories,
                 difficulty: currentDifficulty,
                 targetScore: vsTargetScore,
+                qdTotalRounds: Number(document.getElementById('vs-qd-rounds-select')?.value || 3),
+                qdQuestionsPerRound: Number(document.getElementById('vs-qd-qcount-select')?.value || 10),
+                qdRoundsData: {},
+                qdPhase: 'lobby',
                 currentRound: 1,
                 roundWinnerId: null,
                 winnerId: null,
@@ -5530,6 +5895,8 @@
             vsConnection = 'online';
             vsConnOnlineBtn.classList.add('selected');
             vsConnLocalBtn.classList.remove('selected');
+            const qdTypeBtnOn = document.getElementById('vs-type-quickdraw');
+            if (qdTypeBtnOn) qdTypeBtnOn.classList.remove('hidden');
             document.getElementById('vs-local-names-box').classList.add('hidden');
             document.getElementById('vs-online-box').classList.remove('hidden');
             prefillOnlineDisplayName(false);
@@ -5542,19 +5909,32 @@
         });
 
 
+        const vsTypeQuickDrawBtn = document.getElementById('vs-type-quickdraw');
         vsTypeSurvivalBtn.addEventListener('click', () => {
             vsSubMode = 'versus_survival';
             vsTypeSurvivalBtn.classList.add('selected');
             vsTypeArcadeBtn.classList.remove('selected');
+            if (vsTypeQuickDrawBtn) vsTypeQuickDrawBtn.classList.remove('selected');
             document.getElementById('vs-target-score-wrapper').classList.add('hidden');
             syncVersusDifficultyLock();
         });
+        if (vsTypeQuickDrawBtn) {
+            vsTypeQuickDrawBtn.addEventListener('click', () => {
+                vsSubMode = 'versus_quickdraw';
+                vsTypeQuickDrawBtn.classList.add('selected');
+                vsTypeSurvivalBtn.classList.remove('selected');
+                vsTypeArcadeBtn.classList.remove('selected');
+                document.getElementById('vs-target-score-wrapper').classList.add('hidden');
+                syncVersusDifficultyLock();
+            });
+        }
 
 
         vsTypeArcadeBtn.addEventListener('click', () => {
             vsSubMode = 'versus_arcade';
             vsTypeArcadeBtn.classList.add('selected');
             vsTypeSurvivalBtn.classList.remove('selected');
+            if (vsTypeQuickDrawBtn) vsTypeQuickDrawBtn.classList.remove('selected');
             document.getElementById('vs-target-score-wrapper').classList.remove('hidden');
             syncVersusDifficultyLock();
         });
@@ -5592,6 +5972,10 @@
             currentDifficulty = currentMode === 'survival' ? 'scaling' : difficultySelect.value;
             categorySource = getCategorySource(currentCategories);
             configScreen.classList.add('hidden');
+            if (currentMode === 'time_crunch') {
+                startTimeCrunchSession(currentCategories);
+                return;
+            }
             initSoloGameSession();
         });
 
@@ -5606,7 +5990,7 @@
             const effDiff = subMode === 'versus_survival' ? 'all' : (roomData.difficulty || 'all');
             modeEl.textContent = formatModeLabel(subMode);
             catEl.textContent = formatCategorySummary(cats, 3);
-            diffEl.textContent = formatDifficultyLabel(effDiff);
+            diffEl.textContent = subMode === 'versus_quickdraw' ? `${effDiff === 'special' ? 'Special Cycle' : formatDifficultyLabel(effDiff)} • ${roomData.qdTotalRounds || 3} Rd × ${roomData.qdQuestionsPerRound || 10} Q` : formatDifficultyLabel(effDiff);
         }
 
         function renderOnlineLobbyPlayers(roomData) {
@@ -5639,6 +6023,10 @@
 
         document.getElementById('host-launch-match-btn').addEventListener('click', async () => {
             if (!vsRoomCode) return;
+            if (latestOnlineRoomData && latestOnlineRoomData.subMode === 'versus_quickdraw') {
+                await launchQuickDrawMatch(latestOnlineRoomData);
+                return;
+            }
             await window.updateOnlineVersusRoom(vsRoomCode, {
                 status: 'playing',
                 currentRound: 1
@@ -5653,6 +6041,8 @@
             }
             vsUnsubscribe = window.listenToOnlineVersusRoom(code, async (roomData) => {
                 latestOnlineRoomData = roomData;
+                if (typeof syncQuickTextFromRoom === 'function') syncQuickTextFromRoom(roomData);
+                if (typeof syncQuickTextWidgetVisibility === 'function') syncQuickTextWidgetVisibility();
 
 
                 if (roomData.status === 'waiting') {
@@ -5670,6 +6060,10 @@
                 currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
                 categorySource = getCategorySource(currentCategories);
                 await ensureCategoryBankLoaded(currentCategories);
+                if (roomData.subMode === 'versus_quickdraw') {
+                    applyQuickDrawRoomState(roomData);
+                    return;
+                }
                 applyOnlineRoomState(roomData, false);
             });
         }
@@ -5851,6 +6245,9 @@
             syncStreakCounterVisibility();
             resetQuestionSourceUI();
             hideWaitingActivityPanel();
+            if (typeof resetQuickDrawUI === 'function') resetQuickDrawUI();
+            if (typeof resetTimeCrunchUI === 'function') resetTimeCrunchUI();
+            if (typeof resetQuickTextUI === 'function') resetQuickTextUI();
         }
 
 
@@ -8390,6 +8787,1181 @@
         }
 
         // Game Guide modal open/close wiring
+
+        // ==========================================================
+        // QUICK DRAW ENGINE (ONLINE VERSUS ROUND-BY-ROUND TIME TRIAL)
+        // ==========================================================
+        const QD_WRONG_PENALTY_MS = 3000;
+        const QD_TIME_BONUS_MS = 6000;
+        const QD_CHALLENGE_PENALTY_MS = 3000;
+        const QD_GAUNTLET_BONUS_MS = -3000;
+
+        function formatQdMs(ms) {
+            const val = Number(ms) || 0;
+            const sign = val < 0 ? '−' : '';
+            return `${sign}${(Math.abs(val) / 1000).toFixed(2)}s`;
+        }
+
+        function applyQuickDrawAnswer(currentElapsedMs, isCorrect, hasShield) {
+            const elapsedMs = Math.max(0, Math.round(Number(currentElapsedMs) || 0));
+            if (isCorrect) {
+                return { correct: true, elapsedMs, penaltyMs: 0, shieldUsed: false };
+            }
+            if (hasShield) {
+                return { correct: false, elapsedMs, penaltyMs: 0, shieldUsed: true };
+            }
+            return { correct: false, elapsedMs, penaltyMs: QD_WRONG_PENALTY_MS, shieldUsed: false };
+        }
+
+        function computeQuickDrawRoundRecap(room, roundNum) {
+            const order = room.playerOrder || Object.keys(room.playersMap || {});
+            const rKey = String(roundNum);
+            const rData = (room.qdRoundsData && room.qdRoundsData[rKey]) || {};
+            const questions = rData.questions || [];
+            const resultsByPlayer = rData.results || {};
+
+            const standings = order.map((pid, idx) => {
+                const p = (room.playersMap && room.playersMap[pid]) || {};
+                const res = resultsByPlayer[pid] || {};
+                const perQ = Array.isArray(res.perQuestion) ? res.perQuestion : [];
+                const rawMs = perQ.reduce((sum, q) => sum + (Number(q.elapsedMs) || 0), 0);
+                const penaltyMs = perQ.reduce((sum, q) => sum + (Number(q.penaltyMs) || 0), 0);
+                const correctCount = perQ.filter(q => Boolean(q.correct)).length;
+                return {
+                    playerId: pid,
+                    name: p.name || `Player ${idx + 1}`,
+                    orderIdx: idx,
+                    rawMs,
+                    penaltyMs,
+                    totalMs: rawMs + penaltyMs,
+                    correctCount,
+                    perQuestion: perQ
+                };
+            });
+
+            standings.sort((a, b) => {
+                if (a.totalMs !== b.totalMs) return a.totalMs - b.totalMs;
+                if (a.correctCount !== b.correctCount) return b.correctCount - a.correctCount;
+                return a.orderIdx - b.orderIdx;
+            });
+
+            const perQuestionFastest = questions.map((qObj, qi) => {
+                let best = null;
+                order.forEach((pid, idx) => {
+                    const p = (room.playersMap && room.playersMap[pid]) || {};
+                    const entry = resultsByPlayer[pid]?.perQuestion?.[qi];
+                    if (entry && entry.correct) {
+                        const ms = Number(entry.elapsedMs) || 0;
+                        if (!best || ms < best.elapsedMs || (ms === best.elapsedMs && idx < best.orderIdx)) {
+                            best = { playerId: pid, name: p.name || `Player ${idx + 1}`, elapsedMs: ms, orderIdx: idx };
+                        }
+                    }
+                });
+                return { questionIndex: qi, q: qObj.q || '', fastest: best };
+            });
+
+            return {
+                roundNum,
+                winner: standings[0] || null,
+                standings,
+                perQuestionFastest
+            };
+        }
+
+        function computeQuickDrawFinalStandings(room) {
+            const order = room.playerOrder || Object.keys(room.playersMap || {});
+            const totalRounds = Number(room.qdTotalRounds || 3);
+            const rows = order.map((pid, idx) => {
+                const p = (room.playersMap && room.playersMap[pid]) || {};
+                let rawMs = 0;
+                let penaltyMs = 0;
+                let totalCorrect = 0;
+                for (let r = 1; r <= totalRounds; r++) {
+                    const perQ = room.qdRoundsData?.[String(r)]?.results?.[pid]?.perQuestion || [];
+                    perQ.forEach(item => {
+                        rawMs += Number(item.elapsedMs) || 0;
+                        penaltyMs += Number(item.penaltyMs) || 0;
+                        if (item.correct) totalCorrect++;
+                    });
+                }
+                const bonusCount = Number(p.qdTimeBonusCount || 0);
+                const bonusMs = bonusCount * QD_TIME_BONUS_MS;
+                const challengeAdjMs = Number(p.qdChallengeAdjMs || 0);
+                const finalTotalMs = rawMs + penaltyMs - bonusMs + challengeAdjMs;
+                return {
+                    playerId: pid,
+                    name: p.name || `Player ${idx + 1}`,
+                    orderIdx: idx,
+                    rawMs,
+                    penaltyMs,
+                    bonusCount,
+                    bonusMs,
+                    challengeAdjMs,
+                    totalCorrect,
+                    finalTotalMs
+                };
+            });
+
+            rows.sort((a, b) => {
+                if (a.finalTotalMs !== b.finalTotalMs) return a.finalTotalMs - b.finalTotalMs;
+                if (a.totalCorrect !== b.totalCorrect) return b.totalCorrect - a.totalCorrect;
+                return a.orderIdx - b.orderIdx;
+            });
+            return rows;
+        }
+
+        function applyQuickDrawRewardChoice(playersMap, winnerId, rewardType, targetId, sabotageKind) {
+            const nextMap = JSON.parse(JSON.stringify(playersMap || {}));
+            const winner = nextMap[winnerId];
+            if (!winner) return { playersMap: nextMap, summary: '' };
+
+            if (rewardType === 'shield') {
+                winner.qdShield = true;
+                return { playersMap: nextMap, summary: `${winner.name} armed a Shield!` };
+            }
+            if (rewardType === 'time_bonus') {
+                winner.qdTimeBonusCount = (Number(winner.qdTimeBonusCount) || 0) + 1;
+                return { playersMap: nextMap, summary: `${winner.name} stacked a −6.0s Time Bonus!` };
+            }
+            if (rewardType === 'sabotage' && targetId && nextMap[targetId]) {
+                const target = nextMap[targetId];
+                if (target.qdShield) {
+                    target.qdShield = false;
+                    return { playersMap: nextMap, summary: `${target.name}'s Shield blocked ${winner.name}'s sabotage!` };
+                }
+                if (sabotageKind === 'challenge3s') {
+                    target.qdChallengePending = true;
+                    return { playersMap: nextMap, summary: `${winner.name} sent a +3.0s Challenge to ${target.name}!` };
+                }
+                target.qdStandardSabotage = true;
+                return { playersMap: nextMap, summary: `${winner.name} sabotaged ${target.name} (2 Hard Qs next round)!` };
+            }
+            return { playersMap: nextMap, summary: '' };
+        }
+
+        function resolveQuickDrawGauntletStep(state, isCorrect) {
+            const next = { ...state };
+            if (!isCorrect) {
+                return { ...next, done: true, won: false, challengeAdjMsDelta: QD_CHALLENGE_PENALTY_MS };
+            }
+            next.correctCount = (next.correctCount || 0) + 1;
+            if (next.correctCount >= 4) {
+                return { ...next, done: true, won: true, challengeAdjMsDelta: QD_GAUNTLET_BONUS_MS };
+            }
+            return { ...next, done: false, won: false, challengeAdjMsDelta: 0 };
+        }
+
+        // ---- Quick Draw UI State ----
+        let qdTimerRaf = null;
+        let qdRoundStartedPerf = 0;
+        let qdQuestionStartedPerf = 0;
+        let qdActiveRoundKey = null;
+        let qdActiveQIdx = 0;
+        let qdLocalPerQ = [];
+        let qdLocalHasShield = false;
+        let qdAwaitingAnswer = false;
+        let qdInGauntlet = false;
+        let qdGauntletQuestions = [];
+        // Shared pure helper for pauseable active-question stopwatch
+        function createActiveTimer() {
+            return {
+                rawElapsedMs: 0,
+                qStartMs: 0,
+                running: false,
+                startQuestion(now) {
+                    this.qStartMs = Number(now) || 0;
+                    this.running = true;
+                },
+                stopAndAccumulate(now) {
+                    if (!this.running || this.qStartMs <= 0) return 0;
+                    const delta = Math.max(0, (Number(now) || 0) - this.qStartMs);
+                    this.rawElapsedMs += delta;
+                    this.qStartMs = 0;
+                    this.running = false;
+                    return delta;
+                },
+                getElapsedMs(now) {
+                    if (this.running && this.qStartMs > 0) {
+                        return this.rawElapsedMs + Math.max(0, (Number(now) || 0) - this.qStartMs);
+                    }
+                    return this.rawElapsedMs;
+                }
+            };
+        }
+
+        let qdTimer = createActiveTimer();
+        let qdGauntletIdx = 0;
+        let qdGauntletState = { correctCount: 0 };
+        let qdStandardSabCat = null;
+        let qdStandardSabAppliedForRound = null;
+        let qdLocalCompletedRound = null;
+
+        function stopQdStopwatch() {
+            if (qdTimerRaf !== null) {
+                cancelAnimationFrame(qdTimerRaf);
+                qdTimerRaf = null;
+            }
+        }
+
+        function updateQdStopwatchDisplay(paused = false) {
+            const el = document.getElementById('qd-stopwatch');
+            if (!el) return;
+            const penSoFar = qdLocalPerQ.reduce((s, x) => s + (Number(x.penaltyMs) || 0), 0);
+            const total = qdTimer.getElapsedMs(performance.now()) + penSoFar;
+            el.textContent = paused ? `${formatQdMs(total)} ⏸` : formatQdMs(total);
+        }
+
+        function startQdStopwatchLoop() {
+            stopQdStopwatch();
+            const tick = () => {
+                if (!qdTimer.running) return;
+                updateQdStopwatchDisplay(false);
+                qdTimerRaf = requestAnimationFrame(tick);
+            };
+            qdTimerRaf = requestAnimationFrame(tick);
+        }
+
+        function resetQuickDrawUI() {
+            stopQdStopwatch();
+            qdTimer = createActiveTimer();
+            qdRoundStartedPerf = 0;
+            qdQuestionStartedPerf = 0;
+            qdActiveRoundKey = null;
+            qdActiveQIdx = 0;
+            qdLocalPerQ = [];
+            qdAwaitingAnswer = false;
+            qdInGauntlet = false;
+            qdGauntletQuestions = [];
+            qdStandardSabCat = null;
+            qdStandardSabAppliedForRound = null;
+            qdLocalCompletedRound = null;
+            const scr = document.getElementById('quickdraw-screen');
+            if (scr) scr.classList.add('hidden');
+        }
+
+        function getQdDifficultyForIndex(baseDiff, qIdx) {
+            if (baseDiff === 'special') {
+                const step = qIdx % 5;
+                if (step < 3) return 'easy';
+                return 'medium';
+            }
+            if (['easy', 'medium', 'hard'].includes(baseDiff)) return baseDiff;
+            return 'all';
+        }
+
+        async function buildQdQuestionBatch(cats, baseDiff, count) {
+            await ensureCategoryBankLoaded(cats);
+            const batch = [];
+            for (let i = 0; i < count; i++) {
+                const diff = getQdDifficultyForIndex(baseDiff, i);
+                const q = pullQuestionForCategoryAndDiff(cats.length === 1 ? cats[0] : 'all', diff);
+                if (q) {
+                    batch.push({
+                        q: q.q,
+                        options: Array.isArray(q.options) ? [...q.options] : [],
+                        a: q.a,
+                        difficulty: q.difficulty || diff,
+                        categoryTitle: q.categoryTitle || '',
+                        source: q.source || null
+                    });
+                }
+            }
+            return batch;
+        }
+
+        async function launchQuickDrawMatch(roomData) {
+            const cats = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
+            const qCount = Math.max(3, Math.min(20, Number(roomData.qdQuestionsPerRound || 10)));
+            const baseDiff = roomData.difficulty || 'all';
+            const questions = await buildQdQuestionBatch(cats, baseDiff, qCount);
+            const nextRounds = { ...(roomData.qdRoundsData || {}) };
+            nextRounds['1'] = { questions, results: {} };
+            await window.updateOnlineVersusRoom(vsRoomCode, {
+                status: 'playing',
+                currentRound: 1,
+                qdPhase: 'playing',
+                qdRoundsData: nextRounds,
+                qdLastRewardSummary: ''
+            });
+        }
+
+        function renderQdPlayersBar(room) {
+            const bar = document.getElementById('qd-players-bar');
+            if (!bar) return;
+            bar.innerHTML = '';
+            const order = room.playerOrder || Object.keys(room.playersMap || {});
+            const rKey = String(room.currentRound || 1);
+            const results = room.qdRoundsData?.[rKey]?.results || {};
+            order.forEach(pid => {
+                const p = room.playersMap?.[pid];
+                if (!p) return;
+                const pill = document.createElement('div');
+                pill.style.cssText = 'background: #0f172a; border: 1px solid #334155; border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.78rem; color: #e2e8f0; font-weight: 700;';
+                const done = Boolean(results[pid]?.finished);
+                const sh = p.qdShield ? ' 🛡️' : '';
+                const bn = (p.qdTimeBonusCount || 0) > 0 ? ` (−${(p.qdTimeBonusCount * 6)}s)` : '';
+                pill.textContent = `${p.name}${pid === vsMyPlayerId ? ' (You)' : ''}${sh}${bn} ${done ? '✓' : '…'}`;
+                if (done) pill.style.borderColor = '#22c55e';
+                bar.appendChild(pill);
+            });
+        }
+
+        function showQdSourceIfAvailable(qObj) {
+            const wrap = document.getElementById('qd-source-wrap');
+            const btn = document.getElementById('qd-toggle-source-btn');
+            const card = document.getElementById('qd-source-card');
+            const meta = document.getElementById('qd-source-meta');
+            const quote = document.getElementById('qd-source-quote');
+            if (!wrap || !btn || !card) return;
+            const src = qObj && qObj.source;
+            if (!src || !src.quote) {
+                wrap.classList.add('hidden');
+                card.classList.add('hidden');
+                return;
+            }
+            meta.textContent = `${src.handbook || "California Driver's Handbook (DL 600, rev. 6/2025)"}${src.section ? ' · ' + src.section : ''}${src.page ? ', p. ' + src.page : ''}`;
+            quote.textContent = `"${src.quote}"`;
+            card.classList.add('hidden');
+            btn.textContent = '📖 Source';
+            wrap.classList.remove('hidden');
+        }
+
+        function renderQdQuestion(qObj, labelText, onPick) {
+            const playPanel = document.getElementById('qd-play-panel');
+            const qText = document.getElementById('qd-question-text');
+            const optsEl = document.getElementById('qd-options-list');
+            const fb = document.getElementById('qd-feedback-text');
+            const nextBtn = document.getElementById('qd-next-btn');
+            document.getElementById('qd-progress-label').textContent = labelText;
+            qText.textContent = qObj.q || '';
+            fb.textContent = '';
+            nextBtn.classList.add('hidden');
+            document.getElementById('qd-source-wrap').classList.add('hidden');
+            optsEl.innerHTML = '';
+            qdAwaitingAnswer = true;
+            const nowPerf = performance.now();
+            qdQuestionStartedPerf = nowPerf;
+            if (!qdInGauntlet) {
+                qdTimer.startQuestion(nowPerf);
+                startQdStopwatchLoop();
+            }
+            (qObj.options || []).forEach(optText => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.textContent = optText;
+                btn.addEventListener('click', () => {
+                    if (!qdAwaitingAnswer) return;
+                    qdAwaitingAnswer = false;
+                    optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
+                    let qElapsedMs = 0;
+                    if (!qdInGauntlet) {
+                        qElapsedMs = qdTimer.stopAndAccumulate(performance.now());
+                        stopQdStopwatch();
+                    }
+                    onPick(btn, optText, qElapsedMs);
+                    if (!qdInGauntlet) updateQdStopwatchDisplay(true);
+                });
+                optsEl.appendChild(btn);
+            });
+            playPanel.classList.remove('hidden');
+        }
+
+        async function startQdRoundPlay(room) {
+            const roundNum = Number(room.currentRound || 1);
+            const rKey = String(roundNum);
+            const rData = room.qdRoundsData?.[rKey];
+            if (!rData || !Array.isArray(rData.questions)) return;
+            const me = room.playersMap?.[vsMyPlayerId] || {};
+
+            qdActiveRoundKey = rKey;
+            qdActiveQIdx = 0;
+            qdLocalPerQ = [];
+            qdLocalHasShield = Boolean(me.qdShield);
+            qdInGauntlet = false;
+            qdTimer = createActiveTimer();
+            qdRoundStartedPerf = performance.now();
+            stepQdQuestion(room);
+        }
+
+        function stepQdQuestion(room) {
+            const rData = room.qdRoundsData?.[qdActiveRoundKey];
+            const questions = rData?.questions || [];
+            if (qdActiveQIdx >= questions.length) {
+                finishQdRoundForMe(room);
+                return;
+            }
+            const baseQ = questions[qdActiveQIdx];
+            // If Standard Sabotage active for first 2 questions of this round, swap in Hard Q from chosen category
+            let qObj = baseQ;
+            const isSabQ = qdStandardSabAppliedForRound === qdActiveRoundKey && qdActiveQIdx < 2 && qdStandardSabCat;
+            if (isSabQ) {
+                const pulled = pullQuestionForCategoryAndDiff(qdStandardSabCat, 'hard');
+                if (pulled) qObj = pulled;
+            }
+            const label = isSabQ
+                ? `💣 Sabotaged Hard Question ${qdActiveQIdx + 1} of ${questions.length}`
+                : `Question ${qdActiveQIdx + 1} of ${questions.length}${qObj.difficulty ? ' • ' + String(qObj.difficulty).toUpperCase() : ''}`;
+
+            renderQdQuestion(qObj, label, (btn, chosen, measuredMs) => {
+                const elapsedMs = typeof measuredMs === 'number' && measuredMs >= 0 ? measuredMs : Math.max(0, performance.now() - qdQuestionStartedPerf);
+                const isCorrect = chosen === qObj.a;
+                const res = applyQuickDrawAnswer(elapsedMs, isCorrect, qdLocalHasShield);
+                if (res.shieldUsed) qdLocalHasShield = false;
+                qdLocalPerQ.push({ correct: res.correct, elapsedMs: res.elapsedMs, penaltyMs: res.penaltyMs });
+
+                const optsEl = document.getElementById('qd-options-list');
+                const fb = document.getElementById('qd-feedback-text');
+                if (isCorrect) {
+                    btn.classList.add('correct');
+                    fb.style.color = 'var(--accent-green)';
+                    fb.textContent = `✓ Correct! (${formatQdMs(res.elapsedMs)})`;
+                } else {
+                    btn.classList.add('wrong');
+                    optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
+                    if (res.shieldUsed) {
+                        fb.style.color = 'var(--accent-gold)';
+                        fb.textContent = '🛡️ Shield absorbed the +3.0s penalty!';
+                        document.getElementById('qd-shield-pill').classList.add('hidden');
+                    } else {
+                        fb.style.color = 'var(--accent-red)';
+                        fb.textContent = `✗ Wrong! +3.0s penalty (${formatQdMs(res.elapsedMs)} + 3.00s)`;
+                    }
+                }
+                showQdSourceIfAvailable(qObj);
+                const nextBtn = document.getElementById('qd-next-btn');
+                nextBtn.textContent = (qdActiveQIdx + 1 >= questions.length) ? 'Finish Round →' : 'Next Question →';
+                nextBtn.classList.remove('hidden');
+                nextBtn.onclick = () => {
+                    qdActiveQIdx++;
+                    stepQdQuestion(latestOnlineRoomData || room);
+                };
+            });
+        }
+
+        async function finishQdRoundForMe(room) {
+            qdTimer.stopAndAccumulate(performance.now());
+            stopQdStopwatch();
+            updateQdStopwatchDisplay(true);
+            const rKey = qdActiveRoundKey;
+            qdLocalCompletedRound = rKey;
+            const latestRoom = latestOnlineRoomData || room;
+            const nextRounds = JSON.parse(JSON.stringify(latestRoom.qdRoundsData || {}));
+            if (!nextRounds[rKey]) nextRounds[rKey] = { questions: [], results: {} };
+            nextRounds[rKey].results[vsMyPlayerId] = {
+                finished: true,
+                perQuestion: qdLocalPerQ
+            };
+
+            const nextPlayers = JSON.parse(JSON.stringify(latestRoom.playersMap || {}));
+            if (nextPlayers[vsMyPlayerId]) {
+                nextPlayers[vsMyPlayerId].qdShield = qdLocalHasShield;
+                nextPlayers[vsMyPlayerId].qdStandardSabotage = false;
+            }
+
+            const order = latestRoom.playerOrder || Object.keys(nextPlayers);
+            const allDone = order.every(pid => Boolean(nextRounds[rKey].results?.[pid]?.finished));
+            const totalRounds = Number(latestRoom.qdTotalRounds || 3);
+            const nextPhase = allDone ? (Number(rKey) >= totalRounds ? 'gameover' : 'recap') : 'playing';
+
+            await window.updateOnlineVersusRoom(vsRoomCode, {
+                qdRoundsData: nextRounds,
+                playersMap: nextPlayers,
+                qdPhase: nextPhase
+            });
+        }
+
+        function mountWaitingActivityIntoQd() {
+            const mount = document.getElementById('qd-waiting-activity-mount');
+            const panel = document.getElementById('waiting-activity-panel');
+            if (mount && panel) {
+                mount.appendChild(panel);
+                if (typeof showWaitingActivityPanel === 'function') showWaitingActivityPanel();
+            }
+        }
+
+        function restoreWaitingActivityPanelHome() {
+            const qArea = document.getElementById('question-area');
+            const panel = document.getElementById('waiting-activity-panel');
+            const bonusPanel = document.getElementById('inline-bonus-choice-panel');
+            if (qArea && panel && bonusPanel && panel.parentElement !== qArea) {
+                qArea.insertBefore(panel, bonusPanel);
+            }
+        }
+
+        function renderQdRecapAndRewards(room) {
+            const roundNum = Number(room.currentRound || 1);
+            const recap = computeQuickDrawRoundRecap(room, roundNum);
+            document.getElementById('qd-recap-title').textContent = `Round ${roundNum} Recap — Winner: ${recap.winner ? recap.winner.name : '—'}`;
+            const stEl = document.getElementById('qd-recap-standings');
+            stEl.innerHTML = '';
+            recap.standings.forEach((s, i) => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display: flex; justify-content: space-between; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.88rem;';
+                if (i === 0) row.style.borderColor = 'var(--accent-gold)';
+                row.innerHTML = `<span><strong>${i + 1}. ${s.name}</strong> (${s.correctCount} correct)</span><span style="font-family: monospace; color: var(--accent-gold);">${formatQdMs(s.totalMs)} <small style="color:#94a3b8;">(${formatQdMs(s.rawMs)} + ${formatQdMs(s.penaltyMs)} pen)</small></span>`;
+                stEl.appendChild(row);
+            });
+
+            const qEl = document.getElementById('qd-recap-questions');
+            qEl.innerHTML = '';
+            recap.perQuestionFastest.forEach(item => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display: flex; justify-content: space-between; gap: 0.5rem; background: #1e293b; border-radius: 6px; padding: 0.45rem 0.65rem; font-size: 0.8rem;';
+                const left = document.createElement('span');
+                left.style.color = '#e2e8f0';
+                left.textContent = `Q${item.questionIndex + 1}: ${item.q.slice(0, 48)}${item.q.length > 48 ? '…' : ''}`;
+                const right = document.createElement('span');
+                right.style.cssText = 'color: var(--accent-green); font-weight: 700; white-space: nowrap;';
+                right.textContent = item.fastest ? `⚡ ${item.fastest.name} (${formatQdMs(item.fastest.elapsedMs)})` : 'No correct answer';
+                row.appendChild(left);
+                row.appendChild(right);
+                qEl.appendChild(row);
+            });
+
+            const isWinner = recap.winner && recap.winner.playerId === vsMyPlayerId;
+            const rewardBox = document.getElementById('qd-reward-box');
+            const waitNote = document.getElementById('qd-recap-wait-note');
+            if (isWinner) {
+                rewardBox.classList.remove('hidden');
+                waitNote.classList.add('hidden');
+                document.getElementById('qd-reward-sub').textContent = `Pick your reward to launch Round ${roundNum + 1}:`;
+                document.getElementById('qd-sabotage-config').classList.add('hidden');
+
+                const targetSel = document.getElementById('qd-sab-target-select');
+                targetSel.innerHTML = '';
+                (room.playerOrder || []).filter(pid => pid !== vsMyPlayerId).forEach(pid => {
+                    const p = room.playersMap?.[pid];
+                    if (!p) return;
+                    const opt = document.createElement('option');
+                    opt.value = pid;
+                    opt.textContent = `${p.name}${p.qdShield ? ' 🛡️' : ''}`;
+                    targetSel.appendChild(opt);
+                });
+
+                const commitReward = async (type, targetId, sabKind) => {
+                    const { playersMap, summary } = applyQuickDrawRewardChoice(room.playersMap, vsMyPlayerId, type, targetId, sabKind);
+                    const nextRound = roundNum + 1;
+                    const cats = normalizeCategoriesArray(room.categories, room.category || 'all');
+                    const qCount = Math.max(3, Math.min(20, Number(room.qdQuestionsPerRound || 10)));
+                    const questions = await buildQdQuestionBatch(cats, room.difficulty || 'all', qCount);
+                    const nextRounds = JSON.parse(JSON.stringify(room.qdRoundsData || {}));
+                    nextRounds[String(nextRound)] = { questions, results: {} };
+                    await window.updateOnlineVersusRoom(vsRoomCode, {
+                        playersMap,
+                        qdRoundsData: nextRounds,
+                        currentRound: nextRound,
+                        qdPhase: 'playing',
+                        qdLastRewardSummary: summary
+                    });
+                };
+
+                document.getElementById('qd-pick-shield-btn').onclick = () => commitReward('shield');
+                document.getElementById('qd-pick-bonus-btn').onclick = () => commitReward('time_bonus');
+                document.getElementById('qd-pick-sabotage-btn').onclick = () => {
+                    document.getElementById('qd-sabotage-config').classList.remove('hidden');
+                };
+                document.getElementById('qd-send-standard-sab-btn').onclick = () => commitReward('sabotage', targetSel.value, 'standard');
+                document.getElementById('qd-send-challenge-sab-btn').onclick = () => commitReward('sabotage', targetSel.value, 'challenge3s');
+            } else {
+                rewardBox.classList.add('hidden');
+                waitNote.classList.remove('hidden');
+                waitNote.textContent = `Waiting for ${recap.winner ? recap.winner.name : 'round winner'} to pick a reward and launch Round ${roundNum + 1}...`;
+            }
+        }
+
+        function renderQdFinalResults(room) {
+            stopQdStopwatch();
+            const standings = computeQuickDrawFinalStandings(room);
+            document.getElementById('qd-final-winner-title').textContent = standings[0]
+                ? `🏆 ${standings[0].name} Wins Quick Draw!`
+                : 'Quick Draw Complete';
+            const listEl = document.getElementById('qd-final-standings');
+            listEl.innerHTML = '';
+            standings.forEach((row, i) => {
+                const card = document.createElement('div');
+                card.style.cssText = 'background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.75rem 0.9rem;';
+                if (i === 0) card.style.borderColor = 'var(--accent-gold)';
+                const adjLabel = row.challengeAdjMs === 0 ? '0.00s' : (row.challengeAdjMs > 0 ? `+${formatQdMs(row.challengeAdjMs)}` : formatQdMs(row.challengeAdjMs));
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; margin-bottom:0.3rem;">
+                        <span style="color:${i === 0 ? 'var(--accent-gold)' : '#f8fafc'};">${i + 1}. ${row.name}</span>
+                        <span style="font-family:monospace; color:var(--accent-green); font-size:1.05rem;">${formatQdMs(row.finalTotalMs)}</span>
+                    </div>
+                    <div style="font-size:0.8rem; color:#94a3b8; line-height:1.45;">
+                        Raw: ${formatQdMs(row.rawMs)} • Penalties: +${formatQdMs(row.penaltyMs)} • −6s Bonuses (${row.bonusCount}): −${formatQdMs(row.bonusMs)} • Challenge/Gauntlet: ${adjLabel} • Correct: ${row.totalCorrect}
+                    </div>`;
+                listEl.appendChild(card);
+            });
+        }
+
+        function applyQuickDrawRoomState(room) {
+            dashboard.classList.add('hidden');
+            configScreen.classList.add('hidden');
+            versusConfigScreen.classList.add('hidden');
+            onlineLobbyScreen.classList.add('hidden');
+            gameContainer.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            homeBtn.classList.remove('hidden');
+
+            const scr = document.getElementById('quickdraw-screen');
+            scr.classList.remove('hidden');
+
+            const roundNum = Number(room.currentRound || 1);
+            const totalRounds = Number(room.qdTotalRounds || 3);
+            const rKey = String(roundNum);
+            const me = room.playersMap?.[vsMyPlayerId] || {};
+            document.getElementById('qd-header-meta').textContent = `Round ${roundNum} of ${totalRounds} • ${room.qdQuestionsPerRound || 10} Qs`;
+            document.getElementById('qd-shield-pill').classList.toggle('hidden', !me.qdShield);
+            const bnPill = document.getElementById('qd-bonus-pill');
+            if ((me.qdTimeBonusCount || 0) > 0) {
+                bnPill.textContent = `−${me.qdTimeBonusCount * 6}.0s Bonus`;
+                bnPill.classList.remove('hidden');
+            } else {
+                bnPill.classList.add('hidden');
+            }
+            renderQdPlayersBar(room);
+
+            const prePanel = document.getElementById('qd-preround-panel');
+            const playPanel = document.getElementById('qd-play-panel');
+            const waitPanel = document.getElementById('qd-waiting-panel');
+            const recapPanel = document.getElementById('qd-recap-panel');
+            const finalPanel = document.getElementById('qd-results-panel');
+
+            const phase = room.qdPhase || 'playing';
+            if (phase === 'gameover') {
+                restoreWaitingActivityPanelHome();
+                prePanel.classList.add('hidden');
+                playPanel.classList.add('hidden');
+                waitPanel.classList.add('hidden');
+                recapPanel.classList.add('hidden');
+                finalPanel.classList.remove('hidden');
+                renderQdFinalResults(room);
+                return;
+            }
+            if (phase === 'recap') {
+                stopQdStopwatch();
+                restoreWaitingActivityPanelHome();
+                prePanel.classList.add('hidden');
+                playPanel.classList.add('hidden');
+                waitPanel.classList.add('hidden');
+                finalPanel.classList.add('hidden');
+                recapPanel.classList.remove('hidden');
+                renderQdRecapAndRewards(room);
+                return;
+            }
+
+            // phase === 'playing'
+            recapPanel.classList.add('hidden');
+            finalPanel.classList.add('hidden');
+            const myRoundDone = Boolean(room.qdRoundsData?.[rKey]?.results?.[vsMyPlayerId]?.finished);
+            if (myRoundDone) {
+                stopQdStopwatch();
+                prePanel.classList.add('hidden');
+                playPanel.classList.add('hidden');
+                waitPanel.classList.remove('hidden');
+                const myPerQ = room.qdRoundsData[rKey].results[vsMyPlayerId].perQuestion || [];
+                const myTotal = myPerQ.reduce((s, x) => s + (Number(x.elapsedMs) || 0) + (Number(x.penaltyMs) || 0), 0);
+                document.getElementById('qd-waiting-summary').textContent = `Your Round ${roundNum} time: ${formatQdMs(myTotal)}. Waiting for other players to finish...`;
+                mountWaitingActivityIntoQd();
+                return;
+            }
+
+            waitPanel.classList.add('hidden');
+            restoreWaitingActivityPanelHome();
+
+            // Pre-round +3s Challenge prompt (takes priority)
+            if (me.qdChallengePending && !qdInGauntlet && qdActiveRoundKey !== rKey) {
+                playPanel.classList.add('hidden');
+                prePanel.classList.remove('hidden');
+                document.getElementById('qd-preround-title').textContent = '💣 +3.0s Challenge!';
+                document.getElementById('qd-preround-desc').textContent = 'An opponent challenged you! Accept +3.0s OR try a 4-Hard-Question Gauntlet (4/4 correct = −3.0s instead; 1 miss = +3.0s).';
+                document.getElementById('qd-challenge-buttons').classList.remove('hidden');
+                document.getElementById('qd-sab-cat-picker').classList.add('hidden');
+
+                document.getElementById('qd-accept-3s-btn').onclick = async () => {
+                    const nextPlayers = JSON.parse(JSON.stringify(room.playersMap || {}));
+                    nextPlayers[vsMyPlayerId].qdChallengePending = false;
+                    nextPlayers[vsMyPlayerId].qdChallengeAdjMs = (Number(nextPlayers[vsMyPlayerId].qdChallengeAdjMs) || 0) + QD_CHALLENGE_PENALTY_MS;
+                    prePanel.classList.add('hidden');
+                    await window.updateOnlineVersusRoom(vsRoomCode, { playersMap: nextPlayers });
+                };
+                document.getElementById('qd-start-gauntlet-btn').onclick = async () => {
+                    const cats = normalizeCategoriesArray(room.categories, room.category || 'all');
+                    qdGauntletQuestions = await buildQdQuestionBatch(cats, 'hard', 4);
+                    qdGauntletIdx = 0;
+                    qdGauntletState = { correctCount: 0 };
+                    qdInGauntlet = true;
+                    prePanel.classList.add('hidden');
+                    stepQdGauntlet(room);
+                };
+                return;
+            }
+
+            // Pre-round Standard Sabotage category picker
+            if (me.qdStandardSabotage && qdStandardSabAppliedForRound !== rKey && qdActiveRoundKey !== rKey) {
+                playPanel.classList.add('hidden');
+                prePanel.classList.remove('hidden');
+                document.getElementById('qd-preround-title').textContent = '💣 You Were Sabotaged!';
+                document.getElementById('qd-preround-desc').textContent = 'Pick the category for your first 2 Hard questions this round:';
+                document.getElementById('qd-challenge-buttons').classList.add('hidden');
+                document.getElementById('qd-sab-cat-picker').classList.remove('hidden');
+                document.getElementById('qd-lock-sab-cat-btn').onclick = () => {
+                    qdStandardSabCat = document.getElementById('qd-sab-cat-select').value || 'all';
+                    qdStandardSabAppliedForRound = rKey;
+                    prePanel.classList.add('hidden');
+                    startQdRoundPlay(room);
+                };
+                return;
+            }
+
+            prePanel.classList.add('hidden');
+            if (!qdInGauntlet && qdActiveRoundKey !== rKey && qdLocalCompletedRound !== rKey) {
+                startQdRoundPlay(room);
+            }
+        }
+
+        function stepQdGauntlet(room) {
+            const qObj = qdGauntletQuestions[qdGauntletIdx];
+            if (!qObj) {
+                qdInGauntlet = false;
+                return;
+            }
+            renderQdQuestion(qObj, `🔥 4-Q Hard Gauntlet (${qdGauntletIdx + 1}/4) — Untimed`, (btn, chosen) => {
+                const isCorrect = chosen === qObj.a;
+                const outcome = resolveQuickDrawGauntletStep(qdGauntletState, isCorrect);
+                qdGauntletState = { correctCount: outcome.correctCount };
+                const fb = document.getElementById('qd-feedback-text');
+                const optsEl = document.getElementById('qd-options-list');
+                if (isCorrect) {
+                    btn.classList.add('correct');
+                    fb.style.color = 'var(--accent-green)';
+                    fb.textContent = outcome.won ? '🎉 4/4! You earned −3.0s!' : `✓ Correct! (${outcome.correctCount}/4)`;
+                } else {
+                    btn.classList.add('wrong');
+                    optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
+                    fb.style.color = 'var(--accent-red)';
+                    fb.textContent = '✗ Missed! Gauntlet ended (+3.0s penalty applied).';
+                }
+                showQdSourceIfAvailable(qObj);
+                const nextBtn = document.getElementById('qd-next-btn');
+                nextBtn.textContent = outcome.done ? 'Start Round →' : 'Next Gauntlet Question →';
+                nextBtn.classList.remove('hidden');
+                nextBtn.onclick = async () => {
+                    if (outcome.done) {
+                        qdInGauntlet = false;
+                        const latest = latestOnlineRoomData || room;
+                        const nextPlayers = JSON.parse(JSON.stringify(latest.playersMap || {}));
+                        nextPlayers[vsMyPlayerId].qdChallengePending = false;
+                        nextPlayers[vsMyPlayerId].qdChallengeAdjMs = (Number(nextPlayers[vsMyPlayerId].qdChallengeAdjMs) || 0) + outcome.challengeAdjMsDelta;
+                        await window.updateOnlineVersusRoom(vsRoomCode, { playersMap: nextPlayers });
+                    } else {
+                        qdGauntletIdx++;
+                        stepQdGauntlet(latestOnlineRoomData || room);
+                    }
+                };
+            });
+        }
+
+        const qdHomeBtnEl = document.getElementById('qd-home-btn');
+        if (qdHomeBtnEl) qdHomeBtnEl.addEventListener('click', resetToDashboard);
+        const qdToggleSrcEl = document.getElementById('qd-toggle-source-btn');
+        if (qdToggleSrcEl) {
+            qdToggleSrcEl.addEventListener('click', () => {
+                const card = document.getElementById('qd-source-card');
+                if (!card) return;
+                const isHidden = card.classList.contains('hidden');
+                card.classList.toggle('hidden', !isHidden);
+                qdToggleSrcEl.textContent = isHidden ? 'Hide Source' : '📖 Source';
+            });
+        }
+
+
+        // ==========================================================
+        // TIME CRUNCH ENGINE (SOLO 20-QUESTION TIME TRIAL)
+        // ==========================================================
+        const TC_BEST_KEY = 'dj_trivia_time_crunch_best';
+        const TC_PENALTY_PER_MISS_MS = 3000;
+        const TC_SEQUENCE_COUNTS = { easy: 10, medium: 7, hard: 3 }; // Total = 20
+
+        function formatTcTime(ms) {
+            const secTotal = Math.max(0, Number(ms) || 0) / 1000;
+            if (secTotal >= 60) {
+                const m = Math.floor(secTotal / 60);
+                const s = (secTotal - m * 60).toFixed(2).padStart(5, '0');
+                return `${m}:${s}`;
+            }
+            return `${secTotal.toFixed(2)}s`;
+        }
+
+        function computeTimeCrunchTotal(rawElapsedMs, wrongCount) {
+            const raw = Math.max(0, Math.round(Number(rawElapsedMs) || 0));
+            const misses = Math.max(0, Math.floor(Number(wrongCount) || 0));
+            const penaltyMs = misses * TC_PENALTY_PER_MISS_MS;
+            return { rawElapsedMs: raw, wrongCount: misses, penaltyMs, totalTimeMs: raw + penaltyMs };
+        }
+
+        function sortTimeCrunchLeaderboard(entries) {
+            return [...(entries || [])].sort((a, b) => {
+                if (a.totalTimeMs !== b.totalTimeMs) return a.totalTimeMs - b.totalTimeMs;
+                const ac = Number(a.correctAnswers) || 0;
+                const bc = Number(b.correctAnswers) || 0;
+                if (ac !== bc) return bc - ac;
+                return (Number(a.tsMs) || 0) - (Number(b.tsMs) || 0);
+            });
+        }
+
+        function buildTimeCrunchSequence(easyPool, mediumPool, hardPool, shuffleFn) {
+            const shuf = typeof shuffleFn === 'function' ? shuffleFn : (a) => a.slice().sort(() => Math.random() - 0.5);
+            const buckets = {
+                easy: shuf(easyPool || []),
+                medium: shuf(mediumPool || []),
+                hard: shuf(hardPool || [])
+            };
+            const used = new Set();
+            const picked = [];
+            const takeFrom = (diff, want) => {
+                const out = [];
+                for (const q of buckets[diff]) {
+                    const key = String(q.q || '').trim().toLowerCase();
+                    if (!key || used.has(key)) continue;
+                    used.add(key);
+                    out.push({ ...q, difficulty: q.difficulty || diff });
+                    if (out.length >= want) break;
+                }
+                return out;
+            };
+            const wantOrder = [
+                ['easy', TC_SEQUENCE_COUNTS.easy],
+                ['medium', TC_SEQUENCE_COUNTS.medium],
+                ['hard', TC_SEQUENCE_COUNTS.hard]
+            ];
+            for (const [diff, want] of wantOrder) {
+                const got = takeFrom(diff, want);
+                picked.push(...got);
+                if (got.length < want) {
+                    const need = want - got.length;
+                    const fallbackOrder = ['easy', 'medium', 'hard'].filter(d => d !== diff);
+                    let rem = need;
+                    for (const fb of fallbackOrder) {
+                        if (rem <= 0) break;
+                        const extra = takeFrom(fb, rem);
+                        picked.push(...extra);
+                        rem -= extra.length;
+                    }
+                }
+            }
+            return picked.slice(0, 20);
+        }
+
+        function getTcLocalBestMap() {
+            try {
+                const raw = localStorage.getItem(TC_BEST_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveTcLocalBest(catKey, totalTimeMs, correctCount, bestStreak = 0, categoriesLabel = 'All Categories', categories = ['all']) {
+            const map = getTcLocalBestMap();
+            const prev = map[catKey];
+            const isNewBest = !prev || totalTimeMs < prev.totalTimeMs || (totalTimeMs === prev.totalTimeMs && correctCount > prev.correctCount);
+            if (isNewBest) {
+                map[catKey] = {
+                    totalTimeMs,
+                    correctCount,
+                    bestStreak,
+                    categoriesLabel,
+                    categories: Array.isArray(categories) ? [...categories] : [catKey],
+                    savedAt: Date.now()
+                };
+                try {
+                    localStorage.setItem(TC_BEST_KEY, JSON.stringify(map));
+                } catch (e) {}
+            }
+            return { isNewBest, best: map[catKey] };
+        }
+
+        let tcRaf = null;
+        let tcTimer = createActiveTimer();
+        let tcStartPerf = 0;
+        let tcQuestions = [];
+        let tcPerQ = [];
+        let tcIdx = 0;
+        let tcWrong = 0;
+        let tcCorrect = 0;
+        let tcCurrentStreak = 0;
+        let tcBestStreak = 0;
+        let tcAwaiting = false;
+        let tcCategoryKey = 'all';
+        let tcCategoriesArr = ['all'];
+
+        function stopTcStopwatch() {
+            if (tcRaf !== null) {
+                cancelAnimationFrame(tcRaf);
+                tcRaf = null;
+            }
+        }
+
+        function updateTcStopwatchDisplay(paused = false) {
+            const el = document.getElementById('tc-stopwatch');
+            if (!el) return;
+            const totals = computeTimeCrunchTotal(tcTimer.getElapsedMs(performance.now()), tcWrong);
+            el.textContent = paused ? `${formatTcTime(totals.totalTimeMs)} ⏸` : formatTcTime(totals.totalTimeMs);
+        }
+
+        function startTcStopwatch() {
+            stopTcStopwatch();
+            const tick = () => {
+                if (!tcTimer.running) return;
+                updateTcStopwatchDisplay(false);
+                tcRaf = requestAnimationFrame(tick);
+            };
+            tcRaf = requestAnimationFrame(tick);
+        }
+
+        function resetTimeCrunchUI() {
+            stopTcStopwatch();
+            tcTimer = createActiveTimer();
+            tcStartPerf = 0;
+            tcQuestions = [];
+            tcPerQ = [];
+            tcIdx = 0;
+            tcWrong = 0;
+            tcCorrect = 0;
+            tcCurrentStreak = 0;
+            tcBestStreak = 0;
+            tcAwaiting = false;
+            const scr = document.getElementById('timecrunch-screen');
+            if (scr) scr.classList.add('hidden');
+        }
+
+        function showTcSourceIfAvailable(qObj) {
+            const wrap = document.getElementById('tc-source-wrap');
+            const btn = document.getElementById('tc-toggle-source-btn');
+            const card = document.getElementById('tc-source-card');
+            const meta = document.getElementById('tc-source-meta');
+            const quote = document.getElementById('tc-source-quote');
+            if (!wrap || !btn || !card) return;
+            const src = qObj && qObj.source;
+            if (!src || !src.quote) {
+                wrap.classList.add('hidden');
+                card.classList.add('hidden');
+                return;
+            }
+            meta.textContent = `${src.handbook || "California Driver's Handbook (DL 600, rev. 6/2025)"}${src.section ? ' · ' + src.section : ''}${src.page ? ', p. ' + src.page : ''}`;
+            quote.textContent = `"${src.quote}"`;
+            card.classList.add('hidden');
+            btn.textContent = '📖 Source';
+            wrap.classList.remove('hidden');
+        }
+
+        async function startTimeCrunchSession(catsArr) {
+            tcCategoriesArr = normalizeCategoriesArray(catsArr, 'all');
+            tcCategoryKey = tcCategoriesArr.length === 1 ? tcCategoriesArr[0] : 'all';
+            await ensureCategoryBankLoaded(tcCategoriesArr);
+
+            let easyP = [], medP = [], hardP = [];
+            if (getCategorySource(tcCategoriesArr) === 'custom' && tcCategoriesArr.length === 1) {
+                easyP = customPools.easy || [];
+                medP = customPools.medium || [];
+                hardP = customPools.hard || [];
+            } else {
+                easyP = (activeQuestionPool || []).filter(q => q.difficulty === 'easy');
+                medP = (activeQuestionPool || []).filter(q => q.difficulty === 'medium');
+                hardP = (activeQuestionPool || []).filter(q => q.difficulty === 'hard');
+            }
+            tcQuestions = buildTimeCrunchSequence(easyP, medP, hardP, window.shuffleArray);
+            tcIdx = 0;
+            tcWrong = 0;
+            tcCorrect = 0;
+            tcCurrentStreak = 0;
+            tcBestStreak = 0;
+
+            dashboard.classList.add('hidden');
+            configScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            gameContainer.classList.add('hidden');
+            document.getElementById('quickdraw-screen').classList.add('hidden');
+            document.getElementById('timecrunch-screen').classList.remove('hidden');
+            document.getElementById('tc-results-panel').classList.add('hidden');
+            document.getElementById('tc-play-panel').classList.remove('hidden');
+            document.getElementById('tc-penalty-badge').classList.add('hidden');
+            homeBtn.classList.remove('hidden');
+
+            tcTimer = createActiveTimer();
+            tcPerQ = [];
+            tcStartPerf = performance.now();
+            renderTcQuestion();
+        }
+
+        function renderTcQuestion() {
+            if (tcIdx >= tcQuestions.length) {
+                finishTimeCrunchSession();
+                return;
+            }
+            const qObj = tcQuestions[tcIdx];
+            const diff = String(qObj.difficulty || 'easy').toLowerCase();
+            document.getElementById('tc-meta').textContent = `Question ${tcIdx + 1} of ${tcQuestions.length} • ${formatCategorySummary(tcCategoriesArr, 1)}`;
+            const badge = document.getElementById('tc-diff-badge');
+            badge.textContent = diff.charAt(0).toUpperCase() + diff.slice(1);
+            if (diff === 'hard') {
+                badge.style.background = 'rgba(239, 68, 68, 0.2)';
+                badge.style.color = '#fca5a5';
+                badge.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+            } else if (diff === 'medium') {
+                badge.style.background = 'rgba(245, 158, 11, 0.2)';
+                badge.style.color = 'var(--accent-gold)';
+                badge.style.borderColor = 'rgba(245, 158, 11, 0.5)';
+            } else {
+                badge.style.background = 'rgba(34, 197, 94, 0.18)';
+                badge.style.color = '#86efac';
+                badge.style.borderColor = 'rgba(34, 197, 94, 0.45)';
+            }
+
+            document.getElementById('tc-question-text').textContent = qObj.q || '';
+            const fb = document.getElementById('tc-feedback-text');
+            fb.textContent = '';
+            document.getElementById('tc-source-wrap').classList.add('hidden');
+            const nextBtn = document.getElementById('tc-next-btn');
+            nextBtn.classList.add('hidden');
+
+            const optsEl = document.getElementById('tc-options-list');
+            optsEl.innerHTML = '';
+            tcAwaiting = true;
+            tcTimer.startQuestion(performance.now());
+            startTcStopwatch();
+            const opts = Array.isArray(qObj.options) ? window.shuffleArray([...qObj.options]) : [];
+            opts.forEach(optText => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.textContent = optText;
+                btn.addEventListener('click', () => {
+                    if (!tcAwaiting) return;
+                    tcAwaiting = false;
+                    const qElapsedMs = tcTimer.stopAndAccumulate(performance.now());
+                    stopTcStopwatch();
+                    tcPerQ.push({ correct: optText === qObj.a, elapsedMs: qElapsedMs });
+                    optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
+                    if (optText === qObj.a) {
+                        btn.classList.add('correct');
+                        tcCorrect++;
+                        tcCurrentStreak++;
+                        if (tcCurrentStreak > tcBestStreak) tcBestStreak = tcCurrentStreak;
+                        fb.style.color = 'var(--accent-green)';
+                        fb.textContent = tcCurrentStreak > 1 ? `✓ Correct! (${tcCurrentStreak} streak)` : '✓ Correct!';
+                    } else {
+                        btn.classList.add('wrong');
+                        optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
+                        tcWrong++;
+                        tcCurrentStreak = 0;
+                        const penBadge = document.getElementById('tc-penalty-badge');
+                        penBadge.textContent = `+${(tcWrong * 3).toFixed(1)}s pen`;
+                        penBadge.classList.remove('hidden');
+                        fb.style.color = 'var(--accent-red)';
+                        fb.textContent = '✗ Wrong! +3.0s penalty';
+                        if (typeof recordDmvMissedQuestion === 'function') {
+                            recordDmvMissedQuestion(qObj, qObj.a);
+                        }
+                    }
+                    updateTcStopwatchDisplay(true);
+                    showTcSourceIfAvailable(qObj);
+                    nextBtn.textContent = (tcIdx + 1 >= tcQuestions.length) ? 'Finish Time Crunch →' : 'Next Question →';
+                    nextBtn.classList.remove('hidden');
+                    nextBtn.onclick = () => {
+                        tcIdx++;
+                        renderTcQuestion();
+                    };
+                });
+                optsEl.appendChild(btn);
+            });
+        }
+
+        async function finishTimeCrunchSession() {
+            const rawMs = tcTimer.rawElapsedMs;
+            tcTimer.stopAndAccumulate(performance.now());
+            stopTcStopwatch();
+            const totals = computeTimeCrunchTotal(rawMs, tcWrong);
+            document.getElementById('tc-stopwatch').textContent = formatTcTime(totals.totalTimeMs);
+            document.getElementById('tc-play-panel').classList.add('hidden');
+            document.getElementById('tc-results-panel').classList.remove('hidden');
+
+            document.getElementById('tc-final-time').textContent = formatTcTime(totals.totalTimeMs);
+            document.getElementById('tc-res-raw').textContent = formatTcTime(totals.rawElapsedMs);
+            document.getElementById('tc-res-pen').textContent = `${totals.wrongCount} × +3.0s = +${formatTcTime(totals.penaltyMs)}`;
+            document.getElementById('tc-res-total').textContent = formatTcTime(totals.totalTimeMs);
+            const tcCatsLabel = formatCategorySummary(tcCategoriesArr, 99) || 'All Categories';
+            const resCatEl = document.getElementById('tc-res-category');
+            if (resCatEl) resCatEl.textContent = tcCatsLabel;
+            document.getElementById('tc-res-correct').textContent = `${tcCorrect}/${tcQuestions.length}`;
+            const resStreakEl = document.getElementById('tc-res-streak');
+            if (resStreakEl) resStreakEl.textContent = `${tcBestStreak}`;
+
+            const { isNewBest, best } = saveTcLocalBest(tcCategoryKey, totals.totalTimeMs, tcCorrect, tcBestStreak, tcCatsLabel, tcCategoriesArr);
+            document.getElementById('tc-pb-badge').classList.toggle('hidden', !isNewBest);
+            document.getElementById('tc-res-best').textContent = best ? `${formatTcTime(best.totalTimeMs)} (${best.correctCount}/20 | Best Streak: ${best.bestStreak ?? 0} | ${best.categoriesLabel || tcCatsLabel})` : '—';
+
+            const lbStatus = document.getElementById('tc-lb-status');
+            lbStatus.textContent = 'Saving to Time Crunch leaderboard...';
+            const playerName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Anonymous';
+            const ok = typeof window.submitGlobalScore === 'function'
+                ? await window.submitGlobalScore(
+                    playerName,
+                    totals.totalTimeMs,
+                    tcBestStreak,
+                    'time_crunch',
+                    tcCategoryKey,
+                    tcQuestions.length,
+                    tcCorrect,
+                    {
+                        totalTimeMs: totals.totalTimeMs,
+                        rawElapsedMs: totals.rawElapsedMs,
+                        penaltyMs: totals.penaltyMs,
+                        wrongCount: totals.wrongCount,
+                        correctCount: tcCorrect,
+                        bestStreak: tcBestStreak,
+                        categoriesLabel: tcCatsLabel,
+                        categories: [...tcCategoriesArr]
+                    }
+                )
+                : false;
+            lbStatus.textContent = ok ? 'Saved to global Time Crunch leaderboard!' : 'Saved locally (unable to reach leaderboard right now).';
+        }
+
+        const tcHomeBtn = document.getElementById('tc-home-btn');
+        if (tcHomeBtn) tcHomeBtn.addEventListener('click', resetToDashboard);
+        const tcPlayAgainBtn = document.getElementById('tc-play-again-btn');
+        if (tcPlayAgainBtn) tcPlayAgainBtn.addEventListener('click', () => startTimeCrunchSession(tcCategoriesArr));
+        const tcViewLbBtn = document.getElementById('tc-view-lb-btn');
+        if (tcViewLbBtn) tcViewLbBtn.addEventListener('click', () => {
+            document.getElementById('timecrunch-screen').classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            const soloBtn = document.getElementById('lb-group-solo');
+            const vsBtn = document.getElementById('lb-group-versus');
+            const soloSel = document.getElementById('lb-solo-mode-filter');
+            const vsSel = document.getElementById('lb-versus-mode-filter');
+            const catSel = document.getElementById('lb-category-filter');
+            if (soloBtn) soloBtn.classList.add('active');
+            if (vsBtn) vsBtn.classList.remove('active');
+            if (soloSel) { soloSel.classList.remove('hidden'); soloSel.value = 'time_crunch'; }
+            if (vsSel) vsSel.classList.add('hidden');
+            if (catSel) catSel.value = tcCategoryKey;
+            if (typeof window.displayGlobalLeaderboard === 'function') {
+                window.displayGlobalLeaderboard('time_crunch', tcCategoryKey);
+            }
+        });
+        const tcToggleSrcBtn = document.getElementById('tc-toggle-source-btn');
+        if (tcToggleSrcBtn) tcToggleSrcBtn.addEventListener('click', () => {
+            const card = document.getElementById('tc-source-card');
+            if (!card) return;
+            const isHidden = card.classList.contains('hidden');
+            card.classList.toggle('hidden', !isHidden);
+            tcToggleSrcBtn.textContent = isHidden ? 'Hide Source' : '📖 Source';
+        });
+
         (function initGameGuideModal() {
             const openBtn = document.getElementById('open-game-guide-btn');
             const closeBtn = document.getElementById('close-game-guide-btn');
@@ -8407,6 +9979,370 @@
                 }
             });
         })();
-    </script>
+    
+        // =========================================================================
+        // ONLINE VERSUS QUICK TEXT & EMOTICONS (PRESET-ONLY, BOUNDED TO LAST 5)
+        // =========================================================================
+        const QT_AWAY_PRESETS = [
+            "BRB",
+            "Work got busy, sorry!",
+            "Gonna be a bit before my next turn",
+            "Taking a quick break",
+            "Back now!",
+            "Ready when you are",
+            "Driving, I'll play later!",
+            "Grabbing food, brb!",
+            "Checking in between things"
+        ];
+        const QT_BANTER_PRESETS = [
+            "You're crushing this!",
+            "Worst luck right now",
+            "Nice one!",
+            "So close!",
+            "Tough question!",
+            "Good game!",
+            "Pure guess, honestly",
+            "Brain is totally blank",
+            "How did you know that?!",
+            "Rematch after this!"
+        ];
+        const QT_FRIENDLY_PRESETS = [
+            "Hope you're having a good day!",
+            "Love you!",
+            "Miss you!",
+            "Good morning!",
+            "Good night!",
+            "Have a great shift!"
+        ];
+        const QT_REWARDS_PRESETS = [
+            "Why me?!",
+            "That was mean!",
+            "Not the sabotage!",
+            "Nice reward pick!",
+            "Good luck on the gauntlet!",
+            "Respect the shield!",
+            "I'm coming for revenge!",
+            "Blocked it!",
+            "That −6s is huge!",
+            "I'm on a streak!",
+            "Taking the +3s, I'm scared"
+        ];
+        const QT_REMATCH_PRESETS = [
+            "Wanna play another round after this?",
+            "Rematch?",
+            "Best 2 out of 3?",
+            "Run it back!",
+            "One more game?",
+            "Winner picks next category!"
+        ];
+        const QT_EMOTE_PRESETS = ["👍", "😂", "😭", "🔥", "😱", "🤔", "😅", "🎉", "👏", "🙏", "💀", "⏳", "❤️", "😈", "🛡️", "⚡", "🤝", "😴"];
+        const QT_MAX_MESSAGES = 5;
+        const QT_COOLDOWN_MS = 2000;
+
+        function isValidQuickPreset(text, isEmote) {
+            if (typeof text !== 'string' || !text.trim()) return false;
+            if (isEmote) return QT_EMOTE_PRESETS.includes(text);
+            return (
+                QT_AWAY_PRESETS.includes(text) ||
+                QT_BANTER_PRESETS.includes(text) ||
+                QT_FRIENDLY_PRESETS.includes(text) ||
+                QT_REWARDS_PRESETS.includes(text) ||
+                QT_REMATCH_PRESETS.includes(text)
+            );
+        }
+
+        function canSendQuickMessage(lastSentMs, nowMs, cooldownMs = QT_COOLDOWN_MS) {
+            const last = Number(lastSentMs) || 0;
+            const now = Number(nowMs) || 0;
+            if (last <= 0) return true;
+            return (now - last) >= cooldownMs;
+        }
+
+        function appendQuickMessage(existingList, entry, maxLen = QT_MAX_MESSAGES) {
+            if (!entry || !isValidQuickPreset(entry.text, Boolean(entry.isEmote))) {
+                throw new Error('Invalid quick text preset');
+            }
+            const base = Array.isArray(existingList) ? existingList.slice() : [];
+            const clean = {
+                id: String(entry.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+                from: String(entry.from || 'Player').slice(0, 32),
+                text: entry.text,
+                isEmote: Boolean(entry.isEmote),
+                ts: Number(entry.ts) || Date.now()
+            };
+            base.push(clean);
+            base.sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0));
+            return base.slice(-Math.max(1, Number(maxLen) || QT_MAX_MESSAGES));
+        }
+
+        function formatQuickMsgTime(ts) {
+            const d = new Date(Number(ts) || Date.now());
+            if (Number.isNaN(d.getTime())) return '';
+            return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        }
+
+        let qtLastSentAt = 0;
+        let qtLastSeenRoomCode = '';
+        let qtLastSeenMsgId = '';
+        let qtLastSeenMsgTs = 0;
+        let qtToastTimer = null;
+        let qtPopulated = false;
+
+        function populateQuickTextPresets() {
+            if (qtPopulated) return;
+            qtPopulated = true;
+            const mkPresetBtn = (label, isEmote) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = label;
+                btn.style.cssText = isEmote
+                    ? 'background:#1e293b;border:1px solid #334155;border-radius:8px;padding:0.35rem 0;font-size:1.15rem;cursor:pointer;'
+                    : 'background:#1e293b;border:1px solid #334155;color:#f8fafc;border-radius:999px;padding:0.32rem 0.65rem;font-size:0.78rem;font-weight:600;cursor:pointer;';
+                btn.addEventListener('click', () => sendQuickTextPreset(label, isEmote));
+                return btn;
+            };
+            const awayEl = document.getElementById('qt-away-list');
+            const banterEl = document.getElementById('qt-banter-list');
+            const friendlyEl = document.getElementById('qt-friendly-list');
+            const rewardsEl = document.getElementById('qt-rewards-list');
+            const rematchEl = document.getElementById('qt-rematch-list');
+            const emoteEl = document.getElementById('qt-emote-grid');
+            if (awayEl) QT_AWAY_PRESETS.forEach(p => awayEl.appendChild(mkPresetBtn(p, false)));
+            if (banterEl) QT_BANTER_PRESETS.forEach(p => banterEl.appendChild(mkPresetBtn(p, false)));
+            if (friendlyEl) QT_FRIENDLY_PRESETS.forEach(p => friendlyEl.appendChild(mkPresetBtn(p, false)));
+            if (rewardsEl) QT_REWARDS_PRESETS.forEach(p => rewardsEl.appendChild(mkPresetBtn(p, false)));
+            if (rematchEl) QT_REMATCH_PRESETS.forEach(p => rematchEl.appendChild(mkPresetBtn(p, false)));
+            if (emoteEl) QT_EMOTE_PRESETS.forEach(e => emoteEl.appendChild(mkPresetBtn(e, true)));
+
+            const toggleBtn = document.getElementById('qt-toggle-btn');
+            const pop = document.getElementById('qt-popover');
+            const closeBtn = document.getElementById('qt-close-btn');
+            if (toggleBtn && pop) {
+                toggleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    pop.classList.toggle('hidden');
+                });
+            }
+            if (closeBtn && pop) {
+                closeBtn.addEventListener('click', () => pop.classList.add('hidden'));
+            }
+        }
+
+        function showQuickTextToast(msg) {
+            const toast = document.getElementById('qt-toast');
+            if (!toast || !msg) return;
+            toast.textContent = msg.isEmote
+                ? `${msg.from}: ${msg.text}`
+                : `${msg.from}: "${msg.text}"`;
+            toast.classList.remove('hidden');
+            if (qtToastTimer) clearTimeout(qtToastTimer);
+            qtToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                qtToastTimer = null;
+            }, 3500);
+        }
+
+        function renderQuickTextRecent(list) {
+            const box = document.getElementById('qt-recent-list');
+            if (!box) return;
+            box.innerHTML = '';
+            const items = Array.isArray(list) ? list.slice(-QT_MAX_MESSAGES).reverse() : [];
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'color:#64748b;font-style:italic;';
+                empty.textContent = 'No quick messages yet.';
+                box.appendChild(empty);
+                return;
+            }
+            items.forEach(m => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;gap:0.45rem;background:#1e293b;border-radius:8px;padding:0.35rem 0.55rem;';
+                const left = document.createElement('span');
+                left.style.color = '#e2e8f0';
+                const sender = document.createElement('strong');
+                sender.style.color = 'var(--accent-gold)';
+                sender.textContent = `${m.from}: `;
+                left.appendChild(sender);
+                left.appendChild(document.createTextNode(m.text));
+                const right = document.createElement('span');
+                right.style.cssText = 'color:#94a3b8;font-size:0.7rem;white-space:nowrap;';
+                right.textContent = formatQuickMsgTime(m.ts);
+                row.appendChild(left);
+                row.appendChild(right);
+                box.appendChild(row);
+            });
+        }
+
+        function isOnlineVersusWidgetAllowed() {
+            if (!vsRoomCode) return false;
+            const onlineLobby = document.getElementById('online-lobby-screen');
+            const gameEl = document.getElementById('game-container');
+            const qdEl = document.getElementById('quickdraw-screen');
+            const resEl = document.getElementById('results-screen');
+            const inLobby = Boolean(onlineLobby && !onlineLobby.classList.contains('hidden'));
+            const inQd = Boolean(qdEl && !qdEl.classList.contains('hidden'));
+            const inGame = Boolean(gameEl && !gameEl.classList.contains('hidden') && (latestOnlineRoomData || String(currentMode || '').startsWith('versus_')));
+            const inRes = Boolean(resEl && !resEl.classList.contains('hidden') && latestOnlineRoomData);
+            return inLobby || inQd || inGame || inRes;
+        }
+
+        function syncQuickTextWidgetVisibility() {
+            populateQuickTextPresets();
+            const widget = document.getElementById('qt-widget');
+            if (!widget) return;
+            const show = isOnlineVersusWidgetAllowed();
+            widget.classList.toggle('hidden', !show);
+            if (!show) {
+                const pop = document.getElementById('qt-popover');
+                if (pop) pop.classList.add('hidden');
+            }
+        }
+
+        function syncQuickTextFromRoom(roomData) {
+            if (!roomData) return;
+            populateQuickTextPresets();
+            const list = Array.isArray(roomData.quickMessages) ? roomData.quickMessages : [];
+            renderQuickTextRecent(list);
+            const newest = list.length ? list[list.length - 1] : null;
+            if (qtLastSeenRoomCode !== vsRoomCode) {
+                qtLastSeenRoomCode = vsRoomCode;
+                qtLastSeenMsgId = newest ? String(newest.id || '') : '';
+                qtLastSeenMsgTs = newest ? (Number(newest.ts) || 0) : 0;
+                return;
+            }
+            if (newest) {
+                const nId = String(newest.id || '');
+                const nTs = Number(newest.ts) || 0;
+                if (nId !== qtLastSeenMsgId && nTs >= qtLastSeenMsgTs) {
+                    qtLastSeenMsgId = nId;
+                    qtLastSeenMsgTs = nTs;
+                    showQuickTextToast(newest);
+                }
+            }
+        }
+
+        async function sendQuickTextPreset(text, isEmote) {
+            if (!vsRoomCode || !isValidQuickPreset(text, isEmote)) return;
+            const now = Date.now();
+            const cdNote = document.getElementById('qt-cooldown-note');
+            if (!canSendQuickMessage(qtLastSentAt, now, QT_COOLDOWN_MS)) {
+                if (cdNote) cdNote.classList.remove('hidden');
+                return;
+            }
+            if (cdNote) cdNote.classList.add('hidden');
+            qtLastSentAt = now;
+            const me = (latestOnlineRoomData && latestOnlineRoomData.playersMap && vsMyPlayerId)
+                ? latestOnlineRoomData.playersMap[vsMyPlayerId]
+                : null;
+            const senderName = (me && me.name) || (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Player';
+            const existing = (latestOnlineRoomData && Array.isArray(latestOnlineRoomData.quickMessages))
+                ? latestOnlineRoomData.quickMessages
+                : [];
+            const nextList = appendQuickMessage(existing, {
+                id: `${now}_${Math.random().toString(36).slice(2, 7)}`,
+                from: senderName,
+                text,
+                isEmote: Boolean(isEmote),
+                ts: now
+            }, QT_MAX_MESSAGES);
+            try {
+                await window.updateOnlineVersusRoom(vsRoomCode, { quickMessages: nextList });
+            } catch (e) {
+                console.error('Quick text send failed:', e);
+            }
+        }
+
+        function resetQuickTextUI() {
+            qtLastSeenRoomCode = '';
+            qtLastSeenMsgId = '';
+            qtLastSeenMsgTs = 0;
+            if (qtToastTimer) {
+                clearTimeout(qtToastTimer);
+                qtToastTimer = null;
+            }
+            const toast = document.getElementById('qt-toast');
+            if (toast) toast.classList.add('hidden');
+            const pop = document.getElementById('qt-popover');
+            if (pop) pop.classList.add('hidden');
+            const widget = document.getElementById('qt-widget');
+            if (widget) widget.classList.add('hidden');
+            renderQuickTextRecent([]);
+        }
+
+        // Keep widget visibility synced cleanly across screen transitions (hidden on Solo / Local Versus / Home)
+        setTimeout(() => {
+            populateQuickTextPresets();
+            const obs = new MutationObserver(() => syncQuickTextWidgetVisibility());
+            ['online-lobby-screen', 'game-container', 'quickdraw-screen', 'results-screen', 'dashboard', 'timecrunch-screen'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+            });
+            syncQuickTextWidgetVisibility();
+        }, 0);
+
+        // =========================================================================
+        // NEW-PLAYER WELCOME / QUICK-START MODAL (LOCAL-ONLY dj_trivia_* KEY)
+        // =========================================================================
+        const WELCOME_DISMISSED_KEY = 'dj_trivia_welcome_dismissed';
+
+        function shouldShowWelcomeModal(storedName, dismissedFlag, isHomeVisible = true, hasOpenModal = false) {
+            if (!isHomeVisible || hasOpenModal) return false;
+            if (String(dismissedFlag || '') === '1') return false;
+            const trimmed = String(storedName || '').trim().toLowerCase();
+            const hasSavedName = trimmed.length > 0 && trimmed !== 'guest' && trimmed !== 'anonymous';
+            return !hasSavedName;
+        }
+
+        (function initWelcomeModal() {
+            const modal = document.getElementById('welcome-modal');
+            if (!modal) return;
+            const dontShowCb = document.getElementById('welcome-dont-show-cb');
+            const closeX = document.getElementById('welcome-close-x');
+            const goProfileBtn = document.getElementById('welcome-go-profile-btn');
+            const openOptionsBtn = document.getElementById('welcome-open-options-btn');
+            const startPlayingBtn = document.getElementById('welcome-start-playing-btn');
+
+            const closeWelcome = () => {
+                if (dontShowCb && dontShowCb.checked) {
+                    try { localStorage.setItem(WELCOME_DISMISSED_KEY, '1'); } catch (e) {}
+                }
+                modal.classList.add('hidden');
+            };
+
+            if (closeX) closeX.addEventListener('click', closeWelcome);
+            if (startPlayingBtn) startPlayingBtn.addEventListener('click', closeWelcome);
+            if (goProfileBtn) {
+                goProfileBtn.addEventListener('click', () => {
+                    closeWelcome();
+                    const pBtn = document.getElementById('profile-btn');
+                    if (pBtn) pBtn.click();
+                });
+            }
+            if (openOptionsBtn) {
+                openOptionsBtn.addEventListener('click', () => {
+                    closeWelcome();
+                    const oBtn = document.getElementById('options-btn');
+                    if (oBtn) oBtn.click();
+                });
+            }
+
+            setTimeout(() => {
+                const dash = document.getElementById('dashboard');
+                const isHomeVisible = Boolean(dash && !dash.classList.contains('hidden'));
+                const hasOpenModal = Array.from(document.querySelectorAll('.modal-overlay'))
+                    .some(el => el !== modal && !el.classList.contains('hidden'));
+                let storedName = '';
+                let dismissedFlag = '';
+                try {
+                    storedName = localStorage.getItem('dj_trivia_username') || '';
+                    dismissedFlag = localStorage.getItem(WELCOME_DISMISSED_KEY) || '';
+                } catch (e) {}
+                if (shouldShowWelcomeModal(storedName, dismissedFlag, isHomeVisible, hasOpenModal)) {
+                    if (dontShowCb) dontShowCb.checked = false;
+                    modal.classList.remove('hidden');
+                }
+            }, 150);
+        })();
+</script>
 </body>
 </html>

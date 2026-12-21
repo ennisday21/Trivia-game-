@@ -1349,6 +1349,436 @@
         "Red Ring of Death"
       ],
       "a": "Joy-Con Drift"
+    },
+    {
+      "q": "Which 2025 Nintendo Switch 2 exclusive stars Donkey Kong smashing his way through an underground world?",
+      "options": [
+        "Donkey Kong Country Returns HD",
+        "DK Jungle Beats",
+        "Banana Blast 64",
+        "Donkey Kong Bananza"
+      ],
+      "a": "Donkey Kong Bananza"
+    },
+    {
+      "q": "Which long-awaited Metroidvania sequel from Team Cherry finally released in September 2025?",
+      "options": [
+        "Ori and the Golden Forest",
+        "Dead Cells 2",
+        "Hollow Knight: Silksong",
+        "Blasphemous 3"
+      ],
+      "a": "Hollow Knight: Silksong"
+    },
+    {
+      "q": "Which Capcom monster-hunting action RPG released worldwide in February 2025?",
+      "options": [
+        "Street Fighter 6",
+        "Monster Hunter Stories 3",
+        "Dragon's Dogma 2",
+        "Monster Hunter Wilds"
+      ],
+      "a": "Monster Hunter Wilds"
+    },
+    {
+      "q": "In Minecraft, what basic tool is used to chop down trees and collect wooden logs faster?",
+      "options": [
+        "Pickaxe",
+        "Hoe",
+        "Shovel",
+        "Axe"
+      ],
+      "a": "Axe"
+    },
+    {
+      "q": "In Minecraft, what basic tool is required to mine stone, coal, and diamonds?",
+      "options": [
+        "Pickaxe",
+        "Axe",
+        "Shears",
+        "Sword"
+      ],
+      "a": "Pickaxe"
+    },
+    {
+      "q": "In Minecraft, what happens when a player eats food while their hunger bar is low?",
+      "options": [
+        "Their hunger bar refills so they can heal and sprint",
+        "They turn invisible",
+        "They jump twice as high",
+        "They summon a wolf"
+      ],
+      "a": "Their hunger bar refills so they can heal and sprint"
+    },
+    {
+      "q": "In Minecraft, what colorful ore is mined deep underground to craft the strongest classic gear before Netherite?",
+      "options": [
+        "Emerald",
+        "Copper",
+        "Lapis Lazuli",
+        "Diamond"
+      ],
+      "a": "Diamond"
+    },
+    {
+      "q": "In Fortnite, what flying vehicle drops all 100 players onto the island at the start of a match?",
+      "options": [
+        "Drop Helicopter",
+        "Battle Bus",
+        "Storm Plane",
+        "Sky Train"
+      ],
+      "a": "Battle Bus"
+    },
+    {
+      "q": "In Fortnite, what is the goal of a standard solo Battle Royale match?",
+      "options": [
+        "Be the last player standing",
+        "Build the tallest wooden tower",
+        "Score the most basketball dunks",
+        "Collect 50 gold coins first"
+      ],
+      "a": "Be the last player standing"
+    },
+    {
+      "q": "In Among Us, what do regular crewmates complete around the map while watching out for Impostors?",
+      "options": [
+        "Boss fights",
+        "Tasks",
+        "Quests",
+        "Races"
+      ],
+      "a": "Tasks"
+    },
+    {
+      "q": "In Among Us, what happens when a player hits the red Emergency Meeting button in the cafeteria?",
+      "options": [
+        "Everyone gathers to discuss and vote someone off",
+        "The lights turn off permanently",
+        "All Impostors reveal themselves",
+        "The spaceship lands immediately"
+      ],
+      "a": "Everyone gathers to discuss and vote someone off"
+    },
+    {
+      "q": "In Rocket League, how can players temporarily drive much faster across the soccer field?",
+      "options": [
+        "Collecting and using Boost pads",
+        "Driving backward",
+        "Pressing Pause",
+        "Honking the horn"
+      ],
+      "a": "Collecting and using Boost pads"
+    },
+    {
+      "q": "In Animal Crossing: New Horizons, what do players commonly sell at Nook's Cranny to earn Bells?",
+      "options": [
+        "Online trophies",
+        "Only rare diamonds",
+        "Real-world credit cards",
+        "Fish, bugs, fruit, and crafted items"
+      ],
+      "a": "Fish, bugs, fruit, and crafted items"
+    },
+    {
+      "q": "In Stardew Valley, what changes roughly every 28 in-game days and determines which crops can grow?",
+      "options": [
+        "The console region",
+        "The difficulty level",
+        "The season",
+        "The town mayor"
+      ],
+      "a": "The season"
+    },
+    {
+      "q": "What popular mobile augmented-reality game launched in 2016 had millions of players walking outdoors to catch Pokémon?",
+      "options": [
+        "Pokémon Café",
+        "Pokémon Sleep",
+        "Pokémon GO",
+        "Pokémon Unite"
+      ],
+      "a": "Pokémon GO"
+    },
+    {
+      "q": "Which iconic mobile game from 2009 had players slingshotting colorful birds at structures full of green pigs?",
+      "options": [
+        "Fruit Ninja",
+        "Jetpack Joyride",
+        "Cut the Rope",
+        "Angry Birds"
+      ],
+      "a": "Angry Birds"
+    },
+    {
+      "q": "Which classic 2012 mobile endless runner tasks players with dodging trains on subway tracks?",
+      "options": [
+        "Subway Surfers",
+        "Temple Run 2",
+        "Flappy Bird",
+        "Candy Crush Saga"
+      ],
+      "a": "Subway Surfers"
+    },
+    {
+      "q": "Which hit mobile match-three puzzle game launched in 2012 is famous for swapping colorful sweets?",
+      "options": [
+        "Candy Crush Saga",
+        "Wordle",
+        "Homescapes",
+        "Clash of Clans"
+      ],
+      "a": "Candy Crush Saga"
+    },
+    {
+      "q": "In Roblox, what do players use the platform to both play and create?",
+      "options": [
+        "Spreadsheets",
+        "Only official Nintendo titles",
+        "User-generated games and experiences",
+        "Live TV sports broadcasts"
+      ],
+      "a": "User-generated games and experiences"
+    },
+    {
+      "q": "Which popular digital storefront gives away free PC games regularly and operates Fortnite?",
+      "options": [
+        "Epic Games Store",
+        "Battle.net",
+        "Itch.io",
+        "Origin"
+      ],
+      "a": "Epic Games Store"
+    },
+    {
+      "q": "Which handheld Nintendo console launched in 2019 was a smaller, portable-only version of the Nintendo Switch?",
+      "options": [
+        "Wii U Mini",
+        "Nintendo Switch Lite",
+        "New Nintendo 3DS",
+        "Nintendo Switch OLED"
+      ],
+      "a": "Nintendo Switch Lite"
+    },
+    {
+      "q": "Which upgraded original Nintendo Switch released in 2021 featured a brighter 7-inch display and wider kickstand?",
+      "options": [
+        "Nintendo Switch XL",
+        "Nintendo Switch OLED",
+        "Nintendo Switch Pro",
+        "Nintendo Switch 2"
+      ],
+      "a": "Nintendo Switch OLED"
+    },
+    {
+      "q": "Which Microsoft console launched in November 2020 shaped like a tall matte-black tower?",
+      "options": [
+        "Xbox One X",
+        "Xbox 360",
+        "Xbox Series S",
+        "Xbox Series X"
+      ],
+      "a": "Xbox Series X"
+    },
+    {
+      "q": "Which Sony console released in November 2020 featured curved white side plates around a black center?",
+      "options": [
+        "PlayStation Portal",
+        "PlayStation 5",
+        "PlayStation 4 Pro",
+        "PlayStation 3"
+      ],
+      "a": "PlayStation 5"
+    },
+    {
+      "q": "What online multiplayer subscription service is required to play most paid games online on PlayStation 5?",
+      "options": [
+        "Xbox Game Pass",
+        "Nintendo Switch Online",
+        "EA Play",
+        "PlayStation Plus"
+      ],
+      "a": "PlayStation Plus"
+    },
+    {
+      "q": "What color is the glowing button or logo that powers on most Xbox controllers?",
+      "options": [
+        "Orange",
+        "Bright purple",
+        "Red",
+        "White (green in the Xbox 360 era)"
+      ],
+      "a": "White (green in the Xbox 360 era)"
+    },
+    {
+      "q": "Which modern Call of Duty free-to-play battle royale game launched in 2020?",
+      "options": [
+        "Call of Duty: Vanguard",
+        "Call of Duty: Warzone",
+        "Call of Duty: Ghosts",
+        "Call of Duty: Zombies"
+      ],
+      "a": "Call of Duty: Warzone"
+    },
+    {
+      "q": "In Valorant, how many players are on each team in a standard match?",
+      "options": [
+        "10",
+        "4",
+        "5",
+        "6"
+      ],
+      "a": "5"
+    },
+    {
+      "q": "In Apex Legends, how many players make up a standard squad?",
+      "options": [
+        "2",
+        "5",
+        "3",
+        "6"
+      ],
+      "a": "3"
+    },
+    {
+      "q": "In League of Legends, what is the main structure at the center of each base that teams try to destroy to win?",
+      "options": [
+        "Core Spire",
+        "Citadel",
+        "Beacon",
+        "Nexus"
+      ],
+      "a": "Nexus"
+    },
+    {
+      "q": "In Overwatch, what are the three primary hero roles players choose from?",
+      "options": [
+        "Sniper, Pilot, and Medic",
+        "Warrior, Mage, and Thief",
+        "Striker, Defender, and Goalie",
+        "Tank, Damage, and Support"
+      ],
+      "a": "Tank, Damage, and Support"
+    },
+    {
+      "q": "In The Legend of Zelda: Breath of the Wild, what allows Link to glide safely down from high cliffs?",
+      "options": [
+        "Rocket Pack",
+        "Broomstick",
+        "Paraglider",
+        "Wing Cap"
+      ],
+      "a": "Paraglider"
+    },
+    {
+      "q": "In The Legend of Zelda: Breath of the Wild, what frustrating mechanic happens to most swords and shields after heavy use?",
+      "options": [
+        "They break",
+        "They shrink",
+        "They turn into apples",
+        "They teleport away"
+      ],
+      "a": "They break"
+    },
+    {
+      "q": "In Mario Kart 8 Deluxe, what power-up item blasts the racer in first place regardless of how far ahead they are?",
+      "options": [
+        "Coin",
+        "Banana Peel",
+        "Spiny Shell (Blue Shell)",
+        "Green Shell"
+      ],
+      "a": "Spiny Shell (Blue Shell)"
+    },
+    {
+      "q": "In Super Smash Bros. Ultimate, how do players typically knock an opponent out to score a KO?",
+      "options": [
+        "Scoring three goals",
+        "Launching them past the stage blast zone boundaries",
+        "Depleting their hunger meter",
+        "Capturing their home flag"
+      ],
+      "a": "Launching them past the stage blast zone boundaries"
+    },
+    {
+      "q": "In Super Mario Odyssey, what does tossing Cappy onto certain enemies and objects let Mario do?",
+      "options": [
+        "Turn them into coins permanently",
+        "Summon Luigi",
+        "Capture and control them",
+        "Freeze time for 10 seconds"
+      ],
+      "a": "Capture and control them"
+    },
+    {
+      "q": "What game studio famous for Grand Theft Auto and Red Dead Redemption uses a bold yellow 'R' with a star logo?",
+      "options": [
+        "Bethesda",
+        "Ubisoft",
+        "Rockstar Games",
+        "Electronic Arts"
+      ],
+      "a": "Rockstar Games"
+    },
+    {
+      "q": "What 2018 PS4 game lets players swing across Manhattan between skyscrapers as Spider-Man?",
+      "options": [
+        "Infamous Second Son",
+        "Prototype",
+        "Arkham Knight",
+        "Marvel's Spider-Man"
+      ],
+      "a": "Marvel's Spider-Man"
+    },
+    {
+      "q": "Which 2020 PlayStation-exclusive sequel added Miles Morales as the playable lead Spider-Man in Harlem?",
+      "options": [
+        "Spider-Verse Origins",
+        "Marvel's Spider-Man: Miles Morales",
+        "Web of Shadows",
+        "Marvel's Spider-Man 2"
+      ],
+      "a": "Marvel's Spider-Man: Miles Morales"
+    },
+    {
+      "q": "Which 2023 PlayStation 5 game lets you switch between both Peter Parker and Miles Morales across an expanded New York City?",
+      "options": [
+        "Batman: Arkham World",
+        "Marvel's Spider-Man 2",
+        "Ultimate Spider-Man",
+        "Marvel's Wolverine"
+      ],
+      "a": "Marvel's Spider-Man 2"
+    },
+    {
+      "q": "In Red Dead Redemption 2, what primary animal do players ride to travel across the American frontier?",
+      "options": [
+        "Camels",
+        "Stagecoaches only",
+        "Motorcycles",
+        "Horses"
+      ],
+      "a": "Horses"
+    },
+    {
+      "q": "In Elden Ring and Dark Souls, what glowing checkpoint object lets players rest, refill healing flasks, and level up?",
+      "options": [
+        "Site of Grace / Bonfire",
+        "Save Crystal",
+        "Phone Booth",
+        "Checkered Flag"
+      ],
+      "a": "Site of Grace / Bonfire"
+    },
+    {
+      "q": "What widely watched annual video game awards show is hosted every December by Geoff Keighley?",
+      "options": [
+        "Golden Controller Show",
+        "The Game Awards",
+        "E3 Showcase",
+        "Summer Fest Finals"
+      ],
+      "a": "The Game Awards"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Dishonored"
       ],
       "a": "Dishonored"
+    },
+    {
+      "q": "Which long-awaited Metroid sequel developed by Retro Studios released on Nintendo Switch and Switch 2 in December 2025?",
+      "options": [
+        "Metroid Dread 2",
+        "Metroid Fusion Deluxe",
+        "Metroid Prime 4: Beyond",
+        "Metroid Prime Hunters 2"
+      ],
+      "a": "Metroid Prime 4: Beyond"
+    },
+    {
+      "q": "Which bounty hunter rival plays a central antagonistic role in Metroid Prime 4: Beyond?",
+      "options": [
+        "Kraid",
+        "Sylux",
+        "Dark Samus",
+        "Mother Brain"
+      ],
+      "a": "Sylux"
+    },
+    {
+      "q": "In Grand Theft Auto Online, what major business-style heist introduced in 2020 takes place on a private Caribbean island?",
+      "options": [
+        "The Pacific Standard Job",
+        "The Cayo Perico Heist",
+        "The Doomsday Heist",
+        "The Diamond Casino Heist"
+      ],
+      "a": "The Cayo Perico Heist"
+    },
+    {
+      "q": "In Minecraft, what material is stronger than diamond and crafted by upgrading diamond gear using templates?",
+      "options": [
+        "Obsidian",
+        "Quartzite",
+        "Netherite",
+        "Titanium"
+      ],
+      "a": "Netherite"
+    },
+    {
+      "q": "In Minecraft, what friendly mob can players tame by feeding it bones?",
+      "options": [
+        "Fox",
+        "Parrot",
+        "Wolf",
+        "Cat"
+      ],
+      "a": "Wolf"
+    },
+    {
+      "q": "In Minecraft, what friendly mob scares away Creepers when kept nearby?",
+      "options": [
+        "Wolf",
+        "Horse",
+        "Cat",
+        "Sheep"
+      ],
+      "a": "Cat"
+    },
+    {
+      "q": "In Fortnite, what classic game mode lets players fight without building structures?",
+      "options": [
+        "Classic Arena",
+        "Pure Combat",
+        "No Shield",
+        "Zero Build"
+      ],
+      "a": "Zero Build"
+    },
+    {
+      "q": "In what year did Epic Games make the building-free 'Zero Build' mode permanent in Fortnite?",
+      "options": [
+        "2020",
+        "2024",
+        "2022",
+        "2018"
+      ],
+      "a": "2022"
+    },
+    {
+      "q": "Which 2018 game by Santa Monica Studio reinvented God of War around Norse mythology instead of Greek mythology?",
+      "options": [
+        "God of War III",
+        "God of War: Ghost of Sparta",
+        "God of War (2018)",
+        "God of War: Ascension"
+      ],
+      "a": "God of War (2018)"
+    },
+    {
+      "q": "Which 2022 sequel concludes the Norse saga of Kratos and Atreus?",
+      "options": [
+        "God of War: Jotunheim",
+        "God of War: Olympus",
+        "God of War: Valhalla",
+        "God of War Ragnarök"
+      ],
+      "a": "God of War Ragnarök"
+    },
+    {
+      "q": "Which 2020 PS4 hit by Sucker Punch Productions is set during the first Mongol invasion of Japan in 1274?",
+      "options": [
+        "Ghost of Tsushima",
+        "Nioh 2",
+        "Sekiro: Shadows Die Twice",
+        "Rise of the Ronin"
+      ],
+      "a": "Ghost of Tsushima"
+    },
+    {
+      "q": "Which 2019 Star Wars action-adventure game by Respawn Entertainment stars Jedi survivor Cal Kestis?",
+      "options": [
+        "Star Wars Jedi: Fallen Order",
+        "Star Wars Battlefront II",
+        "Knights of the Old Republic",
+        "Star Wars Outlaws"
+      ],
+      "a": "Star Wars Jedi: Fallen Order"
+    },
+    {
+      "q": "What was the name of the 2023 sequel to Star Wars Jedi: Fallen Order?",
+      "options": [
+        "Star Wars Jedi: Survivor",
+        "Star Wars Jedi: Eclipse",
+        "Star Wars Jedi: Exile",
+        "Star Wars Jedi: Rebellion"
+      ],
+      "a": "Star Wars Jedi: Survivor"
+    },
+    {
+      "q": "Which 2016 tactical hero shooter by Blizzard featured Tracer, Mercy, Reinhardt, and D.Va?",
+      "options": [
+        "Paladins",
+        "Battleborn",
+        "Overwatch",
+        "Team Fortress 2"
+      ],
+      "a": "Overwatch"
+    },
+    {
+      "q": "Which popular 2022 free-to-play shooter by Blizzard shifted Overwatch matches from 6v6 down to 5v5 at launch?",
+      "options": [
+        "Overwatch 2",
+        "Marvel Rivals",
+        "Valorant",
+        "Apex Legends"
+      ],
+      "a": "Overwatch 2"
+    },
+    {
+      "q": "Which acclaimed 2015 open-world action RPG by CD Projekt Red adapts Andrzej Sapkowski's fantasy novels?",
+      "options": [
+        "Skyrim",
+        "The Witcher 3: Wild Hunt",
+        "Kingdom Come: Deliverance",
+        "Dragon Age: Inquisition"
+      ],
+      "a": "The Witcher 3: Wild Hunt"
+    },
+    {
+      "q": "Which 2022 indie roguelike hit features auto-attacking pixel graphics where you fight endless waves of monsters for 30 minutes?",
+      "options": [
+        "Vampire Survivors",
+        "Dead Cells",
+        "Hades",
+        "Slay the Spire"
+      ],
+      "a": "Vampire Survivors"
+    },
+    {
+      "q": "Which 2019 roguelike deckbuilder by Mega Crit helped spark the modern roguelike card-game boom?",
+      "options": [
+        "Slay the Spire",
+        "Hearthstone",
+        "Inscryption",
+        "Balatro"
+      ],
+      "a": "Slay the Spire"
+    },
+    {
+      "q": "Which 2024 indie sensation known as 'Pokémon with guns' sold millions on Steam and Xbox?",
+      "options": [
+        "Coromon",
+        "Temtem",
+        "Cassette Beasts",
+        "Palworld"
+      ],
+      "a": "Palworld"
+    },
+    {
+      "q": "Which 2024 cooperative third-person shooter by Arrowhead Game Studios tasks players with defending Super Earth from bugs and automatons?",
+      "options": [
+        "Destiny 2",
+        "Starship Troopers: Extermination",
+        "Deep Rock Galactic",
+        "Helldivers 2"
+      ],
+      "a": "Helldivers 2"
+    },
+    {
+      "q": "Which 2014 sci-fi online shooter by Bungie introduced Guardians, Ghosts, and the Traveler?",
+      "options": [
+        "Destiny",
+        "Warframe",
+        "Anthem",
+        "Mass Effect: Andromeda"
+      ],
+      "a": "Destiny"
+    },
+    {
+      "q": "Which 2018 racing game by Playground Games lets players drive open-world across a stylized version of Great Britain?",
+      "options": [
+        "The Crew 2",
+        "Gran Turismo Sport",
+        "Forza Horizon 5",
+        "Forza Horizon 4"
+      ],
+      "a": "Forza Horizon 4"
+    },
+    {
+      "q": "Which country serves as the open-world setting of Forza Horizon 5 (2021)?",
+      "options": [
+        "Japan",
+        "Mexico",
+        "Italy",
+        "Australia"
+      ],
+      "a": "Mexico"
+    },
+    {
+      "q": "Which 2016 cooperative chaotic cooking game by Ghost Town Games asks players to prepare orders in shifting kitchens?",
+      "options": [
+        "Moving Out",
+        "PlateUp!",
+        "Unravel Two",
+        "Overcooked!"
+      ],
+      "a": "Overcooked!"
+    },
+    {
+      "q": "Which 2020 PlayStation 5 pre-installed pack-in platformer introduced players to the DualSense controller's haptics?",
+      "options": [
+        "Astro Bot",
+        "Sackboy: A Big Adventure",
+        "Astro's Playroom",
+        "Bugsnax"
+      ],
+      "a": "Astro's Playroom"
+    },
+    {
+      "q": "Which 2007 PlayStation 3 action-adventure debut introduced treasure hunter Nathan Drake?",
+      "options": [
+        "Uncharted: Drake's Fortune",
+        "God of War II",
+        "Tomb Raider: Legend",
+        "Prince of Persia"
+      ],
+      "a": "Uncharted: Drake's Fortune"
+    },
+    {
+      "q": "Which 2016 entry in the Uncharted series gave Nathan Drake's story its subtitle 'A Thief's End'?",
+      "options": [
+        "Uncharted: The Lost Legacy",
+        "Uncharted 2",
+        "Uncharted 4",
+        "Uncharted 3"
+      ],
+      "a": "Uncharted 4"
+    },
+    {
+      "q": "Which 2017 action-adventure game by Guerrilla Games introduced giant animal-like machines such as Tallnecks and Thunderjaws?",
+      "options": [
+        "Ark: Survival Evolved",
+        "NieR: Automata",
+        "Horizon Zero Dawn",
+        "Monster Hunter: World"
+      ],
+      "a": "Horizon Zero Dawn"
+    },
+    {
+      "q": "In Horizon Forbidden West (2022), which real-world US region serves as the ruined frontier setting?",
+      "options": [
+        "The American West (Nevada, Utah, and California)",
+        "The Deep South (Florida and Louisiana)",
+        "The Northeast (New York and Boston)",
+        "Alaska"
+      ],
+      "a": "The American West (Nevada, Utah, and California)"
+    },
+    {
+      "q": "Which 2015 Nintendo Wii U shooter became one of Nintendo's biggest new modern multiplayer franchises?",
+      "options": [
+        "Pikmin 3",
+        "Splatoon",
+        "Xenoblade Chronicles X",
+        "ARMS"
+      ],
+      "a": "Splatoon"
+    },
+    {
+      "q": "Which 2015 Xbox/PC/Switch RPG by Toby Fox tracks choices across Pacifist, Neutral, and Genocide routes?",
+      "options": [
+        "OMORI",
+        "Deltarune",
+        "Undertale",
+        "EarthBound"
+      ],
+      "a": "Undertale"
+    },
+    {
+      "q": "Which 2021 free-to-play sequel/companion game by Toby Fox follows Kris, Susie, and Ralsei inside the Dark World?",
+      "options": [
+        "Deltarune",
+        "Undertale 2",
+        "Celeste 2",
+        "Hollow Knight"
+      ],
+      "a": "Deltarune"
+    },
+    {
+      "q": "Which 2018 Xbox/PC pirate adventure by Rare lets crews sail galleons together across a shared ocean?",
+      "options": [
+        "Assassin's Creed IV",
+        "Raft",
+        "Skull and Bones",
+        "Sea of Thieves"
+      ],
+      "a": "Sea of Thieves"
+    },
+    {
+      "q": "Which 2019 narrative mystery game won awards for its disco-inspired writing and Detective Harrier Du Bois?",
+      "options": [
+        "Kentucky Route Zero",
+        "Return of the Obra Dinn",
+        "Pentiment",
+        "Disco Elysium"
+      ],
+      "a": "Disco Elysium"
+    },
+    {
+      "q": "What common term describes a downloadable fix released after a game's launch to repair bugs or adjust balance?",
+      "options": [
+        "Speedrun",
+        "Patch (Update / Hotfix)",
+        "Mod Pack",
+        "DLC Expansion"
+      ],
+      "a": "Patch (Update / Hotfix)"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Warden"
       ],
       "a": "The Wither"
+    },
+    {
+      "q": "In modern gaming, what does the acronym 'DLC' stand for?",
+      "options": [
+        "Digital License Code",
+        "Dual-Layer Cartridge",
+        "Disc Load Cache",
+        "Downloadable Content"
+      ],
+      "a": "Downloadable Content"
+    },
+    {
+      "q": "What does the common online gaming term 'NPC' stand for?",
+      "options": [
+        "New Party Class",
+        "Next Player Console",
+        "Non-Playable Character",
+        "Network Packet Controller"
+      ],
+      "a": "Non-Playable Character"
+    },
+    {
+      "q": "In modern multiplayer games, what does 'crossplay' allow players to do?",
+      "options": [
+        "Play two different games on the same screen at once",
+        "Transfer physical discs between brands",
+        "Play together online across different consoles or PC platforms",
+        "Play offline without an internet connection"
+      ],
+      "a": "Play together online across different consoles or PC platforms"
+    },
+    {
+      "q": "What does 'FPS' mean when people talk about how smooth a modern video game looks on screen?",
+      "options": [
+        "First-Person Shooter",
+        "Full Picture Scale",
+        "Frames Per Second",
+        "Fast Pixel Sync"
+      ],
+      "a": "Frames Per Second"
+    },
+    {
+      "q": "In modern gaming, what does a '60 FPS' game usually feel like compared to a '30 FPS' game?",
+      "options": [
+        "Longer loading screens",
+        "Darker colors and sharper shadows",
+        "Twice as loud through TV speakers",
+        "Noticeably smoother motion and quicker visual response"
+      ],
+      "a": "Noticeably smoother motion and quicker visual response"
+    },
+    {
+      "q": "Why do modern consoles like the PlayStation 5 and Xbox Series X use SSDs instead of older spinning hard drives?",
+      "options": [
+        "SSDs hold more DVDs inside the slot",
+        "SSDs load games and open-world areas dramatically faster",
+        "SSDs make wireless controllers charge faster",
+        "SSDs keep the console completely silent without a fan"
+      ],
+      "a": "SSDs load games and open-world areas dramatically faster"
+    },
+    {
+      "q": "What does the common gaming term 'PvE' stand for?",
+      "options": [
+        "Player versus Everyone",
+        "Player versus Environment",
+        "Playable Virtual Edition",
+        "Point Value Engine"
+      ],
+      "a": "Player versus Environment"
+    },
+    {
+      "q": "What does the common gaming term 'PvP' stand for?",
+      "options": [
+        "Party versus Party",
+        "Player versus Player",
+        "Pause versus Play",
+        "Pixel versus Polygon"
+      ],
+      "a": "Player versus Player"
+    },
+    {
+      "q": "In modern online games, what is a 'Battle Pass'?",
+      "options": [
+        "A lifetime ticket to free console hardware",
+        "An adapter that connects four controllers",
+        "A code that skips the final boss in story mode",
+        "A seasonal progression track that unlocks cosmetic rewards as you play"
+      ],
+      "a": "A seasonal progression track that unlocks cosmetic rewards as you play"
+    },
+    {
+      "q": "In live-service games like Fortnite, what does it mean when an item is described as 'cosmetic only'?",
+      "options": [
+        "It makes weapons do double damage",
+        "It only works on Halloween",
+        "It disappears after one match",
+        "It changes how you look without giving a gameplay advantage"
+      ],
+      "a": "It changes how you look without giving a gameplay advantage"
+    },
+    {
+      "q": "What common multiplayer issue is referred to as 'lag' or 'high ping'?",
+      "options": [
+        "A cracked TV screen",
+        "Running out of storage space",
+        "A dead controller battery",
+        "A noticeable delay between your button press and what happens in the game"
+      ],
+      "a": "A noticeable delay between your button press and what happens in the game"
+    },
+    {
+      "q": "In modern video games, what is a 'speedrun'?",
+      "options": [
+        "Playing exclusively on Easy difficulty",
+        "Streaming a game without sound",
+        "Trying to finish a game as quickly as possible",
+        "Running a character around the map for 24 hours"
+      ],
+      "a": "Trying to finish a game as quickly as possible"
+    },
+    {
+      "q": "What is the difference between a video game 'remaster' and a 'remake'?",
+      "options": [
+        "There is no difference between the two terms",
+        "A remaster removes multiplayer modes",
+        "A remake only changes the box art",
+        "A remaster upgrades visuals/performance of the original, while a remake rebuilds the game from the ground up"
+      ],
+      "a": "A remaster upgrades visuals/performance of the original, while a remake rebuilds the game from the ground up"
+    },
+    {
+      "q": "What does the term 'indie game' usually mean?",
+      "options": [
+        "A game developed by an independent studio without a major publisher funding it",
+        "A game that takes under one hour to finish",
+        "A game set exclusively in India",
+        "A game that only runs on mobile phones"
+      ],
+      "a": "A game developed by an independent studio without a major publisher funding it"
+    },
+    {
+      "q": "In gaming, what does 'Early Access' mean on platforms like Steam?",
+      "options": [
+        "Receiving the final sealed disc one month before launch",
+        "Getting a free refund after beating the story",
+        "Buying and playing an unfinished game while developers keep updating it toward full release",
+        "Unlocking the hardest difficulty immediately"
+      ],
+      "a": "Buying and playing an unfinished game while developers keep updating it toward full release"
+    },
+    {
+      "q": "What does the popular gaming acronym 'AFK' stand for?",
+      "options": [
+        "Always Fighting Kings",
+        "Away From Keyboard",
+        "Auto-Fire Key",
+        "Arcade Mode Kill"
+      ],
+      "a": "Away From Keyboard"
+    },
+    {
+      "q": "What does 'GG' mean when players type it in chat at the end of an online match?",
+      "options": [
+        "Game Glitch",
+        "Great Graphics",
+        "Good Game",
+        "Get Going"
+      ],
+      "a": "Good Game"
+    },
+    {
+      "q": "Why do many modern games include a 'Performance Mode' and a 'Quality/Fidelity Mode' on consoles?",
+      "options": [
+        "To switch between single-player and co-op",
+        "To mute online voice chat",
+        "To lower controller vibration",
+        "To let players choose between smoother frame rates or sharper resolution and lighting"
+      ],
+      "a": "To let players choose between smoother frame rates or sharper resolution and lighting"
+    },
+    {
+      "q": "What modern console feature lets you switch almost instantly between several suspended games without restarting from the title screen?",
+      "options": [
+        "Safe Mode",
+        "Cloud Stream",
+        "Quick Resume (Xbox Series X|S)",
+        "Disk Swap"
+      ],
+      "a": "Quick Resume (Xbox Series X|S)"
+    },
+    {
+      "q": "What does 'ray tracing' primarily improve in modern video game graphics?",
+      "options": [
+        "Louder surround sound",
+        "More realistic lighting, reflections, and shadows",
+        "Faster matchmaking times",
+        "Longer controller battery life"
+      ],
+      "a": "More realistic lighting, reflections, and shadows"
+    },
+    {
+      "q": "In modern video games, what is a 'Soulslike' game generally known for?",
+      "options": [
+        "Challenging combat, stamina management, and dropping currency on death",
+        "Strict time limits to solve word puzzles",
+        "Turning classic board games into TV shows",
+        "Relaxing farming with no enemies"
+      ],
+      "a": "Challenging combat, stamina management, and dropping currency on death"
+    },
+    {
+      "q": "Why does the ESRB put ratings like 'E', 'T', and 'M' on video game boxes in North America?",
+      "options": [
+        "To show how many players can play online",
+        "To rank how high a game scored in reviews",
+        "To indicate the game's physical disc size",
+        "To inform parents and buyers about age appropriateness and content"
+      ],
+      "a": "To inform parents and buyers about age appropriateness and content"
     }
   ]
 }

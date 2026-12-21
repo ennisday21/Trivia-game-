@@ -1349,6 +1349,436 @@
         "Index"
       ],
       "a": "Foreword"
+    },
+    {
+      "q": "Which ceiling in Vatican City did Michelangelo famously paint lying on scaffolding?",
+      "options": [
+        "St. Peter's Basilica",
+        "The Sistine Chapel",
+        "The Pantheon",
+        "The Borghese Gallery"
+      ],
+      "a": "The Sistine Chapel"
+    },
+    {
+      "q": "Which primary colors do you mix together to make purple?",
+      "options": [
+        "Red and yellow",
+        "Blue and yellow",
+        "Red and blue",
+        "Red and green"
+      ],
+      "a": "Red and blue"
+    },
+    {
+      "q": "In which city would you find the famous Louvre Museum?",
+      "options": [
+        "Rome",
+        "London",
+        "Paris",
+        "Madrid"
+      ],
+      "a": "Paris"
+    },
+    {
+      "q": "Which wooden toy crafted by Geppetto dreams of becoming a real boy?",
+      "options": [
+        "Pinocchio",
+        "Geppetto",
+        "Jiminy",
+        "Raggedy Andy"
+      ],
+      "a": "Pinocchio"
+    },
+    {
+      "q": "Which classic ballet tells the story of Clara and a prince on Christmas Eve?",
+      "options": [
+        "Swan Lake",
+        "The Nutcracker",
+        "Sleeping Beauty",
+        "Giselle"
+      ],
+      "a": "The Nutcracker"
+    },
+    {
+      "q": "Who wrote the classic Gothic novel 'Frankenstein'?",
+      "options": [
+        "Bram Stoker",
+        "Mary Shelley",
+        "Jane Austen",
+        "Emily Bronte"
+      ],
+      "a": "Mary Shelley"
+    },
+    {
+      "q": "What kind of flower is the subject of a famous series of paintings by Vincent van Gogh?",
+      "options": [
+        "Roses",
+        "Tulips",
+        "Sunflowers",
+        "Daffodils"
+      ],
+      "a": "Sunflowers"
+    },
+    {
+      "q": "Which famous comic strip features a Beagle named Snoopy and a boy named Charlie Brown?",
+      "options": [
+        "Garfield",
+        "Peanuts",
+        "Calvin and Hobbes",
+        "Dilbert"
+      ],
+      "a": "Peanuts"
+    },
+    {
+      "q": "Which ancient wonder of the world is the only one still standing today?",
+      "options": [
+        "Hanging Gardens of Babylon",
+        "Great Pyramid of Giza",
+        "Colossus of Rhodes",
+        "Temple of Artemis"
+      ],
+      "a": "Great Pyramid of Giza"
+    },
+    {
+      "q": "Which musical instrument has 88 black and white keys?",
+      "options": [
+        "Harpsichord",
+        "Accordion",
+        "Piano",
+        "Synthesizer"
+      ],
+      "a": "Piano"
+    },
+    {
+      "q": "In 'The Wizard of Oz', what color are Dorothy's famous shoes in the 1939 movie?",
+      "options": [
+        "Silver",
+        "Gold",
+        "Ruby red",
+        "Emerald green"
+      ],
+      "a": "Ruby red"
+    },
+    {
+      "q": "Which fairy tale princess has hair so long a prince climbs it to reach her tower?",
+      "options": [
+        "Cinderella",
+        "Aurora",
+        "Snow White",
+        "Rapunzel"
+      ],
+      "a": "Rapunzel"
+    },
+    {
+      "q": "Who wrote the bestselling 'Harry Potter' book series?",
+      "options": [
+        "Suzanne Collins",
+        "J. K. Rowling",
+        "Rick Riordan",
+        "Roald Dahl"
+      ],
+      "a": "J. K. Rowling"
+    },
+    {
+      "q": "Which famous statue in New York Harbor holds a torch in her right hand?",
+      "options": [
+        "Venus de Milo",
+        "Christ the Redeemer",
+        "Statue of Liberty",
+        "The Thinker"
+      ],
+      "a": "Statue of Liberty"
+    },
+    {
+      "q": "In art, what is a painting of a bowl of fruit or flowers on a table typically called?",
+      "options": [
+        "Portrait",
+        "Seascape",
+        "Still life",
+        "Mural"
+      ],
+      "a": "Still life"
+    },
+    {
+      "q": "Which author created the fictional detective Sherlock Holmes?",
+      "options": [
+        "Agatha Christie",
+        "Arthur Conan Doyle",
+        "Edgar Allan Poe",
+        "Ian Fleming"
+      ],
+      "a": "Arthur Conan Doyle"
+    },
+    {
+      "q": "What is the name of the famous opera house in Australia shaped like white sails?",
+      "options": [
+        "Melbourne Opera House",
+        "Sydney Opera House",
+        "Brisbane Lyric Theatre",
+        "Perth Concert Hall"
+      ],
+      "a": "Sydney Opera House"
+    },
+    {
+      "q": "Which Shakespeare tragedy features a ghostly king and the line 'To be, or not to be'?",
+      "options": [
+        "Othello",
+        "King Lear",
+        "Macbeth",
+        "Hamlet"
+      ],
+      "a": "Hamlet"
+    },
+    {
+      "q": "Which American pop artist painted brightly colored Campbell's Soup Cans?",
+      "options": [
+        "Roy Lichtenstein",
+        "Andy Warhol",
+        "Keith Haring",
+        "Jasper Johns"
+      ],
+      "a": "Andy Warhol"
+    },
+    {
+      "q": "In photography, what device controls how long light hits the camera sensor or film?",
+      "options": [
+        "Tripod",
+        "Shutter",
+        "Lens hood",
+        "Viewfinder"
+      ],
+      "a": "Shutter"
+    },
+    {
+      "q": "Which type of Japanese poem traditionally has three lines with 5, 7, and 5 syllables?",
+      "options": [
+        "Sonnet",
+        "Limerick",
+        "Haiku",
+        "Ode"
+      ],
+      "a": "Haiku"
+    },
+    {
+      "q": "Which famous novel begins with the sentence 'It was the best of times, it was the worst of times'?",
+      "options": [
+        "Oliver Twist",
+        "Great Expectations",
+        "A Tale of Two Cities",
+        "David Copperfield"
+      ],
+      "a": "A Tale of Two Cities"
+    },
+    {
+      "q": "Which sculptor created the bronze statue 'The Thinker'?",
+      "options": [
+        "Donatello",
+        "Auguste Rodin",
+        "Alberto Giacometti",
+        "Jeff Koons"
+      ],
+      "a": "Auguste Rodin"
+    },
+    {
+      "q": "Which famous Spanish architect designed the towering Sagrada Familia basilica in Barcelona?",
+      "options": [
+        "Santiago Calatrava",
+        "Antoni Gaudi",
+        "Rafael Moneo",
+        "Ricardo Bofill"
+      ],
+      "a": "Antoni Gaudi"
+    },
+    {
+      "q": "What is the term for a large painting created directly on a wall or ceiling?",
+      "options": [
+        "Woodcut",
+        "Mural",
+        "Etching",
+        "Lithograph"
+      ],
+      "a": "Mural"
+    },
+    {
+      "q": "Which children's book character wears a tall red-and-white striped hat?",
+      "options": [
+        "Curious George",
+        "Paddington Bear",
+        "The Cat in the Hat",
+        "Winnie-the-Pooh"
+      ],
+      "a": "The Cat in the Hat"
+    },
+    {
+      "q": "Which artist is famous for painting melting pocket watches in 'The Persistence of Memory'?",
+      "options": [
+        "Rene Magritte",
+        "Salvador Dali",
+        "Joan Miro",
+        "Max Ernst"
+      ],
+      "a": "Salvador Dali"
+    },
+    {
+      "q": "In the classic novel 'Moby-Dick', what kind of creature is Moby-Dick?",
+      "options": [
+        "A giant squid",
+        "A great white shark",
+        "A white whale",
+        "A sea serpent"
+      ],
+      "a": "A white whale"
+    },
+    {
+      "q": "Which material is traditionally used in pottery and fired in a kiln to harden?",
+      "options": [
+        "Plaster",
+        "Clay",
+        "Wax",
+        "Resin"
+      ],
+      "a": "Clay"
+    },
+    {
+      "q": "Which classic fairy tale tells of two siblings who leave a trail of breadcrumbs in the woods?",
+      "options": [
+        "Hansel and Gretel",
+        "Jack and Jill",
+        "Goldilocks",
+        "Little Red Riding Hood"
+      ],
+      "a": "Hansel and Gretel"
+    },
+    {
+      "q": "Who painted 'American Gothic', featuring a farmer holding a pitchfork next to his daughter?",
+      "options": [
+        "Edward Hopper",
+        "Grant Wood",
+        "Andrew Wyeth",
+        "Norman Rockwell"
+      ],
+      "a": "Grant Wood"
+    },
+    {
+      "q": "What is the term for the person who draws the pictures for a book or magazine?",
+      "options": [
+        "Editor",
+        "Ghostwriter",
+        "Illustrator",
+        "Typesetter"
+      ],
+      "a": "Illustrator"
+    },
+    {
+      "q": "Which classic novel by Jane Austen features Elizabeth Bennet and Mr. Darcy?",
+      "options": [
+        "Emma",
+        "Sense and Sensibility",
+        "Pride and Prejudice",
+        "Mansfield Park"
+      ],
+      "a": "Pride and Prejudice"
+    },
+    {
+      "q": "What do you call a set of three related novels or movies?",
+      "options": [
+        "Duet",
+        "Trilogy",
+        "Anthology",
+        "Serial"
+      ],
+      "a": "Trilogy"
+    },
+    {
+      "q": "Which Greek epic poem by Homer follows Odysseus's long journey home after the Trojan War?",
+      "options": [
+        "The Iliad",
+        "The Aeneid",
+        "The Odyssey",
+        "Metamorphoses"
+      ],
+      "a": "The Odyssey"
+    },
+    {
+      "q": "Which iconic building in Agra, India, was built as a white marble mausoleum?",
+      "options": [
+        "Red Fort",
+        "Taj Mahal",
+        "Hawa Mahal",
+        "Qutub Minar"
+      ],
+      "a": "Taj Mahal"
+    },
+    {
+      "q": "In art, what is a painting or drawing that the artist makes of themselves called?",
+      "options": [
+        "Caricature",
+        "Silhouette",
+        "Self-portrait",
+        "Bust"
+      ],
+      "a": "Self-portrait"
+    },
+    {
+      "q": "Which musical tells the story of the green-skinned Elphaba and Glinda the Good?",
+      "options": [
+        "Hamilton",
+        "Wicked",
+        "Rent",
+        "Chicago"
+      ],
+      "a": "Wicked"
+    },
+    {
+      "q": "Which famous painter is known for his 'Blue Period' and co-founding Cubism?",
+      "options": [
+        "Henri Matisse",
+        "Pablo Picasso",
+        "Paul Gauguin",
+        "Marc Chagall"
+      ],
+      "a": "Pablo Picasso"
+    },
+    {
+      "q": "What is a fictional name an author chooses to write under called?",
+      "options": [
+        "Monogram",
+        "Pen name",
+        "Colophon",
+        "Epithet"
+      ],
+      "a": "Pen name"
+    },
+    {
+      "q": "Which famous museum in London houses the Rosetta Stone?",
+      "options": [
+        "Tate Modern",
+        "National Portrait Gallery",
+        "The British Museum",
+        "Victoria and Albert Museum"
+      ],
+      "a": "The British Museum"
+    },
+    {
+      "q": "In literature, what is the main hero or central character of a story called?",
+      "options": [
+        "Antagonist",
+        "Narrator",
+        "Protagonist",
+        "Foil"
+      ],
+      "a": "Protagonist"
+    },
+    {
+      "q": "Which famous Mexican artist was known for her vivid self-portraits featuring bold eyebrows and flowers?",
+      "options": [
+        "Diego Rivera",
+        "Frida Kahlo",
+        "Remedios Varo",
+        "Tamara de Lempicka"
+      ],
+      "a": "Frida Kahlo"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Hero and villain"
       ],
       "a": "Comedy and tragedy"
+    },
+    {
+      "q": "Which American novelist wrote 'Of Mice and Men' and 'The Grapes of Wrath'?",
+      "options": [
+        "Ernest Hemingway",
+        "John Steinbeck",
+        "F. Scott Fitzgerald",
+        "William Faulkner"
+      ],
+      "a": "John Steinbeck"
+    },
+    {
+      "q": "Which French museum is home to the world's largest collection of Impressionist paintings, housed in a former train station?",
+      "options": [
+        "Centre Pompidou",
+        "Musee d'Orsay",
+        "Musee de l'Orangerie",
+        "Petit Palais"
+      ],
+      "a": "Musee d'Orsay"
+    },
+    {
+      "q": "In William Shakespeare's 'Romeo and Juliet', to which noble family does Juliet belong?",
+      "options": [
+        "Montague",
+        "Capulet",
+        "Verona",
+        "Mercutio"
+      ],
+      "a": "Capulet"
+    },
+    {
+      "q": "Which artist painted 'A Sunday Afternoon on the Island of La Grande Jatte' using tiny dots of color?",
+      "options": [
+        "Paul Signac",
+        "Georges Seurat",
+        "Camille Pissarro",
+        "Claude Monet"
+      ],
+      "a": "Georges Seurat"
+    },
+    {
+      "q": "Which architect designed the glass-and-metal pyramid entrance at the Louvre in Paris?",
+      "options": [
+        "Frank Gehry",
+        "I. M. Pei",
+        "Norman Foster",
+        "Renzo Piano"
+      ],
+      "a": "I. M. Pei"
+    },
+    {
+      "q": "What is the name of the fictional town where Harper Lee's 'To Kill a Mockingbird' takes place?",
+      "options": [
+        "Maycomb",
+        "Starkfield",
+        "Winesburg",
+        "Sleepy Hollow"
+      ],
+      "a": "Maycomb"
+    },
+    {
+      "q": "Which painter created the iconic 1942 painting 'Nighthawks', showing people inside a late-night diner?",
+      "options": [
+        "Norman Rockwell",
+        "Edward Hopper",
+        "George Bellows",
+        "Thomas Hart Benton"
+      ],
+      "a": "Edward Hopper"
+    },
+    {
+      "q": "Which Broadway musical, created by Lin-Manuel Miranda, tells the life story of an American Founding Father through hip-hop?",
+      "options": [
+        "In the Heights",
+        "Hamilton",
+        "1776",
+        "Dear Evan Hansen"
+      ],
+      "a": "Hamilton"
+    },
+    {
+      "q": "In art, what is the technique of creating 3D depth on a flat surface using lines that converge at a point on the horizon?",
+      "options": [
+        "Impasto",
+        "Linear perspective",
+        "Fresco",
+        "Cross-hatching"
+      ],
+      "a": "Linear perspective"
+    },
+    {
+      "q": "Who painted the towering, colorful murals and portraits of giant close-up flowers in New Mexico?",
+      "options": [
+        "Mary Cassatt",
+        "Georgia O'Keeffe",
+        "Lee Krasner",
+        "Helen Frankenthaler"
+      ],
+      "a": "Georgia O'Keeffe"
+    },
+    {
+      "q": "Which English Romantic poet wrote 'I Wandered Lonely as a Cloud', inspired by a field of daffodils?",
+      "options": [
+        "John Keats",
+        "William Wordsworth",
+        "Lord Byron",
+        "Samuel Taylor Coleridge"
+      ],
+      "a": "William Wordsworth"
+    },
+    {
+      "q": "Which famous ballet composer wrote the music for 'The Nutcracker', 'Swan Lake', and 'The Sleeping Beauty'?",
+      "options": [
+        "Igor Stravinsky",
+        "Pyotr Ilyich Tchaikovsky",
+        "Sergei Prokofiev",
+        "Maurice Ravel"
+      ],
+      "a": "Pyotr Ilyich Tchaikovsky"
+    },
+    {
+      "q": "Which Gothic architectural feature uses arched exterior stone supports to hold up tall walls and vaulted ceilings?",
+      "options": [
+        "Flying buttress",
+        "Ionic column",
+        "Pediment",
+        "Minaret"
+      ],
+      "a": "Flying buttress"
+    },
+    {
+      "q": "Which classic novel by Mary Shelley is subtitled 'The Modern Prometheus'?",
+      "options": [
+        "Dracula",
+        "Frankenstein",
+        "Wuthering Heights",
+        "The Time Machine"
+      ],
+      "a": "Frankenstein"
+    },
+    {
+      "q": "Which Spanish artist created 'Guernica', a huge black-and-white painting protesting the bombing of a town?",
+      "options": [
+        "Francisco Goya",
+        "Diego Velazquez",
+        "Pablo Picasso",
+        "Salvador Dali"
+      ],
+      "a": "Pablo Picasso"
+    },
+    {
+      "q": "In literature, what is a brief reference to a famous person, historical event, or earlier literary work called?",
+      "options": [
+        "Allusion",
+        "Hyperbole",
+        "Oxymoron",
+        "Allegory"
+      ],
+      "a": "Allusion"
+    },
+    {
+      "q": "Which iconic building in New York City was designed by Frank Lloyd Wright with a famous spiraling white ramp?",
+      "options": [
+        "Whitney Museum",
+        "Solomon R. Guggenheim Museum",
+        "Museum of Modern Art",
+        "The Met Breuer"
+      ],
+      "a": "Solomon R. Guggenheim Museum"
+    },
+    {
+      "q": "Which Japanese artist created the famous woodblock print 'The Great Wave off Kanagawa'?",
+      "options": [
+        "Hiroshige",
+        "Hokusai",
+        "Utamaro",
+        "Kuniyoshi"
+      ],
+      "a": "Hokusai"
+    },
+    {
+      "q": "In theater, what is a long speech delivered by a single character alone on stage to reveal their inner thoughts?",
+      "options": [
+        "Dialogue",
+        "Soliloquy",
+        "Chorus",
+        "Prologue"
+      ],
+      "a": "Soliloquy"
+    },
+    {
+      "q": "Which author wrote the dystopian novel 'Fahrenheit 451', where 'firemen' burn books?",
+      "options": [
+        "George Orwell",
+        "Aldous Huxley",
+        "Ray Bradbury",
+        "Kurt Vonnegut"
+      ],
+      "a": "Ray Bradbury"
+    },
+    {
+      "q": "Which American photographer is world-famous for his dramatic black-and-white landscapes of Yosemite National Park?",
+      "options": [
+        "Ansel Adams",
+        "Dorothea Lange",
+        "Richard Avedon",
+        "Walker Evans"
+      ],
+      "a": "Ansel Adams"
+    },
+    {
+      "q": "Which Renaissance artist painted the massive fresco 'The School of Athens' inside the Vatican?",
+      "options": [
+        "Titian",
+        "Raphael",
+        "Botticelli",
+        "Tintoretto"
+      ],
+      "a": "Raphael"
+    },
+    {
+      "q": "Which classic novel by Alexandre Dumas follows wrongly imprisoned sailor Edmond Dantes seeking revenge?",
+      "options": [
+        "The Three Musketeers",
+        "Les Miserables",
+        "The Count of Monte Cristo",
+        "The Man in the Iron Mask"
+      ],
+      "a": "The Count of Monte Cristo"
+    },
+    {
+      "q": "Which literary genre blends realistic everyday settings with subtle magical or fantastical elements?",
+      "options": [
+        "Cyberpunk",
+        "Magical realism",
+        "Noir",
+        "Satire"
+      ],
+      "a": "Magical realism"
+    },
+    {
+      "q": "Which sculpture by Michelangelo stands over 17 feet tall in Florence, depicting a biblical hero?",
+      "options": [
+        "Pieta",
+        "David",
+        "Moses",
+        "Bacchus"
+      ],
+      "a": "David"
+    },
+    {
+      "q": "Which poem by Edgar Allan Poe features a mysterious bird that repeatedly says 'Nevermore'?",
+      "options": [
+        "Annabel Lee",
+        "The Bells",
+        "The Raven",
+        "Ulalume"
+      ],
+      "a": "The Raven"
+    },
+    {
+      "q": "Which 19th-century Norwegian playwright wrote 'A Doll's House' and 'Hedda Gabler'?",
+      "options": [
+        "August Strindberg",
+        "Anton Chekhov",
+        "Henrik Ibsen",
+        "Arthur Miller"
+      ],
+      "a": "Henrik Ibsen"
+    },
+    {
+      "q": "In art, what is the technique of applying paint so thickly that brushstrokes stand out in texture?",
+      "options": [
+        "Glazing",
+        "Impasto",
+        "Wash",
+        "Stippling"
+      ],
+      "a": "Impasto"
+    },
+    {
+      "q": "Which author wrote 'The Hobbit' and the 'Lord of the Rings' trilogy?",
+      "options": [
+        "C. S. Lewis",
+        "J. R. R. Tolkien",
+        "Ursula K. Le Guin",
+        "Terry Pratchett"
+      ],
+      "a": "J. R. R. Tolkien"
+    },
+    {
+      "q": "Which Italian artist sculpted 'Ecstasy of Saint Teresa' and designed St. Peter's Square in Rome?",
+      "options": [
+        "Antonio Canova",
+        "Gian Lorenzo Bernini",
+        "Donatello",
+        "Benvenuto Cellini"
+      ],
+      "a": "Gian Lorenzo Bernini"
+    },
+    {
+      "q": "Which modern art museum in Bilbao, Spain, is famous for its shimmering curved titanium exterior?",
+      "options": [
+        "Guggenheim Museum Bilbao",
+        "Prado Museum",
+        "Reina Sofia",
+        "MACBA"
+      ],
+      "a": "Guggenheim Museum Bilbao"
+    },
+    {
+      "q": "In 'The Great Gatsby', what color is the light at the end of Daisy Buchanan's dock?",
+      "options": [
+        "Gold",
+        "White",
+        "Green",
+        "Blue"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "Which painter is famous for his swirling 'drip painting' technique created by splattering paint on flat canvases?",
+      "options": [
+        "Mark Rothko",
+        "Jackson Pollock",
+        "Willem de Kooning",
+        "Franz Kline"
+      ],
+      "a": "Jackson Pollock"
+    },
+    {
+      "q": "Which novel by Bram Stoker helped shape the modern vampire myth with a count from Transylvania?",
+      "options": [
+        "Carmilla",
+        "Dracula",
+        "Frankenstein",
+        "Nosferatu"
+      ],
+      "a": "Dracula"
+    },
+    {
+      "q": "Which architectural style of the 1920s and 1930s is known for bold geometric shapes, symmetry, and skyscrapers like the Chrysler Building?",
+      "options": [
+        "Baroque",
+        "Art Deco",
+        "Brutalism",
+        "Victorian"
+      ],
+      "a": "Art Deco"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Henry James"
       ],
       "a": "Joseph Conrad"
+    },
+    {
+      "q": "Which painter created 'The Birth of Venus', depicting the goddess rising from the sea on a giant scallop shell?",
+      "options": [
+        "Leonardo da Vinci",
+        "Sandro Botticelli",
+        "Raphael",
+        "Titian"
+      ],
+      "a": "Sandro Botticelli"
+    },
+    {
+      "q": "Which famous Dutch Golden Age painting by Rembrandt shows a group of city guards stepping forward out of darkness?",
+      "options": [
+        "The Night Watch",
+        "The Anatomy Lesson",
+        "The Syndics",
+        "Girl with a Pearl Earring"
+      ],
+      "a": "The Night Watch"
+    },
+    {
+      "q": "Which American photographer captured 'Migrant Mother', the iconic 1936 Great Depression portrait?",
+      "options": [
+        "Dorothea Lange",
+        "Margaret Bourke-White",
+        "Diane Arbus",
+        "Walker Evans"
+      ],
+      "a": "Dorothea Lange"
+    },
+    {
+      "q": "Which 20th-century art movement got its name from a nonsense word and mocked traditional art after World War I?",
+      "options": [
+        "Cubism",
+        "Dada",
+        "Fauvism",
+        "Realism"
+      ],
+      "a": "Dada"
+    },
+    {
+      "q": "Which Russian author wrote 'Crime and Punishment' and 'The Brothers Karamazov'?",
+      "options": [
+        "Leo Tolstoy",
+        "Fyodor Dostoevsky",
+        "Anton Chekhov",
+        "Ivan Turgenev"
+      ],
+      "a": "Fyodor Dostoevsky"
+    },
+    {
+      "q": "In architecture, what is the name of the famous house built by Frank Lloyd Wright directly over a waterfall in Pennsylvania?",
+      "options": [
+        "Robie House",
+        "Fallingwater",
+        "Taliesin West",
+        "Ennis House"
+      ],
+      "a": "Fallingwater"
+    },
+    {
+      "q": "Which famous ancient marble statue in the Louvre depicts a winged goddess standing on the prow of a ship?",
+      "options": [
+        "Venus de Milo",
+        "Winged Victory of Samothrace",
+        "Laocoon and His Sons",
+        "Discobolus"
+      ],
+      "a": "Winged Victory of Samothrace"
+    },
+    {
+      "q": "Which English novelist wrote 'Wuthering Heights', her only finished novel?",
+      "options": [
+        "Charlotte Bronte",
+        "Emily Bronte",
+        "Anne Bronte",
+        "George Eliot"
+      ],
+      "a": "Emily Bronte"
+    },
+    {
+      "q": "Which Italian word describes the dramatic contrast between strong light and deep shadow in paintings by artists like Caravaggio?",
+      "options": [
+        "Fresco",
+        "Chiaroscuro",
+        "Sfumato",
+        "Tempera"
+      ],
+      "a": "Chiaroscuro"
+    },
+    {
+      "q": "Which 19th-century French artist painted 'Water Lilies' over 250 times at his garden in Giverny?",
+      "options": [
+        "Pierre-Auguste Renoir",
+        "Claude Monet",
+        "Edgar Degas",
+        "Paul Cezanne"
+      ],
+      "a": "Claude Monet"
+    },
+    {
+      "q": "Which Pulitzer Prize-winning novel by Toni Morrison centers on a former enslaved woman haunted by the ghost of her daughter?",
+      "options": [
+        "Song of Solomon",
+        "Beloved",
+        "The Bluest Eye",
+        "Sula"
+      ],
+      "a": "Beloved"
+    },
+    {
+      "q": "Which famous street artist from Bristol, England, keeps his real identity secret while creating political stencils around the world?",
+      "options": [
+        "Banksy",
+        "Shepard Fairey",
+        "JR",
+        "Invader"
+      ],
+      "a": "Banksy"
+    },
+    {
+      "q": "In music and theater, what Italian term describes the written text or script of an opera?",
+      "options": [
+        "Libretto",
+        "Aria",
+        "Overture",
+        "Cadenza"
+      ],
+      "a": "Libretto"
+    },
+    {
+      "q": "Which influential 1920s German art and design school blended fine art, craft, and modern industrial architecture?",
+      "options": [
+        "Bauhaus",
+        "De Stijl",
+        "Art Nouveau",
+        "Secession"
+      ],
+      "a": "Bauhaus"
+    },
+    {
+      "q": "Which classic novel by Gustave Flaubert tells the tragic story of a French doctor's bored wife?",
+      "options": [
+        "Madame Bovary",
+        "Nana",
+        "Les Miserables",
+        "The Red and the Black"
+      ],
+      "a": "Madame Bovary"
+    },
+    {
+      "q": "Which American sculptor invented kinetic hanging sculptures called 'mobiles'?",
+      "options": [
+        "Alexander Calder",
+        "Henry Moore",
+        "Isamu Noguchi",
+        "Richard Serra"
+      ],
+      "a": "Alexander Calder"
+    },
+    {
+      "q": "Which Japanese artist is famous for her polka-dot pumpkins and mirrored 'Infinity Rooms'?",
+      "options": [
+        "Takashi Murakami",
+        "Yayoi Kusama",
+        "Yoshitomo Nara",
+        "Yoko Ono"
+      ],
+      "a": "Yayoi Kusama"
+    },
+    {
+      "q": "In literature and theater, what is the Latin term for a sudden twist where an unsolvable problem is fixed by an unexpected outside force?",
+      "options": [
+        "Deus ex machina",
+        "In medias res",
+        "Bildungsroman",
+        "Foreshadowing"
+      ],
+      "a": "Deus ex machina"
+    },
+    {
+      "q": "Which famous 1960s comic-book-inspired pop artist was known for oversized Ben-Day dots and speech bubbles?",
+      "options": [
+        "Andy Warhol",
+        "Roy Lichtenstein",
+        "Robert Rauschenberg",
+        "Claes Oldenburg"
+      ],
+      "a": "Roy Lichtenstein"
+    },
+    {
+      "q": "Which Austrian painter covered his famous masterpiece 'The Kiss' in shimmering real gold leaf?",
+      "options": [
+        "Egon Schiele",
+        "Gustav Klimt",
+        "Oskar Kokoschka",
+        "Alphonse Mucha"
+      ],
+      "a": "Gustav Klimt"
+    },
+    {
+      "q": "Which playwright wrote 'A Streetcar Named Desire' and 'The Glass Menagerie'?",
+      "options": [
+        "Arthur Miller",
+        "Tennessee Williams",
+        "Eugene O'Neill",
+        "Edward Albee"
+      ],
+      "a": "Tennessee Williams"
+    },
+    {
+      "q": "Which 1945 allegorical novella by George Orwell features pigs taking over a farm to represent the Russian Revolution?",
+      "options": [
+        "1984",
+        "Animal Farm",
+        "Brave New World",
+        "Fahrenheit 451"
+      ],
+      "a": "Animal Farm"
     }
   ]
 }

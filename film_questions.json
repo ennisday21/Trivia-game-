@@ -1349,6 +1349,436 @@
         "Springfield"
       ],
       "a": "Bedrock"
+    },
+    {
+      "q": "Which 1994 animated Disney film features a villain named Scar?",
+      "options": [
+        "Hercules",
+        "The Lion King",
+        "Aladdin",
+        "Tarzan"
+      ],
+      "a": "The Lion King"
+    },
+    {
+      "q": "In 'Frozen', what is the name of Elsa and Anna's reindeer friend?",
+      "options": [
+        "Hans",
+        "Sven",
+        "Marshmallow",
+        "Kristoff"
+      ],
+      "a": "Sven"
+    },
+    {
+      "q": "Which 2010 animated movie introduced Gru and his plan to steal the Moon?",
+      "options": [
+        "Despicable Me",
+        "Megamind",
+        "Up",
+        "Tangled"
+      ],
+      "a": "Despicable Me"
+    },
+    {
+      "q": "Which 1996 movie starring Michael Jordan blends live action with Looney Tunes characters?",
+      "options": [
+        "Looney Tunes: Back in Action",
+        "Who Framed Roger Rabbit",
+        "Cool World",
+        "Space Jam"
+      ],
+      "a": "Space Jam"
+    },
+    {
+      "q": "Which movie franchise features giant robots called Autobots and Decepticons?",
+      "options": [
+        "Transformers",
+        "Power Rangers",
+        "Terminator",
+        "Pacific Rim"
+      ],
+      "a": "Transformers"
+    },
+    {
+      "q": "In 'Shrek', what is the name of the princess Shrek rescues from the tower?",
+      "options": [
+        "Rapunzel",
+        "Aurora",
+        "Belle",
+        "Fiona"
+      ],
+      "a": "Fiona"
+    },
+    {
+      "q": "Which 2001 fantasy film begins a series based on J.R.R. Tolkien's novels?",
+      "options": [
+        "The Return of the King",
+        "The Fellowship of the Ring",
+        "The Two Towers",
+        "The Hobbit"
+      ],
+      "a": "The Fellowship of the Ring"
+    },
+    {
+      "q": "Who plays Thor in the Marvel Cinematic Universe?",
+      "options": [
+        "Chris Hemsworth",
+        "Chris Evans",
+        "Chris Pratt",
+        "Tom Hiddleston"
+      ],
+      "a": "Chris Hemsworth"
+    },
+    {
+      "q": "What is the name of the green superhero who grows stronger when angry in Marvel films?",
+      "options": [
+        "Vision",
+        "The Hulk",
+        "Ant-Man",
+        "Hawkeye"
+      ],
+      "a": "The Hulk"
+    },
+    {
+      "q": "In 'Harry Potter', what sport is played on flying broomsticks?",
+      "options": [
+        "Quidditch",
+        "Bludger",
+        "Broomball",
+        "Snitch"
+      ],
+      "a": "Quidditch"
+    },
+    {
+      "q": "Which 1993 family film features a huge, slobbery Saint Bernard named Beethoven?",
+      "options": [
+        "Air Bud",
+        "Beethoven",
+        "Marley & Me",
+        "Turner & Hooch"
+      ],
+      "a": "Beethoven"
+    },
+    {
+      "q": "Which 1998 animated movie features an ant named Flik trying to save his colony from grasshoppers?",
+      "options": [
+        "Antz",
+        "James and the Giant Peach",
+        "Bee Movie",
+        "A Bug's Life"
+      ],
+      "a": "A Bug's Life"
+    },
+    {
+      "q": "What is the name of the dragon companion in 'How to Train Your Dragon'?",
+      "options": [
+        "Toothless",
+        "Smaug",
+        "Mushu",
+        "Draco"
+      ],
+      "a": "Toothless"
+    },
+    {
+      "q": "Which 1982 sci-fi classic features a glowing finger and a flying bicycle scene?",
+      "options": [
+        "E.T. the Extra-Terrestrial",
+        "Starman",
+        "Flight of the Navigator",
+        "Close Encounters"
+      ],
+      "a": "E.T. the Extra-Terrestrial"
+    },
+    {
+      "q": "Who voices Donkey in the 'Shrek' movie series?",
+      "options": [
+        "Mike Myers",
+        "Jack Black",
+        "Eddie Murphy",
+        "Chris Rock"
+      ],
+      "a": "Eddie Murphy"
+    },
+    {
+      "q": "Which 2015 Pixar film takes place mostly inside the mind of a young girl named Riley?",
+      "options": [
+        "Inside Out",
+        "Brave",
+        "Soul",
+        "Onward"
+      ],
+      "a": "Inside Out"
+    },
+    {
+      "q": "In 'The Incredibles', what superpower does Elastigirl have?",
+      "options": [
+        "Force fields",
+        "Invisibility",
+        "Super speed",
+        "Stretching her body"
+      ],
+      "a": "Stretching her body"
+    },
+    {
+      "q": "Which 1990 romantic comedy stars Richard Gere and Julia Roberts?",
+      "options": [
+        "Pretty Woman",
+        "Sleepless in Seattle",
+        "Notting Hill",
+        "Runaway Bride"
+      ],
+      "a": "Pretty Woman"
+    },
+    {
+      "q": "What color is the yellow-and-black robot Bumblebee in 'Transformers'?",
+      "options": [
+        "Silver and white",
+        "Green and gray",
+        "Yellow and black",
+        "Red and blue"
+      ],
+      "a": "Yellow and black"
+    },
+    {
+      "q": "Which actor plays Captain America in 'The Avengers' (2012)?",
+      "options": [
+        "Jeremy Renner",
+        "Paul Rudd",
+        "Chris Evans",
+        "Sebastian Stan"
+      ],
+      "a": "Chris Evans"
+    },
+    {
+      "q": "In 'Monsters, Inc.', what do monsters originally harvest from human children to power their city?",
+      "options": [
+        "Tears",
+        "Dreams",
+        "Footprints",
+        "Screams"
+      ],
+      "a": "Screams"
+    },
+    {
+      "q": "Which 2012 animated movie features a video game villain who wants to become a hero?",
+      "options": [
+        "Big Hero 6",
+        "Bolt",
+        "Zootopia",
+        "Wreck-It Ralph"
+      ],
+      "a": "Wreck-It Ralph"
+    },
+    {
+      "q": "What kind of animal is Kung Fu Panda's main character, Po?",
+      "options": [
+        "Red panda",
+        "Tiger",
+        "Giant panda",
+        "Bear"
+      ],
+      "a": "Giant panda"
+    },
+    {
+      "q": "Which 1998 Disney movie tells the story of a young woman who disguises herself to join the Chinese army?",
+      "options": [
+        "Mulan",
+        "Raya",
+        "Pocahontas",
+        "Tangled"
+      ],
+      "a": "Mulan"
+    },
+    {
+      "q": "In 'Star Wars', what furry species is Chewbacca?",
+      "options": [
+        "Jawa",
+        "Wookiee",
+        "Ewok",
+        "Gungan"
+      ],
+      "a": "Wookiee"
+    },
+    {
+      "q": "What is the name of the tiny green Jedi-species child famously known as 'Baby Yoda'?",
+      "options": [
+        "Kylo",
+        "Ahsoka",
+        "Yaddle",
+        "Grogu"
+      ],
+      "a": "Grogu"
+    },
+    {
+      "q": "Which 2008 DreamWorks animated movie stars Jack Black as a noodle-loving martial arts panda?",
+      "options": [
+        "The Bad Guys",
+        "Madagascar",
+        "Kung Fu Panda",
+        "Turbo"
+      ],
+      "a": "Kung Fu Panda"
+    },
+    {
+      "q": "In 'Cars', what is the name of the hotshot red race car voiced by Owen Wilson?",
+      "options": [
+        "Jackson Storm",
+        "Doc Hudson",
+        "Mater",
+        "Lightning McQueen"
+      ],
+      "a": "Lightning McQueen"
+    },
+    {
+      "q": "Which iconic TV show featured a yellow couch in the opening sequence and the theme song 'I'll Be There for You'?",
+      "options": [
+        "How I Met Your Mother",
+        "Full House",
+        "Friends",
+        "New Girl"
+      ],
+      "a": "Friends"
+    },
+    {
+      "q": "What is the name of the dad in the animated TV show 'The Simpsons'?",
+      "options": [
+        "Bob",
+        "Stan",
+        "Homer",
+        "Peter"
+      ],
+      "a": "Homer"
+    },
+    {
+      "q": "Which 1989 Disney film features a redheaded mermaid who dreams of living on land?",
+      "options": [
+        "Beauty and the Beast",
+        "The Little Mermaid",
+        "Sleeping Beauty",
+        "Brave"
+      ],
+      "a": "The Little Mermaid"
+    },
+    {
+      "q": "Who plays Neo in 'The Matrix' (1999)?",
+      "options": [
+        "Johnny Depp",
+        "Keanu Reeves",
+        "Brad Pitt",
+        "Will Smith"
+      ],
+      "a": "Keanu Reeves"
+    },
+    {
+      "q": "Which 2016 animated Disney film follows rabbit police officer Judy Hopps?",
+      "options": [
+        "Sing",
+        "Madagascar",
+        "Secret Life of Pets",
+        "Zootopia"
+      ],
+      "a": "Zootopia"
+    },
+    {
+      "q": "In 'Toy Story', what is the name of the boy who owns Woody and Buzz?",
+      "options": [
+        "Billy",
+        "Andy",
+        "Tommy",
+        "Sid"
+      ],
+      "a": "Andy"
+    },
+    {
+      "q": "Which 1977 sci-fi classic opens with the words 'A long time ago in a galaxy far, far away....'?",
+      "options": [
+        "Star Trek",
+        "Star Wars",
+        "Close Encounters",
+        "Alien"
+      ],
+      "a": "Star Wars"
+    },
+    {
+      "q": "Which Marvel superhero film was the first to star a Black lead hero in the MCU, released in 2018?",
+      "options": [
+        "Black Panther",
+        "Blade",
+        "Luke Cage",
+        "Falcon"
+      ],
+      "a": "Black Panther"
+    },
+    {
+      "q": "What is the name of the villainous sea witch in 'The Little Mermaid'?",
+      "options": [
+        "Ursula",
+        "Maleficent",
+        "Cruella",
+        "Yzma"
+      ],
+      "a": "Ursula"
+    },
+    {
+      "q": "In 'Harry Potter', what is the name of the three-headed dog guarding the trapdoor in the first film?",
+      "options": [
+        "Buckbeak",
+        "Fluffy",
+        "Fang",
+        "Norbert"
+      ],
+      "a": "Fluffy"
+    },
+    {
+      "q": "Which 1995 film stars Robin Williams playing a magical board game that releases jungle animals into a house?",
+      "options": [
+        "Jumanji",
+        "Flubber",
+        "Mrs. Doubtfire",
+        "Hook"
+      ],
+      "a": "Jumanji"
+    },
+    {
+      "q": "Who plays the Genie in Disney's 2019 live-action remake of 'Aladdin'?",
+      "options": [
+        "Dwayne Johnson",
+        "Kevin Hart",
+        "Will Smith",
+        "Jamie Foxx"
+      ],
+      "a": "Will Smith"
+    },
+    {
+      "q": "Which 2017 Pixar movie features a young musician named Miguel visiting the Land of the Dead?",
+      "options": [
+        "Encanto",
+        "Coco",
+        "Luca",
+        "Soul"
+      ],
+      "a": "Coco"
+    },
+    {
+      "q": "What is the name of the talking snowman's favorite season in 'Frozen'?",
+      "options": [
+        "Autumn",
+        "Spring",
+        "Summer",
+        "Winter"
+      ],
+      "a": "Summer"
+    },
+    {
+      "q": "Which Netflix hit drama follows Queen Elizabeth II's reign across multiple decades?",
+      "options": [
+        "Bridgerton",
+        "The Crown",
+        "Vikings",
+        "Downton Abbey"
+      ],
+      "a": "The Crown"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Sam Raimi"
       ],
       "a": "Peter Jackson"
+    },
+    {
+      "q": "Who directed the 1997 blockbuster 'Titanic' and the 'Avatar' franchise?",
+      "options": [
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "James Cameron",
+        "Ridley Scott"
+      ],
+      "a": "James Cameron"
+    },
+    {
+      "q": "Which 2000 film won Best Picture and starred Russell Crowe as a Roman general?",
+      "options": [
+        "Troy",
+        "300",
+        "Braveheart",
+        "Gladiator"
+      ],
+      "a": "Gladiator"
+    },
+    {
+      "q": "Who directed the 2023 box-office hit 'Barbie'?",
+      "options": [
+        "Greta Gerwig",
+        "Sofia Coppola",
+        "Chloe Zhao",
+        "Emerald Fennell"
+      ],
+      "a": "Greta Gerwig"
+    },
+    {
+      "q": "In 'Pulp Fiction', what food item does Jules take a bite out of in Brett's apartment?",
+      "options": [
+        "A hot dog",
+        "A slice of pizza",
+        "A Big Kahuna Burger",
+        "A taco"
+      ],
+      "a": "A Big Kahuna Burger"
+    },
+    {
+      "q": "Which 2014 sci-fi movie directed by Christopher Nolan stars Matthew McConaughey searching for a habitable planet?",
+      "options": [
+        "Arrival",
+        "Gravity",
+        "The Martian",
+        "Interstellar"
+      ],
+      "a": "Interstellar"
+    },
+    {
+      "q": "Who plays the main character Forrest in 'Forrest Gump'?",
+      "options": [
+        "Bill Murray",
+        "Tom Hanks",
+        "Robin Williams",
+        "Kevin Costner"
+      ],
+      "a": "Tom Hanks"
+    },
+    {
+      "q": "Which 1999 thriller directed by M. Night Shyamalan stars Bruce Willis as a child psychologist?",
+      "options": [
+        "Unbreakable",
+        "Signs",
+        "The Sixth Sense",
+        "Split"
+      ],
+      "a": "The Sixth Sense"
+    },
+    {
+      "q": "Which actress played Rose in 'Titanic' (1997)?",
+      "options": [
+        "Nicole Kidman",
+        "Sandra Bullock",
+        "Kate Winslet",
+        "Cate Blanchett"
+      ],
+      "a": "Kate Winslet"
+    },
+    {
+      "q": "What is the name of the fictional theme park in 'Jurassic Park' (1993)?",
+      "options": [
+        "Amber Island",
+        "Dino World",
+        "Cretaceous Park",
+        "Jurassic Park"
+      ],
+      "a": "Jurassic Park"
+    },
+    {
+      "q": "Which 2016 musical romance stars Ryan Gosling and Emma Stone as aspiring artists in Los Angeles?",
+      "options": [
+        "A Star Is Born",
+        "La La Land",
+        "Tick, Tick... Boom!",
+        "The Greatest Showman"
+      ],
+      "a": "La La Land"
+    },
+    {
+      "q": "Who directed the 2019 thriller 'Joker', starring Joaquin Phoenix?",
+      "options": [
+        "Zack Snyder",
+        "Matt Reeves",
+        "Sam Mendes",
+        "Todd Phillips"
+      ],
+      "a": "Todd Phillips"
+    },
+    {
+      "q": "In 'The Dark Knight' (2008), which actor plays Harvey Dent / Two-Face?",
+      "options": [
+        "Liam Neeson",
+        "Gary Oldman",
+        "Christian Bale",
+        "Aaron Eckhart"
+      ],
+      "a": "Aaron Eckhart"
+    },
+    {
+      "q": "Which 1994 animated Disney classic features the song 'Circle of Life'?",
+      "options": [
+        "The Lion King",
+        "Tarzan",
+        "Bambi",
+        "Pocahontas"
+      ],
+      "a": "The Lion King"
+    },
+    {
+      "q": "Who plays the eccentric chocolatier in the 2005 film 'Charlie and the Chocolate Factory'?",
+      "options": [
+        "Johnny Depp",
+        "Timothee Chalamet",
+        "Jim Carrey",
+        "Mike Myers"
+      ],
+      "a": "Johnny Depp"
+    },
+    {
+      "q": "Which 2006 film stars Meryl Streep as demanding fashion editor Miranda Priestly?",
+      "options": [
+        "Mamma Mia!",
+        "Julie & Julia",
+        "The Devil Wears Prada",
+        "It's Complicated"
+      ],
+      "a": "The Devil Wears Prada"
+    },
+    {
+      "q": "What is the name of the main character played by Matt Damon in the 2015 film 'The Martian'?",
+      "options": [
+        "Cooper",
+        "Jason Bourne",
+        "Mark Watney",
+        "Will Hunting"
+      ],
+      "a": "Mark Watney"
+    },
+    {
+      "q": "Which 1986 action drama stars Tom Cruise as naval aviator Pete 'Maverick' Mitchell?",
+      "options": [
+        "Born on the Fourth of July",
+        "Iron Eagle",
+        "Days of Thunder",
+        "Top Gun"
+      ],
+      "a": "Top Gun"
+    },
+    {
+      "q": "In 'The Office' (U.S.), who is the receptionist who later marries Jim Halpert?",
+      "options": [
+        "Pam Beesly",
+        "Erin Hannon",
+        "Kelly Kapoor",
+        "Angela Martin"
+      ],
+      "a": "Pam Beesly"
+    },
+    {
+      "q": "Which actress stars as Elle Woods in 'Legally Blonde' (2001)?",
+      "options": [
+        "Cameron Diaz",
+        "Kate Hudson",
+        "Drew Barrymore",
+        "Reese Witherspoon"
+      ],
+      "a": "Reese Witherspoon"
+    },
+    {
+      "q": "Which 2018 superhero film features the voice of Shameik Moore as Miles Morales?",
+      "options": [
+        "Spider-Man: Into the Spider-Verse",
+        "Incredibles 2",
+        "The Lego Batman Movie",
+        "Big Hero 6"
+      ],
+      "a": "Spider-Man: Into the Spider-Verse"
+    },
+    {
+      "q": "In 'The Matrix' (1999), what is the name of the rebel leader who offers Neo the red pill and blue pill?",
+      "options": [
+        "Morpheus",
+        "Tank",
+        "Trinity",
+        "Cypher"
+      ],
+      "a": "Morpheus"
+    },
+    {
+      "q": "Which 2004 film directed by Edgar Wright is a romantic zombie comedy set in London?",
+      "options": [
+        "Zombieland",
+        "Shaun of the Dead",
+        "28 Days Later",
+        "Hot Fuzz"
+      ],
+      "a": "Shaun of the Dead"
+    },
+    {
+      "q": "Which classic 1984 comedy stars Eddie Murphy as Detroit cop Axel Foley?",
+      "options": [
+        "48 Hrs.",
+        "Trading Places",
+        "Beverly Hills Cop",
+        "Coming to America"
+      ],
+      "a": "Beverly Hills Cop"
+    },
+    {
+      "q": "Who composed the iconic two-note shark theme for 'Jaws' (1975)?",
+      "options": [
+        "Danny Elfman",
+        "John Williams",
+        "Hans Zimmer",
+        "Howard Shore"
+      ],
+      "a": "John Williams"
+    },
+    {
+      "q": "Which 2010 film tells the story of Mark Zuckerberg and the founding of Facebook?",
+      "options": [
+        "Steve Jobs",
+        "Moneyball",
+        "The Social Network",
+        "Spotlight"
+      ],
+      "a": "The Social Network"
+    },
+    {
+      "q": "Who plays the role of Wednesday Addams in the Netflix series 'Wednesday'?",
+      "options": [
+        "Millie Bobby Brown",
+        "Jenna Ortega",
+        "Anya Taylor-Joy",
+        "Sadie Sink"
+      ],
+      "a": "Jenna Ortega"
+    },
+    {
+      "q": "Which 2013 survival thriller set in space stars Sandra Bullock and George Clooney?",
+      "options": [
+        "Interstellar",
+        "Passengers",
+        "Ad Astra",
+        "Gravity"
+      ],
+      "a": "Gravity"
+    },
+    {
+      "q": "In 'Goodfellas' (1990), who plays gangster Jimmy Conway?",
+      "options": [
+        "Ray Liotta",
+        "Robert De Niro",
+        "Joe Pesci",
+        "Al Pacino"
+      ],
+      "a": "Robert De Niro"
+    },
+    {
+      "q": "Which 1995 crime thriller stars Morgan Freeman and Brad Pitt as detectives hunting a serial killer?",
+      "options": [
+        "Zodiac",
+        "The Bone Collector",
+        "Heat",
+        "Se7en"
+      ],
+      "a": "Se7en"
+    },
+    {
+      "q": "Which 2010s sitcom follows quirky teacher Jess Day moving into a Los Angeles loft with three single guys?",
+      "options": [
+        "New Girl",
+        "Happy Endings",
+        "The Mindy Project",
+        "Community"
+      ],
+      "a": "New Girl"
+    },
+    {
+      "q": "Which 2022 sequel starring Tom Cruise became the highest-grossing film of his career?",
+      "options": [
+        "Jack Reacher",
+        "Edge of Tomorrow",
+        "Mission: Impossible - Fallout",
+        "Top Gun: Maverick"
+      ],
+      "a": "Top Gun: Maverick"
+    },
+    {
+      "q": "Who plays the lead character in the 2020 Netflix miniseries 'The Queen's Gambit'?",
+      "options": [
+        "Anya Taylor-Joy",
+        "Emma Corrin",
+        "Florence Pugh",
+        "Zendaya"
+      ],
+      "a": "Anya Taylor-Joy"
+    },
+    {
+      "q": "Which 2001 comedy stars Ben Stiller as a dim-witted male model named Derek?",
+      "options": [
+        "Tropic Thunder",
+        "Meet the Parents",
+        "Dodgeball",
+        "Zoolander"
+      ],
+      "a": "Zoolander"
+    },
+    {
+      "q": "Which iconic 1980s sci-fi film stars Arnold Schwarzenegger as a cyborg assassin sent back from 2029?",
+      "options": [
+        "Predator",
+        "Total Recall",
+        "The Terminator",
+        "RoboCop"
+      ],
+      "a": "The Terminator"
+    },
+    {
+      "q": "In 'Finding Nemo', what is the name of the address written on the diver's goggles that Marlin and Dory follow?",
+      "options": [
+        "12 Harbour Street, Perth",
+        "77 Coral Lane, Cairns",
+        "42 Wallaby Way, Sydney",
+        "24 Ocean Drive, Brisbane"
+      ],
+      "a": "42 Wallaby Way, Sydney"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Goodbye, Farewell and Amen"
       ],
       "a": "Goodbye, Farewell and Amen"
+    },
+    {
+      "q": "Which 2026 film won Best Picture at the 98th Academy Awards?",
+      "options": [
+        "One Battle After Another",
+        "Sinners",
+        "Hamnet",
+        "Marty Supreme"
+      ],
+      "a": "One Battle After Another"
+    },
+    {
+      "q": "Which 1991 drama directed by Ridley Scott stars Susan Sarandon and Geena Davis on a fateful road trip?",
+      "options": [
+        "Steel Magnolias",
+        "A League of Their Own",
+        "Thelma & Louise",
+        "Fried Green Tomatoes"
+      ],
+      "a": "Thelma & Louise"
+    },
+    {
+      "q": "Which 1994 prison drama stars Tim Robbins as wrongly imprisoned banker Andy Dufresne?",
+      "options": [
+        "The Green Mile",
+        "Escape from Alcatraz",
+        "The Shawshank Redemption",
+        "Dead Man Walking"
+      ],
+      "a": "The Shawshank Redemption"
+    },
+    {
+      "q": "Which three films are tied for the most Academy Award wins in history, with 11 Oscars each?",
+      "options": [
+        "Gone with the Wind, Titanic, and Gladiator",
+        "Ben-Hur, Titanic, and The Return of the King",
+        "The Godfather, Titanic, and West Side Story",
+        "Casablanca, Ben-Hur, and Oppenheimer"
+      ],
+      "a": "Ben-Hur, Titanic, and The Return of the King"
+    },
+    {
+      "q": "Which 1990 dramatic thriller stars Kevin Costner as a Civil War lieutenant who befriends a Lakota tribe?",
+      "options": [
+        "Glory",
+        "Dances with Wolves",
+        "The Last of the Mohicans",
+        "Unforgiven"
+      ],
+      "a": "Dances with Wolves"
+    },
+    {
+      "q": "What is the highest-grossing animated film series to feature characters voiced by Mike Myers, Eddie Murphy, and Cameron Diaz?",
+      "options": [
+        "Toy Story",
+        "Madagascar",
+        "Shrek",
+        "Ice Age"
+      ],
+      "a": "Shrek"
+    },
+    {
+      "q": "Which 2002 superhero film starring Tobey Maguire helped launch the modern superhero box-office boom?",
+      "options": [
+        "X-Men",
+        "Blade II",
+        "Spider-Man",
+        "Batman Begins"
+      ],
+      "a": "Spider-Man"
+    },
+    {
+      "q": "Which famous actor turned down the role of Neo in 'The Matrix' before Keanu Reeves was cast?",
+      "options": [
+        "Brad Pitt",
+        "Tom Cruise",
+        "Nicolas Cage",
+        "Will Smith"
+      ],
+      "a": "Will Smith"
+    },
+    {
+      "q": "In 'The Lion King' (1994), who voiced the villain Scar?",
+      "options": [
+        "Anthony Hopkins",
+        "Ian McKellen",
+        "Jeremy Irons",
+        "Alan Rickman"
+      ],
+      "a": "Jeremy Irons"
+    },
+    {
+      "q": "Which 1994 romantic drama won six Academy Awards including Best Picture, beating 'Pulp Fiction' and 'The Shawshank Redemption'?",
+      "options": [
+        "Four Weddings and a Funeral",
+        "Forrest Gump",
+        "Quiz Show",
+        "Braveheart"
+      ],
+      "a": "Forrest Gump"
+    },
+    {
+      "q": "Which actress played Clarice Starling in 'The Silence of the Lambs' (1991)?",
+      "options": [
+        "Meryl Streep",
+        "Sigourney Weaver",
+        "Julianne Moore",
+        "Jodie Foster"
+      ],
+      "a": "Jodie Foster"
+    },
+    {
+      "q": "Which 2003 movie trilogy's final installment won all 11 Academy Awards for which it was nominated?",
+      "options": [
+        "Harry Potter",
+        "Pirates of the Caribbean",
+        "The Lord of the Rings: The Return of the King",
+        "The Matrix Revolutions"
+      ],
+      "a": "The Lord of the Rings: The Return of the King"
+    },
+    {
+      "q": "Who composed the famous musical score for 'The Lion King' (1994) and 'Gladiator' (2000)?",
+      "options": [
+        "James Horner",
+        "Hans Zimmer",
+        "John Williams",
+        "Alan Menken"
+      ],
+      "a": "Hans Zimmer"
+    },
+    {
+      "q": "In 'Rocky' (1976), what is the name of the heavyweight champion Rocky Balboa fights?",
+      "options": [
+        "Clubber Lang",
+        "Tommy Gunn",
+        "Ivan Drago",
+        "Apollo Creed"
+      ],
+      "a": "Apollo Creed"
+    },
+    {
+      "q": "Which British actor starred as Obi-Wan Kenobi in the original 1977 'Star Wars' film?",
+      "options": [
+        "Peter Cushing",
+        "Ian Holm",
+        "Alec Guinness",
+        "Christopher Lee"
+      ],
+      "a": "Alec Guinness"
+    },
+    {
+      "q": "Which 1998 Steven Spielberg war film begins with a famously intense depiction of the D-Day landing at Omaha Beach?",
+      "options": [
+        "Platoon",
+        "Dunkirk",
+        "Saving Private Ryan",
+        "Schindler's List"
+      ],
+      "a": "Saving Private Ryan"
+    },
+    {
+      "q": "What is the name of the hotel where Kevin McCallister stays in 'Home Alone 2: Lost in New York'?",
+      "options": [
+        "The Ritz-Carlton",
+        "The St. Regis",
+        "The Plaza Hotel",
+        "The Waldorf Astoria"
+      ],
+      "a": "The Plaza Hotel"
+    },
+    {
+      "q": "Which 2017 film accidentally had its title read instead of 'Moonlight' as the Best Picture winner at the Oscars?",
+      "options": [
+        "La La Land",
+        "Hidden Figures",
+        "Manchester by the Sea",
+        "Arrival"
+      ],
+      "a": "La La Land"
+    },
+    {
+      "q": "Which actor holds the record for portraying James Bond the most times in official Eon Productions films (7 times)?",
+      "options": [
+        "Roger Moore",
+        "Pierce Brosnan",
+        "Daniel Craig",
+        "Sean Connery"
+      ],
+      "a": "Roger Moore"
+    },
+    {
+      "q": "What 1993 film features Bill Murray reliving the same February 2 over and over again?",
+      "options": [
+        "Groundhog Day",
+        "Lost in Translation",
+        "Ghostbusters II",
+        "Scrooged"
+      ],
+      "a": "Groundhog Day"
+    },
+    {
+      "q": "Which animated film won the very first Academy Award for Best Animated Feature at the 2002 Oscars?",
+      "options": [
+        "Jimmy Neutron",
+        "Toy Story 2",
+        "Monsters, Inc.",
+        "Shrek"
+      ],
+      "a": "Shrek"
+    },
+    {
+      "q": "Which 1984 fantasy classic features a boy reading a magical book about a land called Fantasia being swallowed by 'The Nothing'?",
+      "options": [
+        "The NeverEnding Story",
+        "Willow",
+        "The Dark Crystal",
+        "Labyrinth"
+      ],
+      "a": "The NeverEnding Story"
     }
   ]
 }

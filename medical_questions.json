@@ -1349,6 +1349,436 @@
         "Degenerative"
       ],
       "a": "Contagious"
+    },
+    {
+      "q": "Which mineral is most closely associated with keeping tooth enamel strong and is often added to toothpaste?",
+      "options": [
+        "Magnesium",
+        "Fluoride",
+        "Copper",
+        "Zinc"
+      ],
+      "a": "Fluoride"
+    },
+    {
+      "q": "Which organ is the largest internal organ in the human body?",
+      "options": [
+        "Liver",
+        "Lung",
+        "Kidney",
+        "Heart"
+      ],
+      "a": "Liver"
+    },
+    {
+      "q": "What is the largest organ on the outside of the human body?",
+      "options": [
+        "Tongue",
+        "Cornea",
+        "Skin",
+        "Scalp"
+      ],
+      "a": "Skin"
+    },
+    {
+      "q": "Which common vision problem makes distant objects look blurry while close-up objects remain clear?",
+      "options": [
+        "Night blindness",
+        "Cataracts",
+        "Glaucoma",
+        "Nearsightedness"
+      ],
+      "a": "Nearsightedness"
+    },
+    {
+      "q": "What is the common name for the mandible, the only movable bone in the adult skull?",
+      "options": [
+        "Collarbone",
+        "Cheekbone",
+        "Jawbone",
+        "Tailbone"
+      ],
+      "a": "Jawbone"
+    },
+    {
+      "q": "How many wisdom teeth does a typical adult have if all of them grow in?",
+      "options": [
+        "8",
+        "4",
+        "6",
+        "2"
+      ],
+      "a": "4"
+    },
+    {
+      "q": "Which common beverage contains caffeine and can temporarily make people feel more awake and alert?",
+      "options": [
+        "Whole milk",
+        "Chamomile tea",
+        "Apple juice",
+        "Coffee"
+      ],
+      "a": "Coffee"
+    },
+    {
+      "q": "Which common condition happens when the body reacts strongly to harmless things like pollen, dust, or pet dander?",
+      "options": [
+        "Allergy",
+        "Bruise",
+        "Hernia",
+        "Concussion"
+      ],
+      "a": "Allergy"
+    },
+    {
+      "q": "What is the medical tool a doctor wears around their neck to listen to your heartbeat and lungs?",
+      "options": [
+        "Stethoscope",
+        "Thermometer",
+        "Microscope",
+        "Otoscope"
+      ],
+      "a": "Stethoscope"
+    },
+    {
+      "q": "Which type of doctor specializes in caring for babies, children, and teenagers?",
+      "options": [
+        "Dermatologist",
+        "Cardiologist",
+        "Orthopedist",
+        "Pediatrician"
+      ],
+      "a": "Pediatrician"
+    },
+    {
+      "q": "Which type of doctor specializes in diagnosing and treating skin conditions?",
+      "options": [
+        "Optometrist",
+        "Neurologist",
+        "Dermatologist",
+        "Podiatrist"
+      ],
+      "a": "Dermatologist"
+    },
+    {
+      "q": "Which type of doctor specializes in the health of the heart and blood vessels?",
+      "options": [
+        "Endocrinologist",
+        "Cardiologist",
+        "Gastroenterologist",
+        "Urologist"
+      ],
+      "a": "Cardiologist"
+    },
+    {
+      "q": "Which type of doctor focuses on treating conditions of the feet and ankles?",
+      "options": [
+        "Radiologist",
+        "Podiatrist",
+        "Allergist",
+        "Psychiatrist"
+      ],
+      "a": "Podiatrist"
+    },
+    {
+      "q": "What is the name of the curved outer flap on each side of your head that helps catch sound waves?",
+      "options": [
+        "Outer ear",
+        "Larynx",
+        "Jaw",
+        "Sinus"
+      ],
+      "a": "Outer ear"
+    },
+    {
+      "q": "What is the common term for a sharp, involuntary spasm of the diaphragm that makes a quick 'hic' sound?",
+      "options": [
+        "Cough",
+        "Yawn",
+        "Sneeze",
+        "Hiccup"
+      ],
+      "a": "Hiccup"
+    },
+    {
+      "q": "What is the common name for a 'sprain'?",
+      "options": [
+        "A cracked bone",
+        "A pinched nerve",
+        "A stretched or torn ligament",
+        "A skin blister"
+      ],
+      "a": "A stretched or torn ligament"
+    },
+    {
+      "q": "Which emergency technique combines chest compressions and rescue breaths when someone's heart stops?",
+      "options": [
+        "EEG",
+        "BMI",
+        "MRI",
+        "CPR"
+      ],
+      "a": "CPR"
+    },
+    {
+      "q": "What is the common name for the 'funny bone' area at the back of the elbow?",
+      "options": [
+        "A floating kneecap",
+        "A soft shoulder pad",
+        "A nerve near the elbow",
+        "A tiny wrist rib"
+      ],
+      "a": "A nerve near the elbow"
+    },
+    {
+      "q": "Which sense is primarily linked to the olfactory nerve?",
+      "options": [
+        "Hearing",
+        "Smell",
+        "Balance",
+        "Touch"
+      ],
+      "a": "Smell"
+    },
+    {
+      "q": "Which sense is controlled by the taste buds on the tongue?",
+      "options": [
+        "Taste",
+        "Vision",
+        "Smell",
+        "Hearing"
+      ],
+      "a": "Taste"
+    },
+    {
+      "q": "What is the typical set of first teeth that children lose and replace with permanent teeth called?",
+      "options": [
+        "Baby teeth",
+        "Dentures",
+        "Crowns",
+        "Molars"
+      ],
+      "a": "Baby teeth"
+    },
+    {
+      "q": "Which everyday habit is widely recommended to remove food and plaque from between teeth where a brush cannot reach?",
+      "options": [
+        "Chewing gum",
+        "Gargling saltwater",
+        "Flossing",
+        "Drinking cold water"
+      ],
+      "a": "Flossing"
+    },
+    {
+      "q": "What is the medical term for an open sore or break in the lining of the stomach?",
+      "options": [
+        "Cyst",
+        "Ulcer",
+        "Polyp",
+        "Wart"
+      ],
+      "a": "Ulcer"
+    },
+    {
+      "q": "What is the thick yellowish-white fluid that sometimes collects inside an infected cut?",
+      "options": [
+        "Plasma",
+        "Sweat",
+        "Bile",
+        "Pus"
+      ],
+      "a": "Pus"
+    },
+    {
+      "q": "Which tiny parasites live on the human scalp and cause intense itching, especially common among schoolchildren?",
+      "options": [
+        "Fleas",
+        "Dust mites",
+        "Head lice",
+        "Ticks"
+      ],
+      "a": "Head lice"
+    },
+    {
+      "q": "What is the common name for the small boneless bump at the back of the mouth that hangs down from the soft palate?",
+      "options": [
+        "Adenoid",
+        "Uvula",
+        "Tonsil",
+        "Epiglottis"
+      ],
+      "a": "Uvula"
+    },
+    {
+      "q": "Which side of the human chest is the heart slightly tilted toward?",
+      "options": [
+        "Directly behind the neck",
+        "Right side",
+        "Behind the right rib",
+        "Left side"
+      ],
+      "a": "Left side"
+    },
+    {
+      "q": "What is the common term for a painful burn inside the chest or throat when stomach acid rises up?",
+      "options": [
+        "Acid reflux",
+        "Bronchitis",
+        "Sinusitis",
+        "Vertigo"
+      ],
+      "a": "Acid reflux"
+    },
+    {
+      "q": "Which joint connects the foot to the lower leg?",
+      "options": [
+        "Hip",
+        "Ankle",
+        "Wrist",
+        "Shoulder"
+      ],
+      "a": "Ankle"
+    },
+    {
+      "q": "Which common first-aid step is recommended first for a minor kitchen burn on the skin?",
+      "options": [
+        "Pop any blister right away",
+        "Rub butter on it",
+        "Cool it under cool running water",
+        "Apply ice directly"
+      ],
+      "a": "Cool it under cool running water"
+    },
+    {
+      "q": "What is the name of the tube-like pouch on the side of the throat that doctors check when looking for 'strep throat'?",
+      "options": [
+        "Tonsils",
+        "Sinuses",
+        "Vocal cords",
+        "Eardrums"
+      ],
+      "a": "Tonsils"
+    },
+    {
+      "q": "Which blood-pressure reading number is typically written on top?",
+      "options": [
+        "Pulse rate",
+        "Diastolic",
+        "Oxygen level",
+        "Systolic"
+      ],
+      "a": "Systolic"
+    },
+    {
+      "q": "What is the common name for medicines you can buy directly from a store shelf without a doctor's prescription?",
+      "options": [
+        "Over-the-counter medicines",
+        "IV fluids",
+        "Vaccines",
+        "Controlled substances"
+      ],
+      "a": "Over-the-counter medicines"
+    },
+    {
+      "q": "Which small plastic cuff wrapped around the upper arm measures blood pressure?",
+      "options": [
+        "Pedometer",
+        "Pulse oximeter",
+        "Blood pressure cuff",
+        "Spirometer"
+      ],
+      "a": "Blood pressure cuff"
+    },
+    {
+      "q": "Which tiny clip-on finger device estimates how much oxygen is in your blood?",
+      "options": [
+        "Thermometer",
+        "Glucose meter",
+        "Stethoscope",
+        "Pulse oximeter"
+      ],
+      "a": "Pulse oximeter"
+    },
+    {
+      "q": "Which at-home device lets people with diabetes quickly check their blood sugar from a small finger drop?",
+      "options": [
+        "Otoscope",
+        "Glucose meter",
+        "Inhaler",
+        "Nebulizer"
+      ],
+      "a": "Glucose meter"
+    },
+    {
+      "q": "What is the term for a person who donates blood so it can be given to someone who needs it?",
+      "options": [
+        "Patient",
+        "Blood donor",
+        "Recipient",
+        "Carrier"
+      ],
+      "a": "Blood donor"
+    },
+    {
+      "q": "Which simple test uses a chart of letters shrinking row by row to check how clearly you see?",
+      "options": [
+        "Patch test",
+        "Reflex test",
+        "Hearing test",
+        "Eye chart test"
+      ],
+      "a": "Eye chart test"
+    },
+    {
+      "q": "Which type of fat found in fish, olive oil, and avocados is generally considered heart-healthy when replacing saturated fat?",
+      "options": [
+        "Cholesterol",
+        "Wax",
+        "Unsaturated fat",
+        "Trans fat"
+      ],
+      "a": "Unsaturated fat"
+    },
+    {
+      "q": "What is the indigestible plant material in fruits, vegetables, and whole grains that supports regular digestion?",
+      "options": [
+        "Dietary fiber",
+        "Sodium",
+        "Starch",
+        "Gelatin"
+      ],
+      "a": "Dietary fiber"
+    },
+    {
+      "q": "Which part of the body is measured when a nurse wraps a flexible tape around the head of a baby?",
+      "options": [
+        "Lung volume",
+        "Head circumference",
+        "Blood flow",
+        "Arm span"
+      ],
+      "a": "Head circumference"
+    },
+    {
+      "q": "Which common condition causes red, itchy, dry patches of skin and is not contagious?",
+      "options": [
+        "Chickenpox",
+        "Pink eye",
+        "Measles",
+        "Eczema"
+      ],
+      "a": "Eczema"
+    },
+    {
+      "q": "What is the common name for conjunctivitis, an irritation or infection that turns the white of the eye red?",
+      "options": [
+        "Pink eye",
+        "Stye",
+        "Floaters",
+        "Cataract"
+      ],
+      "a": "Pink eye"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Radiology"
       ],
       "a": "Palliative care"
+    },
+    {
+      "q": "Which major artery in the wrist is commonly pressed with two fingers to check a person's pulse?",
+      "options": [
+        "Aorta",
+        "Radial artery",
+        "Femoral artery",
+        "Carotid artery"
+      ],
+      "a": "Radial artery"
+    },
+    {
+      "q": "Which type of imaging test uses strong magnets and radio waves instead of X-rays to view soft tissues?",
+      "options": [
+        "Mammogram",
+        "CT scan",
+        "Ultrasound",
+        "MRI"
+      ],
+      "a": "MRI"
+    },
+    {
+      "q": "Which imaging test uses harmless high-frequency sound waves to view babies during pregnancy or check organs?",
+      "options": [
+        "PET scan",
+        "X-ray",
+        "Ultrasound",
+        "Fluoroscopy"
+      ],
+      "a": "Ultrasound"
+    },
+    {
+      "q": "Which medical specialist treats disorders of the brain, spinal cord, and nerves?",
+      "options": [
+        "Neurologist",
+        "Hematologist",
+        "Nephrologist",
+        "Rheumatologist"
+      ],
+      "a": "Neurologist"
+    },
+    {
+      "q": "Which medical specialist focuses specifically on the kidneys?",
+      "options": [
+        "Oncologist",
+        "Nephrologist",
+        "Cardiologist",
+        "Pulmonologist"
+      ],
+      "a": "Nephrologist"
+    },
+    {
+      "q": "Which medical specialist specializes in diagnosing and treating cancer?",
+      "options": [
+        "Pathologist",
+        "Obstetrician",
+        "Oncologist",
+        "Endocrinologist"
+      ],
+      "a": "Oncologist"
+    },
+    {
+      "q": "Which medical specialist focuses on the lungs and breathing disorders?",
+      "options": [
+        "Pulmonologist",
+        "Dermatologist",
+        "Ophthalmologist",
+        "Gastroenterologist"
+      ],
+      "a": "Pulmonologist"
+    },
+    {
+      "q": "Which medical specialist diagnoses and treats disorders of the stomach, liver, and intestines?",
+      "options": [
+        "Radiologist",
+        "Urologist",
+        "Psychiatrist",
+        "Gastroenterologist"
+      ],
+      "a": "Gastroenterologist"
+    },
+    {
+      "q": "Which type of doctor manages anesthesia and keeps patients pain-free and stable during surgery?",
+      "options": [
+        "Anesthesiologist",
+        "Optometrist",
+        "Podiatrist",
+        "Pathologist"
+      ],
+      "a": "Anesthesiologist"
+    },
+    {
+      "q": "What is the term for a swelling or bulge caused when an internal organ pushes through a weak spot in muscle tissue?",
+      "options": [
+        "Fracture",
+        "Hernia",
+        "Polyp",
+        "Bursa"
+      ],
+      "a": "Hernia"
+    },
+    {
+      "q": "What is the medical term for the 'tailbone' at the very bottom of the spine?",
+      "options": [
+        "Sacrum",
+        "Sternum",
+        "Coccyx",
+        "Atlas"
+      ],
+      "a": "Coccyx"
+    },
+    {
+      "q": "Which thick, strong tendon connects the calf muscles to the back of the heel bone?",
+      "options": [
+        "Patellar ligament",
+        "Rotator cuff",
+        "Biceps tendon",
+        "Achilles tendon"
+      ],
+      "a": "Achilles tendon"
+    },
+    {
+      "q": "What is the clouding of the eye's clear natural lens that commonly develops with aging?",
+      "options": [
+        "Astigmatism",
+        "Cataract",
+        "Pink eye",
+        "Glaucoma"
+      ],
+      "a": "Cataract"
+    },
+    {
+      "q": "What is the spinning sensation that makes you feel like you or the room around you is moving when standing still?",
+      "options": [
+        "Insomnia",
+        "Tinnitus",
+        "Apnea",
+        "Vertigo"
+      ],
+      "a": "Vertigo"
+    },
+    {
+      "q": "Which common viral infection of the liver can be prevented by a widely recommended routine vaccine?",
+      "options": [
+        "Shingles",
+        "Lyme disease",
+        "Hepatitis B",
+        "Malaria"
+      ],
+      "a": "Hepatitis B"
+    },
+    {
+      "q": "Which severe, life-threatening allergic reaction causes rapid swelling, trouble breathing, and a drop in blood pressure?",
+      "options": [
+        "Anaphylaxis",
+        "Sinusitis",
+        "Eczema",
+        "Hives"
+      ],
+      "a": "Anaphylaxis"
+    },
+    {
+      "q": "Which emergency auto-injector pen delivers epinephrine to treat a severe allergic reaction?",
+      "options": [
+        "Stent",
+        "EpiPen",
+        "Insulin pen",
+        "Nebulizer"
+      ],
+      "a": "EpiPen"
+    },
+    {
+      "q": "What is the medical term for a blood clot that breaks loose and travels through the bloodstream?",
+      "options": [
+        "Embolus",
+        "Polyp",
+        "Plaque",
+        "Platelet"
+      ],
+      "a": "Embolus"
+    },
+    {
+      "q": "What is the common term for a 'mini-stroke' where stroke-like symptoms resolve quickly because blood flow returns?",
+      "options": [
+        "Seizure",
+        "Vertigo",
+        "TIA (transient ischemic attack)",
+        "Migraine aura"
+      ],
+      "a": "TIA (transient ischemic attack)"
+    },
+    {
+      "q": "What is the common term for a sharp, shooting pain that travels down the lower back and leg along the body's longest nerve?",
+      "options": [
+        "Bursitis",
+        "Shin splints",
+        "Gout",
+        "Sciatica"
+      ],
+      "a": "Sciatica"
+    },
+    {
+      "q": "What is the medical term for swelling caused by extra fluid trapped in the body's tissues, often in the feet or ankles?",
+      "options": [
+        "Bruise",
+        "Edema",
+        "Atrophy",
+        "Cyanosis"
+      ],
+      "a": "Edema"
+    },
+    {
+      "q": "Which vitamin is essential for helping the body absorb calcium from food?",
+      "options": [
+        "Vitamin B12",
+        "Vitamin K",
+        "Vitamin D",
+        "Vitamin C"
+      ],
+      "a": "Vitamin D"
+    },
+    {
+      "q": "Which mineral is added to table salt in many countries specifically to help prevent thyroid problems?",
+      "options": [
+        "Iodine",
+        "Magnesium",
+        "Fluoride",
+        "Zinc"
+      ],
+      "a": "Iodine"
+    },
+    {
+      "q": "What is the medical term for the shared throat passage behind the nose and mouth that leads to both the esophagus and trachea?",
+      "options": [
+        "Bronchus",
+        "Cochlea",
+        "Alveolus",
+        "Pharynx"
+      ],
+      "a": "Pharynx"
+    },
+    {
+      "q": "Which part of the brain sits at the very bottom and connects to the spinal cord, controlling breathing and heart rate?",
+      "options": [
+        "Cerebral cortex",
+        "Frontal lobe",
+        "Hippocampus",
+        "Brainstem"
+      ],
+      "a": "Brainstem"
+    },
+    {
+      "q": "What is the medical term for a bone fracture where the bone cracks without breaking all the way through the skin?",
+      "options": [
+        "Sprain",
+        "Compound fracture",
+        "Closed fracture",
+        "Dislocation"
+      ],
+      "a": "Closed fracture"
+    },
+    {
+      "q": "Which condition causes painful, sharp attacks in a joint—often the big toe—due to buildup of uric acid crystals?",
+      "options": [
+        "Tendonitis",
+        "Gout",
+        "Bursitis",
+        "Osteoporosis"
+      ],
+      "a": "Gout"
+    },
+    {
+      "q": "What is the age-related bone condition where bones become thinner, weaker, and more likely to fracture?",
+      "options": [
+        "Osteoporosis",
+        "Rickets",
+        "Scoliosis",
+        "Arthritis"
+      ],
+      "a": "Osteoporosis"
+    },
+    {
+      "q": "Which common bacterial infection of the skin produces redness, warmth, swelling, and tenderness?",
+      "options": [
+        "Vitiligo",
+        "Cellulitis",
+        "Psoriasis",
+        "Dandruff"
+      ],
+      "a": "Cellulitis"
+    },
+    {
+      "q": "Which autoimmune skin condition causes thick, scaly, silvery-white patches that build up quickly?",
+      "options": [
+        "Sunburn",
+        "Rosacea",
+        "Psoriasis",
+        "Ringworm"
+      ],
+      "a": "Psoriasis"
+    },
+    {
+      "q": "Which common fungal infection of the skin between the toes causes itching, peeling, and burning?",
+      "options": [
+        "Athlete's foot",
+        "Bunion",
+        "Shingles",
+        "Plantar wart"
+      ],
+      "a": "Athlete's foot"
+    },
+    {
+      "q": "Which harmless but itchy round fungal rash gets its name from its circular red border, even though no worm is involved?",
+      "options": [
+        "Eczema",
+        "Hives",
+        "Scabies",
+        "Ringworm"
+      ],
+      "a": "Ringworm"
+    },
+    {
+      "q": "Which heart rhythm test records the heart's electrical activity using sticky electrode pads placed on the chest?",
+      "options": [
+        "ECG / EKG",
+        "CT scan",
+        "Biopsy",
+        "MRI"
+      ],
+      "a": "ECG / EKG"
+    },
+    {
+      "q": "What is the medical term for removing a tiny sample of tissue to examine it under a microscope?",
+      "options": [
+        "Transfusion",
+        "Vaccination",
+        "Biopsy",
+        "Dialysis"
+      ],
+      "a": "Biopsy"
+    },
+    {
+      "q": "Which treatment filters waste and excess fluid from the blood when a person's kidneys can no longer do so?",
+      "options": [
+        "Chemotherapy",
+        "Radiation therapy",
+        "Physical therapy",
+        "Dialysis"
+      ],
+      "a": "Dialysis"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Marie Curie"
       ],
       "a": "Rosalind Franklin"
+    },
+    {
+      "q": "Which scientist accidentally discovered penicillin in 1928 after noticing mold killing bacteria in a petri dish?",
+      "options": [
+        "Edward Jenner",
+        "Alexander Fleming",
+        "Louis Pasteur",
+        "Robert Koch"
+      ],
+      "a": "Alexander Fleming"
+    },
+    {
+      "q": "Which English doctor developed the first smallpox vaccine in 1796 using cowpox material?",
+      "options": [
+        "John Snow",
+        "Joseph Lister",
+        "Edward Jenner",
+        "William Harvey"
+      ],
+      "a": "Edward Jenner"
+    },
+    {
+      "q": "Which physician traced a deadly 1854 London cholera outbreak to a contaminated public water pump on Broad Street?",
+      "options": [
+        "Alexander Fleming",
+        "Edward Jenner",
+        "Rene Laennec",
+        "John Snow"
+      ],
+      "a": "John Snow"
+    },
+    {
+      "q": "Which organ is the only internal human organ capable of regenerating large portions of its own tissue after injury or surgery?",
+      "options": [
+        "Liver",
+        "Heart",
+        "Kidney",
+        "Lung"
+      ],
+      "a": "Liver"
+    },
+    {
+      "q": "Which part of the human body continues to have no blood supply of its own, getting oxygen directly from the air and tears?",
+      "options": [
+        "Fingertip",
+        "Earlobe",
+        "Cornea",
+        "Iris"
+      ],
+      "a": "Cornea"
+    },
+    {
+      "q": "Approximately how many days does a typical human red blood cell live before the body breaks it down and replaces it?",
+      "options": [
+        "About 30 days",
+        "About 120 days",
+        "About 7 days",
+        "About 2 years"
+      ],
+      "a": "About 120 days"
+    },
+    {
+      "q": "Which smallest bone in the entire human body is located in the middle ear and nicknamed the stirrup?",
+      "options": [
+        "Patella",
+        "Clavicle",
+        "Carpal",
+        "Stapes"
+      ],
+      "a": "Stapes"
+    },
+    {
+      "q": "Which historical pandemic in the 14th century, caused by the bacterium Yersinia pestis, killed a large fraction of Europe's population?",
+      "options": [
+        "The Black Death (bubonic plague)",
+        "Yellow fever",
+        "The Spanish flu",
+        "Smallpox"
+      ],
+      "a": "The Black Death (bubonic plague)"
+    },
+    {
+      "q": "Which vitamin deficiency causes pellagra, classically remembered by the 'four Ds': dermatitis, diarrhea, dementia, and death?",
+      "options": [
+        "Vitamin B3 (niacin)",
+        "Vitamin D",
+        "Vitamin C",
+        "Vitamin K"
+      ],
+      "a": "Vitamin B3 (niacin)"
+    },
+    {
+      "q": "Which mosquito-borne disease is caused by a parasite rather than a virus or bacterium and historically helped inspire the discovery of quinine?",
+      "options": [
+        "Tetanus",
+        "Malaria",
+        "Influenza",
+        "Rabies"
+      ],
+      "a": "Malaria"
+    },
+    {
+      "q": "Which part of the human brain is mainly responsible for processing visual information from the eyes?",
+      "options": [
+        "Cerebellum",
+        "Frontal lobe",
+        "Temporal lobe",
+        "Occipital lobe"
+      ],
+      "a": "Occipital lobe"
+    },
+    {
+      "q": "Which medical term describes the gradual loss of muscle size and strength, often due to inactivity or illness?",
+      "options": [
+        "Fibrosis",
+        "Edema",
+        "Atrophy",
+        "Hypertrophy"
+      ],
+      "a": "Atrophy"
+    },
+    {
+      "q": "Which tiny air passages branch off the windpipe into each lung before ending in microscopic air sacs?",
+      "options": [
+        "Nephrons",
+        "Tendons",
+        "Bronchioles",
+        "Villi"
+      ],
+      "a": "Bronchioles"
+    },
+    {
+      "q": "Which surgical procedure widens a narrowed or blocked blood vessel, often by inflating a tiny balloon and placing a mesh stent?",
+      "options": [
+        "Appendectomy",
+        "Angioplasty",
+        "Tonsillectomy",
+        "Biopsy"
+      ],
+      "a": "Angioplasty"
+    },
+    {
+      "q": "Which class of common medications helps lower high cholesterol levels by reducing how much cholesterol the liver makes?",
+      "options": [
+        "Statins",
+        "Antihistamines",
+        "Antacids",
+        "Antibiotics"
+      ],
+      "a": "Statins"
+    },
+    {
+      "q": "What is the common name for the tiny protective bone structures that make up the column of the spine?",
+      "options": [
+        "Tarsals",
+        "Metacarpals",
+        "Phalanges",
+        "Vertebrae"
+      ],
+      "a": "Vertebrae"
+    },
+    {
+      "q": "What is the collective name for the small bones inside the fingers and toes?",
+      "options": [
+        "Costals",
+        "Phalanges",
+        "Scapulae",
+        "Clavicles"
+      ],
+      "a": "Phalanges"
+    },
+    {
+      "q": "Which hormone, nicknamed the 'fight-or-flight' hormone, rapidly increases heart rate and alertness during sudden stress?",
+      "options": [
+        "Insulin",
+        "Melatonin",
+        "Estrogen",
+        "Adrenaline"
+      ],
+      "a": "Adrenaline"
+    },
+    {
+      "q": "Which common digestive enzyme found in saliva begins breaking down complex carbohydrates into simpler sugars right in the mouth?",
+      "options": [
+        "Pepsin",
+        "Lipase",
+        "Amylase",
+        "Insulin"
+      ],
+      "a": "Amylase"
+    },
+    {
+      "q": "What is the medical term for the common sleepwalking condition?",
+      "options": [
+        "Somnambulism",
+        "Narcolepsy",
+        "Bruxism",
+        "Insomnia"
+      ],
+      "a": "Somnambulism"
+    },
+    {
+      "q": "What is the medical term for grinding or clenching your teeth, often unconsciously during sleep?",
+      "options": [
+        "Bruxism",
+        "Vertigo",
+        "Tinnitus",
+        "Apnea"
+      ],
+      "a": "Bruxism"
+    },
+    {
+      "q": "Which sleep disorder is characterized by sudden, overwhelming daytime sleepiness and unexpected episodes of falling asleep?",
+      "options": [
+        "Restless legs syndrome",
+        "Insomnia",
+        "Narcolepsy",
+        "Sleep apnea"
+      ],
+      "a": "Narcolepsy"
     }
   ]
 }

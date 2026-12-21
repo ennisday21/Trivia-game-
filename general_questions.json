@@ -1349,6 +1349,436 @@
         "Sapphire"
       ],
       "a": "Pearl"
+    },
+    {
+      "q": "Which season comes directly after summer?",
+      "options": [
+        "Winter",
+        "Autumn",
+        "Monsoon",
+        "Spring"
+      ],
+      "a": "Autumn"
+    },
+    {
+      "q": "What color do you get when you mix red and white paint?",
+      "options": [
+        "Gray",
+        "Pink",
+        "Purple",
+        "Orange"
+      ],
+      "a": "Pink"
+    },
+    {
+      "q": "Which organ pumps blood through the human body?",
+      "options": [
+        "Liver",
+        "Kidney",
+        "Heart",
+        "Lungs"
+      ],
+      "a": "Heart"
+    },
+    {
+      "q": "How many sides does a triangle have?",
+      "options": [
+        "Two",
+        "Five",
+        "Four",
+        "Three"
+      ],
+      "a": "Three"
+    },
+    {
+      "q": "What is the frozen form of water called?",
+      "options": [
+        "Ice",
+        "Fog",
+        "Dew",
+        "Steam"
+      ],
+      "a": "Ice"
+    },
+    {
+      "q": "Which planet is closest to the Sun?",
+      "options": [
+        "Mars",
+        "Earth",
+        "Mercury",
+        "Venus"
+      ],
+      "a": "Mercury"
+    },
+    {
+      "q": "What do bees collect from flowers to make honey?",
+      "options": [
+        "Nectar",
+        "Bark",
+        "Seeds",
+        "Leaves"
+      ],
+      "a": "Nectar"
+    },
+    {
+      "q": "Which holiday is celebrated on December 25 in many countries?",
+      "options": [
+        "Christmas",
+        "Halloween",
+        "Easter",
+        "Thanksgiving"
+      ],
+      "a": "Christmas"
+    },
+    {
+      "q": "How many teeth does a typical adult human have?",
+      "options": [
+        "24",
+        "32",
+        "28",
+        "36"
+      ],
+      "a": "32"
+    },
+    {
+      "q": "Which gas do humans breathe in to survive?",
+      "options": [
+        "Helium",
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide"
+      ],
+      "a": "Oxygen"
+    },
+    {
+      "q": "What is the capital city of France?",
+      "options": [
+        "Paris",
+        "Marseille",
+        "Nice",
+        "Lyon"
+      ],
+      "a": "Paris"
+    },
+    {
+      "q": "Which meal is traditionally eaten first in the morning?",
+      "options": [
+        "Supper",
+        "Dinner",
+        "Breakfast",
+        "Lunch"
+      ],
+      "a": "Breakfast"
+    },
+    {
+      "q": "What color is a ripe banana peel?",
+      "options": [
+        "Purple",
+        "Yellow",
+        "Blue",
+        "Red"
+      ],
+      "a": "Yellow"
+    },
+    {
+      "q": "Which U.S. coin is worth 25 cents?",
+      "options": [
+        "Quarter",
+        "Penny",
+        "Dime",
+        "Nickel"
+      ],
+      "a": "Quarter"
+    },
+    {
+      "q": "How many legs does a standard insect have?",
+      "options": [
+        "Four",
+        "Six",
+        "Ten",
+        "Eight"
+      ],
+      "a": "Six"
+    },
+    {
+      "q": "Which direction is directly opposite North on a compass?",
+      "options": [
+        "Northeast",
+        "East",
+        "South",
+        "West"
+      ],
+      "a": "South"
+    },
+    {
+      "q": "What do you use a thermometer to measure?",
+      "options": [
+        "Distance",
+        "Temperature",
+        "Speed",
+        "Weight"
+      ],
+      "a": "Temperature"
+    },
+    {
+      "q": "Which large mammal is famous for its black-and-white stripes?",
+      "options": [
+        "Zebra",
+        "Rhino",
+        "Giraffe",
+        "Hippo"
+      ],
+      "a": "Zebra"
+    },
+    {
+      "q": "What is the name of the closest star to Earth?",
+      "options": [
+        "Alpha Centauri",
+        "The Sun",
+        "Sirius",
+        "Polaris"
+      ],
+      "a": "The Sun"
+    },
+    {
+      "q": "Which sense is associated with the nose?",
+      "options": [
+        "Hearing",
+        "Smell",
+        "Sight",
+        "Touch"
+      ],
+      "a": "Smell"
+    },
+    {
+      "q": "What is the main ingredient used to make traditional bread dough rise?",
+      "options": [
+        "Salt",
+        "Yeast",
+        "Vinegar",
+        "Pepper"
+      ],
+      "a": "Yeast"
+    },
+    {
+      "q": "Which ocean borders the western coast of the United States?",
+      "options": [
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Arctic Ocean",
+        "Indian Ocean"
+      ],
+      "a": "Pacific Ocean"
+    },
+    {
+      "q": "What is a baby dog called?",
+      "options": [
+        "Puppy",
+        "Calf",
+        "Foal",
+        "Kitten"
+      ],
+      "a": "Puppy"
+    },
+    {
+      "q": "Which shape has four equal sides and four right angles?",
+      "options": [
+        "Triangle",
+        "Pentagon",
+        "Rectangle",
+        "Square"
+      ],
+      "a": "Square"
+    },
+    {
+      "q": "What tool is typically used to drive a nail into wood?",
+      "options": [
+        "Hammer",
+        "Screwdriver",
+        "Wrench",
+        "Pliers"
+      ],
+      "a": "Hammer"
+    },
+    {
+      "q": "Which planet in our solar system is famous for its bright rings?",
+      "options": [
+        "Mars",
+        "Mercury",
+        "Saturn",
+        "Venus"
+      ],
+      "a": "Saturn"
+    },
+    {
+      "q": "In which country would you find the Eiffel Tower?",
+      "options": [
+        "Germany",
+        "France",
+        "Italy",
+        "Spain"
+      ],
+      "a": "France"
+    },
+    {
+      "q": "What is the liquid produced by cows that is commonly drunk and used to make cheese?",
+      "options": [
+        "Milk",
+        "Syrup",
+        "Juice",
+        "Broth"
+      ],
+      "a": "Milk"
+    },
+    {
+      "q": "How many days are in a standard week?",
+      "options": [
+        "Eight",
+        "Six",
+        "Five",
+        "Seven"
+      ],
+      "a": "Seven"
+    },
+    {
+      "q": "Which fruit is famously dried to make raisins?",
+      "options": [
+        "Apples",
+        "Plums",
+        "Grapes",
+        "Peaches"
+      ],
+      "a": "Grapes"
+    },
+    {
+      "q": "What do you call a building where books are kept for the public to borrow?",
+      "options": [
+        "Library",
+        "Museum",
+        "Pharmacy",
+        "Bakery"
+      ],
+      "a": "Library"
+    },
+    {
+      "q": "Which season is typically the coldest in the Northern Hemisphere?",
+      "options": [
+        "Summer",
+        "Autumn",
+        "Spring",
+        "Winter"
+      ],
+      "a": "Winter"
+    },
+    {
+      "q": "What is the main color of chlorophyll in plant leaves?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Green",
+        "Blue"
+      ],
+      "a": "Green"
+    },
+    {
+      "q": "Which animal is famous for hopping and carrying its baby in a pouch?",
+      "options": [
+        "Kangaroo",
+        "Seal",
+        "Panda",
+        "Llama"
+      ],
+      "a": "Kangaroo"
+    },
+    {
+      "q": "What color are the stripes next to the white stripes on the U.S. flag?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Blue",
+        "Black"
+      ],
+      "a": "Red"
+    },
+    {
+      "q": "What is the process of turning liquid water into water vapor called?",
+      "options": [
+        "Evaporation",
+        "Melting",
+        "Condensation",
+        "Freezing"
+      ],
+      "a": "Evaporation"
+    },
+    {
+      "q": "Which utensil is typically used to eat soup?",
+      "options": [
+        "Knife",
+        "Fork",
+        "Spoon",
+        "Spatula"
+      ],
+      "a": "Spoon"
+    },
+    {
+      "q": "What is the capital city of Japan?",
+      "options": [
+        "Seoul",
+        "Tokyo",
+        "Osaka",
+        "Kyoto"
+      ],
+      "a": "Tokyo"
+    },
+    {
+      "q": "Which famous ship sank on its maiden voyage in 1912 after hitting an iceberg?",
+      "options": [
+        "Titanic",
+        "Lusitania",
+        "Mayflower",
+        "Queen Mary"
+      ],
+      "a": "Titanic"
+    },
+    {
+      "q": "What is the largest planet in our solar system?",
+      "options": [
+        "Neptune",
+        "Saturn",
+        "Jupiter",
+        "Earth"
+      ],
+      "a": "Jupiter"
+    },
+    {
+      "q": "How many wheels does a standard bicycle have?",
+      "options": [
+        "Four",
+        "Two",
+        "One",
+        "Three"
+      ],
+      "a": "Two"
+    },
+    {
+      "q": "Which bird is a common symbol of peace?",
+      "options": [
+        "Dove",
+        "Hawk",
+        "Eagle",
+        "Crow"
+      ],
+      "a": "Dove"
+    },
+    {
+      "q": "What do you call the person who flies a commercial airplane?",
+      "options": [
+        "Engineer",
+        "Captain",
+        "Pilot",
+        "Conductor"
+      ],
+      "a": "Pilot"
     }
   ],
   "medium": [
@@ -2461,6 +2891,356 @@
         "Five ancient Greek cities"
       ],
       "a": "At least one color appears in every nation's flag"
+    },
+    {
+      "q": "What is the chemical symbol for gold on the periodic table?",
+      "options": [
+        "Go",
+        "Gd",
+        "Ag",
+        "Au"
+      ],
+      "a": "Au"
+    },
+    {
+      "q": "Which country gifted the Statue of Liberty to the United States?",
+      "options": [
+        "Spain",
+        "United Kingdom",
+        "Netherlands",
+        "France"
+      ],
+      "a": "France"
+    },
+    {
+      "q": "What is the largest desert in the world by total area (including polar deserts)?",
+      "options": [
+        "Antarctic Desert",
+        "Sahara",
+        "Arabian Desert",
+        "Gobi"
+      ],
+      "a": "Antarctic Desert"
+    },
+    {
+      "q": "Which element makes up roughly 78% of Earth's atmosphere?",
+      "options": [
+        "Argon",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Oxygen"
+      ],
+      "a": "Nitrogen"
+    },
+    {
+      "q": "What is the currency used in the United Kingdom?",
+      "options": [
+        "Dollar",
+        "Pound sterling",
+        "Euro",
+        "Franc"
+      ],
+      "a": "Pound sterling"
+    },
+    {
+      "q": "Which river flows through the heart of Cairo, Egypt?",
+      "options": [
+        "Danube",
+        "Amazon",
+        "Tigris",
+        "Nile"
+      ],
+      "a": "Nile"
+    },
+    {
+      "q": "What is the hardest bone or tissue in the human body?",
+      "options": [
+        "Tooth enamel",
+        "Skull",
+        "Kneecap",
+        "Femur"
+      ],
+      "a": "Tooth enamel"
+    },
+    {
+      "q": "Which U.S. president is featured on the $5 bill?",
+      "options": [
+        "Andrew Jackson",
+        "Abraham Lincoln",
+        "Thomas Jefferson",
+        "George Washington"
+      ],
+      "a": "Abraham Lincoln"
+    },
+    {
+      "q": "In which city is the famous leaning tower located?",
+      "options": [
+        "Florence",
+        "Venice",
+        "Pisa",
+        "Rome"
+      ],
+      "a": "Pisa"
+    },
+    {
+      "q": "What is the boiling point of water at sea level in Fahrenheit?",
+      "options": [
+        "180°F",
+        "220°F",
+        "212°F",
+        "200°F"
+      ],
+      "a": "212°F"
+    },
+    {
+      "q": "Which planet in our solar system rotates on its side at nearly a 98-degree tilt?",
+      "options": [
+        "Neptune",
+        "Jupiter",
+        "Venus",
+        "Uranus"
+      ],
+      "a": "Uranus"
+    },
+    {
+      "q": "What is the official language of Brazil?",
+      "options": [
+        "English",
+        "Spanish",
+        "French",
+        "Portuguese"
+      ],
+      "a": "Portuguese"
+    },
+    {
+      "q": "Who painted the famous ceiling of the Sistine Chapel?",
+      "options": [
+        "Leonardo da Vinci",
+        "Donatello",
+        "Raphael",
+        "Michelangelo"
+      ],
+      "a": "Michelangelo"
+    },
+    {
+      "q": "Which U.S. state has the longest coastline?",
+      "options": [
+        "California",
+        "Florida",
+        "Texas",
+        "Alaska"
+      ],
+      "a": "Alaska"
+    },
+    {
+      "q": "What is the largest internal organ in the human body?",
+      "options": [
+        "Brain",
+        "Liver",
+        "Stomach",
+        "Heart"
+      ],
+      "a": "Liver"
+    },
+    {
+      "q": "Which city serves as the capital of Canada?",
+      "options": [
+        "Vancouver",
+        "Ottawa",
+        "Montreal",
+        "Toronto"
+      ],
+      "a": "Ottawa"
+    },
+    {
+      "q": "What type of blood cell is primarily responsible for fighting infections?",
+      "options": [
+        "Plasma",
+        "Red blood cell",
+        "White blood cell",
+        "Platelet"
+      ],
+      "a": "White blood cell"
+    },
+    {
+      "q": "Which famous scientist developed the theory of general relativity?",
+      "options": [
+        "Albert Einstein",
+        "Galileo Galilei",
+        "Niels Bohr",
+        "Isaac Newton"
+      ],
+      "a": "Albert Einstein"
+    },
+    {
+      "q": "In which ocean is the Bermuda Triangle located?",
+      "options": [
+        "Southern Ocean",
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Indian Ocean"
+      ],
+      "a": "Atlantic Ocean"
+    },
+    {
+      "q": "What is the smallest country in the world by both area and population?",
+      "options": [
+        "San Marino",
+        "Liechtenstein",
+        "Monaco",
+        "Vatican City"
+      ],
+      "a": "Vatican City"
+    },
+    {
+      "q": "Which chemical element has the symbol 'Fe'?",
+      "options": [
+        "Fluorine",
+        "Iron",
+        "Lead",
+        "Fermium"
+      ],
+      "a": "Iron"
+    },
+    {
+      "q": "Which mountain range separates Europe from Asia?",
+      "options": [
+        "Rockies",
+        "Alps",
+        "Ural Mountains",
+        "Andes"
+      ],
+      "a": "Ural Mountains"
+    },
+    {
+      "q": "Who wrote the classic novel 'Pride and Prejudice'?",
+      "options": [
+        "Mary Shelley",
+        "Jane Austen",
+        "Emily Bronte",
+        "Charles Dickens"
+      ],
+      "a": "Jane Austen"
+    },
+    {
+      "q": "Which spice is the most expensive in the world by weight?",
+      "options": [
+        "Cardamom",
+        "Saffron",
+        "Vanilla",
+        "Cinnamon"
+      ],
+      "a": "Saffron"
+    },
+    {
+      "q": "How many bones are in the adult human body?",
+      "options": [
+        "256",
+        "206",
+        "226",
+        "186"
+      ],
+      "a": "206"
+    },
+    {
+      "q": "Which country is home to the ancient Inca citadel of Machu Picchu?",
+      "options": [
+        "Chile",
+        "Ecuador",
+        "Bolivia",
+        "Peru"
+      ],
+      "a": "Peru"
+    },
+    {
+      "q": "What is the name of the process by which plants convert sunlight into food?",
+      "options": [
+        "Photosynthesis",
+        "Respiration",
+        "Fermentation",
+        "Pollination"
+      ],
+      "a": "Photosynthesis"
+    },
+    {
+      "q": "Which city is famously known as the 'City of Canals' in Italy?",
+      "options": [
+        "Venice",
+        "Naples",
+        "Turin",
+        "Milan"
+      ],
+      "a": "Venice"
+    },
+    {
+      "q": "What is the SI unit of electrical resistance?",
+      "options": [
+        "Watt",
+        "Ampere",
+        "Volt",
+        "Ohm"
+      ],
+      "a": "Ohm"
+    },
+    {
+      "q": "Which vitamin is produced naturally by human skin when exposed to sunlight?",
+      "options": [
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin A",
+        "Vitamin B12"
+      ],
+      "a": "Vitamin D"
+    },
+    {
+      "q": "What is the capital city of Australia?",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Perth",
+        "Melbourne"
+      ],
+      "a": "Canberra"
+    },
+    {
+      "q": "Which famous painting by Leonardo da Vinci is displayed at the Louvre in Paris?",
+      "options": [
+        "Girl with a Pearl Earring",
+        "The Starry Night",
+        "The Scream",
+        "Mona Lisa"
+      ],
+      "a": "Mona Lisa"
+    },
+    {
+      "q": "What is the name of the galaxy that contains our solar system?",
+      "options": [
+        "Whirlpool",
+        "Triangulum",
+        "Milky Way",
+        "Andromeda"
+      ],
+      "a": "Milky Way"
+    },
+    {
+      "q": "Which metal is liquid at standard room temperature?",
+      "options": [
+        "Lead",
+        "Zinc",
+        "Mercury",
+        "Gallium"
+      ],
+      "a": "Mercury"
+    },
+    {
+      "q": "Which continent is the most populous on Earth?",
+      "options": [
+        "Europe",
+        "Asia",
+        "South America",
+        "Africa"
+      ],
+      "a": "Asia"
     }
   ],
   "hard": [
@@ -3153,6 +3933,226 @@
         "Lincoln Memorial"
       ],
       "a": "Washington Monument"
+    },
+    {
+      "q": "Which city is the only major metropolis located on two continents, Europe and Asia?",
+      "options": [
+        "Cairo",
+        "Moscow",
+        "Istanbul",
+        "Athens"
+      ],
+      "a": "Istanbul"
+    },
+    {
+      "q": "Which blood type is considered the universal red-blood-cell donor for emergencies?",
+      "options": [
+        "A positive",
+        "AB positive",
+        "O positive",
+        "O negative"
+      ],
+      "a": "O negative"
+    },
+    {
+      "q": "Who was the first woman to win a Nobel Prize?",
+      "options": [
+        "Jane Addams",
+        "Rosalind Franklin",
+        "Dorothy Hodgkin",
+        "Marie Curie"
+      ],
+      "a": "Marie Curie"
+    },
+    {
+      "q": "Which planet in our solar system spins clockwise (opposite to most planets) and has a day longer than its year?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Neptune"
+      ],
+      "a": "Venus"
+    },
+    {
+      "q": "What is the deepest known point in Earth's oceans?",
+      "options": [
+        "Puerto Rico Trench",
+        "Tonga Trench",
+        "Challenger Deep",
+        "Java Trench"
+      ],
+      "a": "Challenger Deep"
+    },
+    {
+      "q": "Which U.S. state shares the longest border with Canada?",
+      "options": [
+        "Minnesota",
+        "Alaska",
+        "Montana",
+        "Michigan"
+      ],
+      "a": "Alaska"
+    },
+    {
+      "q": "Which explorer is credited with leading the first expedition to successfully circumnavigate the globe?",
+      "options": [
+        "James Cook",
+        "Ferdinand Magellan",
+        "Christopher Columbus",
+        "Vasco da Gama"
+      ],
+      "a": "Ferdinand Magellan"
+    },
+    {
+      "q": "What is the chemical symbol for silver?",
+      "options": [
+        "Ag",
+        "Sv",
+        "Si",
+        "Sr"
+      ],
+      "a": "Ag"
+    },
+    {
+      "q": "Which country has the most natural lakes in the world?",
+      "options": [
+        "Russia",
+        "United States",
+        "Canada",
+        "Finland"
+      ],
+      "a": "Canada"
+    },
+    {
+      "q": "Who is credited with inventing the World Wide Web in 1989?",
+      "options": [
+        "Tim Berners-Lee",
+        "Vint Cerf",
+        "Steve Jobs",
+        "Bill Gates"
+      ],
+      "a": "Tim Berners-Lee"
+    },
+    {
+      "q": "What is the only vowel-free common English word of seven letters that describes a rhythmic quality?",
+      "options": [
+        "Glyphs",
+        "Crypts",
+        "Rhythms",
+        "Syzygy"
+      ],
+      "a": "Rhythms"
+    },
+    {
+      "q": "Which ancient wonder of the world was located in the city of Alexandria, Egypt?",
+      "options": [
+        "Lighthouse of Alexandria",
+        "Colossus of Rhodes",
+        "Temple of Artemis",
+        "Hanging Gardens"
+      ],
+      "a": "Lighthouse of Alexandria"
+    },
+    {
+      "q": "In what year did the Berlin Wall fall?",
+      "options": [
+        "1991",
+        "1985",
+        "1989",
+        "1987"
+      ],
+      "a": "1989"
+    },
+    {
+      "q": "Which river is the longest in Europe?",
+      "options": [
+        "Seine",
+        "Volga",
+        "Rhine",
+        "Danube"
+      ],
+      "a": "Volga"
+    },
+    {
+      "q": "What is the smallest bone in the human body, located in the middle ear?",
+      "options": [
+        "Ulna",
+        "Patella",
+        "Stapes",
+        "Clavicle"
+      ],
+      "a": "Stapes"
+    },
+    {
+      "q": "Which country is known as the 'Land of Fire and Ice' for its volcanoes and glaciers?",
+      "options": [
+        "Norway",
+        "Iceland",
+        "New Zealand",
+        "Greenland"
+      ],
+      "a": "Iceland"
+    },
+    {
+      "q": "What is the approximate speed of light in a vacuum?",
+      "options": [
+        "186,000 miles per second",
+        "93,000 miles per second",
+        "67,000 miles per second",
+        "186,000 miles per hour"
+      ],
+      "a": "186,000 miles per second"
+    },
+    {
+      "q": "Which strait separates Spain from Morocco?",
+      "options": [
+        "Bering Strait",
+        "Strait of Hormuz",
+        "Strait of Gibraltar",
+        "Strait of Dover"
+      ],
+      "a": "Strait of Gibraltar"
+    },
+    {
+      "q": "What scale is commonly used to measure the hardness of minerals from 1 to 10?",
+      "options": [
+        "Beaufort scale",
+        "Scoville scale",
+        "Mohs scale",
+        "Richter scale"
+      ],
+      "a": "Mohs scale"
+    },
+    {
+      "q": "Which South American country has the highest capital city in the world by administrative seat (La Paz)?",
+      "options": [
+        "Colombia",
+        "Bolivia",
+        "Peru",
+        "Ecuador"
+      ],
+      "a": "Bolivia"
+    },
+    {
+      "q": "Who wrote the dystopian novel '1984'?",
+      "options": [
+        "Margaret Atwood",
+        "George Orwell",
+        "Aldous Huxley",
+        "Ray Bradbury"
+      ],
+      "a": "George Orwell"
+    },
+    {
+      "q": "What does the 'Scoville scale' measure?",
+      "options": [
+        "Spiciness of chili peppers",
+        "Earthquake strength",
+        "Acidity of liquids",
+        "Wind speed"
+      ],
+      "a": "Spiciness of chili peppers"
     }
   ]
 }
