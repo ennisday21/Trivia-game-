@@ -1553,6 +1553,9 @@
         window.syncPushSoundPrefToFirestore = syncPushSoundPrefToFirestore;
         window.syncPushAlertPrefsToFirestore = syncPushAlertPrefsToFirestore;
         window.sendPushNotificationToPlayers = sendPushNotificationToPlayers;
+        window.isGlobalAlertsOptedIn = () => {
+            try { return localStorage.getItem('dj_trivia_alerts_enabled') === 'true'; } catch (e) { return false; }
+        };
         window.getRoomAlertsEnabled = getRoomAlertsEnabled;
         window.setRoomAlertsEnabled = setRoomAlertsEnabled;
         window.getPrivateMatchHistory = getPrivateMatchHistory;
@@ -2252,13 +2255,25 @@
                 <div id="waiting-activity-panel" class="hidden" style="margin: 0.75rem 0; background: #0f172a; border: 1px solid var(--accent-purple); border-radius: 12px; padding: 0.9rem 1rem; text-align: left;">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                         <span style="color: var(--accent-gold); font-weight: 700; font-size: 0.92rem;">✨ While you wait...</span>
-                        <button type="button" id="waiting-activity-toggle-btn" class="btn-secondary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">Collapse</button>
+                        <div style="display: flex; gap: 0.4rem; align-items: center;">
+                            <button type="button" id="wait-alert-me-btn" class="btn-secondary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem; background: #1e293b; border: 1px solid #334155; color: #f8fafc;">🔔 Alert Me</button>
+                            <button type="button" id="waiting-activity-toggle-btn" class="btn-secondary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">Collapse</button>
+                        </div>
                     </div>
+                    <div id="wait-alert-me-hint" class="hidden" style="margin-top: 0.45rem; font-size: 0.78rem; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 0.4rem 0.6rem;"></div>
                     <div id="waiting-activity-body" style="margin-top: 0.65rem;">
                         <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
                             <button type="button" id="wait-tab-riddles" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; border: 1px solid var(--accent-gold); color: var(--accent-gold);">Riddles</button>
                             <button type="button" id="wait-tab-facts" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Fun Facts</button>
                             <button type="button" id="wait-tab-mix" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Mix</button>
+                            <button type="button" id="wait-tab-watch" class="btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Watch Opponent</button>
+                        </div>
+                        <div id="wait-watch-section" class="hidden">
+                            <div id="wait-watch-opponents" style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.55rem;"></div>
+                            <div id="wait-watch-meta" style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.4rem;"></div>
+                            <div id="wait-watch-question" style="color: #f8fafc; font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.6rem;"></div>
+                            <div id="wait-watch-options" style="display: flex; flex-direction: column; gap: 0.4rem;"></div>
+                            <div id="wait-watch-feedback" style="font-size: 0.84rem; font-weight: 700; min-height: 1.25em; margin-top: 0.5rem; text-align: center;"></div>
                         </div>
                         <div id="waiting-activity-badge-row" style="margin-bottom: 0.4rem;"></div>
                         <div id="waiting-activity-text" style="color: #f8fafc; font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.6rem;">Loading...</div>
@@ -3033,8 +3048,8 @@
     <!-- ONLINE VERSUS QUICK TEXT & EMOTICONS (PRESET-ONLY, NO FREE TEXT) -->
     <div id="qt-toast" class="hidden" style="position: fixed; left: 50%; transform: translateX(-50%); top: 1rem; z-index: 1200; max-width: 90vw; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--accent-gold); color: #f8fafc; padding: 0.55rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.45); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
 
-    <div id="qt-widget" class="hidden" style="position: fixed; right: 1rem; bottom: 1rem; z-index: 1150; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
-        <div id="qt-popover" class="hidden" style="width: min(320px, 92vw); max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 0.8rem; box-shadow: 0 16px 40px rgba(0,0,0,0.55); color: #e2e8f0;">
+    <div id="qt-widget" class="hidden" style="position: fixed; right: 14px; bottom: 64px; z-index: 1150;">
+        <div id="qt-popover" class="hidden" style="position: fixed; width: min(320px, 92vw); max-height: 62vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 0.8rem; box-shadow: 0 16px 40px rgba(0,0,0,0.55); color: #e2e8f0; z-index: 1160;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                 <span style="font-weight: 800; font-size: 0.9rem; color: var(--accent-gold);">💬 Quick Text &amp; Emotes</span>
                 <button type="button" id="qt-close-btn" aria-label="Close quick text" style="background: transparent; border: none; color: #94a3b8; font-size: 1rem; cursor: pointer; padding: 0.1rem 0.35rem;">✕</button>
@@ -3068,7 +3083,7 @@
                 </div>
             </div>
         </div>
-        <button type="button" id="qt-toggle-btn" style="background: #1e293b; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px; padding: 0.55rem 0.95rem; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: pointer;">💬 Quick Text</button>
+        <button type="button" id="qt-toggle-btn" style="background: #1e293b; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px; padding: 0.55rem 0.95rem; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: grab; touch-action: none; user-select: none;">💬 Quick Text</button>
     </div>
 
     <!-- GAME GUIDE MODAL -->
@@ -3136,7 +3151,8 @@
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
                     <li><strong>Recent Opponents &amp; Clear My Local Data:</strong> Locally stored quick-invite list and two-step inline data reset.</li>
-                    <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally while waiting for opponents—zero impact on match scores or timers.</li>
+                    <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
+                    <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
                 </ul>
             </div>
 
@@ -3778,6 +3794,16 @@
         const waitTabRiddles = document.getElementById('wait-tab-riddles');
         const waitTabFacts = document.getElementById('wait-tab-facts');
         const waitTabMix = document.getElementById('wait-tab-mix');
+        const waitTabWatch = document.getElementById('wait-tab-watch');
+        const waitWatchSection = document.getElementById('wait-watch-section');
+        const waitWatchOpponents = document.getElementById('wait-watch-opponents');
+        const waitWatchMeta = document.getElementById('wait-watch-meta');
+        const waitWatchQuestion = document.getElementById('wait-watch-question');
+        const waitWatchOptions = document.getElementById('wait-watch-options');
+        const waitWatchFeedback = document.getElementById('wait-watch-feedback');
+        let watchedOpponentId = null;
+        let watchLastQuestionKey = '';
+        let watchLocalGuessed = false;
         const waitingActivityBadgeRow = document.getElementById('waiting-activity-badge-row');
         const waitingActivityText = document.getElementById('waiting-activity-text');
         const waitingActivityHint = document.getElementById('waiting-activity-hint');
@@ -3805,7 +3831,7 @@
         }
 
         async function ensureWaitingActivityLoaded() {
-            if (waitRiddlesData !== null && waitFactsData !== null) return true;
+            if (Array.isArray(waitRiddlesData) && waitRiddlesData.length > 0 && Array.isArray(waitFactsData) && waitFactsData.length > 0) return true;
             if (waitFetchPromise) return waitFetchPromise;
             waitFetchPromise = (async () => {
                 try {
@@ -3838,16 +3864,190 @@
             waitIdx = 0;
         }
 
+        // Pure helpers for Watch Opponent (zero Firestore writes, zero opponent pick/score leaks)
+        function getActiveUnfinishedOpponents(roomData, myId) {
+            if (!roomData || !roomData.playersMap) return [];
+            const order = Array.isArray(roomData.playerOrder) && roomData.playerOrder.length
+                ? roomData.playerOrder
+                : Object.keys(roomData.playersMap);
+            const isQd = roomData.subMode === 'versus_quickdraw';
+            const rKey = String(roomData.currentRound || 1);
+            const qdResults = (isQd && roomData.qdRoundsData && roomData.qdRoundsData[rKey] && roomData.qdRoundsData[rKey].results) || {};
+            return order
+                .filter(pid => pid && pid !== myId)
+                .map(pid => {
+                    const p = roomData.playersMap[pid];
+                    if (!p || p.forfeited) return null;
+                    const done = isQd ? Boolean(qdResults[pid] && qdResults[pid].finished) : Boolean(p.finishedRound);
+                    if (done) return null;
+                    if (!isQd && roomData.subMode === 'versus_survival' && typeof p.lives === 'number' && p.lives <= 0) return null;
+                    return {
+                        playerId: pid,
+                        name: p.name || 'Opponent',
+                        qdActiveQIndex: typeof p.qdActiveQIndex === 'number' ? p.qdActiveQIndex : null,
+                        activeQuestion: p.activeQuestion && typeof p.activeQuestion === 'object' ? p.activeQuestion : null
+                    };
+                })
+                .filter(Boolean);
+        }
+
+        function pickWatchedOpponentId(activeOpponents, currentId) {
+            if (!Array.isArray(activeOpponents) || !activeOpponents.length) return null;
+            if (currentId && activeOpponents.some(o => o.playerId === currentId)) return currentId;
+            return activeOpponents[0].playerId;
+        }
+
+        function resolveWatchedQuestion(roomData, opponentId) {
+            if (!roomData || !opponentId || !roomData.playersMap) return null;
+            const opp = roomData.playersMap[opponentId];
+            if (!opp) return null;
+            if (roomData.subMode === 'versus_quickdraw') {
+                const rKey = String(roomData.currentRound || 1);
+                const questions = roomData.qdRoundsData && roomData.qdRoundsData[rKey] && Array.isArray(roomData.qdRoundsData[rKey].questions)
+                    ? roomData.qdRoundsData[rKey].questions
+                    : [];
+                const idx = typeof opp.qdActiveQIndex === 'number' ? opp.qdActiveQIndex : -1;
+                if (idx < 0 || idx >= questions.length) return null;
+                const qObj = questions[idx];
+                if (!qObj || !qObj.q || !Array.isArray(qObj.options)) return null;
+                return {
+                    q: String(qObj.q),
+                    options: qObj.options.map(String),
+                    a: String(qObj.a || ''),
+                    category: qObj.category ? String(qObj.category) : '',
+                    progressLabel: `Q${idx + 1} of ${questions.length}`
+                };
+            }
+            const aq = opp.activeQuestion;
+            if (!aq || !aq.q || !Array.isArray(aq.options)) return null;
+            return {
+                q: String(aq.q),
+                options: aq.options.map(String),
+                a: String(aq.a || ''),
+                category: aq.category ? String(aq.category) : '',
+                progressLabel: ''
+            };
+        }
+
+        function checkLocalSpectatorGuess(chosen, correctAnswer) {
+            const isCorrect = String(chosen || '') === String(correctAnswer || '');
+            return {
+                correct: isCorrect,
+                message: isCorrect ? '✓ Nice guess! (Just for fun)' : '✗ Good try! (Just for fun)'
+            };
+        }
+
+        function renderWatchOpponentView() {
+            if (!waitWatchSection || !waitWatchOpponents || !waitWatchMeta || !waitWatchQuestion || !waitWatchOptions || !waitWatchFeedback) return;
+            const room = typeof latestOnlineRoomData !== 'undefined' ? latestOnlineRoomData : null;
+            const myId = typeof vsMyPlayerId !== 'undefined' ? vsMyPlayerId : '';
+            const opps = getActiveUnfinishedOpponents(room, myId);
+            waitWatchOpponents.innerHTML = '';
+            waitWatchOptions.innerHTML = '';
+
+            if (!opps.length) {
+                watchedOpponentId = null;
+                watchLastQuestionKey = '';
+                watchLocalGuessed = false;
+                waitWatchMeta.textContent = '';
+                waitWatchQuestion.textContent = 'All opponents are finished!';
+                waitWatchFeedback.textContent = '';
+                return;
+            }
+
+            watchedOpponentId = pickWatchedOpponentId(opps, watchedOpponentId);
+            const activeOpp = opps.find(o => o.playerId === watchedOpponentId) || opps[0];
+
+            if (opps.length >= 2) {
+                opps.forEach(o => {
+                    const pill = document.createElement('button');
+                    pill.type = 'button';
+                    pill.className = 'btn-secondary';
+                    pill.textContent = o.name;
+                    pill.style.cssText = 'padding: 0.28rem 0.65rem; font-size: 0.78rem; border-radius: 999px;';
+                    if (o.playerId === activeOpp.playerId) {
+                        pill.style.border = '1px solid var(--accent-gold)';
+                        pill.style.color = 'var(--accent-gold)';
+                    }
+                    pill.addEventListener('click', () => {
+                        watchedOpponentId = o.playerId;
+                        watchLastQuestionKey = '';
+                        watchLocalGuessed = false;
+                        renderWatchOpponentView();
+                    });
+                    waitWatchOpponents.appendChild(pill);
+                });
+            }
+
+            const qData = resolveWatchedQuestion(room, activeOpp.playerId);
+            if (!qData) {
+                watchLastQuestionKey = '';
+                watchLocalGuessed = false;
+                waitWatchMeta.textContent = `Watching ${activeOpp.name}`;
+                waitWatchQuestion.textContent = `Waiting for ${activeOpp.name}'s next question...`;
+                waitWatchFeedback.textContent = '';
+                return;
+            }
+
+            const qKey = `${activeOpp.playerId}::${qData.progressLabel}::${qData.q}`;
+            if (qKey !== watchLastQuestionKey) {
+                watchLastQuestionKey = qKey;
+                watchLocalGuessed = false;
+                waitWatchFeedback.textContent = '';
+            }
+
+            const metaParts = [`Watching ${activeOpp.name}`];
+            if (qData.category) metaParts.push(qData.category);
+            if (qData.progressLabel) metaParts.push(qData.progressLabel);
+            waitWatchMeta.textContent = metaParts.join(' • ');
+            waitWatchQuestion.textContent = qData.q;
+
+            qData.options.forEach(optText => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.style.cssText = 'text-align: left; padding: 0.55rem 0.75rem; font-size: 0.88rem;';
+                btn.textContent = optText;
+                btn.addEventListener('click', () => {
+                    if (watchLocalGuessed) return;
+                    watchLocalGuessed = true;
+                    const res = checkLocalSpectatorGuess(optText, qData.a);
+                    waitWatchOptions.querySelectorAll('button').forEach(b => {
+                        b.disabled = true;
+                        if (b.textContent === qData.a) b.classList.add('correct');
+                    });
+                    if (!res.correct) btn.classList.add('wrong');
+                    waitWatchFeedback.style.color = res.correct ? 'var(--accent-green)' : 'var(--accent-red)';
+                    waitWatchFeedback.textContent = res.message;
+                });
+                waitWatchOptions.appendChild(btn);
+            });
+        }
+
+        function toggleWaitPanelModeUI() {
+            const isWatch = waitMode === 'watch';
+            if (waitWatchSection) waitWatchSection.classList.toggle('hidden', !isWatch);
+            if (waitingActivityBadgeRow) waitingActivityBadgeRow.classList.toggle('hidden', isWatch);
+            if (waitingActivityText) waitingActivityText.classList.toggle('hidden', isWatch);
+            if (waitingActivityHint && isWatch) waitingActivityHint.classList.add('hidden');
+            if (waitingActivityAnswer && isWatch) waitingActivityAnswer.classList.add('hidden');
+            if (waitShowHintBtn && isWatch) waitShowHintBtn.classList.add('hidden');
+            if (waitRevealAnswerBtn && isWatch) waitRevealAnswerBtn.classList.add('hidden');
+            if (waitNextBtn) waitNextBtn.classList.toggle('hidden', isWatch);
+        }
+
         function updateWaitTabStyles() {
             [
                 [waitTabRiddles, waitMode === 'riddles'],
                 [waitTabFacts, waitMode === 'facts'],
-                [waitTabMix, waitMode === 'mix']
+                [waitTabMix, waitMode === 'mix'],
+                [waitTabWatch, waitMode === 'watch']
             ].forEach(([btn, active]) => {
                 if (!btn) return;
                 btn.style.border = active ? '1px solid var(--accent-gold)' : '';
                 btn.style.color = active ? 'var(--accent-gold)' : '';
             });
+            toggleWaitPanelModeUI();
         }
 
         function renderCurrentWaitItem() {
@@ -3925,6 +4125,7 @@
         if (waitTabRiddles) waitTabRiddles.addEventListener('click', () => { waitMode = 'riddles'; updateWaitTabStyles(); rebuildWaitQueue(); renderCurrentWaitItem(); });
         if (waitTabFacts) waitTabFacts.addEventListener('click', () => { waitMode = 'facts'; updateWaitTabStyles(); rebuildWaitQueue(); renderCurrentWaitItem(); });
         if (waitTabMix) waitTabMix.addEventListener('click', () => { waitMode = 'mix'; updateWaitTabStyles(); rebuildWaitQueue(); renderCurrentWaitItem(); });
+        if (waitTabWatch) waitTabWatch.addEventListener('click', () => { waitMode = 'watch'; updateWaitTabStyles(); renderWatchOpponentView(); });
         if (waitShowHintBtn) waitShowHintBtn.addEventListener('click', () => {
             const isHidden = waitingActivityHint.classList.contains('hidden');
             waitingActivityHint.classList.toggle('hidden', !isHidden);
@@ -5014,45 +5215,97 @@
             renderProfileMatchHistory();
         });
 
-        function updateMyMatchesBadge() {
+        let _myMatchesBadgeRefreshing = false;
+        function updateMyMatchesBadge(actionCountOverride) {
             const badge = document.getElementById('my-matches-badge');
             if (!badge || typeof window.getSavedVersusRooms !== 'function') return;
             const rooms = window.getSavedVersusRooms();
-            if (rooms.length > 0) {
-                badge.textContent = String(rooms.length);
-                badge.classList.remove('hidden');
-            } else {
+            if (typeof actionCountOverride === 'number') {
+                const count = Math.max(0, actionCountOverride);
+                badge.textContent = String(count);
+                badge.classList.toggle('hidden', count === 0);
+                return;
+            }
+            if (!rooms.length) {
                 badge.textContent = '0';
                 badge.classList.add('hidden');
+                return;
+            }
+            if (typeof window.getOnlineVersusRoom === 'function' && !_myMatchesBadgeRefreshing) {
+                _myMatchesBadgeRefreshing = true;
+                const myId = typeof window.getOrCreateClientId === 'function' ? window.getOrCreateClientId() : '';
+                Promise.all(rooms.map(async (item) => {
+                    try {
+                        const data = await window.getOnlineVersusRoom(item.roomCode);
+                        return getPrivacySafeRoomPhase(data, item.playerId || myId).isAction;
+                    } catch (_) {
+                        return false;
+                    }
+                })).then(flags => {
+                    const actionCount = flags.filter(Boolean).length;
+                    badge.textContent = String(actionCount);
+                    badge.classList.toggle('hidden', actionCount === 0);
+                }).finally(() => {
+                    _myMatchesBadgeRefreshing = false;
+                });
             }
         }
 
         function getPrivacySafeRoomPhase(roomData, myId) {
             if (!roomData) return { label: 'Unavailable', cls: 'finished', isAction: false };
-            if (roomData.status === 'gameover' || roomData.status === 'finished') {
+            if (roomData.status === 'gameover' || roomData.status === 'finished' || roomData.qdPhase === 'gameover') {
                 return { label: 'Finished', cls: 'finished', isAction: false };
             }
             if (roomData.status === 'waiting') {
-                return { label: roomData.hostId === myId ? 'Your turn (Lobby)' : 'Waiting', cls: roomData.hostId === myId ? 'your-turn' : '', isAction: roomData.hostId === myId };
+                const isHost = roomData.hostId === myId;
+                return { label: isHost ? 'Your turn (Lobby)' : 'Waiting for opponents...', cls: isHost ? 'your-turn' : '', isAction: isHost };
+            }
+            if (roomData.subMode === 'versus_quickdraw') {
+                const rNum = Number(roomData.currentRound || 1);
+                const rKey = String(rNum);
+                const totalRounds = Number(roomData.qdTotalRounds || 3);
+                const me = roomData.playersMap?.[myId];
+                if (me?.forfeited) {
+                    return { label: 'Forfeited', cls: 'finished', isAction: false };
+                }
+                if (roomData.qdPhase === 'recap') {
+                    let isWinner = false;
+                    if (typeof computeQuickDrawRoundRecap === 'function') {
+                        const recap = computeQuickDrawRoundRecap(roomData, rNum);
+                        isWinner = Boolean(recap && recap.winner && recap.winner.playerId === myId);
+                    }
+                    if (isWinner && rNum < totalRounds) {
+                        return { label: 'Pick reward', cls: 'your-turn', isAction: true };
+                    }
+                    return { label: 'Waiting for opponent to pick reward...', cls: '', isAction: false };
+                }
+                if (me?.qdChallengePending) {
+                    return { label: '+3s Challenge', cls: 'your-turn', isAction: true };
+                }
+                const myResult = roomData.qdRoundsData?.[rKey]?.results?.[myId];
+                if (myResult && myResult.finished) {
+                    return { label: 'Waiting for opponents...', cls: '', isAction: false };
+                }
+                return { label: 'Your turn', cls: 'your-turn', isAction: true };
             }
             if (roomData.status === 'extra_heart_challenge') {
                 const isMe = roomData.extraHeartChallenge?.playerId === myId;
-                return { label: isMe ? 'Extra Heart challenge' : 'Waiting', cls: isMe ? 'your-turn' : '', isAction: isMe };
+                return { label: isMe ? 'Extra Heart challenge' : 'Waiting for opponents...', cls: isMe ? 'your-turn' : '', isAction: isMe };
             }
             if (roomData.status === 'reward') {
                 const isMe = roomData.roundWinnerId === myId;
-                return { label: isMe ? 'Pick reward' : 'Waiting', cls: isMe ? 'your-turn' : '', isAction: isMe };
+                return { label: isMe ? 'Pick reward' : 'Waiting for opponents...', cls: isMe ? 'your-turn' : '', isAction: isMe };
             }
             if (roomData.status === 'tiebreaker') {
                 const tied = (roomData.tiebreakerPlayers || []).includes(myId);
                 const locked = Boolean(roomData.rpsChoices?.[myId]);
-                return { label: (tied && !locked) ? 'Your turn' : 'Waiting', cls: (tied && !locked) ? 'your-turn' : '', isAction: (tied && !locked) };
+                return { label: (tied && !locked) ? 'Your turn' : 'Waiting for opponents...', cls: (tied && !locked) ? 'your-turn' : '', isAction: (tied && !locked) };
             }
             const me = roomData.playersMap?.[myId];
             if (me && !me.finishedRound && !me.forfeited && (roomData.subMode !== 'versus_survival' || (me.lives || 0) > 0)) {
                 return { label: 'Your turn', cls: 'your-turn', isAction: true };
             }
-            return { label: 'Waiting', cls: '', isAction: false };
+            return { label: 'Waiting for opponents...', cls: '', isAction: false };
         }
 
         async function openMyMatchesModal() {
@@ -5076,6 +5329,8 @@
                 }
             }));
             listEl.innerHTML = '';
+            const actionableCount = fetched.filter(({ item, data }) => getPrivacySafeRoomPhase(data, item.playerId || myId).isAction).length;
+            updateMyMatchesBadge(actionableCount);
             fetched.forEach(({ item, data }) => {
                 const card = document.createElement('div');
                 card.className = 'match-card';
@@ -6043,6 +6298,10 @@
                 latestOnlineRoomData = roomData;
                 if (typeof syncQuickTextFromRoom === 'function') syncQuickTextFromRoom(roomData);
                 if (typeof syncQuickTextWidgetVisibility === 'function') syncQuickTextWidgetVisibility();
+                if (typeof syncWaitAlertBtnUI === 'function') syncWaitAlertBtnUI(roomData);
+                if (typeof waitMode !== 'undefined' && waitMode === 'watch' && typeof waitingActivityPanel !== 'undefined' && waitingActivityPanel && !waitingActivityPanel.classList.contains('hidden')) {
+                    renderWatchOpponentView();
+                }
 
 
                 if (roomData.status === 'waiting') {
@@ -6762,6 +7021,23 @@
             currentQuestionObj = qData;
             questionText.textContent = qData.q;
             const displayOptions = preserveOrder ? [...qData.options] : window.shuffleArray([...qData.options]);
+            if (interactive && vsRoomCode && vsMyPlayerId && typeof currentMode === 'string' && currentMode.startsWith('versus_') && currentMode !== 'versus_quickdraw' && typeof window.updateOnlineVersusRoom === 'function') {
+                const stdPatch = {
+                    [`playersMap.${vsMyPlayerId}.activeQuestion`]: {
+                        q: String(qData.q || ''),
+                        options: displayOptions.map(String),
+                        a: String(qData.a || ''),
+                        category: qData.category ? String(qData.category) : ''
+                    }
+                };
+                if (latestOnlineRoomData?.playersMap?.[vsMyPlayerId]?.waitAlertOptIn) {
+                    stdPatch[`playersMap.${vsMyPlayerId}.waitAlertOptIn`] = false;
+                }
+                window.updateOnlineVersusRoom(vsRoomCode, stdPatch).catch(() => {});
+                if (typeof notifyOptedInWaitersOfMove === 'function') {
+                    notifyOptedInWaitersOfMove(latestOnlineRoomData, vsMyPlayerId, vsRoomCode);
+                }
+            }
 
 
             answerOptions.innerHTML = '';
@@ -8989,6 +9265,81 @@
             };
         }
 
+        // Quick Draw mid-round persistence (localStorage key cleared automatically by Clear My Local Data)
+        const QD_PROGRESS_KEY = 'dj_trivia_qd_progress';
+
+        function makeQdProgressKey(roomCode, roundNum, playerId) {
+            return `${String(roomCode || '').trim()}_r${Number(roundNum || 1)}_${String(playerId || '').trim()}`;
+        }
+
+        function readQdProgressMap(storage = localStorage) {
+            try {
+                const raw = storage.getItem(QD_PROGRESS_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function getQdProgressEntry(storage, key) {
+            if (!key) return null;
+            const map = readQdProgressMap(storage);
+            return map[key] || null;
+        }
+
+        function saveQdProgressEntry(storage, key, entry) {
+            if (!key || !entry) return;
+            try {
+                const map = readQdProgressMap(storage);
+                map[key] = entry;
+                storage.setItem(QD_PROGRESS_KEY, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function clearQdProgressEntry(storage, key) {
+            if (!key) return;
+            try {
+                const map = readQdProgressMap(storage);
+                if (key in map) {
+                    delete map[key];
+                    storage.setItem(QD_PROGRESS_KEY, JSON.stringify(map));
+                }
+            } catch (e) {}
+        }
+
+        function resolveQdResumeState(savedEntry, totalQuestions = 10) {
+            if (!savedEntry || typeof savedEntry !== 'object') {
+                return {
+                    qIndex: 0,
+                    rawElapsedMs: 0,
+                    penaltyMs: 0,
+                    correctCount: 0,
+                    shieldUsed: false,
+                    perQuestion: [],
+                    awaitingNext: false
+                };
+            }
+            const perQ = Array.isArray(savedEntry.perQuestion) ? savedEntry.perQuestion.slice() : [];
+            const rawMs = Math.max(0, Number(savedEntry.rawElapsedMs) || perQ.reduce((s, x) => s + (Number(x.elapsedMs) || 0), 0));
+            const penMs = Math.max(0, Number(savedEntry.penaltyMs) || perQ.reduce((s, x) => s + (Number(x.penaltyMs) || 0), 0));
+            const correctCount = Math.max(0, Number(savedEntry.correctCount) || perQ.filter(x => Boolean(x.correct)).length);
+            const awaitingNext = Boolean(savedEntry.awaitingNext);
+            let qIdx = Math.max(0, Number(savedEntry.qIndex) || 0);
+            if (awaitingNext) qIdx += 1;
+            if (totalQuestions > 0 && qIdx > totalQuestions) qIdx = totalQuestions;
+            return {
+                qIndex: qIdx,
+                rawElapsedMs: rawMs,
+                penaltyMs: penMs,
+                correctCount,
+                shieldUsed: Boolean(savedEntry.shieldUsed),
+                perQuestion: perQ,
+                awaitingNext: false
+            };
+        }
+
+        let qdShieldUsedThisRound = false;
         let qdTimer = createActiveTimer();
         let qdGauntletIdx = 0;
         let qdGauntletState = { correctCount: 0 };
@@ -9174,12 +9525,36 @@
             if (!rData || !Array.isArray(rData.questions)) return;
             const me = room.playersMap?.[vsMyPlayerId] || {};
 
+            const progKey = makeQdProgressKey(vsRoomCode, roundNum, vsMyPlayerId);
+            const saved = getQdProgressEntry(localStorage, progKey);
+            const alreadySubmitted = Boolean(rData.results?.[vsMyPlayerId]?.finished);
             qdActiveRoundKey = rKey;
-            qdActiveQIdx = 0;
-            qdLocalPerQ = [];
-            qdLocalHasShield = Boolean(me.qdShield);
             qdInGauntlet = false;
             qdTimer = createActiveTimer();
+            if (saved && !alreadySubmitted) {
+                const resumed = resolveQdResumeState(saved, rData.questions.length);
+                qdActiveQIdx = resumed.qIndex;
+                qdLocalPerQ = resumed.perQuestion;
+                qdShieldUsedThisRound = resumed.shieldUsed;
+                qdLocalHasShield = Boolean(me.qdShield) && !resumed.shieldUsed;
+                qdTimer.rawElapsedMs = resumed.rawElapsedMs;
+                updateQdStopwatchDisplay(false);
+            } else {
+                qdActiveQIdx = 0;
+                qdLocalPerQ = [];
+                qdShieldUsedThisRound = false;
+                qdLocalHasShield = Boolean(me.qdShield);
+                saveQdProgressEntry(localStorage, progKey, {
+                    qIndex: 0,
+                    rawElapsedMs: 0,
+                    penaltyMs: 0,
+                    correctCount: 0,
+                    shieldUsed: false,
+                    perQuestion: [],
+                    awaitingNext: false,
+                    updatedAt: Date.now()
+                });
+            }
             qdRoundStartedPerf = performance.now();
             stepQdQuestion(room);
         }
@@ -9203,12 +9578,36 @@
                 ? `💣 Sabotaged Hard Question ${qdActiveQIdx + 1} of ${questions.length}`
                 : `Question ${qdActiveQIdx + 1} of ${questions.length}${qObj.difficulty ? ' • ' + String(qObj.difficulty).toUpperCase() : ''}`;
 
+            if (!qdInGauntlet && vsRoomCode && vsMyPlayerId && typeof window.updateOnlineVersusRoom === 'function') {
+                const qdPatch = { [`playersMap.${vsMyPlayerId}.qdActiveQIndex`]: qdActiveQIdx };
+                if (latestOnlineRoomData?.playersMap?.[vsMyPlayerId]?.waitAlertOptIn) {
+                    qdPatch[`playersMap.${vsMyPlayerId}.waitAlertOptIn`] = false;
+                }
+                window.updateOnlineVersusRoom(vsRoomCode, qdPatch).catch(() => {});
+                if (typeof notifyOptedInWaitersOfMove === 'function') {
+                    notifyOptedInWaitersOfMove(latestOnlineRoomData, vsMyPlayerId, vsRoomCode);
+                }
+            }
             renderQdQuestion(qObj, label, (btn, chosen, measuredMs) => {
                 const elapsedMs = typeof measuredMs === 'number' && measuredMs >= 0 ? measuredMs : Math.max(0, performance.now() - qdQuestionStartedPerf);
                 const isCorrect = chosen === qObj.a;
                 const res = applyQuickDrawAnswer(elapsedMs, isCorrect, qdLocalHasShield);
-                if (res.shieldUsed) qdLocalHasShield = false;
+                if (res.shieldUsed) {
+                    qdLocalHasShield = false;
+                    qdShieldUsedThisRound = true;
+                }
                 qdLocalPerQ.push({ correct: res.correct, elapsedMs: res.elapsedMs, penaltyMs: res.penaltyMs });
+                const _progKeyPick = makeQdProgressKey(vsRoomCode, qdActiveRoundKey, vsMyPlayerId);
+                saveQdProgressEntry(localStorage, _progKeyPick, {
+                    qIndex: qdActiveQIdx,
+                    rawElapsedMs: qdTimer.rawElapsedMs,
+                    penaltyMs: qdLocalPerQ.reduce((s, x) => s + (Number(x.penaltyMs) || 0), 0),
+                    correctCount: qdLocalPerQ.filter(x => Boolean(x.correct)).length,
+                    shieldUsed: qdShieldUsedThisRound,
+                    perQuestion: qdLocalPerQ.slice(),
+                    awaitingNext: true,
+                    updatedAt: Date.now()
+                });
 
                 const optsEl = document.getElementById('qd-options-list');
                 const fb = document.getElementById('qd-feedback-text');
@@ -9234,6 +9633,17 @@
                 nextBtn.classList.remove('hidden');
                 nextBtn.onclick = () => {
                     qdActiveQIdx++;
+                    const _progKeyNext = makeQdProgressKey(vsRoomCode, qdActiveRoundKey, vsMyPlayerId);
+                    saveQdProgressEntry(localStorage, _progKeyNext, {
+                        qIndex: qdActiveQIdx,
+                        rawElapsedMs: qdTimer.rawElapsedMs,
+                        penaltyMs: qdLocalPerQ.reduce((s, x) => s + (Number(x.penaltyMs) || 0), 0),
+                        correctCount: qdLocalPerQ.filter(x => Boolean(x.correct)).length,
+                        shieldUsed: qdShieldUsedThisRound,
+                        perQuestion: qdLocalPerQ.slice(),
+                        awaitingNext: false,
+                        updatedAt: Date.now()
+                    });
                     stepQdQuestion(latestOnlineRoomData || room);
                 };
             });
@@ -9269,14 +9679,22 @@
                 playersMap: nextPlayers,
                 qdPhase: nextPhase
             });
+            clearQdProgressEntry(localStorage, makeQdProgressKey(vsRoomCode, rKey, vsMyPlayerId));
         }
 
         function mountWaitingActivityIntoQd() {
             const mount = document.getElementById('qd-waiting-activity-mount');
             const panel = document.getElementById('waiting-activity-panel');
             if (mount && panel) {
-                mount.appendChild(panel);
-                if (typeof showWaitingActivityPanel === 'function') showWaitingActivityPanel();
+                if (panel.parentElement !== mount) mount.appendChild(panel);
+                panel.classList.remove('hidden');
+                if (waitingActivityBody) waitingActivityBody.classList.remove('hidden');
+                if (waitingActivityToggleBtn) waitingActivityToggleBtn.textContent = 'Collapse';
+                if (typeof showWaitingActivityPanel === 'function') {
+                    showWaitingActivityPanel();
+                } else if (typeof renderCurrentWaitItem === 'function') {
+                    renderCurrentWaitItem();
+                }
             }
         }
 
@@ -9462,6 +9880,8 @@
                 waitPanel.classList.remove('hidden');
                 const myPerQ = room.qdRoundsData[rKey].results[vsMyPlayerId].perQuestion || [];
                 const myTotal = myPerQ.reduce((s, x) => s + (Number(x.elapsedMs) || 0) + (Number(x.penaltyMs) || 0), 0);
+                const swEl = document.getElementById('qd-stopwatch');
+                if (swEl) swEl.textContent = `${formatQdMs(myTotal)} ⏸`;
                 document.getElementById('qd-waiting-summary').textContent = `Your Round ${roundNum} time: ${formatQdMs(myTotal)}. Waiting for other players to finish...`;
                 mountWaitingActivityIntoQd();
                 return;
@@ -10038,6 +10458,115 @@
         const QT_EMOTE_PRESETS = ["👍", "😂", "😭", "🔥", "😱", "🤔", "😅", "🎉", "👏", "🙏", "💀", "⏳", "❤️", "😈", "🛡️", "⚡", "🤝", "😴"];
         const QT_MAX_MESSAGES = 5;
         const QT_COOLDOWN_MS = 2000;
+        const QT_POS_KEY = 'dj_trivia_qt_pos';
+        const QT_PUSH_COOLDOWN_MS = 25000;
+        const WAIT_ALERT_PUSH_COOLDOWN_MS = 60000;
+        const qtPushLastSentMap = {};
+        const waitAlertPushLastSentMap = {};
+
+        function buildQuickTextPushPayload(senderName, roomCode = '') {
+            const cleanName = String(senderName || 'An opponent').trim() || 'An opponent';
+            return {
+                title: "DJ's Trivia Party",
+                body: `${cleanName} sent a Quick Text in your match.`,
+                roomCode: String(roomCode || '').trim().toUpperCase(),
+                alertType: 'quick_text'
+            };
+        }
+
+        function buildWaitAlertMovePayload(senderName, roomCode = '') {
+            const cleanName = String(senderName || 'An opponent').trim() || 'An opponent';
+            return {
+                title: "DJ's Trivia Party",
+                body: `${cleanName} is back playing in your trivia match.`,
+                roomCode: String(roomCode || '').trim().toUpperCase(),
+                alertType: 'opponent_active'
+            };
+        }
+
+        function canFireCooldownPush(lastMap, key, nowMs, cooldownMs) {
+            if (!lastMap || !key) return false;
+            const prev = Number(lastMap[key]) || 0;
+            const now = Number(nowMs) || 0;
+            if (prev <= 0) return true;
+            return (now - prev) >= cooldownMs;
+        }
+
+        function shouldToggleWaitAlert(globalAlertsEnabled, currentlyOptedIn) {
+            if (currentlyOptedIn) {
+                return { allowed: true, nextState: false, hint: '' };
+            }
+            if (!globalAlertsEnabled) {
+                return { allowed: false, nextState: false, hint: 'Enable Alerts in Options first to receive notifications.' };
+            }
+            return { allowed: true, nextState: true, hint: '' };
+        }
+
+        function notifyOptedInWaitersOfMove(roomData, actorId, roomCode) {
+            if (!roomData || !roomData.playersMap || !actorId || !roomCode) return false;
+            if (typeof window.sendPushNotificationToPlayers !== 'function') return false;
+            const now = Date.now();
+            if (!canFireCooldownPush(waitAlertPushLastSentMap, roomCode, now, WAIT_ALERT_PUSH_COOLDOWN_MS)) return false;
+            const targets = Object.keys(roomData.playersMap).filter(pid => (
+                pid && pid !== actorId && Boolean(roomData.playersMap[pid]?.waitAlertOptIn)
+            ));
+            if (!targets.length) return false;
+            waitAlertPushLastSentMap[roomCode] = now;
+            const actorName = roomData.playersMap[actorId]?.name || 'An opponent';
+            const payload = buildWaitAlertMovePayload(actorName, roomCode);
+            window.sendPushNotificationToPlayers(targets, payload.title, payload.body, payload.roomCode, payload.alertType);
+            return true;
+        }
+
+        function syncWaitAlertBtnUI(roomData) {
+            const btn = document.getElementById('wait-alert-me-btn');
+            if (!btn) return;
+            const optedIn = Boolean(roomData && roomData.playersMap && vsMyPlayerId && roomData.playersMap[vsMyPlayerId]?.waitAlertOptIn);
+            btn.textContent = optedIn ? '🔔 Alerts On' : '🔔 Alert Me';
+            btn.style.borderColor = optedIn ? 'var(--accent-gold)' : '#334155';
+            btn.style.color = optedIn ? 'var(--accent-gold)' : '#f8fafc';
+        }
+
+        (function initWaitAlertBtn() {
+            const btn = document.getElementById('wait-alert-me-btn');
+            const hint = document.getElementById('wait-alert-me-hint');
+            if (!btn) return;
+            btn.addEventListener('click', async () => {
+                if (!vsRoomCode || !vsMyPlayerId || !latestOnlineRoomData) return;
+                const current = Boolean(latestOnlineRoomData.playersMap?.[vsMyPlayerId]?.waitAlertOptIn);
+                const globalOn = typeof window.isGlobalAlertsOptedIn === 'function' ? window.isGlobalAlertsOptedIn() : false;
+                const decision = shouldToggleWaitAlert(globalOn, current);
+                if (!decision.allowed) {
+                    if (hint) {
+                        hint.textContent = decision.hint;
+                        hint.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (hint) {
+                    hint.textContent = '';
+                    hint.classList.add('hidden');
+                }
+                try {
+                    await window.updateOnlineVersusRoom(vsRoomCode, {
+                        [`playersMap.${vsMyPlayerId}.waitAlertOptIn`]: decision.nextState
+                    });
+                } catch (e) {}
+            });
+        })();
+
+        function clampQtPosition(left, top, elW, elH, vw, vh, margin = 8) {
+            const maxLeft = Math.max(margin, (Number(vw) || 360) - (Number(elW) || 120) - margin);
+            const maxTop = Math.max(margin, (Number(vh) || 640) - (Number(elH) || 40) - margin);
+            return {
+                left: Math.min(maxLeft, Math.max(margin, Number(left) || 0)),
+                top: Math.min(maxTop, Math.max(margin, Number(top) || 0))
+            };
+        }
+
+        function isQtDrag(dx, dy, threshold = 8) {
+            return Math.hypot(Number(dx) || 0, Number(dy) || 0) >= threshold;
+        }
 
         function isValidQuickPreset(text, isEmote) {
             if (typeof text !== 'string' || !text.trim()) return false;
@@ -10117,11 +10646,89 @@
             const toggleBtn = document.getElementById('qt-toggle-btn');
             const pop = document.getElementById('qt-popover');
             const closeBtn = document.getElementById('qt-close-btn');
-            if (toggleBtn && pop) {
-                toggleBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    pop.classList.toggle('hidden');
+            const widget = document.getElementById('qt-widget');
+            const positionPopoverNearWidget = () => {
+                if (!widget || !pop || pop.classList.contains('hidden')) return;
+                const wRect = widget.getBoundingClientRect();
+                const popW = Math.min(320, window.innerWidth * 0.92);
+                const popH = Math.min(pop.scrollHeight || 340, window.innerHeight * 0.62);
+                let left = wRect.right - popW;
+                if (left < 8) left = 8;
+                if (left + popW > window.innerWidth - 8) left = window.innerWidth - popW - 8;
+                let top = wRect.top - popH - 10;
+                if (top < 8) top = wRect.bottom + 10;
+                if (top + popH > window.innerHeight - 8) top = Math.max(8, window.innerHeight - popH - 8);
+                pop.style.left = `${Math.round(left)}px`;
+                pop.style.top = `${Math.round(top)}px`;
+            };
+            const applySavedQtPos = () => {
+                if (!widget) return;
+                try {
+                    const raw = localStorage.getItem(QT_POS_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (typeof parsed?.left === 'number' && typeof parsed?.top === 'number') {
+                        const rect = widget.getBoundingClientRect();
+                        const clamped = clampQtPosition(parsed.left, parsed.top, rect.width || 120, rect.height || 40, window.innerWidth, window.innerHeight, 8);
+                        widget.style.left = `${clamped.left}px`;
+                        widget.style.top = `${clamped.top}px`;
+                        widget.style.right = 'auto';
+                        widget.style.bottom = 'auto';
+                    }
+                } catch (e) {}
+            };
+            if (toggleBtn && pop && widget) {
+                let dragActive = false;
+                let moved = false;
+                let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+                toggleBtn.addEventListener('pointerdown', (e) => {
+                    dragActive = true;
+                    moved = false;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    const rect = widget.getBoundingClientRect();
+                    origLeft = rect.left;
+                    origTop = rect.top;
+                    try { toggleBtn.setPointerCapture(e.pointerId); } catch (_) {}
                 });
+                toggleBtn.addEventListener('pointermove', (e) => {
+                    if (!dragActive) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    if (!moved && !isQtDrag(dx, dy, 8)) return;
+                    moved = true;
+                    toggleBtn.style.cursor = 'grabbing';
+                    const rect = widget.getBoundingClientRect();
+                    const clamped = clampQtPosition(origLeft + dx, origTop + dy, rect.width || 120, rect.height || 40, window.innerWidth, window.innerHeight, 8);
+                    widget.style.left = `${clamped.left}px`;
+                    widget.style.top = `${clamped.top}px`;
+                    widget.style.right = 'auto';
+                    widget.style.bottom = 'auto';
+                    positionPopoverNearWidget();
+                });
+                const endDrag = (e) => {
+                    if (!dragActive) return;
+                    dragActive = false;
+                    toggleBtn.style.cursor = 'grab';
+                    try { toggleBtn.releasePointerCapture(e.pointerId); } catch (_) {}
+                    if (moved) {
+                        const rect = widget.getBoundingClientRect();
+                        try {
+                            localStorage.setItem(QT_POS_KEY, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+                        } catch (_) {}
+                    } else {
+                        pop.classList.toggle('hidden');
+                        positionPopoverNearWidget();
+                    }
+                };
+                toggleBtn.addEventListener('pointerup', endDrag);
+                toggleBtn.addEventListener('pointercancel', endDrag);
+                window.addEventListener('resize', () => {
+                    applySavedQtPos();
+                    positionPopoverNearWidget();
+                });
+                setTimeout(applySavedQtPos, 0);
             }
             if (closeBtn && pop) {
                 closeBtn.addEventListener('click', () => pop.classList.add('hidden'));
@@ -10247,6 +10854,18 @@
             }, QT_MAX_MESSAGES);
             try {
                 await window.updateOnlineVersusRoom(vsRoomCode, { quickMessages: nextList });
+                const pushKey = `${vsRoomCode}_${vsMyPlayerId}`;
+                if (typeof window.sendPushNotificationToPlayers === 'function' && canFireCooldownPush(qtPushLastSentMap, pushKey, now, QT_PUSH_COOLDOWN_MS)) {
+                    const order = (latestOnlineRoomData && Array.isArray(latestOnlineRoomData.playerOrder))
+                        ? latestOnlineRoomData.playerOrder
+                        : Object.keys((latestOnlineRoomData && latestOnlineRoomData.playersMap) || {});
+                    const oppIds = order.filter(pid => pid && pid !== vsMyPlayerId);
+                    if (oppIds.length) {
+                        qtPushLastSentMap[pushKey] = now;
+                        const payload = buildQuickTextPushPayload(senderName, vsRoomCode);
+                        window.sendPushNotificationToPlayers(oppIds, payload.title, payload.body, payload.roomCode, payload.alertType);
+                    }
+                }
             } catch (e) {
                 console.error('Quick text send failed:', e);
             }
