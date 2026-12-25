@@ -2149,9 +2149,19 @@
         }
         header, main { position: relative; z-index: 1; }
         body.bg-mode-dashboard #dashboard {
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            padding-inline: 0.25rem;
+        }
+        body.bg-mode-dashboard #dashboard .dashboard-hero-banner,
+        body.bg-mode-dashboard #dashboard .mode-card,
+        body.bg-mode-dashboard #dashboard .quick-start-bar {
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
         }
 
         /* === VNEXT: Animated Opening Comic Splash FX === */
@@ -2220,26 +2230,34 @@
         /* === VNEXT: Quick Start Inline Bar === */
         .quick-start-bar {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid #334155;
             border-radius: 10px;
-            padding: 0.5rem 0.65rem;
+            padding: 0.48rem 0.6rem;
             margin-bottom: 0.85rem;
             width: 100%;
             box-sizing: border-box;
         }
         .quick-start-bar select {
-            flex: 1 1 160px;
+            flex: 1 1 0;
             min-width: 0;
             background: #1e293b;
             color: #f8fafc;
             border: 1px solid #475569;
             border-radius: 8px;
-            padding: 0.4rem 0.55rem;
-            font-size: 0.85rem;
+            padding: 0.4rem 0.5rem;
+            font-size: 0.84rem;
+            text-overflow: ellipsis;
+        }
+        .quick-start-bar button {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+        #vs-qs-save-btn, #results-qs-save-btn {
+            flex: 0 0 auto;
         }
         .quick-start-save-btn {
             background: transparent;
@@ -2441,10 +2459,13 @@
                 </div>
             </div>
             <div id="dashboard-quick-start-bar" class="quick-start-bar">
-                <span style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); white-space:nowrap;">⚡ Quick Start:</span>
-                <select id="dashboard-qs-select" aria-label="Quick Start saved setup"><option value="">No saved setups yet</option></select>
-                <button type="button" id="dashboard-qs-go-btn" class="btn-gold" style="padding:0.38rem 0.75rem; font-size:0.82rem;" disabled>Go</button>
-                <button type="button" id="dashboard-qs-remove-btn" class="btn-secondary" style="padding:0.38rem 0.55rem; font-size:0.8rem;" title="Remove selected preset" disabled>×</button>
+                <span style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); white-space:nowrap; flex:0 0 auto;">⚡</span>
+                <select id="dashboard-qs-select" aria-label="Quick Start saved setup"><option value="">Quick Start...</option></select>
+                <button type="button" id="dashboard-qs-go-btn" class="btn-gold" style="padding:0.38rem 0.65rem; font-size:0.82rem;" disabled>Go</button>
+                <button type="button" id="dashboard-qs-remove-btn" class="btn-secondary" style="padding:0.38rem 0.5rem; font-size:0.82rem; line-height:1;" title="Remove selected preset" disabled>×</button>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin:-0.45rem 0 0.75rem;">
+                <button type="button" id="open-vibe-quiz-btn" class="quick-start-save-btn">✨ Retakeable Vibe Quiz — Find My Modes &amp; Categories</button>
             </div>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
@@ -2708,6 +2729,7 @@
                     <option value="dmv_ca">CA DMV Permit Test</option>
                             <option value="anagrams">Anagrams</option>
                             <option value="hood_trivia">Hood Trivia</option>
+                            <option value="two_truths_one_lie">Two Truths &amp; One Lie</option>
                 </select>
                 <button id="confirm-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage Challenge</button>
             </div>
@@ -2825,6 +2847,7 @@
                         <option value="dmv_ca">CA DMV Permit Test</option>
                             <option value="anagrams">Anagrams</option>
                             <option value="hood_trivia">Hood Trivia</option>
+                            <option value="two_truths_one_lie">Two Truths &amp; One Lie</option>
                     </select>
                     <button type="button" id="confirm-victim-sabotage-cat-btn" class="btn-gold" style="width: 100%;">Lock In Category &amp; Start Hard Questions</button>
                     <div id="victim-sabotage-safety-row" class="waiting-modal-actions hidden" style="margin-top: 0.85rem;">
@@ -2886,6 +2909,7 @@
                         <option value="dmv_ca">CA DMV Permit Test</option>
                         <option value="anagrams">Anagrams</option>
                             <option value="hood_trivia">Hood Trivia</option>
+                            <option value="two_truths_one_lie">Two Truths &amp; One Lie</option>
                     </select>
                     <button type="button" id="qd-lock-sab-cat-btn" class="btn-gold" style="width: 100%;">Lock Category &amp; Start Round</button>
                 </div>
@@ -3145,6 +3169,7 @@
                             <option value="dmv_ca">CA DMV Permit Test</option>
                             <option value="anagrams">Anagrams</option>
                             <option value="hood_trivia">Hood Trivia</option>
+                            <option value="two_truths_one_lie">Two Truths &amp; One Lie</option>
                     </select>
                 </div>
                 <ul id="global-scores-list">
@@ -3546,16 +3571,18 @@
                     </label>
                     <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.35rem 0 0; line-height: 1.4;">Off (muted) by default for work-safe launches. Synced with the top-bar music note button.</p>
                 </div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 0.75rem;">
+                    <label class="alert-toggle-row" style="padding: 0; background: transparent; border: none; cursor: pointer;">
+                        <span style="font-weight: 700; color: #f8fafc;">Auto-skip opening intro</span>
+                        <input type="checkbox" id="options-autoskip-splash-toggle">
+                    </label>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.35rem 0 0; line-height: 1.4;">Skip the looping 7-second opening intro automatically on launch.</p>
+                </div>
             </div>
 
-            <div id="options-avatar-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem;">
-                    <span style="font-weight: 700; color: #f8fafc;">Koala Krew Avatar</span>
-                    <span id="options-avatar-label" style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700;">Koala</span>
-                </div>
-                <p style="font-size: 0.78rem; color: #94a3b8; margin: 0 0 0.45rem; line-height: 1.35;">Saved locally on this device and shown in the top bar.</p>
-                <div id="koala-avatar-grid" class="koala-avatar-grid" role="radiogroup" aria-label="Choose your Koala Krew avatar"></div>
-                <button type="button" id="replay-splash-btn" class="btn-secondary" style="width: 100%; margin-top: 0.75rem; font-size: 0.86rem;">🎬 Replay Opening Comic Intro</button>
+            <div id="options-vibe-quiz-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
+                <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Vibe Quiz</div>
+                <button type="button" id="options-vibe-quiz-btn" class="btn-secondary" style="width: 100%; font-size: 0.86rem;">✨ Take / Retake Vibe Quiz</button>
             </div>
 
             <div id="options-guide-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
@@ -3677,6 +3704,36 @@
         <div style="color:#cbd5e1; font-size:0.85rem; margin-top:0.25rem;">Tap anywhere to continue</div>
     </div>
 
+
+    <!-- RETAKEABLE VIBE QUIZ MODAL -->
+    <div id="vibe-quiz-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vibe-quiz-title">
+        <div class="modal-content" style="max-width: 480px; width: 95%; text-align: left; border: 1px solid var(--accent-gold);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.35rem;">
+                <h2 id="vibe-quiz-title" style="margin:0; color:var(--accent-gold); font-size:1.2rem;">✨ Vibe Quiz</h2>
+                <button type="button" id="close-vibe-quiz-btn" class="btn-secondary" style="padding:0.2rem 0.55rem; font-size:0.85rem;">×</button>
+            </div>
+            <p style="margin:0 0 0.7rem; color:#94a3b8; font-size:0.84rem; line-height:1.4;">Quick, casual, and retakeable anytime with rotating questions. Recommends your <strong>Mode + Categories</strong> (you pick your own difficulty!).</p>
+            <div id="vibe-quiz-play">
+                <div id="vibe-quiz-progress" style="font-size:0.8rem; font-weight:700; color:var(--accent-blue); margin-bottom:0.45rem;">Question 1 of 8</div>
+                <p id="vibe-quiz-prompt" style="color:#f8fafc; font-size:1.02rem; font-weight:700; line-height:1.45; margin:0 0 0.75rem;"></p>
+                <div id="vibe-quiz-options" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            </div>
+            <div id="vibe-quiz-result" class="hidden">
+                <div style="background:#0f172a; border:1px solid var(--accent-gold); border-radius:10px; padding:0.9rem; margin-bottom:0.85rem;">
+                    <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.25rem;">Recommended Mode</div>
+                    <div id="vibe-res-mode" style="font-size:1.15rem; font-weight:800; color:var(--accent-gold); margin-bottom:0.65rem;">Endless Arcade</div>
+                    <div style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.35rem;">Top Categories</div>
+                    <div id="vibe-res-cats" style="display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+                    <p style="font-size:0.78rem; color:#94a3b8; margin:0.65rem 0 0;">Difficulty is left up to you (unless the mode uses a fixed difficulty progression).</p>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button type="button" id="vibe-save-qs-btn" class="btn-gold" style="flex:1;">☆ Save to Quick Start</button>
+                    <button type="button" id="vibe-retake-btn" class="btn-secondary" style="flex:1;">🔄 Retake (New Mix)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- GAME GUIDE MODAL -->
     <div id="game-guide-modal" class="modal-overlay hidden">
         <div class="modal-content" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left;">
@@ -3744,8 +3801,10 @@
                     <li><strong>Per-Type Alert Toggles:</strong> Individually enable Nudges, Next round started, Reward turn, and Rematch invites.</li>
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
-                    <li><strong>Animated Opening Comic, Sound &amp; Quick-Mute:</strong> The 3-panel Koala Krew comic splash (<em>patio → panic → party</em>) plays for <strong>~7s per panel (~21s total)</strong> with animated lights, sparks, spotlights, and confetti. Sound starts <strong>muted by default</strong> (work-safe); tap <strong>Tap for Sound</strong> on the intro, the top-bar <strong>music-note icon</strong>, or toggle <strong>Start with sound on</strong> in <strong>Options</strong>.</li>
-                    <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of 8 locally saved Koala Krew avatars (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), enjoy the animated main menu background, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their avatar and name before revealing scores.</li>
+                    <li><strong>Looping 7-Second Opening Intro &amp; Auto-Skip:</strong> The animated Koala Krew intro plays over a tight <strong>7-second loop</strong> (multi-scenario pool ready for new intros) until you tap <strong>Let's Play!</strong>. Sound starts <strong>muted by default</strong>; toggle <strong>Start with sound on</strong> or <strong>Auto-skip opening intro</strong> anytime in <strong>Options</strong>.</li>
+                    <li><strong>Two Truths &amp; One Lie (Category Modifier):</strong> Select <strong>Two Truths &amp; One Lie</strong> alongside any of the 13 factual categories (excludes Anagrams) to pull matching 3-option rounds where you win by spotting the <strong>LIE</strong>. Typed input stays strictly for Anagrams.</li>
+                    <li><strong>Retakeable Vibe Quiz:</strong> Launch from the Dashboard or <strong>Options</strong> anytime for a fresh rotating mix of casual questions that recommends your <strong>Mode + Categories</strong> (you always choose your own difficulty unless the mode uses a fixed progression).</li>
+                    <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of 8 locally saved Koala Krew avatars inside <strong>Profile</strong> (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), enjoy the animated main menu background, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their avatar and name before revealing scores.</li>
                     <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Save up to <strong>5 Quick Start setups per mode</strong> inline (zero pop-ups). <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
                     <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
@@ -3794,6 +3853,15 @@
             <p style="margin: 0.35rem 0 1rem; color: #94a3b8; text-align: center;">Set your username and view private match history.</p>
             <label for="profile-name-input" style="display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 0.35rem; font-weight: 700;">Display Name:</label>
             <input type="text" id="profile-name-input" placeholder="Enter your username" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #475569; background: #334155; color: white; margin-bottom: 1.25rem; font-size: 1rem;">
+
+            <div id="profile-avatar-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <span style="font-weight: 700; color: #f8fafc;">Koala Krew Avatar</span>
+                    <span id="options-avatar-label" style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700;">Koala</span>
+                </div>
+                <p style="font-size: 0.78rem; color: #94a3b8; margin: 0 0 0.45rem; line-height: 1.35;">Saved locally on this device and shown in the top bar.</p>
+                <div id="koala-avatar-grid" class="koala-avatar-grid" role="radiogroup" aria-label="Choose your Koala Krew avatar"></div>
+            </div>
 
             <div style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem; margin-bottom: 1.25rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
@@ -3927,7 +3995,8 @@
             { value: 'sports', label: 'Sports' },
             { value: 'dmv_ca', label: 'CA DMV Permit Test' },
             { value: 'anagrams', label: 'Anagrams' },
-            { value: 'hood_trivia', label: 'Hood Trivia' }
+            { value: 'hood_trivia', label: 'Hood Trivia' },
+            { value: 'two_truths_one_lie', label: 'Two Truths & One Lie (Modifier)' }
         ];
 
         // Shared State
@@ -7513,6 +7582,35 @@
         async function loadCategoryBank(catKeyOrArr) {
             const selectedArr = normalizeCategoriesArray(catKeyOrArr);
             const allKeys = Object.keys(CUSTOM_CATEGORIES);
+
+            // Two Truths & One Lie modifier: ONLY pulls rounds matching the other selected categories
+            if (selectedArr.includes('two_truths_one_lie')) {
+                try {
+                    const resp = await fetch('./two_truths_one_lie_questions.json');
+                    if (resp.ok) {
+                        const ttData = await resp.json();
+                        const otherCats = selectedArr.filter(ck => ck !== 'two_truths_one_lie' && ck !== 'all' && ck !== 'anagrams');
+                        const targetCats = otherCats.length ? otherCats.filter(ck => ttData[ck]) : Object.keys(ttData);
+                        const easy = [], medium = [], hard = [];
+                        targetCats.forEach(ck => {
+                            const catTitle = (CUSTOM_CATEGORIES[ck] && CUSTOM_CATEGORIES[ck].title) ? CUSTOM_CATEGORIES[ck].title : ck.replace(/_/g, ' ');
+                            const bucket = ttData[ck];
+                            if (!bucket) return;
+                            (bucket.easy || []).forEach(q => easy.push({ ...q, difficulty: 'easy', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
+                            (bucket.medium || []).forEach(q => medium.push({ ...q, difficulty: 'medium', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
+                            (bucket.hard || []).forEach(q => hard.push({ ...q, difficulty: 'hard', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
+                        });
+                        if (easy.length || medium.length || hard.length) {
+                            return {
+                                type: 'custom',
+                                easy: window.shuffleArray(easy),
+                                medium: window.shuffleArray(medium),
+                                hard: window.shuffleArray(hard)
+                            };
+                        }
+                    }
+                } catch (e) {}
+            }
 
             if (selectedArr.includes('all')) {
                 const results = await Promise.all(allKeys.map(async (ck) => {
@@ -11310,7 +11408,19 @@
 
         const KOALA_AVATAR_STORAGE_KEY = 'dj_trivia_avatar_id';
         const KOALA_SPLASH_SEEN_KEY = 'dj_trivia_splash_seen';
-        const KOALA_SPLASH_HOLD_MS = 7000; // ~7s per panel (~21s total) for animated intro
+        const KOALA_SPLASH_TOTAL_MS = 7000; // 7-second animated intro loop
+        const KOALA_SPLASH_HOLD_MS = Math.round(KOALA_SPLASH_TOTAL_MS / 3);
+        const KOALA_SPLASH_AUTOSKIP_KEY = 'dj_trivia_autoskip_splash';
+        const KOALA_SPLASH_SCENARIOS = [
+            {
+                id: 'patio_panic_party',
+                panels: [
+                    { src: './assets/splash-1-patio.webp', alt: 'Game Night Round 1 - Easy, I know everything.' },
+                    { src: './assets/splash-2-panic.webp', alt: '3 seconds later - Wait, what year?!' },
+                    { src: './assets/splash-3-party.webp', alt: "DJ's Trivia Party!" }
+                ]
+            }
+        ];
         const KOALA_AVATARS = [
             { id: 'koala', label: 'Koala', src: './assets/avatar-koala.webp' },
             { id: 'raccoon', label: 'Raccoon', src: './assets/avatar-raccoon.webp' },
@@ -11377,8 +11487,8 @@
 
             if (headerBadge) {
                 headerBadge.addEventListener('click', () => {
-                    const optBtn = document.getElementById('options-btn');
-                    if (optBtn) optBtn.click();
+                    const profBtn = document.getElementById('profile-btn');
+                    if (profBtn) profBtn.click();
                 });
             }
 
@@ -11430,17 +11540,23 @@
                 }
                 if (!reduced) {
                     splashTimer = setTimeout(() => {
-                        if (splashIdx < frames.length - 1) {
-                            showSplashFrame(splashIdx + 1);
-                        } else {
-                            closeSplash();
-                        }
+                        const nextIdx = (splashIdx + 1) % frames.length;
+                        showSplashFrame(nextIdx);
                     }, KOALA_SPLASH_HOLD_MS);
                 }
             }
 
             function openSplash() {
                 if (!overlay || !frames.length) return;
+                const scenario = KOALA_SPLASH_SCENARIOS[Math.floor(Math.random() * KOALA_SPLASH_SCENARIOS.length)];
+                if (scenario && Array.isArray(scenario.panels)) {
+                    scenario.panels.forEach((p, i) => {
+                        if (frames[i]) {
+                            frames[i].src = p.src;
+                            frames[i].alt = p.alt || '';
+                        }
+                    });
+                }
                 overlay.classList.remove('hidden', 'fade-out');
                 showSplashFrame(0);
             }
@@ -11466,9 +11582,18 @@
                 });
             }
 
+            const autoSkipToggle = document.getElementById('options-autoskip-splash-toggle');
+            let autoSkipOn = false;
+            try { autoSkipOn = localStorage.getItem(KOALA_SPLASH_AUTOSKIP_KEY) === '1'; } catch (e) {}
+            if (autoSkipToggle) {
+                autoSkipToggle.checked = autoSkipOn;
+                autoSkipToggle.addEventListener('change', () => {
+                    try { localStorage.setItem(KOALA_SPLASH_AUTOSKIP_KEY, autoSkipToggle.checked ? '1' : '0'); } catch (e) {}
+                });
+            }
             let seen = false;
             try { seen = sessionStorage.getItem(KOALA_SPLASH_SEEN_KEY) === '1'; } catch (e) {}
-            if (!seen) {
+            if (!seen && !autoSkipOn) {
                 openSplash();
             }
         })();
@@ -12800,6 +12925,213 @@
         };
         if (closeHintBtn && hintModal) closeHintBtn.addEventListener('click', () => hintModal.classList.add('hidden'));
         if (hintNextBtn) hintNextBtn.addEventListener('click', renderHintQuestion);
+    })();
+    </script>
+
+
+    <script>
+    (function initVibeQuiz() {
+        const VIBE_SEEN_KEY = 'dj_trivia_vibe_seen_ids';
+        const VIBE_POOL = [
+            { id: 'v01', q: 'Your ideal Friday night rabbit hole starts with...', opts: [
+                { t: 'Ranking classic movies and shows', cat: { film: 2, society: 1 } },
+                { t: 'Watching cooking or kitchen hacks', cat: { culinary: 2, general: 1 } },
+                { t: 'Deep-diving a weird historical mystery', cat: { history: 2, arts: 1 } },
+                { t: 'Bouncing between totally random clips', cat: { all: 2, general: 1 } }
+            ]},
+            { id: 'v02', q: 'Which controller sounds most like home?', opts: [
+                { t: 'Cartridge slots and 8-bit soundtracks', cat: { videogames_oldschool: 2 } },
+                { t: 'Modern RPGs, battle royales, and indies', cat: { videogames_newschool: 2 } },
+                { t: 'Honestly, I love both eras equally', cat: { videogames_oldschool: 1, videogames_newschool: 1 } },
+                { t: "Pass me a drink, I'm not much of a gamer", cat: { general: 1, society: 1 } }
+            ]},
+            { id: 'v03', q: 'At the cookout, you hope the trivia is about...', opts: [
+                { t: 'Classic slang & sayings from the culture', cat: { hood_trivia: 2 } },
+                { t: 'Iconic movie lines & throwback TV', cat: { film: 2 } },
+                { t: "Who's winning the big game this weekend", cat: { sports: 2 } },
+                { t: 'What makes the best marinade', cat: { culinary: 2 } }
+            ]},
+            { id: 'v04', q: 'When a trivia question hits the table, you love...', opts: [
+                { t: 'How the body works & medical myths', cat: { medical: 2, science: 1 } },
+                { t: 'Space, tech gadgets & wild lab facts', cat: { science: 2 } },
+                { t: 'Championship games & legend stats', cat: { sports: 2 } },
+                { t: 'Famous paintings, books & music eras', cat: { arts: 2 } }
+            ]},
+            { id: 'v05', q: 'Which real-world cheat code sounds most useful?', opts: [
+                { t: 'Acing California road rules & right-of-way', cat: { dmv_ca: 2 } },
+                { t: 'Knowing everyday health & medical basics', cat: { medical: 2 } },
+                { t: 'Upgrading my kitchen intuition', cat: { culinary: 2 } },
+                { t: 'Catching every slang phrase in the group chat', cat: { hood_trivia: 2 } }
+            ]},
+            { id: 'v06', q: 'How do you feel about typing out unscrambled words?', opts: [
+                { t: 'Love it — typing beats guessing buttons', cat: { anagrams: 2 } },
+                { t: 'Fun as a change of pace now and then', cat: { anagrams: 1, all: 1 } },
+                { t: 'Only if I can unlock a quick hint when stuck', cat: { anagrams: 1 } },
+                { t: 'Give me classic multiple choice', cat: { general: 1, all: 1 } }
+            ]},
+            { id: 'v07', q: 'Pick your favorite kind of "Wait, really?" fact:', opts: [
+                { t: 'Wild human anatomy or nutrition quirks', cat: { medical: 2, culinary: 1 } },
+                { t: 'Secret origins of slang & cultural phrases', cat: { hood_trivia: 2, society: 1 } },
+                { t: 'Weird sports records nobody will break', cat: { sports: 2 } },
+                { t: 'Surprise plot twists in world history', cat: { history: 2 } }
+            ]},
+            { id: 'v08', q: 'On a road trip, you are the person who...', opts: [
+                { t: 'Actually knows every road sign and rule', cat: { dmv_ca: 2 } },
+                { t: 'Calls out every state capital we pass', cat: { history: 2 } },
+                { t: 'Turns license plates into word scrambles', cat: { anagrams: 2 } },
+                { t: 'Controls the aux and movie-quote game', cat: { film: 1, society: 1 } }
+            ]},
+            { id: 'v09', q: 'Pick a bonus round that makes you grin instantly:', opts: [
+                { t: 'Spot the LIE out of 3 wild statements', cat: { two_truths_one_lie: 2, general: 1 } },
+                { t: 'Name that spice, sauce, or knife cut', cat: { culinary: 2 } },
+                { t: 'Unscramble a tricky word with zero choices', cat: { anagrams: 2 } },
+                { t: 'Match a landmark or war to its decade', cat: { history: 2 } }
+            ]},
+            { id: 'v10', q: 'How do you feel about a stopwatch running?', opts: [
+                { t: 'Thrilling — chase my fastest time!', mode: { time_crunch: 2, quick_draw: 1 } },
+                { t: 'Fun in short bursts with friends', mode: { quick_draw: 2 } },
+                { t: 'Neutral — care more about accuracy', mode: { survival: 1, arcade: 1 } },
+                { t: "No clock please, I'm playing to relax", mode: { arcade: 2 } }
+            ]},
+            { id: 'v11', q: 'Who are you playing with most often?', opts: [
+                { t: 'Mostly solo while chilling or waiting', mode: { arcade: 1, survival: 1, time_crunch: 1 } },
+                { t: 'Passing one phone on the couch', mode: { versus_arcade: 2 } },
+                { t: 'Online rooms with friends elsewhere', mode: { versus_survival: 2 } },
+                { t: "Fast online sprints vs. friends' times", mode: { quick_draw: 2 } }
+            ]},
+            { id: 'v12', q: 'Pick your favorite kind of friendly chaos:', opts: [
+                { t: 'Shields, 3 hearts & sabotaging a friend', mode: { versus_survival: 2 } },
+                { t: 'Pure speed duels (+3s per miss)', mode: { quick_draw: 2 } },
+                { t: 'Clean point race with zero tricks', mode: { versus_arcade: 2 } },
+                { t: 'Just me vs. my own high score', mode: { arcade: 1, time_crunch: 1 } }
+            ]}
+        ];
+        const MODE_LABELS = {
+            arcade: 'Endless Arcade',
+            survival: 'Survival Mode',
+            time_crunch: 'Time Crunch',
+            versus_arcade: 'Versus Arcade',
+            versus_survival: 'Special Mode (3 Hearts)',
+            quick_draw: 'Quick Draw'
+        };
+
+        const modal = document.getElementById('vibe-quiz-modal');
+        const playEl = document.getElementById('vibe-quiz-play');
+        const resEl = document.getElementById('vibe-quiz-result');
+        const progEl = document.getElementById('vibe-quiz-progress');
+        const promptEl = document.getElementById('vibe-quiz-prompt');
+        const optsEl = document.getElementById('vibe-quiz-options');
+        const resModeEl = document.getElementById('vibe-res-mode');
+        const resCatsEl = document.getElementById('vibe-res-cats');
+        const saveQsBtn = document.getElementById('vibe-save-qs-btn');
+
+        let sessionQs = [];
+        let qIdx = 0;
+        let catScores = {};
+        let modeScores = {};
+        let lastRec = null;
+
+        function pickRotatingQuestions(count) {
+            let seen = [];
+            try { seen = JSON.parse(localStorage.getItem(VIBE_SEEN_KEY) || '[]'); } catch (e) {}
+            const unseen = VIBE_POOL.filter(x => !seen.includes(x.id));
+            const source = unseen.length >= count ? unseen : VIBE_POOL;
+            const shuffled = source.slice().sort(() => Math.random() - 0.5);
+            // Always ensure at least 2 mode questions are included
+            const picked = shuffled.slice(0, count);
+            if (!picked.some(x => x.id === 'v11')) {
+                const v11 = VIBE_POOL.find(x => x.id === 'v11');
+                if (v11) picked[picked.length - 1] = v11;
+            }
+            const nextSeen = Array.from(new Set([...(unseen.length >= count ? seen : []), ...picked.map(x => x.id)]));
+            try { localStorage.setItem(VIBE_SEEN_KEY, JSON.stringify(nextSeen)); } catch (e) {}
+            return picked;
+        }
+
+        function startVibeQuiz() {
+            sessionQs = pickRotatingQuestions(8);
+            qIdx = 0;
+            catScores = {};
+            modeScores = {};
+            if (playEl) playEl.classList.remove('hidden');
+            if (resEl) resEl.classList.add('hidden');
+            if (modal) modal.classList.remove('hidden');
+            renderVibeQ();
+        }
+
+        function renderVibeQ() {
+            if (qIdx >= sessionQs.length) {
+                showVibeResults();
+                return;
+            }
+            const item = sessionQs[qIdx];
+            if (progEl) progEl.textContent = `Question ${qIdx + 1} of ${sessionQs.length}`;
+            if (promptEl) promptEl.textContent = item.q;
+            if (!optsEl) return;
+            optsEl.innerHTML = '';
+            item.opts.forEach(opt => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'btn-secondary';
+                b.style.cssText = 'text-align:left; padding:0.65rem 0.8rem; font-size:0.9rem;';
+                b.textContent = opt.t;
+                b.addEventListener('click', () => {
+                    if (opt.cat) Object.entries(opt.cat).forEach(([k, v]) => { catScores[k] = (catScores[k] || 0) + v; });
+                    if (opt.mode) Object.entries(opt.mode).forEach(([k, v]) => { modeScores[k] = (modeScores[k] || 0) + v; });
+                    qIdx += 1;
+                    renderVibeQ();
+                });
+                optsEl.appendChild(b);
+            });
+        }
+
+        function showVibeResults() {
+            if (playEl) playEl.classList.add('hidden');
+            if (resEl) resEl.classList.remove('hidden');
+            const topMode = Object.entries(modeScores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'arcade';
+            const topCats = Object.entries(catScores).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => k);
+            const finalCats = topCats.length ? topCats : ['general', 'film', 'hood_trivia'];
+            lastRec = { mode: topMode, categories: finalCats };
+            if (resModeEl) resModeEl.textContent = MODE_LABELS[topMode] || topMode;
+            if (resCatsEl) {
+                resCatsEl.innerHTML = '';
+                finalCats.forEach(ck => {
+                    const pill = document.createElement('span');
+                    pill.textContent = ck.replace(/_/g, ' ');
+                    pill.style.cssText = 'background:#1e293b; border:1px solid #475569; color:#f8fafc; border-radius:999px; padding:0.25rem 0.65rem; font-size:0.8rem; text-transform:capitalize;';
+                    resCatsEl.appendChild(pill);
+                });
+            }
+        }
+
+        document.getElementById('open-vibe-quiz-btn')?.addEventListener('click', startVibeQuiz);
+        document.getElementById('options-vibe-quiz-btn')?.addEventListener('click', () => {
+            document.getElementById('options-modal')?.classList.add('hidden');
+            startVibeQuiz();
+        });
+        document.getElementById('close-vibe-quiz-btn')?.addEventListener('click', () => modal?.classList.add('hidden'));
+        document.getElementById('vibe-retake-btn')?.addEventListener('click', startVibeQuiz);
+        if (saveQsBtn) {
+            saveQsBtn.addEventListener('click', () => {
+                if (!lastRec) return;
+                const QS_KEY = 'dj_trivia_quick_starts';
+                let all = {};
+                try { all = JSON.parse(localStorage.getItem(QS_KEY) || '{}') || {}; } catch (e) {}
+                const arr = Array.isArray(all[lastRec.mode]) ? all[lastRec.mode] : [];
+                const snap = {
+                    id: 'qs_' + Date.now(),
+                    mode: lastRec.mode,
+                    categories: lastRec.categories,
+                    difficulty: 'all',
+                    label: `${lastRec.mode.replace(/_/g, ' ')} • ${lastRec.categories.length} vibe cats`
+                };
+                arr.unshift(snap);
+                all[lastRec.mode] = arr.slice(0, 5);
+                try { localStorage.setItem(QS_KEY, JSON.stringify(all)); } catch (e) {}
+                saveQsBtn.textContent = '★ Saved to Quick Start!';
+                setTimeout(() => { saveQsBtn.textContent = '☆ Save to Quick Start'; }, 1600);
+            });
+        }
     })();
     </script>
 
