@@ -1,0 +1,117 @@
+name: Auto-Unpack Update ZIP
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'trivia-update*.zip'
+      - '*-update*.zip'
+      - 'trivia-anagram-update.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Find, unpack, and validate update ZIP(s)
+        id: unpack
+        run: |
+          python3 - << 'PY'
+          import json
+          import os
+          import shutil
+          import sys
+          import tempfile
+          import zipfile
+          from pathlib import Path
+
+          root = Path('.').resolve()
+          zips = sorted(
+              p for p in root.iterdir()
+              if p.is_file() and p.name.lower().endswith('.zip') and (
+                  p.name.lower().startswith('trivia-update')
+                  or '-update' in p.name.lower()
+              )
+          )
+
+          if not zips:
+              print("No matching update ZIP files found in repo root. Exiting.")
+              with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+                  out.write("updated=false\n")
+              sys.exit(0)
+
+          extracted_files = []
+          json_errors = []
+
+          for zpath in zips:
+              print(f"Processing {zpath.name}...")
+              with tempfile.TemporaryDirectory() as tmpdir:
+                  tmp = Path(tmpdir)
+                  with zipfile.ZipFile(zpath, 'r') as zf:
+                      for member in zf.infolist():
+                          if member.is_dir():
+                              continue
+                          rel = Path(member.filename)
+                          # Security: block absolute paths or parent traversal
+                          if rel.is_absolute() or '..' in rel.parts:
+                              print(f"  Skipping unsafe path: {member.filename}")
+                              continue
+                          # Skip macOS metadata clutter
+                          if '__MACOSX' in rel.parts or rel.name == '.DS_Store':
+                              continue
+                          target_tmp = tmp / rel
+                          target_tmp.parent.mkdir(parents=True, exist_ok=True)
+                          with zf.open(member, 'r') as src, open(target_tmp, 'wb') as dst:
+                              shutil.copyfileobj(src, dst)
+
+                          # Validate JSON files before copying over repo
+                          if target_tmp.suffix.lower() == '.json':
+                              try:
+                                  with open(target_tmp, 'r', encoding='utf-8') as jf:
+                                      json.load(jf)
+                                  print(f"  JSON OK: {rel}")
+                              except Exception as exc:
+                                  json_errors.append(f"{zpath.name}:{rel} -> {exc}")
+
+                          dest = root / rel
+                          dest.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(target_tmp, dest)
+                          extracted_files.append(str(rel))
+
+          if json_errors:
+              print("ERROR: Invalid JSON detected in update ZIP:")
+              for err in json_errors:
+                  print("  -", err)
+              sys.exit(1)
+
+          for zpath in zips:
+              print(f"Removing temporary archive {zpath.name}...")
+              zpath.unlink()
+
+          print(f"Unpacked {len(extracted_files)} file(s): {', '.join(extracted_files)}")
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write("updated=true\n")
+              out.write(f"zip_names={', '.join(z.name for z in zips)}\n")
+          PY
+
+      - name: Commit unpacked files back to main
+        if: steps.unpack.outputs.updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: auto-unpack ${{ steps.unpack.outputs.zip_names }}"
+          git push origin main
