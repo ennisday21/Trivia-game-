@@ -17,9 +17,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Trivia Party">
     <link rel="manifest" href="./manifest.json">
-    <link rel="apple-touch-icon" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-maskable-512.png">
 
 
     <script type="module">
@@ -2111,6 +2112,269 @@
                 font-size: 1.1rem !important;
             }
         }
+    
+        /* === VNEXT: Animated Dashboard BG & Ambient Particles === */
+        body.bg-mode-dashboard {
+            background-color: #0b1622;
+            background-image: linear-gradient(rgba(11, 22, 34, 0.56), rgba(11, 22, 34, 0.68)), url('./assets/bg-dashboard-menu.webp');
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        #dashboard-ambient-fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+        body.bg-mode-dashboard #dashboard-ambient-fx {
+            opacity: 1;
+        }
+        .ambient-spark {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(250, 204, 21, 0.35) 55%, transparent 100%);
+            animation: ambientTwinkle var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+        }
+        .ambient-spark.cyan {
+            background: radial-gradient(circle, rgba(165, 243, 252, 0.95) 0%, rgba(56, 189, 248, 0.35) 55%, transparent 100%);
+        }
+        @keyframes ambientTwinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.7) translateY(0); }
+            50% { opacity: 0.85; transform: scale(1.25) translateY(-10px); }
+        }
+        header, main { position: relative; z-index: 1; }
+        body.bg-mode-dashboard #dashboard {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        /* === VNEXT: Animated Opening Comic Splash FX === */
+        #koala-splash-fx-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .koala-splash-frame {
+            transition: opacity 0.8s ease;
+        }
+        .koala-splash-progress-track {
+            width: min(92vw, 440px);
+            height: 4px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.55rem;
+        }
+        .koala-splash-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #facc15);
+            border-radius: 999px;
+        }
+        .koala-splash-sound-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.55rem;
+        }
+        .koala-splash-sound-note {
+            font-size: 0.74rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+        .koala-splash-btn.sound-on {
+            border-color: var(--accent-gold);
+            color: #fef08a;
+            background: rgba(250, 204, 21, 0.16);
+        }
+
+        /* === VNEXT: Header Music Note & Friends Buttons === */
+        #header-sound-btn {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            padding: 0;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+        #header-sound-btn.sound-active {
+            border-color: var(--accent-gold);
+            color: #fef08a;
+            background: rgba(250, 204, 21, 0.14);
+        }
+
+        /* === VNEXT: Quick Start Inline Bar === */
+        .quick-start-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.5rem 0.65rem;
+            margin-bottom: 0.85rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .quick-start-bar select {
+            flex: 1 1 160px;
+            min-width: 0;
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 0.4rem 0.55rem;
+            font-size: 0.85rem;
+        }
+        .quick-start-save-btn {
+            background: transparent;
+            border: 1px dashed #64748b;
+            color: #fde68a;
+            border-radius: 8px;
+            padding: 0.38rem 0.7rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .quick-start-save-btn:hover {
+            border-color: var(--accent-gold);
+            background: rgba(250, 204, 21, 0.1);
+        }
+        .quick-start-save-btn.saved {
+            border-style: solid;
+            border-color: var(--accent-green);
+            color: #86efac;
+        }
+
+        /* === VNEXT: Anagram Hint Button & Inline Badge === */
+        .anagram-hint-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.45rem;
+        }
+        .anagram-hint-btn {
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            color: #fde68a;
+            border-radius: 8px;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .anagram-hint-btn:hover:not(:disabled) {
+            background: rgba(250, 204, 21, 0.22);
+        }
+        .anagram-hint-btn:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+        .anagram-hint-badge {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #bae6fd;
+            border-radius: 8px;
+            padding: 0.32rem 0.65rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        /* === VNEXT: 3-Second Winner Celebration Overlay === */
+        #winner-celebration-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: radial-gradient(circle at center, rgba(30, 41, 59, 0.94), rgba(2, 6, 23, 0.97));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            padding: 1.5rem;
+            opacity: 1;
+            transition: opacity 0.45s ease;
+        }
+        #winner-celebration-overlay.hidden { display: none !important; }
+        #winner-celebration-overlay.fade-out { opacity: 0; pointer-events: none; }
+        .winner-celeb-name {
+            font-size: clamp(1.85rem, 6vw, 2.75rem);
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-shadow: 0 4px 24px rgba(250, 204, 21, 0.45);
+            text-align: center;
+            animation: winnerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .winner-celeb-avatar {
+            width: min(56vw, 220px);
+            height: min(56vw, 220px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-gold);
+            box-shadow: 0 0 40px rgba(250, 204, 21, 0.48);
+            animation: winnerBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes winnerPop {
+            0% { transform: scale(0.7) translateY(-10px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        @keyframes winnerBounce {
+            0% { transform: scale(0.5) rotate(-8deg); opacity: 0; }
+            70% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* === VNEXT: Friends Modal Tabs === */
+        .friends-tab-row {
+            display: flex;
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+        .friends-tab-btn {
+            flex: 1;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            border-radius: 8px;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .friends-tab-btn.active {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: var(--accent-blue);
+            color: #f8fafc;
+        }
+        .friend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.48rem 0.6rem;
+        }
+
     </style>
 </head>
 <body>
@@ -2120,6 +2384,10 @@
             <img src="./assets/splash-1-patio.webp" alt="Game Night Round 1 - Easy, I know everything." class="koala-splash-frame active" data-splash-idx="0" decoding="async">
             <img src="./assets/splash-2-panic.webp" alt="3 seconds later - Wait, what year?!" class="koala-splash-frame" data-splash-idx="1" decoding="async">
             <img src="./assets/splash-3-party.webp" alt="DJ's Trivia Party!" class="koala-splash-frame" data-splash-idx="2" decoding="async">
+            <canvas id="koala-splash-fx-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="koala-splash-progress-track" aria-hidden="true">
+            <div class="koala-splash-progress-fill" id="koala-splash-progress-fill"></div>
         </div>
         <div class="koala-splash-controls">
             <div class="koala-splash-dots" id="koala-splash-dots" aria-hidden="true">
@@ -2132,6 +2400,10 @@
                 <button type="button" id="koala-splash-skip-btn" class="koala-splash-btn primary">Let's Play!</button>
             </div>
         </div>
+        <div class="koala-splash-sound-row">
+            <button type="button" id="koala-splash-sound-btn" class="koala-splash-btn">🔇 Tap for Sound</button>
+            <span class="koala-splash-sound-note">Toggle for next time in Settings.</span>
+        </div>
     </div>
 
     <!-- Google Tag Manager (noscript) -->
@@ -2140,16 +2412,19 @@
     <!-- End Google Tag Manager (noscript) -->
 
 
+    <div id="dashboard-ambient-fx" aria-hidden="true"></div>
     <header>
         <div class="nav-brand"><img id="header-avatar-badge" src="./assets/avatar-koala.webp" alt="Your Koala Krew avatar" title="Change avatar in Options"><span>DJ's Trivia Party</span></div>
         <div class="nav-controls">
             <span id="streak-counter" class="hidden">🔥 Streak: 0</span>
             <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
+            <button type="button" id="friends-header-btn" class="btn-secondary">👥 Friends</button>
             <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
             <button type="button" id="options-btn" class="btn-secondary">☰ Options</button>
             <button id="chat-btn" style="position: relative;">💬 Global Chat<span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span></button>
             <button id="leaderboard-btn">Leaderboard</button>
             <button id="home-btn" class="hidden">Home</button>
+            <button type="button" id="header-sound-btn" class="btn-secondary" aria-label="Toggle Sound" title="Sound Muted — Tap to Unmute">🔇</button>
             <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Update App" title="Update App" style="width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; line-height: 1;">↻</button>
         </div>
     </header>
@@ -2164,6 +2439,12 @@
                     <h1 style="margin: 0; font-size: 1.45rem; line-height: 1.2;">Select Game Mode</h1>
                     <p style="margin: 0.35rem 0 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.4;">Choose solo play or go head-to-head in Versus Mode with the Koala Krew.</p>
                 </div>
+            </div>
+            <div id="dashboard-quick-start-bar" class="quick-start-bar">
+                <span style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); white-space:nowrap;">⚡ Quick Start:</span>
+                <select id="dashboard-qs-select" aria-label="Quick Start saved setup"><option value="">No saved setups yet</option></select>
+                <button type="button" id="dashboard-qs-go-btn" class="btn-gold" style="padding:0.38rem 0.75rem; font-size:0.82rem;" disabled>Go</button>
+                <button type="button" id="dashboard-qs-remove-btn" class="btn-secondary" style="padding:0.38rem 0.55rem; font-size:0.8rem;" title="Remove selected preset" disabled>×</button>
             </div>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
@@ -2275,13 +2556,11 @@
                         <label for="vs-room-code-input">Enter 4-Letter Room Code:</label>
                         <input type="text" id="vs-room-code-input" class="form-control" maxlength="12" placeholder="e.g. ABCD" style="text-transform: uppercase;">
                     </div>
-                    <div id="recent-opponents-section" class="hidden" style="border-top: 1px solid #334155; padding-top: 0.75rem; text-align: left;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.45rem;">
-                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent-gold);">Recent Opponents</span>
-                            <button type="button" id="clear-recent-opponents-btn" style="background: transparent; border: 1px solid #475569; color: #94a3b8; border-radius: 6px; padding: 0.15rem 0.5rem; font-size: 0.72rem; cursor: pointer;">Clear list</button>
-                        </div>
-                        <div id="recent-opponents-list" style="display: flex; flex-direction: column; gap: 0.4rem;"></div>
-                        <p id="recent-opponents-status" style="font-size: 0.78rem; color: var(--accent-gold); margin: 0.35rem 0 0; min-height: 1em;"></p>
+                    <div class="quick-start-bar" style="margin-top:0.5rem; margin-bottom:0;">
+                        <select id="vs-qs-select" aria-label="Versus Quick Start"><option value="">Quick Start (Versus)...</option></select>
+                        <button type="button" id="vs-qs-go-btn" class="btn-gold" style="padding:0.35rem 0.65rem; font-size:0.8rem;" disabled>Go</button>
+                        <button type="button" id="vs-qs-remove-btn" class="btn-secondary" style="padding:0.35rem 0.5rem; font-size:0.78rem;" disabled>×</button>
+                        <button type="button" id="vs-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
                     </div>
                 </div>
 
@@ -2428,6 +2707,7 @@
                     <option value="sports">Sports</option>
                     <option value="dmv_ca">CA DMV Permit Test</option>
                             <option value="anagrams">Anagrams</option>
+                            <option value="hood_trivia">Hood Trivia</option>
                 </select>
                 <button id="confirm-sabotage-btn" class="btn-gold" style="width: 100%;">Lock In Sabotage Challenge</button>
             </div>
@@ -2544,6 +2824,7 @@
                         <option value="sports">Sports</option>
                         <option value="dmv_ca">CA DMV Permit Test</option>
                             <option value="anagrams">Anagrams</option>
+                            <option value="hood_trivia">Hood Trivia</option>
                     </select>
                     <button type="button" id="confirm-victim-sabotage-cat-btn" class="btn-gold" style="width: 100%;">Lock In Category &amp; Start Hard Questions</button>
                     <div id="victim-sabotage-safety-row" class="waiting-modal-actions hidden" style="margin-top: 0.85rem;">
@@ -2604,6 +2885,7 @@
                         <option value="sports">Sports</option>
                         <option value="dmv_ca">CA DMV Permit Test</option>
                         <option value="anagrams">Anagrams</option>
+                            <option value="hood_trivia">Hood Trivia</option>
                     </select>
                     <button type="button" id="qd-lock-sab-cat-btn" class="btn-gold" style="width: 100%;">Lock Category &amp; Start Round</button>
                 </div>
@@ -2756,10 +3038,21 @@
                             <small id="rematch-diff-lock-note" class="hidden" style="color: var(--accent-gold); font-size: 0.75rem;">🔒 Locked to All Difficulties in Special Mode</small>
                         </div>
                     </div>
-                    <button type="button" id="start-rematch-btn" class="btn-gold" style="width: 100%; padding: 0.85rem;">Start Rematch</button>
-                    <p id="rematch-nonhost-note" class="hidden" style="color: #94a3b8; font-size: 0.85rem; text-align: center; margin: 0;">Waiting for the room host to launch the next rematch...</p>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <button type="button" id="online-rematch-any-btn" class="btn-gold hidden" style="flex:1; padding:0.85rem;">🔄 Rematch?</button>
+                        <button type="button" id="start-rematch-btn" class="btn-gold" style="flex:1; padding:0.85rem;">Start Rematch</button>
+                    </div>
+                    <p id="rematch-any-status" style="color: var(--accent-gold); font-size: 0.82rem; text-align: center; margin: 0.35rem 0 0; min-height: 1em;"></p>
+                    <p id="rematch-nonhost-note" class="hidden" style="color: #94a3b8; font-size: 0.85rem; text-align: center; margin: 0;">Tap Rematch? above to host or join the next match!</p>
                 </div>
 
+                <div id="results-quick-start-bar" class="quick-start-bar">
+                    <span style="font-size:0.8rem; font-weight:800; color:var(--accent-gold);">⚡ Quick Start:</span>
+                    <select id="results-qs-select" aria-label="End of round Quick Start"><option value="">Saved setups...</option></select>
+                    <button type="button" id="results-qs-go-btn" class="btn-gold" style="padding:0.35rem 0.65rem; font-size:0.8rem;" disabled>Go</button>
+                    <button type="button" id="results-qs-remove-btn" class="btn-secondary" style="padding:0.35rem 0.5rem; font-size:0.78rem;" disabled>×</button>
+                    <button type="button" id="results-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
+                </div>
                 <h2 id="results-headline">Run Complete!</h2>
                 <div id="last-player-standing-banner" class="hidden" style="width: 100%; max-width: 560px; background: rgba(250, 204, 21, 0.12); border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 10px; padding: 0.65rem 0.9rem; font-weight: 700; font-size: 0.95rem; text-align: center;"></div>
                 <div id="score-summary">
@@ -2851,6 +3144,7 @@
                             <option value="sports">Sports</option>
                             <option value="dmv_ca">CA DMV Permit Test</option>
                             <option value="anagrams">Anagrams</option>
+                            <option value="hood_trivia">Hood Trivia</option>
                     </select>
                 </div>
                 <ul id="global-scores-list">
@@ -3245,6 +3539,13 @@
                     </label>
                     <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.35rem 0 0; line-height: 1.4;">Follows your device's vibration settings when turned on.</p>
                 </div>
+                <div style="border-top: 1px solid #1e293b; padding-top: 0.75rem;">
+                    <label class="alert-toggle-row" style="padding: 0; background: transparent; border: none; cursor: pointer;">
+                        <span style="font-weight: 700; color: #f8fafc;">Start with sound on</span>
+                        <input type="checkbox" id="options-start-sound-toggle">
+                    </label>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin: 0.35rem 0 0; line-height: 1.4;">Off (muted) by default for work-safe launches. Synced with the top-bar music note button.</p>
+                </div>
             </div>
 
             <div id="options-avatar-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
@@ -3319,6 +3620,63 @@
         <button type="button" id="qt-toggle-btn" style="background: #1e293b; border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: 999px; padding: 0.55rem 0.95rem; font-size: 0.86rem; font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: grab; touch-action: none; user-select: none;">💬 Quick Text</button>
     </div>
 
+
+    <!-- FRIENDS & RECENTLY PLAYED MODAL -->
+    <div id="friends-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="friends-modal-title">
+        <div class="modal-content" style="max-width: 460px; width: 95%; max-height: 85vh; overflow-y: auto; text-align: left;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem;">
+                <h2 id="friends-modal-title" style="margin:0; color:var(--accent-gold); font-size:1.25rem;">👥 Friends</h2>
+                <button type="button" id="close-friends-modal-btn" class="btn-secondary" style="padding:0.25rem 0.6rem; font-size:0.85rem;">×</button>
+            </div>
+            <div class="friends-tab-row">
+                <button type="button" id="friends-tab-saved" class="friends-tab-btn active">Friends</button>
+                <button type="button" id="friends-tab-recent" class="friends-tab-btn">Recently Played</button>
+            </div>
+            <p id="friends-modal-status" style="font-size:0.82rem; color:var(--accent-gold); margin:0 0 0.55rem; min-height:1em;"></p>
+            <div id="friends-saved-panel">
+                <div id="saved-friends-list" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
+                <div style="display:flex; justify-content:flex-end; margin-top:0.75rem;">
+                    <button type="button" id="clear-saved-friends-btn" class="btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.78rem;">Clear All</button>
+                </div>
+            </div>
+            <div id="friends-recent-panel" class="hidden">
+                <div id="recent-opponents-list" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
+                <p id="recent-opponents-status" style="font-size:0.78rem; color:var(--accent-gold); margin:0.35rem 0 0; min-height:1em;"></p>
+                <div style="display:flex; justify-content:flex-end; margin-top:0.75rem;">
+                    <button type="button" id="clear-recent-opponents-btn" class="btn-secondary" style="padding:0.3rem 0.65rem; font-size:0.78rem;">Clear All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ISOLATED ANAGRAM HINT MINI-CHALLENGE MODAL -->
+    <div id="anagram-hint-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="anagram-hint-title">
+        <div class="modal-content" style="max-width: 460px; width: 95%; text-align: left; border: 1px solid var(--accent-gold);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.4rem;">
+                <h2 id="anagram-hint-title" style="margin:0; color:var(--accent-gold); font-size:1.15rem;">💡 Anagram Hint Challenge</h2>
+                <button type="button" id="close-anagram-hint-btn" class="btn-secondary" style="padding:0.2rem 0.55rem; font-size:0.85rem;">×</button>
+            </div>
+            <p style="margin:0 0 0.7rem; color:#cbd5e1; font-size:0.84rem; line-height:1.4;">
+                Answer <strong>2 Medium questions in a row</strong> to unlock a hint. Completely isolated: no points, streak, lives, or timer impact!
+            </p>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.65rem; font-size:0.82rem; font-weight:700;">
+                <span id="hint-challenge-streak" style="color:var(--accent-green);">Streak: 0 / 2</span>
+                <span id="hint-challenge-cat" style="color:#94a3b8;">Random Medium</span>
+            </div>
+            <p id="hint-challenge-q" style="color:#f8fafc; font-size:1rem; font-weight:700; line-height:1.45; margin:0 0 0.75rem;"></p>
+            <div id="hint-challenge-options" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            <p id="hint-challenge-feedback" style="font-size:0.88rem; font-weight:700; text-align:center; margin:0.65rem 0 0; min-height:1.25em;"></p>
+            <button type="button" id="hint-challenge-next-btn" class="btn-gold hidden" style="width:100%; margin-top:0.65rem;">Next Hint Question</button>
+        </div>
+    </div>
+
+    <!-- 3-SECOND WINNER CELEBRATION OVERLAY -->
+    <div id="winner-celebration-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="Winner Celebration">
+        <div id="winner-celeb-name" class="winner-celeb-name">Winner!</div>
+        <img id="winner-celeb-avatar" src="./assets/avatar-trophy.webp" alt="Winner avatar" class="winner-celeb-avatar">
+        <div style="color:#cbd5e1; font-size:0.85rem; margin-top:0.25rem;">Tap anywhere to continue</div>
+    </div>
+
     <!-- GAME GUIDE MODAL -->
     <div id="game-guide-modal" class="modal-overlay hidden">
         <div class="modal-content" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left;">
@@ -3330,13 +3688,13 @@
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
                     <li><strong>Survival (Solo):</strong> 3 lives, progressive Easy → Medium → Hard questions.</li>
                     <li><strong>Arcade (Solo):</strong> Standard score-building run for the Global Hall of Fame.</li>
-                    <li><strong>⏱️ Time Crunch (Solo 20-Question Time Trial):</strong> Pick any of the 14 categories (including CA DMV Permit Test &amp; Anagrams) with a locked progression of <strong>10 Easy → 7 Medium → 3 Hard</strong> (no duplicates within a run). Plays with a local <code>performance.now()</code> stopwatch and no hard per-question countdown; the stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Each wrong answer adds a <strong>+3.0s penalty</strong>. Results, your local personal best, and the Time Crunch Leaderboard track your <strong>Total Time</strong> (lowest first), <strong>category/categories played</strong>, <strong>score out of 20</strong> (e.g., <code>18/20</code>), and <strong>Highest Streak</strong>. Tiebreakers: most correct answers, then earliest run.</li>
+                    <li><strong>⏱️ Time Crunch (Solo 20-Question Time Trial):</strong> Pick any of the 15 categories (including CA DMV Permit Test, Anagrams &amp; Hood Trivia) with a locked progression of <strong>10 Easy → 7 Medium → 3 Hard</strong> (no duplicates within a run). Plays with a local <code>performance.now()</code> stopwatch and no hard per-question countdown; the stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Each wrong answer adds a <strong>+3.0s penalty</strong>. Results, your local personal best, and the Time Crunch Leaderboard track your <strong>Total Time</strong> (lowest first), <strong>category/categories played</strong>, <strong>score out of 20</strong> (e.g., <code>18/20</code>), and <strong>Highest Streak</strong>. Tiebreakers: most correct answers, then earliest run.</li>
                     <li><strong>Local Versus (Pass &amp; Play):</strong> 2+ players on one device with randomized turn order; the starting player rotates each round in Survival mode.</li>
                     <li><strong>Online Versus:</strong> Private room codes and shareable invite links with live sync.</li>
                     <li><strong>💬 Quick Text &amp; Emoticons (Online Versus):</strong> Both standard Online Versus and Quick Draw matches include a preset-only <strong>Quick Text</strong> dropdown (Away/Timing, Banter, Friendly/Warm, Milestones &amp; Rewards reactions, and emoji reactions) visible to all players in the match with a Recent mini-feed (last 5). There are no private chats or free-text typing inside matches, and quick messages never affect timers, turns, or scores.</li>
                     <li><strong>⚡ Quick Draw (Online Versus Time Trial):</strong>
                         <ul style="margin: 0.35rem 0 0; padding-left: 1.15rem; line-height: 1.45;">
-                            <li><strong>Host Setup:</strong> Pick Category (all 14 incl. CA DMV Permit Test &amp; Anagrams), Difficulty (Easy, Medium, Hard, or Special progressive cycle), Rounds (1–10, default 3), and Questions per Round (3–20, default 10). All players get the exact same question sequence per round.</li>
+                            <li><strong>Host Setup:</strong> Pick Category (all 15 incl. CA DMV Permit Test, Anagrams &amp; Hood Trivia), Difficulty (Easy, Medium, Hard, or Special progressive cycle), Rounds (1–10, default 3), and Questions per Round (3–20, default 10). All players get the exact same question sequence per round.</li>
                             <li><strong>Fair Local Timing &amp; Penalty:</strong> Uses a local <code>performance.now()</code> stopwatch (immune to network lag or clock skew). The stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Every wrong answer adds a <strong>+3.0s penalty</strong> (no hard per-question countdown). <strong>While You Wait</strong> Riddles/Fun Facts appear after you finish your round.</li>
                             <li><strong>End-of-Round Recap &amp; Tiebreakers:</strong> Shows the fastest correct player per question, each player's round total (raw + penalties), and the round winner (lowest total time; tiebreaker: most correct answers, then player order).</li>
                             <li><strong>Round Winner Rewards (non-final rounds):</strong> <strong>🛡️ Shield</strong> (absorbs next +3.0s wrong-answer penalty <em>or</em> blocks next incoming sabotage, whichever happens first) · <strong>⏱️ Time Bonus (−6.0s)</strong> (stackable off final total time) · <strong>💣 Sabotage</strong> (choose target + either <strong>Standard</strong> = next 2 questions Hard in target's chosen category, or <strong>+3s Challenge</strong> = target chooses Accept +3.0s or untimed <strong>4 Hard Question Gauntlet</strong> where 4/4 correct dodges +3s and earns <strong>−3.0s</strong> instead, while the first miss ends it and applies +3.0s).</li>
@@ -3376,18 +3734,19 @@
             <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-purple); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.1rem;">
                 <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Categories &amp; Options</h3>
                 <p style="margin: 0 0 0.45rem; color: #cbd5e1; font-size: 0.86rem; line-height: 1.45;">
-                    <strong>14 Categories:</strong> All Categories (Randomized Mix), Culinary Master, Medical Pro, Video Games: Old School, Video Games: New School, Science &amp; Technology, History &amp; Geography, Society &amp; Culture, Arts &amp; Literature, Film &amp; TV, General Knowledge, Sports, <strong>CA DMV Permit Test</strong>, and <strong>Anagrams</strong>.
+                    <strong>15 Categories:</strong> All Categories (Randomized Mix), Culinary Master, Medical Pro, Video Games: Old School, Video Games: New School, Science &amp; Technology, History &amp; Geography, Society &amp; Culture, Arts &amp; Literature, Film &amp; TV, General Knowledge, Sports, <strong>CA DMV Permit Test</strong>, <strong>Anagrams</strong>, and <strong>Hood Trivia</strong> (standard multiple-choice slang &amp; culture trivia).
                 </p>
                 <p style="margin: 0 0 0.55rem; color: #fde68a; font-size: 0.84rem; line-height: 1.45;">
-                    <strong>🔤 Anagrams (Typed Input):</strong> Across every mode (including Time Crunch, Quick Draw, Local/Online Versus, Special Mode, and Watch Opponent), anagram questions are now <strong>typed out</strong> in a text box instead of multiple choice. Press <strong>Enter</strong> or tap <strong>Submit</strong>. Matching is case-insensitive and ignores extra spaces (and missing punctuation).
+                    <strong>🔤 Anagrams (Typed Input + Optional Hint Challenge):</strong> Typed input is strictly for anagram questions across every mode (all other categories, including <strong>Hood Trivia</strong>, stay multiple-choice). Press <strong>Enter</strong> or tap <strong>Submit</strong>. Matching is case-insensitive and ignores extra spaces/punctuation. Tap <strong>💡 Get Hint</strong> to answer <strong>2 random Medium questions in a row</strong> and unlock a clue (first letter + word length). Hint questions are completely isolated — zero points, streak, lives, timer, or leaderboard impact.
                 </p>
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.85rem; line-height: 1.45;">
                     <li><strong>Alerts &amp; Notification Sound:</strong> Opt-in browser alerts showing high-level status only (no scores, streaks, or question numbers).</li>
                     <li><strong>Per-Type Alert Toggles:</strong> Individually enable Nudges, Next round started, Reward turn, and Rematch invites.</li>
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
-                    <li><strong>Koala Krew Intro Comic, Avatars &amp; Mode Art:</strong> Opening 3-panel comic splash (<em>patio → panic → party</em>) holds ~2.4s per panel with tap-to-advance/skip and can be replayed anytime in <strong>Options</strong>. Pick any of 8 locally saved Koala Krew avatars (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), plus custom full-frame mode backgrounds for Solo Arcade &amp; Survival, Quick Draw &amp; Time Crunch, Local/Online Versus, Special Mode (3 Hearts), and Watch Opponent.</li>
-                    <li><strong>Recent Opponents &amp; Clear My Local Data:</strong> Locally stored quick-invite list and two-step inline data reset.</li>
+                    <li><strong>Animated Opening Comic, Sound &amp; Quick-Mute:</strong> The 3-panel Koala Krew comic splash (<em>patio → panic → party</em>) plays for <strong>~7s per panel (~21s total)</strong> with animated lights, sparks, spotlights, and confetti. Sound starts <strong>muted by default</strong> (work-safe); tap <strong>Tap for Sound</strong> on the intro, the top-bar <strong>music-note icon</strong>, or toggle <strong>Start with sound on</strong> in <strong>Options</strong>.</li>
+                    <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of 8 locally saved Koala Krew avatars (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), enjoy the animated main menu background, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their avatar and name before revealing scores.</li>
+                    <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Save up to <strong>5 Quick Start setups per mode</strong> inline (zero pop-ups). <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
                     <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
                 </ul>
@@ -3547,7 +3906,8 @@
             general: { title: "General Knowledge", url: "./general_questions.json" },
             sports: { title: "Sports", url: "./sports_questions.json" },
             dmv_ca: { title: "CA DMV Permit Test", url: "./dmv_ca_questions.json" },
-            anagrams: { title: "Anagrams", url: "./anagrams_questions.json" }
+            anagrams: { title: "Anagrams", url: "./anagrams_questions.json" },
+            hood_trivia: { title: "Hood Trivia", url: "./hood_trivia_questions.json" }
         };
 
 
@@ -3566,7 +3926,8 @@
             { value: 'general', label: 'General Knowledge' },
             { value: 'sports', label: 'Sports' },
             { value: 'dmv_ca', label: 'CA DMV Permit Test' },
-            { value: 'anagrams', label: 'Anagrams' }
+            { value: 'anagrams', label: 'Anagrams' },
+            { value: 'hood_trivia', label: 'Hood Trivia' }
         ];
 
         // Shared State
@@ -4174,7 +4535,26 @@
 
             wrap.appendChild(input);
             wrap.appendChild(btn);
+            const hintRow = document.createElement('div');
+            hintRow.className = 'anagram-hint-row';
+            const hintBtn = document.createElement('button');
+            hintBtn.type = 'button';
+            hintBtn.className = 'anagram-hint-btn';
+            hintBtn.textContent = '💡 Get Hint';
+            hintBtn.disabled = disabled;
+            const hintBadge = document.createElement('span');
+            hintBadge.className = 'anagram-hint-badge hidden';
+            hintRow.appendChild(hintBtn);
+            hintRow.appendChild(hintBadge);
+            hintBtn.addEventListener('click', () => {
+                if (locked) return;
+                if (typeof window.launchAnagramHintChallenge === 'function') {
+                    window.launchAnagramHintChallenge(correctAnswer, hintBtn, hintBadge);
+                }
+            });
+
             wrap.appendChild(helper);
+            wrap.appendChild(hintRow);
             wrap.appendChild(reveal);
 
             let locked = disabled;
@@ -4182,6 +4562,7 @@
                 locked = true;
                 input.disabled = true;
                 btn.disabled = true;
+                if (typeof hintBtn !== 'undefined' && hintBtn) hintBtn.disabled = true;
                 input.classList.remove('correct', 'wrong');
                 input.classList.add(isCorrect ? 'correct' : 'wrong');
                 if (!isCorrect && answerText) {
@@ -5719,6 +6100,10 @@
                     : 'Room no longer available';
                 const isFinished = !data || data.status === 'gameover' || data.status === 'finished';
                 const isSpecialRoom = data?.subMode === 'versus_survival';
+                const lastMoveText = (typeof formatRoomLastMoveTime === 'function') ? formatRoomLastMoveTime(data) : '';
+                const lastMoveHtml = lastMoveText
+                    ? `<div style="font-size:0.78rem; color:#94a3b8;">${lastMoveText}</div>`
+                    : '';
                 const roundHtml = (data && data.status !== 'waiting')
                     ? `<div style="font-size:0.82rem; color:#fde68a; font-weight:700;">Round ${data.currentRound || 1}</div>`
                     : '';
@@ -5739,6 +6124,7 @@
                     </div>
                     ${roundHtml}
                     <div style="font-size:0.84rem; color:#cbd5e1;">Players: ${playersText}</div>
+                    ${lastMoveHtml}
                     ${heartsHtml}
                     <div class="match-card-actions">
                         ${!isFinished ? '<button type="button" class="btn-gold resume-match-btn" style="padding:0.4rem 0.85rem; font-size:0.82rem;">Resume</button>' : ''}
@@ -5888,6 +6274,8 @@
             rematchDiffSelect.value = (rematchModeSelect.value === 'versus_survival') ? 'all' : (currentDifficulty || 'all');
             syncRematchDiffLock();
             document.getElementById('rematch-room-badge').textContent = isOnline ? `Room: ${roomCodeLabel}` : 'Local Pass & Play';
+            const rematchAnyBtn = document.getElementById('online-rematch-any-btn');
+            if (rematchAnyBtn) rematchAnyBtn.classList.toggle('hidden', !isOnline);
             if (isOnline && !isHost) {
                 startRematchBtn.classList.add('hidden');
                 rematchModeSelect.disabled = true;
@@ -6477,30 +6865,42 @@
         }
 
         function renderRecentOpponents() {
-            const section = document.getElementById('recent-opponents-section');
             const listEl = document.getElementById('recent-opponents-list');
-            if (!section || !listEl) return;
+            if (!listEl) return;
             const list = getRecentOpponents();
+            listEl.innerHTML = '';
             if (!list.length) {
-                section.classList.add('hidden');
-                listEl.innerHTML = '';
+                listEl.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;margin:0;">No recently played opponents yet.</p>';
                 return;
             }
-            section.classList.remove('hidden');
-            listEl.innerHTML = '';
+            const savedIds = new Set((window.getSavedFriends ? window.getSavedFriends() : []).map(f => f.clientId));
             list.forEach(opp => {
                 const row = document.createElement('div');
-                row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:0.45rem;background:#1e293b;border:1px solid #334155;border-radius:8px;padding:0.4rem 0.55rem;';
+                row.className = 'friend-row';
 
                 const nameSpan = document.createElement('span');
                 nameSpan.textContent = opp.name;
                 nameSpan.style.cssText = 'color:#f8fafc;font-size:0.88rem;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
 
+                const addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                const alreadyFriend = savedIds.has(opp.clientId);
+                addBtn.textContent = alreadyFriend ? '✓ Added' : '+ Friend';
+                addBtn.disabled = alreadyFriend;
+                addBtn.style.cssText = 'background:' + (alreadyFriend ? '#1e293b' : 'rgba(34,197,94,0.18)') + ';color:' + (alreadyFriend ? '#94a3b8' : '#86efac') + ';border:1px solid ' + (alreadyFriend ? '#334155' : 'rgba(34,197,94,0.5)') + ';border-radius:6px;padding:0.25rem 0.5rem;font-size:0.74rem;font-weight:700;cursor:pointer;white-space:nowrap;';
+                addBtn.addEventListener('click', () => {
+                    if (window.addSavedFriend) window.addSavedFriend(opp);
+                    renderRecentOpponents();
+                });
+
                 const inviteBtn = document.createElement('button');
                 inviteBtn.type = 'button';
-                inviteBtn.textContent = 'Invite Again';
-                inviteBtn.style.cssText = 'background:var(--accent-blue);color:#fff;border:none;border-radius:6px;padding:0.25rem 0.55rem;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;';
-                inviteBtn.addEventListener('click', () => inviteRecentOpponentAgain(opp));
+                inviteBtn.textContent = 'Invite';
+                inviteBtn.style.cssText = 'background:var(--accent-blue);color:#fff;border:none;border-radius:6px;padding:0.25rem 0.55rem;font-size:0.74rem;font-weight:700;cursor:pointer;white-space:nowrap;';
+                inviteBtn.addEventListener('click', () => {
+                    document.getElementById('friends-modal')?.classList.add('hidden');
+                    inviteRecentOpponentAgain(opp);
+                });
 
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
@@ -6510,6 +6910,7 @@
                 removeBtn.addEventListener('click', () => removeRecentOpponent(opp.clientId));
 
                 row.appendChild(nameSpan);
+                row.appendChild(addBtn);
                 row.appendChild(inviteBtn);
                 row.appendChild(removeBtn);
                 listEl.appendChild(row);
@@ -9447,6 +9848,9 @@
             document.getElementById('results-headline').textContent = (vsIsTie && vsWinnerIndices.length > 1)
                 ? `🤝 Match Tie: ${tiedNames}!`
                 : `🏆 ${winner.name} Wins the Match!`;
+            if (typeof window.showWinnerCelebration === 'function') {
+                window.showWinnerCelebration((vsIsTie && vsWinnerIndices.length > 1) ? tiedNames : winner.name, null);
+            }
             const lpsBannerLocal = document.getElementById('last-player-standing-banner');
             if (lpsBannerLocal) {
                 if (localLastPlayerStandingBonus && localLastPlayerStandingBonus.bonusPoints > 0) {
@@ -10262,6 +10666,9 @@
             document.getElementById('qd-final-winner-title').textContent = standings[0]
                 ? `🏆 ${standings[0].name} Wins Quick Draw!`
                 : 'Quick Draw Complete';
+            if (standings[0] && typeof window.showWinnerCelebration === 'function') {
+                window.showWinnerCelebration(standings[0].name, standings[0].playerId === vsMyPlayerId ? null : './assets/avatar-trophy.webp');
+            }
             const listEl = document.getElementById('qd-final-standings');
             listEl.innerHTML = '';
             standings.forEach((row, i) => {
@@ -10883,7 +11290,7 @@
         // ==========================================
         // KOALA KREW SPLASH COMIC & AVATAR CONTROLLER
         // ==========================================
-        const KOALA_MODE_BG_CLASSES = ['bg-mode-arcade', 'bg-mode-speed', 'bg-mode-versus', 'bg-mode-special', 'bg-mode-watch'];
+        const KOALA_MODE_BG_CLASSES = ['bg-mode-dashboard', 'bg-mode-arcade', 'bg-mode-speed', 'bg-mode-versus', 'bg-mode-special', 'bg-mode-watch'];
         function setModeBackground(modeKey) {
             const body = document.body;
             if (!body) return;
@@ -10894,17 +11301,16 @@
                 speed: 'bg-mode-speed',
                 versus: 'bg-mode-versus',
                 special: 'bg-mode-special',
-                watch: 'bg-mode-watch'
+                watch: 'bg-mode-watch',
+                dashboard: 'bg-mode-dashboard'
             };
-            const cls = map[modeKey];
-            if (cls) {
-                body.classList.add('has-mode-bg', cls);
-            }
+            const cls = map[modeKey] || 'bg-mode-dashboard';
+            body.classList.add('has-mode-bg', cls);
         }
 
         const KOALA_AVATAR_STORAGE_KEY = 'dj_trivia_avatar_id';
         const KOALA_SPLASH_SEEN_KEY = 'dj_trivia_splash_seen';
-        const KOALA_SPLASH_HOLD_MS = 2400; // generous ~2.4s per panel so each joke lands
+        const KOALA_SPLASH_HOLD_MS = 7000; // ~7s per panel (~21s total) for animated intro
         const KOALA_AVATARS = [
             { id: 'koala', label: 'Koala', src: './assets/avatar-koala.webp' },
             { id: 'raccoon', label: 'Raccoon', src: './assets/avatar-raccoon.webp' },
@@ -10997,6 +11403,7 @@
 
             function closeSplash() {
                 clearSplashTimer();
+                if (window.djSplashFx && typeof window.djSplashFx.stop === 'function') window.djSplashFx.stop();
                 if (!overlay) return;
                 try { sessionStorage.setItem(KOALA_SPLASH_SEEN_KEY, '1'); } catch (e) {}
                 overlay.classList.add('fade-out');
@@ -11015,6 +11422,12 @@
                     nextBtnSplash.textContent = splashIdx >= frames.length - 1 ? 'Start →' : 'Next →';
                 }
                 const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (window.djSplashFx && typeof window.djSplashFx.setPanel === 'function') {
+                    window.djSplashFx.setPanel(splashIdx, KOALA_SPLASH_HOLD_MS);
+                }
+                if (window.djSound && typeof window.djSound.playSplashCue === 'function') {
+                    window.djSound.playSplashCue(splashIdx);
+                }
                 if (!reduced) {
                     splashTimer = setTimeout(() => {
                         if (splashIdx < frames.length - 1) {
@@ -11715,5 +12128,680 @@
             }, 150);
         })();
 </script>
+
+    <script>
+    (function initVNextFeatures() {
+        // ---- 1. My Matches Last-Move Timestamp Helper ----
+        window.formatRoomLastMoveTime = function(data) {
+            if (!data) return '';
+            const raw = data.updatedAt || data.lastMoveAt || data.lastUpdated || data.createdAt || null;
+            if (!raw) return 'Last move: Not recorded';
+            let ms = null;
+            if (typeof raw === 'number') ms = raw;
+            else if (typeof raw === 'string') {
+                const parsed = Date.parse(raw);
+                if (!Number.isNaN(parsed)) ms = parsed;
+            } else if (typeof raw === 'object') {
+                if (typeof raw.toMillis === 'function') ms = raw.toMillis();
+                else if (typeof raw.seconds === 'number') ms = raw.seconds * 1000;
+            }
+            if (!ms) return 'Last move: Not recorded';
+            try {
+                const d = new Date(ms);
+                const fmt = d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+                return 'Last move: ' + fmt;
+            } catch (e) {
+                return 'Last move: Not recorded';
+            }
+        };
+
+        // ---- 2. Sound & Quick-Mute Engine (DEFAULT MUTED) ----
+        const SOUND_PREF_KEY = 'dj_trivia_start_sound_on';
+        function getSavedStartSoundOn() {
+            try { return localStorage.getItem(SOUND_PREF_KEY) === '1'; } catch (e) { return false; }
+        }
+        let soundEnabled = getSavedStartSoundOn();
+        let audioCtx = null;
+
+        function ensureAudioCtx() {
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, dur, type, vol, delay) {
+            if (!soundEnabled) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const t = ctx.currentTime + (delay || 0);
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+        }
+
+        window.djSound = {
+            isEnabled: () => soundEnabled,
+            setEnabled: (val) => {
+                soundEnabled = Boolean(val);
+                syncSoundUI();
+            },
+            toggle: () => {
+                soundEnabled = !soundEnabled;
+                if (soundEnabled) ensureAudioCtx();
+                syncSoundUI();
+                return soundEnabled;
+            },
+            playSplashCue: (panelIdx) => {
+                if (!soundEnabled) return;
+                if (panelIdx === 0) {
+                    playTone(523.25, 0.28, 'sine', 0.07, 0);
+                    playTone(659.25, 0.35, 'sine', 0.06, 0.14);
+                } else if (panelIdx === 1) {
+                    playTone(293.66, 0.16, 'triangle', 0.09, 0);
+                    playTone(220.00, 0.24, 'sawtooth', 0.04, 0.12);
+                } else {
+                    playTone(523.25, 0.22, 'triangle', 0.07, 0);
+                    playTone(659.25, 0.22, 'triangle', 0.07, 0.1);
+                    playTone(783.99, 0.42, 'triangle', 0.08, 0.2);
+                }
+            },
+            playWinFanfare: () => {
+                if (!soundEnabled) return;
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.32, 'triangle', 0.07, i * 0.11));
+            }
+        };
+
+        const headerSoundBtn = document.getElementById('header-sound-btn');
+        const splashSoundBtn = document.getElementById('koala-splash-sound-btn');
+        const optSoundToggle = document.getElementById('options-start-sound-toggle');
+
+        function syncSoundUI() {
+            if (headerSoundBtn) {
+                headerSoundBtn.textContent = soundEnabled ? '🎵' : '🔇';
+                headerSoundBtn.classList.toggle('sound-active', soundEnabled);
+                headerSoundBtn.title = soundEnabled ? 'Sound On — Tap to Mute' : 'Sound Muted — Tap to Unmute';
+            }
+            if (splashSoundBtn) {
+                splashSoundBtn.textContent = soundEnabled ? '🔊 Sound On (Mute)' : '🔇 Tap for Sound';
+                splashSoundBtn.classList.toggle('sound-on', soundEnabled);
+            }
+            if (optSoundToggle) {
+                optSoundToggle.checked = getSavedStartSoundOn();
+            }
+        }
+
+        if (headerSoundBtn) {
+            headerSoundBtn.addEventListener('click', () => {
+                const nowOn = window.djSound.toggle();
+                try { localStorage.setItem(SOUND_PREF_KEY, nowOn ? '1' : '0'); } catch (e) {}
+                if (nowOn) playTone(659.25, 0.18, 'sine', 0.06, 0);
+            });
+        }
+        if (splashSoundBtn) {
+            splashSoundBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const nowOn = window.djSound.toggle();
+                if (nowOn) window.djSound.playSplashCue(0);
+            });
+        }
+        if (optSoundToggle) {
+            optSoundToggle.addEventListener('change', () => {
+                const val = optSoundToggle.checked;
+                try { localStorage.setItem(SOUND_PREF_KEY, val ? '1' : '0'); } catch (e) {}
+                window.djSound.setEnabled(val);
+            });
+        }
+        syncSoundUI();
+
+        // ---- 3. Animated Splash Canvas FX (Lights, Sparks, Confetti) ----
+        const splashCanvas = document.getElementById('koala-splash-fx-canvas');
+        const splashProgressFill = document.getElementById('koala-splash-progress-fill');
+        let fxRaf = null;
+        let fxPanel = 0;
+        let fxStart = 0;
+        let fxHoldMs = 7000;
+        let fxParticles = [];
+
+        function seedFxParticles(panelIdx, w, h) {
+            fxParticles = [];
+            const count = panelIdx === 2 ? 36 : 22;
+            const colors = ['#facc15', '#38bdf8', '#f472b6', '#4ade80', '#fef08a'];
+            for (let i = 0; i < count; i++) {
+                fxParticles.push({
+                    x: Math.random() * w,
+                    y: panelIdx === 2 ? Math.random() * h : Math.random() * h * 0.75,
+                    r: panelIdx === 2 ? 3 + Math.random() * 4 : 2 + Math.random() * 3,
+                    vy: panelIdx === 2 ? 0.6 + Math.random() * 1.4 : (Math.random() - 0.5) * 0.35,
+                    vx: (Math.random() - 0.5) * 0.9,
+                    phase: Math.random() * Math.PI * 2,
+                    color: colors[i % colors.length]
+                });
+            }
+        }
+
+        function tickSplashFx(now) {
+            if (!splashCanvas) return;
+            const ctx = splashCanvas.getContext('2d');
+            if (!ctx) return;
+            const rect = splashCanvas.getBoundingClientRect();
+            const w = Math.max(1, Math.floor(rect.width));
+            const h = Math.max(1, Math.floor(rect.height));
+            if (splashCanvas.width !== w || splashCanvas.height !== h) {
+                splashCanvas.width = w;
+                splashCanvas.height = h;
+                seedFxParticles(fxPanel, w, h);
+            }
+            ctx.clearRect(0, 0, w, h);
+            const elapsed = Math.max(0, now - fxStart);
+            if (splashProgressFill) {
+                splashProgressFill.style.width = Math.min(100, (elapsed / Math.max(1, fxHoldMs)) * 100) + '%';
+            }
+
+            if (fxPanel === 0) {
+                // Patio twinkling string lights glow
+                fxParticles.forEach(p => {
+                    const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.003 + p.phase));
+                    ctx.fillStyle = `rgba(254, 240, 138, ${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            } else if (fxPanel === 1) {
+                // Panic electric sparks & subtle pulse
+                fxParticles.forEach(p => {
+                    const alpha = 0.2 + 0.8 * Math.abs(Math.sin(now * 0.009 + p.phase));
+                    ctx.fillStyle = p.color === '#38bdf8'
+                        ? `rgba(56, 189, 248, ${alpha.toFixed(2)})`
+                        : `rgba(250, 204, 21, ${alpha.toFixed(2)})`;
+                    ctx.fillRect(p.x, p.y, p.r * 1.4, p.r * 0.6);
+                    p.x += Math.sin(now * 0.01 + p.phase) * 0.4;
+                });
+            } else {
+                // Party sweeping spotlights + confetti
+                const beamX = (Math.sin(now * 0.0012) * 0.35 + 0.5) * w;
+                const grad = ctx.createRadialGradient(beamX, 0, 10, beamX, h * 0.4, h * 0.65);
+                grad.addColorStop(0, 'rgba(250, 204, 21, 0.16)');
+                grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+                fxParticles.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    if (p.y > h + 8) { p.y = -8; p.x = Math.random() * w; }
+                    ctx.fillStyle = p.color;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(now * 0.004 + p.phase);
+                    ctx.fillRect(-p.r, -p.r * 0.55, p.r * 2, p.r * 1.1);
+                    ctx.restore();
+                });
+            }
+            fxRaf = requestAnimationFrame(tickSplashFx);
+        }
+
+        window.djSplashFx = {
+            setPanel: (panelIdx, holdMs) => {
+                fxPanel = panelIdx;
+                fxHoldMs = holdMs || 7000;
+                fxStart = performance.now();
+                if (splashCanvas) {
+                    const rect = splashCanvas.getBoundingClientRect();
+                    seedFxParticles(fxPanel, Math.max(1, rect.width), Math.max(1, rect.height));
+                }
+                if (fxRaf) cancelAnimationFrame(fxRaf);
+                fxRaf = requestAnimationFrame(tickSplashFx);
+            },
+            stop: () => {
+                if (fxRaf) { cancelAnimationFrame(fxRaf); fxRaf = null; }
+            }
+        };
+
+        // ---- 4. Ambient Dashboard Sparkles + Activate Dashboard BG ----
+        const ambientBox = document.getElementById('dashboard-ambient-fx');
+        if (ambientBox && !ambientBox.children.length) {
+            for (let i = 0; i < 18; i++) {
+                const sp = document.createElement('span');
+                sp.className = 'ambient-spark' + (i % 3 === 0 ? ' cyan' : '');
+                const sz = 4 + (i % 4) * 2;
+                sp.style.cssText = `width:${sz}px;height:${sz}px;left:${(i * 19 + 7) % 96}%;top:${(i * 23 + 5) % 88}%;--dur:${3.5 + (i % 5) * 0.9}s;--delay:${(i % 6) * 0.6}s;`;
+                ambientBox.appendChild(sp);
+            }
+        }
+        if (document.body && !document.body.classList.contains('has-mode-bg')) {
+            document.body.classList.add('has-mode-bg', 'bg-mode-dashboard');
+        }
+
+        // ---- 5. Friends List (localStorage) & Friends Modal ----
+        const FRIENDS_KEY = 'dj_trivia_saved_friends';
+        window.getSavedFriends = function() {
+            try {
+                const raw = localStorage.getItem(FRIENDS_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) { return []; }
+        };
+        function saveFriends(list) {
+            try { localStorage.setItem(FRIENDS_KEY, JSON.stringify(list)); } catch (e) {}
+        }
+        window.addSavedFriend = function(opp) {
+            if (!opp || !opp.clientId) return;
+            const list = window.getSavedFriends();
+            if (!list.some(f => f.clientId === opp.clientId)) {
+                list.unshift({ clientId: opp.clientId, name: (opp.name || 'Player').slice(0, 40) });
+                saveFriends(list);
+            }
+            renderSavedFriends();
+        };
+        function removeSavedFriend(clientId) {
+            saveFriends(window.getSavedFriends().filter(f => f.clientId !== clientId));
+            renderSavedFriends();
+        }
+        function renderSavedFriends() {
+            const listEl = document.getElementById('saved-friends-list');
+            if (!listEl) return;
+            const list = window.getSavedFriends();
+            listEl.innerHTML = '';
+            if (!list.length) {
+                listEl.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;margin:0;">No saved friends yet. Check <strong>Recently Played</strong> to add someone with 1 tap!</p>';
+                return;
+            }
+            list.forEach(fr => {
+                const row = document.createElement('div');
+                row.className = 'friend-row';
+                const nm = document.createElement('span');
+                nm.textContent = fr.name;
+                nm.style.cssText = 'color:#f8fafc;font-size:0.88rem;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+                const invBtn = document.createElement('button');
+                invBtn.type = 'button';
+                invBtn.textContent = 'Invite';
+                invBtn.style.cssText = 'background:var(--accent-blue);color:#fff;border:none;border-radius:6px;padding:0.25rem 0.55rem;font-size:0.74rem;font-weight:700;cursor:pointer;';
+                invBtn.addEventListener('click', () => {
+                    document.getElementById('friends-modal')?.classList.add('hidden');
+                    if (typeof inviteRecentOpponentAgain === 'function') inviteRecentOpponentAgain(fr);
+                });
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.textContent = '×';
+                delBtn.setAttribute('aria-label', 'Remove ' + fr.name);
+                delBtn.style.cssText = 'background:transparent;border:1px solid #475569;color:#cbd5e1;border-radius:6px;padding:0.15rem 0.45rem;font-size:0.85rem;cursor:pointer;line-height:1;';
+                delBtn.addEventListener('click', () => removeSavedFriend(fr.clientId));
+                row.appendChild(nm);
+                row.appendChild(invBtn);
+                row.appendChild(delBtn);
+                listEl.appendChild(row);
+            });
+        }
+
+        const friendsHeaderBtn = document.getElementById('friends-header-btn');
+        const friendsModal = document.getElementById('friends-modal');
+        const closeFriendsBtn = document.getElementById('close-friends-modal-btn');
+        const tabSaved = document.getElementById('friends-tab-saved');
+        const tabRecent = document.getElementById('friends-tab-recent');
+        const panelSaved = document.getElementById('friends-saved-panel');
+        const panelRecent = document.getElementById('friends-recent-panel');
+        const clearFriendsBtn = document.getElementById('clear-saved-friends-btn');
+
+        function setFriendsTab(which) {
+            const isSaved = which === 'saved';
+            if (tabSaved) tabSaved.classList.toggle('active', isSaved);
+            if (tabRecent) tabRecent.classList.toggle('active', !isSaved);
+            if (panelSaved) panelSaved.classList.toggle('hidden', !isSaved);
+            if (panelRecent) panelRecent.classList.toggle('hidden', isSaved);
+            if (isSaved) renderSavedFriends();
+            else if (typeof renderRecentOpponents === 'function') renderRecentOpponents();
+        }
+        if (friendsHeaderBtn && friendsModal) {
+            friendsHeaderBtn.addEventListener('click', () => {
+                friendsModal.classList.remove('hidden');
+                setFriendsTab('saved');
+            });
+        }
+        if (closeFriendsBtn && friendsModal) {
+            closeFriendsBtn.addEventListener('click', () => friendsModal.classList.add('hidden'));
+        }
+        if (tabSaved) tabSaved.addEventListener('click', () => setFriendsTab('saved'));
+        if (tabRecent) tabRecent.addEventListener('click', () => setFriendsTab('recent'));
+        if (clearFriendsBtn) clearFriendsBtn.addEventListener('click', () => { saveFriends([]); renderSavedFriends(); });
+
+        // ---- 6. 3-Second Winner Celebration ----
+        let celebTimer = null;
+        window.showWinnerCelebration = function(winnerName, avatarSrc) {
+            const ov = document.getElementById('winner-celebration-overlay');
+            const nameEl = document.getElementById('winner-celeb-name');
+            const imgEl = document.getElementById('winner-celeb-avatar');
+            if (!ov || !nameEl || !imgEl) return;
+            const myAvatarEl = document.getElementById('header-avatar-badge');
+            const chosenSrc = avatarSrc || (myAvatarEl ? myAvatarEl.src : './assets/avatar-trophy.webp');
+            nameEl.textContent = (winnerName || 'Winner') + ' wins!';
+            imgEl.src = chosenSrc;
+            ov.classList.remove('hidden', 'fade-out');
+            if (window.djSound && window.djSound.playWinFanfare) window.djSound.playWinFanfare();
+            if (celebTimer) clearTimeout(celebTimer);
+            const hide = () => {
+                if (celebTimer) { clearTimeout(celebTimer); celebTimer = null; }
+                ov.classList.add('fade-out');
+                setTimeout(() => { ov.classList.add('hidden'); ov.classList.remove('fade-out'); }, 420);
+            };
+            ov.onclick = hide;
+            celebTimer = setTimeout(hide, 3000);
+        };
+
+        // ---- 7. Quick Start Presets (Up to 5 per mode, localStorage, ZERO pop-ups) ----
+        const QS_KEY = 'dj_trivia_quick_starts';
+        function loadAllQs() {
+            try { return JSON.parse(localStorage.getItem(QS_KEY) || '{}') || {}; } catch (e) { return {}; }
+        }
+        function saveAllQs(obj) {
+            try { localStorage.setItem(QS_KEY, JSON.stringify(obj)); } catch (e) {}
+        }
+        function getCurrentSetupSnapshot() {
+            const mode = (typeof currentMode !== 'undefined' && currentMode) ? currentMode : 'survival';
+            const cats = (typeof currentCategories !== 'undefined' && Array.isArray(currentCategories) && currentCategories.length)
+                ? currentCategories.slice() : ['all'];
+            const diff = (typeof currentDifficulty !== 'undefined' && currentDifficulty) ? currentDifficulty : 'all';
+            const catLabel = cats.length === 1 ? cats[0].replace(/_/g, ' ') : `${cats.length} cats`;
+            return {
+                id: 'qs_' + Date.now(),
+                mode,
+                categories: cats,
+                difficulty: diff,
+                label: `${mode.replace(/_/g, ' ')} • ${catLabel} • ${diff}`
+            };
+        }
+        function saveCurrentQuickStart(btnEl) {
+            const snap = getCurrentSetupSnapshot();
+            const all = loadAllQs();
+            const arr = Array.isArray(all[snap.mode]) ? all[snap.mode] : [];
+            const filtered = arr.filter(item => item.label !== snap.label);
+            filtered.unshift(snap);
+            all[snap.mode] = filtered.slice(0, 5);
+            saveAllQs(all);
+            refreshAllQsDropdowns();
+            if (btnEl) {
+                const orig = btnEl.textContent;
+                btnEl.textContent = '★ Saved!';
+                btnEl.classList.add('saved');
+                setTimeout(() => { btnEl.textContent = orig; btnEl.classList.remove('saved'); }, 1500);
+            }
+        }
+        function getFlatQsList() {
+            const all = loadAllQs();
+            const out = [];
+            Object.keys(all).forEach(mode => {
+                (Array.isArray(all[mode]) ? all[mode] : []).forEach(item => out.push(item));
+            });
+            return out;
+        }
+        function populateQsSelect(selId, goId, rmId) {
+            const sel = document.getElementById(selId);
+            const go = document.getElementById(goId);
+            const rm = document.getElementById(rmId);
+            if (!sel) return;
+            const list = getFlatQsList();
+            sel.innerHTML = '';
+            if (!list.length) {
+                sel.innerHTML = '<option value="">No saved setups yet</option>';
+                if (go) go.disabled = true;
+                if (rm) rm.disabled = true;
+                return;
+            }
+            list.forEach(item => {
+                const o = document.createElement('option');
+                o.value = item.id;
+                o.textContent = item.label;
+                sel.appendChild(o);
+            });
+            if (go) go.disabled = false;
+            if (rm) rm.disabled = false;
+        }
+        function refreshAllQsDropdowns() {
+            populateQsSelect('dashboard-qs-select', 'dashboard-qs-go-btn', 'dashboard-qs-remove-btn');
+            populateQsSelect('vs-qs-select', 'vs-qs-go-btn', 'vs-qs-remove-btn');
+            populateQsSelect('results-qs-select', 'results-qs-go-btn', 'results-qs-remove-btn');
+        }
+        function removeQsById(id) {
+            const all = loadAllQs();
+            Object.keys(all).forEach(m => {
+                if (Array.isArray(all[m])) all[m] = all[m].filter(x => x.id !== id);
+            });
+            saveAllQs(all);
+            refreshAllQsDropdowns();
+        }
+        function applyQsById(id) {
+            const item = getFlatQsList().find(x => x.id === id);
+            if (!item) return;
+            if (typeof currentMode !== 'undefined') currentMode = item.mode;
+            if (typeof currentCategories !== 'undefined') currentCategories = item.categories.slice();
+            if (typeof currentCategory !== 'undefined') currentCategory = item.categories.length === 1 ? item.categories[0] : 'all';
+            if (typeof currentDifficulty !== 'undefined') currentDifficulty = item.difficulty;
+            if (item.mode.startsWith('versus_')) {
+                const card = document.getElementById('mode-versus-card');
+                if (card) card.click();
+                const selBtn = document.getElementById('select-versus-btn');
+                if (selBtn) selBtn.click();
+            } else if (item.mode === 'time_crunch') {
+                const btn = document.getElementById('select-time-crunch-btn');
+                if (btn) btn.click();
+            } else if (item.mode === 'arcade') {
+                const btn = document.getElementById('select-arcade-btn');
+                if (btn) btn.click();
+            } else {
+                const btn = document.getElementById('select-survival-btn');
+                if (btn) btn.click();
+            }
+        }
+        [['dashboard-qs-select', 'dashboard-qs-go-btn', 'dashboard-qs-remove-btn'],
+         ['vs-qs-select', 'vs-qs-go-btn', 'vs-qs-remove-btn'],
+         ['results-qs-select', 'results-qs-go-btn', 'results-qs-remove-btn']].forEach(([sId, gId, rId]) => {
+            const s = document.getElementById(sId);
+            const g = document.getElementById(gId);
+            const r = document.getElementById(rId);
+            if (g && s) g.addEventListener('click', () => applyQsById(s.value));
+            if (r && s) r.addEventListener('click', () => removeQsById(s.value));
+        });
+        const vsQsSave = document.getElementById('vs-qs-save-btn');
+        const resQsSave = document.getElementById('results-qs-save-btn');
+        if (vsQsSave) vsQsSave.addEventListener('click', () => saveCurrentQuickStart(vsQsSave));
+        if (resQsSave) resQsSave.addEventListener('click', () => saveCurrentQuickStart(resQsSave));
+        refreshAllQsDropdowns();
+
+        // ---- 8. Universal Online Rematch? Button ----
+        const rematchAnyBtn = document.getElementById('online-rematch-any-btn');
+        const rematchAnyStatus = document.getElementById('rematch-any-status');
+        if (rematchAnyBtn) {
+            rematchAnyBtn.addEventListener('click', async () => {
+                if (typeof vsRoomCode === 'undefined' || !vsRoomCode || typeof window.getOnlineVersusRoom !== 'function') return;
+                rematchAnyBtn.disabled = true;
+                if (rematchAnyStatus) rematchAnyStatus.textContent = 'Checking rematch room...';
+                try {
+                    const room = await window.getOnlineVersusRoom(vsRoomCode);
+                    if (room && room.rematchRoomCode) {
+                        if (rematchAnyStatus) rematchAnyStatus.textContent = `Joining rematch ${room.rematchRoomCode}...`;
+                        document.getElementById('results-screen')?.classList.add('hidden');
+                        if (typeof resumeOnlineRoomByCode === 'function') {
+                            await resumeOnlineRoomByCode(room.rematchRoomCode, 1, window.getOrCreateClientId());
+                        }
+                        return;
+                    }
+                    const newCode = (typeof generateRoomCode === 'function')
+                        ? generateRoomCode()
+                        : Math.random().toString(36).replace(/[^A-Z0-9]/gi, '').slice(0, 4).toUpperCase().padEnd(4, 'X');
+                    const myId = window.getOrCreateClientId();
+                    const myName = (localStorage.getItem('dj_trivia_username') || 'Player').slice(0, 40);
+                    const newRoom = {
+                        roomCode: newCode,
+                        hostId: myId,
+                        status: 'waiting',
+                        subMode: room?.subMode || currentMode || 'versus_survival',
+                        category: room?.category || currentCategory || 'all',
+                        categories: room?.categories || currentCategories || ['all'],
+                        difficulty: room?.difficulty || currentDifficulty || 'all',
+                        targetScore: room?.targetScore || 100,
+                        currentRound: 1,
+                        roundWinnerId: null,
+                        winnerId: null,
+                        tiebreakerPlayers: [],
+                        rpsChoices: {},
+                        lastRpsSummary: '',
+                        playerOrder: [myId],
+                        playersMap: {
+                            [myId]: {
+                                id: myId, name: myName, totalScore: 0, roundScore: 0, arcadePoints: 0,
+                                roundStreak: 0, maxStreak: 0, cycleStep: 0, pendingBonusChoice: false,
+                                pendingBonusHard: false, questionsAnswered: 0, correctAnswers: 0,
+                                lives: 3, finishedRound: false, forfeited: false,
+                                activePerks: { streakShield: false, sabotageRemaining: 0, sabotageCategoryPending: false, sabotageCategory: null }
+                            }
+                        }
+                    };
+                    await window.createOnlineVersusRoom(newCode, newRoom);
+                    if (typeof window.patchOnlineVersusRoom === 'function') {
+                        await window.patchOnlineVersusRoom(vsRoomCode, { rematchRoomCode: newCode, rematchHostId: myId });
+                    }
+                    if (typeof window.saveVersusSession === 'function') window.saveVersusSession(newCode, 0, myId);
+                    if (typeof vsRoomCode !== 'undefined') vsRoomCode = newCode;
+                    document.getElementById('results-screen')?.classList.add('hidden');
+                    document.getElementById('online-lobby-screen')?.classList.remove('hidden');
+                    const codeEl = document.getElementById('lobby-room-code-display');
+                    if (codeEl) codeEl.textContent = newCode;
+                    if (typeof renderOnlineLobbyPlayers === 'function') renderOnlineLobbyPlayers(newRoom);
+                    if (typeof attachOnlineRoomListener === 'function') attachOnlineRoomListener(newCode);
+                } catch (e) {
+                    if (rematchAnyStatus) rematchAnyStatus.textContent = 'Could not start rematch. Please try again.';
+                } finally {
+                    rematchAnyBtn.disabled = false;
+                }
+            });
+        }
+
+        // ---- 9. Isolated Anagram Hint Challenge (2 Medium Qs in a row) ----
+        const HINT_FALLBACK_QS = [
+            { q: "Which planet is known as the 'Evening Star'?", options: ["Mars", "Venus", "Mercury", "Saturn"], a: "Venus", cat: "Science" },
+            { q: "In what year did the Berlin Wall fall?", options: ["1987", "1989", "1991", "1993"], a: "1989", cat: "History" },
+            { q: "Which ocean lies between Africa and Australia?", options: ["Atlantic", "Pacific", "Indian", "Arctic"], a: "Indian", cat: "Geography" },
+            { q: "Who painted 'The Starry Night'?", options: ["Monet", "Picasso", "Vincent van Gogh", "Rembrandt"], a: "Vincent van Gogh", cat: "Arts" },
+            { q: "What is the chemical symbol for potassium?", options: ["P", "Pt", "K", "Po"], a: "K", cat: "Science" },
+            { q: "Which U.S. state has the longest coastline?", options: ["Florida", "California", "Alaska", "Hawaii"], a: "Alaska", cat: "Geography" }
+        ];
+        const hintModal = document.getElementById('anagram-hint-modal');
+        const closeHintBtn = document.getElementById('close-anagram-hint-btn');
+        const hintStreakEl = document.getElementById('hint-challenge-streak');
+        const hintCatEl = document.getElementById('hint-challenge-cat');
+        const hintQEl = document.getElementById('hint-challenge-q');
+        const hintOptsEl = document.getElementById('hint-challenge-options');
+        const hintFbEl = document.getElementById('hint-challenge-feedback');
+        const hintNextBtn = document.getElementById('hint-challenge-next-btn');
+
+        let hintStreak = 0;
+        let hintTargetAnswer = '';
+        let hintTargetBtn = null;
+        let hintTargetBadge = null;
+
+        function buildClueText(ans) {
+            const clean = String(ans || '').trim();
+            if (!clean) return 'Hint unlocked!';
+            const first = clean[0].toUpperCase();
+            const len = clean.replace(/\s+/g, '').length;
+            const words = clean.split(/\s+/).length;
+            return `Hint: Starts with "${first}" • ${len} letters` + (words > 1 ? ` (${words} words)` : '');
+        }
+        function pickRandomMediumHintQ() {
+            const pool = [];
+            try {
+                if (typeof loadedBanks !== 'undefined' && loadedBanks) {
+                    Object.keys(loadedBanks).forEach(k => {
+                        if (k === 'anagrams') return;
+                        const bank = loadedBanks[k];
+                        if (bank && Array.isArray(bank.medium)) {
+                            bank.medium.forEach(item => {
+                                if (item && item.q && Array.isArray(item.options) && item.options.length >= 2 && item.a !== undefined) {
+                                    pool.push({ q: item.q, options: item.options, a: item.a, cat: k.replace(/_/g, ' ') });
+                                }
+                            });
+                        }
+                    });
+                }
+            } catch (e) {}
+            const src = pool.length ? pool : HINT_FALLBACK_QS;
+            return src[Math.floor(Math.random() * src.length)];
+        }
+        function renderHintQuestion() {
+            const qObj = pickRandomMediumHintQ();
+            if (hintStreakEl) hintStreakEl.textContent = `Streak: ${hintStreak} / 2`;
+            if (hintCatEl) hintCatEl.textContent = qObj.cat ? `Medium • ${qObj.cat}` : 'Random Medium';
+            if (hintQEl) hintQEl.textContent = qObj.q;
+            if (hintFbEl) hintFbEl.textContent = '';
+            if (hintNextBtn) hintNextBtn.classList.add('hidden');
+            if (!hintOptsEl) return;
+            hintOptsEl.innerHTML = '';
+            qObj.options.forEach((optText, idx) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'btn-secondary';
+                b.style.cssText = 'text-align:left;padding:0.55rem 0.75rem;font-size:0.9rem;';
+                b.textContent = optText;
+                b.addEventListener('click', () => {
+                    const correct = (typeof qObj.a === 'number') ? (idx === qObj.a) : (String(optText).trim().toLowerCase() === String(qObj.a).trim().toLowerCase());
+                    Array.from(hintOptsEl.querySelectorAll('button')).forEach(x => x.disabled = true);
+                    if (correct) {
+                        hintStreak += 1;
+                        b.style.borderColor = 'var(--accent-green)';
+                        b.style.color = '#86efac';
+                        if (hintStreakEl) hintStreakEl.textContent = `Streak: ${hintStreak} / 2`;
+                        if (hintStreak >= 2) {
+                            if (hintFbEl) { hintFbEl.style.color = '#86efac'; hintFbEl.textContent = '🎉 Unlocked! Check the hint on your anagram.'; }
+                            if (hintTargetBadge) {
+                                hintTargetBadge.textContent = buildClueText(hintTargetAnswer);
+                                hintTargetBadge.classList.remove('hidden');
+                            }
+                            if (hintTargetBtn) {
+                                hintTargetBtn.textContent = '✓ Hint Unlocked';
+                                hintTargetBtn.disabled = true;
+                            }
+                            setTimeout(() => hintModal?.classList.add('hidden'), 950);
+                        } else {
+                            if (hintFbEl) { hintFbEl.style.color = '#86efac'; hintFbEl.textContent = 'Correct! 1 more in a row to unlock the hint.'; }
+                            if (hintNextBtn) hintNextBtn.classList.remove('hidden');
+                        }
+                    } else {
+                        hintStreak = 0;
+                        b.style.borderColor = 'var(--accent-red)';
+                        b.style.color = '#fca5a5';
+                        if (hintStreakEl) hintStreakEl.textContent = `Streak: 0 / 2`;
+                        if (hintFbEl) { hintFbEl.style.color = '#fca5a5'; hintFbEl.textContent = 'Missed! Hint streak reset — try again (unlimited retries).'; }
+                        if (hintNextBtn) hintNextBtn.classList.remove('hidden');
+                    }
+                });
+                hintOptsEl.appendChild(b);
+            });
+        }
+        window.launchAnagramHintChallenge = function(correctAnswer, btnEl, badgeEl) {
+            hintStreak = 0;
+            hintTargetAnswer = correctAnswer;
+            hintTargetBtn = btnEl;
+            hintTargetBadge = badgeEl;
+            if (hintModal) {
+                hintModal.classList.remove('hidden');
+                renderHintQuestion();
+            }
+        };
+        if (closeHintBtn && hintModal) closeHintBtn.addEventListener('click', () => hintModal.classList.add('hidden'));
+        if (hintNextBtn) hintNextBtn.addEventListener('click', renderHintQuestion);
+    })();
+    </script>
+
 </body>
 </html>
