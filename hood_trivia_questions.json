@@ -599,6 +599,606 @@
         "Guaranteed to succeed"
       ],
       "a": "Uncertain or questionable"
+    },
+    {
+      "q": "If someone says 'I'm dead' after a joke, what do they mean?",
+      "options": [
+        "They forgot their keys",
+        "They found it hilarious",
+        "They are hungry",
+        "They are sleepy"
+      ],
+      "a": "They found it hilarious"
+    },
+    {
+      "q": "What does 'no cap' mean in everyday slang?",
+      "options": [
+        "For real / no lie",
+        "No more drinks",
+        "Don't wear a hat",
+        "No problem at all"
+      ],
+      "a": "For real / no lie"
+    },
+    {
+      "q": "If a friend says 'my bad,' what are they doing?",
+      "options": [
+        "Giving a compliment",
+        "Asking for directions",
+        "Declining an invite",
+        "Apologizing for a small mistake"
+      ],
+      "a": "Apologizing for a small mistake"
+    },
+    {
+      "q": "In slang, what does 'dip' mean when someone says 'I gotta dip'?",
+      "options": [
+        "Order extra sauce",
+        "Leave or head out",
+        "Take a quick nap",
+        "Buy new shoes"
+      ],
+      "a": "Leave or head out"
+    },
+    {
+      "q": "If someone is 'throwing shade,' what are they doing?",
+      "options": [
+        "Subtly insulting or disrespecting someone",
+        "Sharing snacks",
+        "Opening an umbrella",
+        "Giving a high five"
+      ],
+      "a": "Subtly insulting or disrespecting someone"
+    },
+    {
+      "q": "What does 'bet' mean as a one-word reply?",
+      "options": [
+        "I disagree strongly",
+        "Say that again",
+        "Time to gamble",
+        "Okay / sounds like a plan"
+      ],
+      "a": "Okay / sounds like a plan"
+    },
+    {
+      "q": "If someone says 'say less,' what are they telling you?",
+      "options": [
+        "Please repeat that",
+        "Text me tomorrow",
+        "Speak louder",
+        "I understand completely, you're good"
+      ],
+      "a": "I understand completely, you're good"
+    },
+    {
+      "q": "What does 'flex' mean when talking about a new car or outfit?",
+      "options": [
+        "Return to the store",
+        "Borrow from a friend",
+        "Go to the gym",
+        "Show off"
+      ],
+      "a": "Show off"
+    },
+    {
+      "q": "If someone calls food 'fire' or 'bussin,' how does it taste?",
+      "options": [
+        "Needs more salt",
+        "Amazing and delicious",
+        "Slightly burnt",
+        "Way too cold"
+      ],
+      "a": "Amazing and delicious"
+    },
+    {
+      "q": "What does 'lowkey' mean in casual conversation?",
+      "options": [
+        "Right outside",
+        "At the lowest price",
+        "Secretly, subtly, or kind of",
+        "Very loud and obvious"
+      ],
+      "a": "Secretly, subtly, or kind of"
+    },
+    {
+      "q": "If a song is described as a 'bop,' what is it?",
+      "options": [
+        "A sad slow ballad",
+        "A brand-new podcast",
+        "A catchy, great song",
+        "A movie soundtrack only"
+      ],
+      "a": "A catchy, great song"
+    },
+    {
+      "q": "What does 'vibes' refer to when talking about a party?",
+      "options": [
+        "The guest list",
+        "The parking lot",
+        "The Wi-Fi speed",
+        "The mood, energy, or atmosphere"
+      ],
+      "a": "The mood, energy, or atmosphere"
+    },
+    {
+      "q": "If someone says 'let me hold something' casually, what are they asking for?",
+      "options": [
+        "To take a photo",
+        "To borrow a small amount of money or an item",
+        "To save their seat",
+        "To carry their groceries"
+      ],
+      "a": "To borrow a small amount of money or an item"
+    },
+    {
+      "q": "If someone is 'salty,' how are they feeling?",
+      "options": [
+        "Really thirsty",
+        "Ready for bed",
+        "Super excited",
+        "Bitter, annoyed, or upset over something small"
+      ],
+      "a": "Bitter, annoyed, or upset over something small"
+    },
+    {
+      "q": "What does 'chill' mean when someone asks 'you tryna chill?'",
+      "options": [
+        "Freeze leftovers",
+        "Hang out and relax",
+        "Go running",
+        "Turn up the AC"
+      ],
+      "a": "Hang out and relax"
+    },
+    {
+      "q": "If someone calls their best friend their 'day one,' what does that mean?",
+      "options": [
+        "Someone they met today",
+        "A coworker",
+        "A loyal friend from the very beginning",
+        "Their oldest cousin"
+      ],
+      "a": "A loyal friend from the very beginning"
+    },
+    {
+      "q": "What does 'valid' mean when someone says 'that spot is valid'?",
+      "options": [
+        "Good, approved, and worth checking out",
+        "Closed for repairs",
+        "Way too expensive",
+        "Hard to find"
+      ],
+      "a": "Good, approved, and worth checking out"
+    },
+    {
+      "q": "If someone says 'it's giving...' followed by a noun, what are they describing?",
+      "options": [
+        "The style, mood, or energy it reminds them of",
+        "A weather forecast",
+        "A birthday present",
+        "A restaurant receipt"
+      ],
+      "a": "The style, mood, or energy it reminds them of"
+    },
+    {
+      "q": "What does 'drip' mean when complimenting someone's outfit?",
+      "options": [
+        "Spilled coffee",
+        "Loose shoelaces",
+        "Great style or fashionable look",
+        "Wet clothes from rain"
+      ],
+      "a": "Great style or fashionable look"
+    },
+    {
+      "q": "If someone says 'facts!' after you speak, what do they mean?",
+      "options": [
+        "Change the subject",
+        "Let's leave",
+        "I need proof",
+        "I strongly agree, that's true"
+      ],
+      "a": "I strongly agree, that's true"
+    },
+    {
+      "q": "What does 'holla at me' mean?",
+      "options": [
+        "Bring dessert",
+        "Call, text, or hit me up later",
+        "Yell across the street",
+        "Leave right now"
+      ],
+      "a": "Call, text, or hit me up later"
+    },
+    {
+      "q": "If someone asks 'what's the move tonight?' what are they asking?",
+      "options": [
+        "Are you moving houses?",
+        "What's for lunch?",
+        "What are the plans?",
+        "Who won the game?"
+      ],
+      "a": "What are the plans?"
+    },
+    {
+      "q": "What does 'slide through' mean when texting a friend?",
+      "options": [
+        "Use a playground slide",
+        "Stop by or come visit",
+        "Scroll on your phone",
+        "Cancel the trip"
+      ],
+      "a": "Stop by or come visit"
+    },
+    {
+      "q": "If someone says 'I'm beat,' how do they feel?",
+      "options": [
+        "Champion of the game",
+        "Late for work",
+        "Exhausted / tired",
+        "Ready to dance"
+      ],
+      "a": "Exhausted / tired"
+    },
+    {
+      "q": "What does 'clout' mean in modern culture?",
+      "options": [
+        "Extra cash",
+        "Bad weather",
+        "Influence, fame, or social pull",
+        "A loud speaker"
+      ],
+      "a": "Influence, fame, or social pull"
+    },
+    {
+      "q": "If someone calls a pair of sneakers 'fresh,' what do they mean?",
+      "options": [
+        "Clean, stylish, and brand-new looking",
+        "Fresh out of the wash",
+        "Too small",
+        "Good for hiking only"
+      ],
+      "a": "Clean, stylish, and brand-new looking"
+    },
+    {
+      "q": "What does 'finesse' mean when someone gets a great deal?",
+      "options": [
+        "To lose your wallet",
+        "To smoothly pull off or navigate a situation",
+        "To forget the coupon",
+        "To pay double price"
+      ],
+      "a": "To smoothly pull off or navigate a situation"
+    },
+    {
+      "q": "If someone says 'you wildin,' what are they telling you?",
+      "options": [
+        "You're being super quiet",
+        "You arrived early",
+        "You look sleepy",
+        "You're acting crazy or over-the-top"
+      ],
+      "a": "You're acting crazy or over-the-top"
+    },
+    {
+      "q": "If someone says 'I got you,' what do they mean?",
+      "options": [
+        "Ask someone else",
+        "I've got your back / I'll take care of it",
+        "Maybe next month",
+        "I'm leaving now"
+      ],
+      "a": "I've got your back / I'll take care of it"
+    },
+    {
+      "q": "What does 'big yikes' express?",
+      "options": [
+        "Major awkwardness or secondhand embarrassment",
+        "Total agreement",
+        "Huge surprise party",
+        "Big excitement"
+      ],
+      "a": "Major awkwardness or secondhand embarrassment"
+    },
+    {
+      "q": "If someone says 'stand on business,' what are they talking about?",
+      "options": [
+        "Handling your responsibilities and keeping your word",
+        "Opening a lemonade stand",
+        "Working from home",
+        "Standing in line"
+      ],
+      "a": "Handling your responsibilities and keeping your word"
+    },
+    {
+      "q": "What does 'boujee' describe?",
+      "options": [
+        "Old-fashioned",
+        "Luxurious, fancy, or high-end tastes",
+        "Really cheap",
+        "Super casual"
+      ],
+      "a": "Luxurious, fancy, or high-end tastes"
+    },
+    {
+      "q": "If someone says 'ate that up,' what did the person do?",
+      "options": [
+        "Performed or looked amazing",
+        "Missed the bus",
+        "Finished the whole cake",
+        "Forgot their lines"
+      ],
+      "a": "Performed or looked amazing"
+    },
+    {
+      "q": "What does 'spilling the tea' mean?",
+      "options": [
+        "Canceling dinner",
+        "Making iced tea",
+        "Cleaning the kitchen",
+        "Sharing gossip or juicy news"
+      ],
+      "a": "Sharing gossip or juicy news"
+    },
+    {
+      "q": "If someone is 'hype,' how are they feeling?",
+      "options": [
+        "Calm and sleepy",
+        "Pumped up and excited",
+        "Bored and tired",
+        "Lost in thought"
+      ],
+      "a": "Pumped up and excited"
+    },
+    {
+      "q": "What does 'cuffing season' refer to?",
+      "options": [
+        "Fall/winter months when people look to settle into a relationship",
+        "Tax season",
+        "Summer beach season",
+        "Spring cleaning"
+      ],
+      "a": "Fall/winter months when people look to settle into a relationship"
+    },
+    {
+      "q": "If someone says 'my ride or die,' who are they talking about?",
+      "options": [
+        "A new bicycle",
+        "Their gym buddy",
+        "A fiercely loyal friend or partner",
+        "Their Uber driver"
+      ],
+      "a": "A fiercely loyal friend or partner"
+    },
+    {
+      "q": "What does 'main character energy' mean?",
+      "options": [
+        "Always running late",
+        "Refusing to talk to anyone",
+        "Forgetting your charger",
+        "Carrying yourself with confidence like the star of the movie"
+      ],
+      "a": "Carrying yourself with confidence like the star of the movie"
+    },
+    {
+      "q": "If someone says 'we lit,' what is the mood?",
+      "options": [
+        "Fun, lively, and full of energy",
+        "Power is out",
+        "Everyone went home",
+        "Too quiet"
+      ],
+      "a": "Fun, lively, and full of energy"
+    },
+    {
+      "q": "What does 'plug' mean when someone says 'I got a plug for tickets'?",
+      "options": [
+        "A reliable hookup or connection",
+        "A phone charger",
+        "A radio station",
+        "A drain stopper"
+      ],
+      "a": "A reliable hookup or connection"
+    },
+    {
+      "q": "If someone calls a movie 'mid,' what do they think of it?",
+      "options": [
+        "Just average / nothing special",
+        "Too long to finish",
+        "The worst ever made",
+        "An instant masterpiece"
+      ],
+      "a": "Just average / nothing special"
+    },
+    {
+      "q": "What does 'throwback' mean for a photo or song?",
+      "options": [
+        "Something brand-new",
+        "Something borrowed",
+        "Something nostalgic from the past",
+        "Something deleted"
+      ],
+      "a": "Something nostalgic from the past"
+    },
+    {
+      "q": "If someone says 'stay strapped' with jokes or comebacks, wait—what does 'clap back' mean?",
+      "options": [
+        "A quick, sharp response to an insult",
+        "Applauding at a concert",
+        "Walking backwards",
+        "Leaving a chat"
+      ],
+      "a": "A quick, sharp response to an insult"
+    },
+    {
+      "q": "What does 'out of pocket' mean when describing a comment?",
+      "options": [
+        "Out of battery",
+        "Out of line or surprisingly inappropriate",
+        "Missing from your jeans",
+        "Free of charge"
+      ],
+      "a": "Out of line or surprisingly inappropriate"
+    },
+    {
+      "q": "If someone says 'deadass?' as a question, what are they asking?",
+      "options": [
+        "Is it raining?",
+        "Did you hear that noise?",
+        "Seriously? / Are you for real?",
+        "Are you tired?"
+      ],
+      "a": "Seriously? / Are you for real?"
+    },
+    {
+      "q": "If someone says 'on the low,' what does that mean?",
+      "options": [
+        "At a discount",
+        "Near the floor",
+        "On the bottom shelf",
+        "Quietly / keeping it discreet"
+      ],
+      "a": "Quietly / keeping it discreet"
+    },
+    {
+      "q": "What does 'squashed the beef' mean?",
+      "options": [
+        "Started a debate",
+        "Made peace and ended an argument",
+        "Left the group chat",
+        "Ordered burgers"
+      ],
+      "a": "Made peace and ended an argument"
+    },
+    {
+      "q": "If someone says 'check the scoreboard,' what are they doing?",
+      "options": [
+        "Looking for parking",
+        "Pointing out results or who's actually winning",
+        "Watching a commercial",
+        "Checking the weather"
+      ],
+      "a": "Pointing out results or who's actually winning"
+    },
+    {
+      "q": "What does 'glow up' mean?",
+      "options": [
+        "Getting sunburned",
+        "Turning on a lamp",
+        "Buying glow sticks",
+        "A big positive transformation in style, confidence, or life"
+      ],
+      "a": "A big positive transformation in style, confidence, or life"
+    },
+    {
+      "q": "If someone says 'read the room,' what advice are they giving?",
+      "options": [
+        "Pay attention to the mood and social cues around you",
+        "Check the paint color",
+        "Turn off the lights",
+        "Read a book quietly"
+      ],
+      "a": "Pay attention to the mood and social cues around you"
+    },
+    {
+      "q": "What does 'rent free' mean when something lives in your head rent free?",
+      "options": [
+        "You can't stop thinking about it",
+        "You paid ahead",
+        "You forgot it immediately",
+        "You got a free apartment"
+      ],
+      "a": "You can't stop thinking about it"
+    },
+    {
+      "q": "If someone says 'touch grass,' what are they playfully telling you?",
+      "options": [
+        "Water the plants",
+        "Log off and go outside for a bit",
+        "Play soccer",
+        "Mow the backyard"
+      ],
+      "a": "Log off and go outside for a bit"
+    },
+    {
+      "q": "What does 'understood the assignment' mean?",
+      "options": [
+        "Skipped class",
+        "Turned in homework late",
+        "Nailed exactly what the moment called for",
+        "Lost the notebook"
+      ],
+      "a": "Nailed exactly what the moment called for"
+    },
+    {
+      "q": "If someone says 'it's a wrap,' what does that mean?",
+      "options": [
+        "Buy gift paper",
+        "It's finished / done for the day",
+        "Order a tortilla",
+        "Start over"
+      ],
+      "a": "It's finished / done for the day"
+    },
+    {
+      "q": "What does 'real ones know' mean?",
+      "options": [
+        "True fans or longtime insiders get the reference",
+        "Nobody knows",
+        "Check the manual",
+        "Only mathematicians understand"
+      ],
+      "a": "True fans or longtime insiders get the reference"
+    },
+    {
+      "q": "If someone says 'no worries,' what is the tone?",
+      "options": [
+        "Please hurry up",
+        "I'm very upset",
+        "All good / don't stress about it",
+        "We're canceling"
+      ],
+      "a": "All good / don't stress about it"
+    },
+    {
+      "q": "What does 'keeping it a buck' mean?",
+      "options": [
+        "Playing trivia",
+        "Saving a dollar",
+        "Tipping the waiter",
+        "Being 100% honest and straightforward"
+      ],
+      "a": "Being 100% honest and straightforward"
+    },
+    {
+      "q": "What does 'slide in' mean when sending someone a message?",
+      "options": [
+        "Reach out or send a DM",
+        "Turn off your phone",
+        "Walk on ice",
+        "Share a link"
+      ],
+      "a": "Reach out or send a DM"
+    },
+    {
+      "q": "If someone says 'we good,' what do they mean?",
+      "options": [
+        "We just ate dinner",
+        "We forgot the tickets",
+        "Everything is fine / no hard feelings",
+        "We're leaving early"
+      ],
+      "a": "Everything is fine / no hard feelings"
+    },
+    {
+      "q": "What does 'caught a vibe' mean?",
+      "options": [
+        "Lost a bet",
+        "Missed the bus",
+        "Caught a cold",
+        "Started really enjoying the energy or music"
+      ],
+      "a": "Started really enjoying the energy or music"
     }
   ],
   "medium": [
@@ -1201,6 +1801,606 @@
         "Winning a photo contest"
       ],
       "a": "Caught red-handed with clear proof"
+    },
+    {
+      "q": "If Grandma says 'don't touch anything in the store' before walking in, what's the unspoken rule?",
+      "options": [
+        "Ask for a cart",
+        "Run to the snack aisle",
+        "Pick out two toys",
+        "Look with your eyes, not your hands"
+      ],
+      "a": "Look with your eyes, not your hands"
+    },
+    {
+      "q": "In classic barbershop culture, what's the worst mistake a barber can make without asking?",
+      "options": [
+        "Asking about sports",
+        "Pushing your hairline back",
+        "Spinning the chair",
+        "Using warm lather"
+      ],
+      "a": "Pushing your hairline back"
+    },
+    {
+      "q": "When someone says 'we got food at the house,' what are they usually shutting down?",
+      "options": [
+        "Cooking dinner together",
+        "Going to a friend's BBQ",
+        "Ordering groceries",
+        "Stopping for fast food on the way home"
+      ],
+      "a": "Stopping for fast food on the way home"
+    },
+    {
+      "q": "What is a 'bodega' best known for in New York neighborhoods?",
+      "options": [
+        "A luxury steakhouse",
+        "A giant mall food court",
+        "An outdoor skate park",
+        "Corner store with snacks, coffee, sandwiches, and often a cat"
+      ],
+      "a": "Corner store with snacks, coffee, sandwiches, and often a cat"
+    },
+    {
+      "q": "If someone tells you 'pull up with your Tupperware,' what kind of event is it?",
+      "options": [
+        "A moving day",
+        "A bowling league",
+        "A family cookout or dinner with plenty of leftovers",
+        "A furniture sale"
+      ],
+      "a": "A family cookout or dinner with plenty of leftovers"
+    },
+    {
+      "q": "In sneakerhead slang, what does 'DS' (Deadstock) mean?",
+      "options": [
+        "Brand-new, unworn, with original box and tags",
+        "Missing the shoelaces",
+        "Fake replica",
+        "Worn out beyond repair"
+      ],
+      "a": "Brand-new, unworn, with original box and tags"
+    },
+    {
+      "q": "What does 'putting someone on' mean when talking about music or food?",
+      "options": [
+        "Introducing them to something great they hadn't tried yet",
+        "Taking their seat",
+        "Putting them on hold",
+        "Sending them home"
+      ],
+      "a": "Introducing them to something great they hadn't tried yet"
+    },
+    {
+      "q": "If a car has 'spinners' or 'swangas' depending on the region, which city is famous for swangas?",
+      "options": [
+        "Boston, Massachusetts",
+        "Denver, Colorado",
+        "Houston, Texas",
+        "Seattle, Washington"
+      ],
+      "a": "Houston, Texas"
+    },
+    {
+      "q": "What does 'ghost ride the whip' refer to in Bay Area hyphy culture?",
+      "options": [
+        "Parking in a driveway",
+        "Driving with headlights off",
+        "Leaving a car in neutral uphill",
+        "Stepping alongside a slow-rolling car while dancing (from the mid-2000s song)"
+      ],
+      "a": "Stepping alongside a slow-rolling car while dancing (from the mid-2000s song)"
+    },
+    {
+      "q": "In hip-hop slang, what is a 'b-side' or 'deep cut'?",
+      "options": [
+        "An instrumental ringtone",
+        "A lesser-known album track loved by real fans",
+        "The shortest song on the radio",
+        "A movie trailer song"
+      ],
+      "a": "A lesser-known album track loved by real fans"
+    },
+    {
+      "q": "When someone says 'don't come for me unless I send for you,' what does it mean?",
+      "options": [
+        "Bring snacks when you visit",
+        "Pick me up from work",
+        "Call before driving over",
+        "Mind your business and don't start drama unprovoked"
+      ],
+      "a": "Mind your business and don't start drama unprovoked"
+    },
+    {
+      "q": "What does 'doing the most' mean?",
+      "options": [
+        "Cooking for ten people",
+        "Working two jobs",
+        "Saving the most money",
+        "Trying way too hard or being overly dramatic"
+      ],
+      "a": "Trying way too hard or being overly dramatic"
+    },
+    {
+      "q": "In everyday slang, what is a 'situationship'?",
+      "options": [
+        "A roommate agreement",
+        "A group chat of coworkers",
+        "A weekend road trip",
+        "A romantic connection without an official relationship label"
+      ],
+      "a": "A romantic connection without an official relationship label"
+    },
+    {
+      "q": "If someone tells you 'that's above my pay grade,' what do they mean?",
+      "options": [
+        "Not my decision or responsibility to handle",
+        "I'm working overtime",
+        "Call my cousin",
+        "I just got a raise"
+      ],
+      "a": "Not my decision or responsibility to handle"
+    },
+    {
+      "q": "What does 'moving in silence' mean?",
+      "options": [
+        "Turning off notifications",
+        "Working on your goals privately without announcing every step",
+        "Walking on tiptoe",
+        "Driving an electric car"
+      ],
+      "a": "Working on your goals privately without announcing every step"
+    },
+    {
+      "q": "When someone says 'give them their flowers,' what are they urging you to do?",
+      "options": [
+        "Show appreciation and praise while someone is here to enjoy it",
+        "Mail a birthday card",
+        "Invite them to a garden",
+        "Buy them a houseplant"
+      ],
+      "a": "Show appreciation and praise while someone is here to enjoy it"
+    },
+    {
+      "q": "In streetwear slang, what is a 'grail'?",
+      "options": [
+        "A rare, highly prized piece you've wanted for years",
+        "A plain white tee",
+        "A cheap raincoat",
+        "A worn-out backpack"
+      ],
+      "a": "A rare, highly prized piece you've wanted for years"
+    },
+    {
+      "q": "If someone says 'they tried it,' what happened?",
+      "options": [
+        "Someone pushed their luck or disrespected them",
+        "They sampled a new dish",
+        "They solved the puzzle",
+        "They bought the tickets"
+      ],
+      "a": "Someone pushed their luck or disrespected them"
+    },
+    {
+      "q": "In classic slang, what does 'fronting' mean?",
+      "options": [
+        "Standing at the front of the line",
+        "Greeting guests",
+        "Paying ahead of time",
+        "Pretending to be something you're not or acting tough"
+      ],
+      "a": "Pretending to be something you're not or acting tough"
+    },
+    {
+      "q": "When a friend asks 'are we outside tonight?' what are they checking?",
+      "options": [
+        "Is it raining?",
+        "Are we going out and being social tonight?",
+        "Where did we park?",
+        "Is the porch light on?"
+      ],
+      "a": "Are we going out and being social tonight?"
+    },
+    {
+      "q": "What does 'protect your peace' mean?",
+      "options": [
+        "Lock the front gate",
+        "Avoid unnecessary drama and set healthy boundaries",
+        "Go to bed at 8 PM",
+        "Buy noise-canceling headphones"
+      ],
+      "a": "Avoid unnecessary drama and set healthy boundaries"
+    },
+    {
+      "q": "If someone says 'you gotta come correct,' what do they expect?",
+      "options": [
+        "Show respect and bring your A-game",
+        "Wear a tuxedo",
+        "Arrive two hours early",
+        "Memorize the speech"
+      ],
+      "a": "Show respect and bring your A-game"
+    },
+    {
+      "q": "What does 'spin the block' mean in modern slang?",
+      "options": [
+        "Go to a vinyl shop",
+        "Circle back around or try again with someone/something",
+        "Flip a pancake",
+        "Take a walk around the park"
+      ],
+      "a": "Circle back around or try again with someone/something"
+    },
+    {
+      "q": "In slang, what is a 'gatekeeper'?",
+      "options": [
+        "A stadium security guard",
+        "A fence installer",
+        "A movie usher",
+        "Someone who intentionally hides info, spots, or songs from others"
+      ],
+      "a": "Someone who intentionally hides info, spots, or songs from others"
+    },
+    {
+      "q": "If someone calls a song a 'certified hood classic,' what does it mean?",
+      "options": [
+        "A quiet elevator tune",
+        "A brand-new experimental demo",
+        "A universally beloved track that gets instant hype everywhere",
+        "A forgotten B-side"
+      ],
+      "a": "A universally beloved track that gets instant hype everywhere"
+    },
+    {
+      "q": "What does 'run it back' mean after a great game or moment?",
+      "options": [
+        "Jog backwards",
+        "Play it again / rematch!",
+        "Cancel the league",
+        "Return the item to the store"
+      ],
+      "a": "Play it again / rematch!"
+    },
+    {
+      "q": "If someone says 'let them cook,' what should you do?",
+      "options": [
+        "Stay back and let them do their thing — it's working",
+        "Order takeout",
+        "Turn off the stove",
+        "Add extra pepper"
+      ],
+      "a": "Stay back and let them do their thing — it's working"
+    },
+    {
+      "q": "What does 'big stepper' describe?",
+      "options": [
+        "A marathon runner",
+        "Someone moving with major confidence, style, or status",
+        "Someone wearing huge boots",
+        "A stair climber"
+      ],
+      "a": "Someone moving with major confidence, style, or status"
+    },
+    {
+      "q": "In Southern slang, what does 'fixing to' (or 'finna') mean?",
+      "options": [
+        "Getting ready / about to do something",
+        "Repairing a bicycle",
+        "Cooking breakfast",
+        "Packing luggage"
+      ],
+      "a": "Getting ready / about to do something"
+    },
+    {
+      "q": "If someone says 'it's giving budget,' what kind of shade is that?",
+      "options": [
+        "It looks custom-made",
+        "It looks cheap or low-effort",
+        "It's super rare",
+        "It saved you money"
+      ],
+      "a": "It looks cheap or low-effort"
+    },
+    {
+      "q": "What does 'heavy on the...' mean in phrases like 'heavy on the communication'?",
+      "options": [
+        "Literally weighs a lot",
+        "Optional if you want",
+        "Extra emphasis on that part",
+        "Too loud to hear"
+      ],
+      "a": "Extra emphasis on that part"
+    },
+    {
+      "q": "If someone asks 'what's the tea?' what are they looking for?",
+      "options": [
+        "The score of the game",
+        "A coffee menu",
+        "The latest news, story, or gossip",
+        "A grocery list"
+      ],
+      "a": "The latest news, story, or gossip"
+    },
+    {
+      "q": "In classic slang, what does 'jawn' mean in Philadelphia?",
+      "options": [
+        "A type of pretzel",
+        "Virtually any person, place, or thing",
+        "A rainy Tuesday",
+        "A train token"
+      ],
+      "a": "Virtually any person, place, or thing"
+    },
+    {
+      "q": "What does 'mad' mean in New York slang like 'mad cool' or 'mad late'?",
+      "options": [
+        "Angry",
+        "Very / really",
+        "Confused",
+        "Quiet"
+      ],
+      "a": "Very / really"
+    },
+    {
+      "q": "What does 'yerrr' mean as a greeting in New York?",
+      "options": [
+        "Slow down",
+        "Look behind you",
+        "Hey! / What's up!",
+        "Goodbye forever"
+      ],
+      "a": "Hey! / What's up!"
+    },
+    {
+      "q": "In Midwest culture, what does slapping your knees and saying 'welp!' mean?",
+      "options": [
+        "Check the garage",
+        "Turn on the game",
+        "Dinner is ready",
+        "It's officially time to start wrapping up and leaving"
+      ],
+      "a": "It's officially time to start wrapping up and leaving"
+    },
+    {
+      "q": "If someone says 'don't gas them up,' what are they warning you against?",
+      "options": [
+        "Turning up the heat",
+        "Filling up their car",
+        "Exaggerating praise until their ego gets too big",
+        "Lending them a lighter"
+      ],
+      "a": "Exaggerating praise until their ego gets too big"
+    },
+    {
+      "q": "What does 'clocking tea' or 'clocking it' mean?",
+      "options": [
+        "Noticing the real truth or picking up on a subtle detail",
+        "Checking a wristwatch",
+        "Timing a sprint",
+        "Setting an alarm"
+      ],
+      "a": "Noticing the real truth or picking up on a subtle detail"
+    },
+    {
+      "q": "In slang, what does 'motion' mean when someone says 'they got motion'?",
+      "options": [
+        "Car sickness",
+        "Slow walking",
+        "Dancing alone",
+        "Momentum, hustle, and things going well for them"
+      ],
+      "a": "Momentum, hustle, and things going well for them"
+    },
+    {
+      "q": "What does 'taxing' mean when someone says 'that spot is taxing'?",
+      "options": [
+        "Giving out free samples",
+        "Closing early",
+        "Overcharging / way too expensive",
+        "Helping with paperwork"
+      ],
+      "a": "Overcharging / way too expensive"
+    },
+    {
+      "q": "If someone says 'you're doing tricks on it' wait—let's keep it clean: what does 'pocket watching' mean?",
+      "options": [
+        "Checking if your wallet is zipped",
+        "Worrying too much about how someone else spends their money",
+        "Timing a break",
+        "Watching a tailor work"
+      ],
+      "a": "Worrying too much about how someone else spends their money"
+    },
+    {
+      "q": "What does 'playing both sides of the fence' mean?",
+      "options": [
+        "Trying to please two rival groups at the same time",
+        "Playing backyard volleyball",
+        "Painting a backyard",
+        "Walking the dog"
+      ],
+      "a": "Trying to please two rival groups at the same time"
+    },
+    {
+      "q": "If someone says 'we move,' what attitude are they showing?",
+      "options": [
+        "Time to stretch",
+        "Wait here",
+        "Keep pushing forward without dwelling on setbacks",
+        "We're renting a truck"
+      ],
+      "a": "Keep pushing forward without dwelling on setbacks"
+    },
+    {
+      "q": "What does 'soft launch' mean on social media?",
+      "options": [
+        "Opening a pillow shop",
+        "Whispering into a mic",
+        "Posting a subtle clue (like a hand or shadow) instead of a full reveal",
+        "Dropping an album unannounced"
+      ],
+      "a": "Posting a subtle clue (like a hand or shadow) instead of a full reveal"
+    },
+    {
+      "q": "In slang, what does 'hard launch' mean?",
+      "options": [
+        "Throwing a phone",
+        "Sprinting off the blocks",
+        "Going fully public and official with a big clear post",
+        "Starting a boat"
+      ],
+      "a": "Going fully public and official with a big clear post"
+    },
+    {
+      "q": "What does 'on sight' mean in lighthearted gaming rivalry?",
+      "options": [
+        "Compete/challenge immediately whenever we cross paths",
+        "Sitting in the front row",
+        "Looking at a map",
+        "Wearing glasses"
+      ],
+      "a": "Compete/challenge immediately whenever we cross paths"
+    },
+    {
+      "q": "If someone says 'say it with your chest,' what are they telling you?",
+      "options": [
+        "Take a deep breath first",
+        "Speak confidently and own your opinion",
+        "Whisper it quietly",
+        "Write it down"
+      ],
+      "a": "Speak confidently and own your opinion"
+    },
+    {
+      "q": "What does 'caught a stray' mean in banter?",
+      "options": [
+        "Adopted a puppy",
+        "Missed a catch",
+        "Found a quarter",
+        "Got unexpectedly roasted when the joke wasn't even aimed at you"
+      ],
+      "a": "Got unexpectedly roasted when the joke wasn't even aimed at you"
+    },
+    {
+      "q": "If someone says 'they understood the assignment,' how did they perform?",
+      "options": [
+        "Turned it in blank",
+        "Flawlessly — matched the exact vibe and goal",
+        "Asked for extensions",
+        "Showed up late"
+      ],
+      "a": "Flawlessly — matched the exact vibe and goal"
+    },
+    {
+      "q": "What does 'ate and left no crumbs' mean?",
+      "options": [
+        "Cleaned the dining table",
+        "Left dinner early",
+        "Completely crushed it with zero flaws",
+        "Shared half the pizza"
+      ],
+      "a": "Completely crushed it with zero flaws"
+    },
+    {
+      "q": "If someone says 'keep the same energy,' what are they asking?",
+      "options": [
+        "Forget last week",
+        "Switch teams at halftime",
+        "Talk quieter now",
+        "Stay consistent whether you're winning or losing"
+      ],
+      "a": "Stay consistent whether you're winning or losing"
+    },
+    {
+      "q": "What does 'no crumbs' complement when someone gets dressed up?",
+      "options": [
+        "A tiny snack",
+        "A neat notebook",
+        "Freshly swept floors",
+        "An outfit or performance that's 10/10"
+      ],
+      "a": "An outfit or performance that's 10/10"
+    },
+    {
+      "q": "When someone says 'we're not doing that today,' what are they doing?",
+      "options": [
+        "Scheduling for tomorrow",
+        "Setting a firm boundary and shutting down nonsense",
+        "Asking for directions",
+        "Ordering lunch"
+      ],
+      "a": "Setting a firm boundary and shutting down nonsense"
+    },
+    {
+      "q": "In barbershop/salon slang, what is 'a fresh line-up' (shape-up)?",
+      "options": [
+        "Crisply straightening the edges around the forehead and temples",
+        "Braiding extensions",
+        "Shaving the entire head",
+        "Dyeing the hair neon"
+      ],
+      "a": "Crisply straightening the edges around the forehead and temples"
+    },
+    {
+      "q": "What does 'double back' mean?",
+      "options": [
+        "Skip the line",
+        "Go back to revisit a place, deal, or person",
+        "Take two steps left",
+        "Wear two jackets"
+      ],
+      "a": "Go back to revisit a place, deal, or person"
+    },
+    {
+      "q": "If someone says 'that's a canon event,' what do they mean?",
+      "options": [
+        "A camera sale",
+        "A loud concert",
+        "A movie sequel",
+        "An unavoidable life moment you just have to go through to grow"
+      ],
+      "a": "An unavoidable life moment you just have to go through to grow"
+    },
+    {
+      "q": "What does 'zero chill' mean?",
+      "options": [
+        "Completely intense with no holding back",
+        "Out of ice cubes",
+        "Warm weather outside",
+        "Relaxed mood"
+      ],
+      "a": "Completely intense with no holding back"
+    },
+    {
+      "q": "If someone says 'I'm locking in,' what are they about to do?",
+      "options": [
+        "Pause the movie",
+        "Go to sleep",
+        "Lock the front door",
+        "Get laser-focused and serious about the task or game"
+      ],
+      "a": "Get laser-focused and serious about the task or game"
+    },
+    {
+      "q": "If someone says 'they got receipts,' what do they have?",
+      "options": [
+        "Extra concert tickets",
+        "Screenshots or solid proof to back up their story",
+        "A parking pass",
+        "A pile of groceries"
+      ],
+      "a": "Screenshots or solid proof to back up their story"
+    },
+    {
+      "q": "What does 'do it for the plot' mean in casual banter?",
+      "options": [
+        "Plant a garden",
+        "Read a mystery book",
+        "Write a resume",
+        "Make a bold, funny choice just for the great story afterward"
+      ],
+      "a": "Make a bold, funny choice just for the great story afterward"
     }
   ],
   "hard": [
@@ -1503,6 +2703,306 @@
         "A close friend or peer regardless of age"
       ],
       "a": "A close friend or peer regardless of age"
+    },
+    {
+      "q": "Which 1990s East Coast hip-hop slang term popularized by Big L and others meant 'money' or 'cash'?",
+      "options": [
+        "Static",
+        "Jive",
+        "Bricks",
+        "Cheddar / Dead Presidents"
+      ],
+      "a": "Cheddar / Dead Presidents"
+    },
+    {
+      "q": "In 1920s–30s Harlem slang, what did 'the bee's knees' and 'the cat's pajamas' both mean?",
+      "options": [
+        "Late to dinner",
+        "Bad luck",
+        "Something extraordinary or top-notch",
+        "A new dance step"
+      ],
+      "a": "Something extraordinary or top-notch"
+    },
+    {
+      "q": "Which city's regional dialect popularized the term 'jawn' as a universal placeholder noun?",
+      "options": [
+        "Miami",
+        "Philadelphia",
+        "Atlanta",
+        "Chicago"
+      ],
+      "a": "Philadelphia"
+    },
+    {
+      "q": "What does the classic soul-music and 1970s slang word 'dig' (as in 'can you dig it?') mean?",
+      "options": [
+        "Leave early",
+        "Argue loudly",
+        "Plant a garden",
+        "Understand, appreciate, or vibe with"
+      ],
+      "a": "Understand, appreciate, or vibe with"
+    },
+    {
+      "q": "In 1980s–90s hip-hop slang, what did 'props' (short for 'proper respect') mean?",
+      "options": [
+        "New sunglasses",
+        "Credit, respect, or recognition",
+        "Stage furniture",
+        "Extra shoelaces"
+      ],
+      "a": "Credit, respect, or recognition"
+    },
+    {
+      "q": "Which U.S. region is most closely associated with the slang term 'hella'?",
+      "options": [
+        "New England",
+        "Northern California / Bay Area",
+        "Pacific Northwest",
+        "Midwest"
+      ],
+      "a": "Northern California / Bay Area"
+    },
+    {
+      "q": "In 1990s slang, what did 'talk to the hand' mean?",
+      "options": [
+        "Wave hello",
+        "Check my watch",
+        "Please pass the salt",
+        "I'm not listening to you anymore"
+      ],
+      "a": "I'm not listening to you anymore"
+    },
+    {
+      "q": "What did the classic 1940s jazz/swing slang phrase 'in the groove' describe?",
+      "options": [
+        "Lost in traffic",
+        "Running late",
+        "Playing smoothly, effortlessly, and locked in rhythm",
+        "Sitting in a trench"
+      ],
+      "a": "Playing smoothly, effortlessly, and locked in rhythm"
+    },
+    {
+      "q": "Which 1970s–80s slang word meant 'awesome' or 'amazing' and literally came from the word 'fabulous'?",
+      "options": [
+        "Busted",
+        "Wack",
+        "Bogus",
+        "Fab / Def"
+      ],
+      "a": "Fab / Def"
+    },
+    {
+      "q": "In Chicago slang, what does 'tweakin' mean?",
+      "options": [
+        "Driving slowly",
+        "Eating breakfast",
+        "Fixing a bicycle",
+        "Acting wild, erratic, or doing something crazy"
+      ],
+      "a": "Acting wild, erratic, or doing something crazy"
+    },
+    {
+      "q": "Which D.C. music genre heavily shaped local slang, bounce beats, and call-and-response culture?",
+      "options": [
+        "Bluegrass",
+        "Polka",
+        "Go-go",
+        "Grunge"
+      ],
+      "a": "Go-go"
+    },
+    {
+      "q": "What does the classic 1980s slang term 'busted' mean for an outfit or plan?",
+      "options": [
+        "Extra clean",
+        "Brand new",
+        "Super fast",
+        "Messed up, ruined, or caught"
+      ],
+      "a": "Messed up, ruined, or caught"
+    },
+    {
+      "q": "In classic Southern slang, what does 'all hat and no cattle' describe?",
+      "options": [
+        "A busy rancher",
+        "Someone who talks big but can't back it up",
+        "A quiet neighbor",
+        "A fashion designer"
+      ],
+      "a": "Someone who talks big but can't back it up"
+    },
+    {
+      "q": "Which 1990s comedy film popularized the slang catchphrase 'Bye, Felicia'?",
+      "options": [
+        "Clueless (1995)",
+        "Rush Hour (1998)",
+        "House Party (1990)",
+        "Friday (1995)"
+      ],
+      "a": "Friday (1995)"
+    },
+    {
+      "q": "In classic skateboarding and West Coast slang, what does 'stoked' mean?",
+      "options": [
+        "Worried",
+        "Exhausted",
+        "Lost",
+        "Thrilled, excited, and pumped up"
+      ],
+      "a": "Thrilled, excited, and pumped up"
+    },
+    {
+      "q": "Which 1960s soul/Motown-era slang word meant 'authentic, genuine, and cool'?",
+      "options": [
+        "Basic",
+        "Soulful / Legit",
+        "Salty",
+        "Shady"
+      ],
+      "a": "Soulful / Legit"
+    },
+    {
+      "q": "What does the Detroit slang term 'what up doe' mean?",
+      "options": [
+        "See you next week",
+        "Slow down",
+        "What's up / How are you doing?",
+        "Where is the bakery?"
+      ],
+      "a": "What's up / How are you doing?"
+    },
+    {
+      "q": "In Atlanta slang, what does 'sho' nuff' mean?",
+      "options": [
+        "Maybe later",
+        "Sure enough / definitely",
+        "Not at all",
+        "Right behind you"
+      ],
+      "a": "Sure enough / definitely"
+    },
+    {
+      "q": "Which New Orleans term is used for a traditional street parade with brass bands and dancing followers?",
+      "options": [
+        "Main street",
+        "Second line",
+        "Back beat",
+        "Half time"
+      ],
+      "a": "Second line"
+    },
+    {
+      "q": "In classic 1990s hip-hop slang, what does 'word is bond' mean?",
+      "options": [
+        "Read the fine print",
+        "Let's play Scrabble",
+        "My promise is absolute truth",
+        "Say it faster"
+      ],
+      "a": "My promise is absolute truth"
+    },
+    {
+      "q": "Which historic Harlem ballroom & drag culture term originally gave mainstream slang 'shade,' 'reading,' and 'serving'?",
+      "options": [
+        "Radio drama",
+        "Ballroom culture",
+        "Surf culture",
+        "Silent film culture"
+      ],
+      "a": "Ballroom culture"
+    },
+    {
+      "q": "In 1980s NYC breakdance slang, what is a 'b-boy' or 'b-girl'?",
+      "options": [
+        "A bus driver",
+        "A baseball fan",
+        "A backup singer",
+        "A breakdancer ('break-boy' / 'break-girl')"
+      ],
+      "a": "A breakdancer ('break-boy' / 'break-girl')"
+    },
+    {
+      "q": "What does the classic slang term 'boojie' originally derive from?",
+      "options": [
+        "The French word 'bourgeois' (middle/upper class)",
+        "The word 'boogie'",
+        "The word 'boulevard'",
+        "The word 'boulder'"
+      ],
+      "a": "The French word 'bourgeois' (middle/upper class)"
+    },
+    {
+      "q": "In Miami slang, what does 'jit' refer to?",
+      "options": [
+        "A kid or younger person",
+        "A fast car",
+        "A cool jacket",
+        "A jet ski"
+      ],
+      "a": "A kid or younger person"
+    },
+    {
+      "q": "What does the classic jazz/beatnik slang phrase 'split' mean (as in 'let's split')?",
+      "options": [
+        "Start singing",
+        "Share a banana",
+        "Leave a place",
+        "Open a tab"
+      ],
+      "a": "Leave a place"
+    },
+    {
+      "q": "Which classic 1990s slang word meant 'to cancel or back out on someone at the last minute'?",
+      "options": [
+        "Flake",
+        "Glide",
+        "Coast",
+        "Boost"
+      ],
+      "a": "Flake"
+    },
+    {
+      "q": "In 1990s West Coast slang, what did 'fade' mean in a barbershop?",
+      "options": [
+        "A pair of sunglasses",
+        "A leather jacket",
+        "A slow song",
+        "A haircut tapering smoothly down to skin/short length"
+      ],
+      "a": "A haircut tapering smoothly down to skin/short length"
+    },
+    {
+      "q": "What does the expression 'pay it forward' encourage?",
+      "options": [
+        "Buying in bulk",
+        "Tipping double once",
+        "Returning a kindness by helping someone else next",
+        "Paying your rent early"
+      ],
+      "a": "Returning a kindness by helping someone else next"
+    },
+    {
+      "q": "In classic street slang, what does 'keep your ear to the street' mean?",
+      "options": [
+        "Check the weather app",
+        "Wear headphones outside",
+        "Listen to the pavement",
+        "Stay informed about what's really going on around you"
+      ],
+      "a": "Stay informed about what's really going on around you"
+    },
+    {
+      "q": "Which 1990s sitcom helped popularize the catchphrase 'How you doin'?' as a smooth greeting?",
+      "options": [
+        "Family Matters",
+        "Seinfeld",
+        "Fresh Prince",
+        "Friends"
+      ],
+      "a": "Friends"
     }
   ]
 }

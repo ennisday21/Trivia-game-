@@ -108,52 +108,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Culinary Master)",
         "options": [
-          "The French brigade de cuisine system was popularized by chef Auguste Escoffier.",
-          "Mace and nutmeg come from completely unrelated plant families grown on different continents.",
+          "Chef Auguste Escoffier popularized the classic French kitchen brigade system.",
+          "Mace and nutmeg come from two distinct spice plants grown in different botanical families.",
           "MSG was first isolated from kelp broth in Japan by Kikunae Ikeda in 1908."
         ],
-        "a": "Mace and nutmeg come from completely unrelated plant families grown on different continents.",
-        "explanation": "Mace is the lacy outer coating around the exact same seed as nutmeg."
+        "a": "Mace and nutmeg come from two distinct spice plants grown in different botanical families.",
+        "explanation": "Both nutmeg and mace come from the exact same seed/fruit of the nutmeg tree."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Culinary Master)",
         "options": [
-          "Duck fat has a higher smoke point than butter because it lacks milk solids.",
-          "Gelatin sets because long protein chains tangle into a loose net as it cools.",
-          "Pectin used to gel fruit jams is a type of animal collagen."
+          "Gelatin sets as unfolded protein chains link into a soft mesh while cooling.",
+          "Pectin used to set fruit jams is a refined form of animal gelatin.",
+          "Duck fat has a higher smoke point than whole butter because it lacks milk solids."
         ],
-        "a": "Pectin used to gel fruit jams is a type of animal collagen.",
-        "explanation": "Pectin is a soluble plant fiber found naturally in fruit cell walls, especially apples and citrus peels."
+        "a": "Pectin used to set fruit jams is a refined form of animal gelatin.",
+        "explanation": "Pectin is a plant-derived carbohydrate found naturally in apples and citrus peels."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Culinary Master)",
         "options": [
-          "Tempering chocolate is done solely to keep the cocoa powder from burning at room temperature.",
-          "Traditional balsamic vinegar from Modena is aged in a series of progressively smaller wooden barrels.",
-          "Egg yolks act as emulsifiers in mayonnaise largely because of a phospholipid called lecithin."
+          "Tempering chocolate is done primarily to raise its cocoa butter percentage.",
+          "Egg yolks help emulsify mayonnaise largely thanks to a natural compound called lecithin.",
+          "Traditional balsamic vinegar from Modena ages in progressively smaller wooden barrels."
         ],
-        "a": "Tempering chocolate is done solely to keep the cocoa powder from burning at room temperature.",
-        "explanation": "Tempering aligns cocoa butter crystals into a stable form for sheen and snap, not to prevent burning."
+        "a": "Tempering chocolate is done primarily to raise its cocoa butter percentage.",
+        "explanation": "Tempering aligns cocoa butter crystals for a glossy finish and crisp snap without changing its ratio."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Culinary Master)",
         "options": [
-          "Clarified butter (ghee) burns faster than whole butter because it removes the butterfat.",
-          "In baking, diastatic malt powder contains enzymes that help break starches into fermentable sugars.",
-          "Traditional risotto uses high-starch short-grain rice like Arborio or Carnaroli."
+          "Clarified butter (ghee) burns faster than whole butter because the milk solids are removed.",
+          "Short-grain rices like Arborio and Carnaroli give risotto its creamy texture from surface starch.",
+          "Adding salt to eggplant before cooking helps draw out excess surface moisture."
         ],
-        "a": "Clarified butter (ghee) burns faster than whole butter because it removes the butterfat.",
-        "explanation": "Clarifying removes water and milk solids, leaving pure butterfat with a much higher smoke point."
+        "a": "Clarified butter (ghee) burns faster than whole butter because the milk solids are removed.",
+        "explanation": "Removing milk solids actually raises ghee's smoke point so it tolerates higher heat than whole butter."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Culinary Master)",
         "options": [
-          "Umami was formally recognized as a basic taste after sweet, sour, salty, and bitter.",
+          "Umami was formally recognized as a basic taste alongside sweet, sour, salty, and bitter.",
           "Black garlic develops its sweet, savory flavor through slow, low-heat aging rather than burning.",
-          "Curing meat with salt works by supplying bacteria with extra water to grow safely."
+          "Curing meat with salt works by raising moisture levels so helpful molds can tenderize it."
         ],
-        "a": "Curing meat with salt works by supplying bacteria with extra water to grow safely.",
-        "explanation": "Salt preserves meat by drawing moisture out, creating a dry environment where spoilage bacteria cannot thrive."
+        "a": "Curing meat with salt works by raising moisture levels so helpful molds can tenderize it.",
+        "explanation": "Salt draws water out of meat, slowing the bacteria that cause spoilage."
       }
     ]
   },
@@ -266,52 +266,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Medical Pro)",
         "options": [
-          "The vagus nerve carries signals exclusively from the brain down to the big toe.",
-          "Melanin gives skin, hair, and eyes their pigment and helps shield DNA from UV rays.",
-          "The sinoatrial (SA) node acts as the heart's natural pacemaker."
+          "The vagus nerve runs from the brainstem down to the abdomen and controls voluntary leg movement.",
+          "The sinoatrial (SA) node acts as the heart's natural electrical pacemaker.",
+          "Melanin gives skin, hair, and eyes their pigment and helps shield DNA from UV rays."
         ],
-        "a": "The vagus nerve carries signals exclusively from the brain down to the big toe.",
-        "explanation": "The vagus nerve connects the brain mainly to major organs in the chest and abdomen, like the heart and gut."
+        "a": "The vagus nerve runs from the brainstem down to the abdomen and controls voluntary leg movement.",
+        "explanation": "The vagus nerve regulates automatic functions like heart rate and digestion, not voluntary leg movement."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Medical Pro)",
         "options": [
-          "Hemophilia is a genetic disorder that impairs the body's ability to form blood clots.",
-          "The human pancreas produces insulin only, while the gallbladder produces glucagon.",
-          "The stapes (stirrup) in the ear is the smallest bone in the human body."
+          "Hemophilia is an inherited disorder that slows the blood's ability to clot properly.",
+          "The human pancreas produces insulin while the gallbladder produces glucagon to raise blood sugar.",
+          "The stapes (stirrup) in the middle ear is the smallest bone in the human body."
         ],
-        "a": "The human pancreas produces insulin only, while the gallbladder produces glucagon.",
-        "explanation": "The pancreas produces both insulin and glucagon; the gallbladder simply stores bile made by the liver."
+        "a": "The human pancreas produces insulin while the gallbladder produces glucagon to raise blood sugar.",
+        "explanation": "Both insulin and glucagon are produced by the pancreas; the gallbladder stores and releases bile."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Medical Pro)",
         "options": [
-          "CT scans use sound waves instead of radiation to create cross-sectional images.",
-          "Hippocrates is often called the father of Western medicine.",
-          "MRI scanners rely on strong magnetic fields and radio waves rather than X-rays."
+          "PET scans rely on strong magnetic fields and radio waves rather than small amounts of radioactive tracers.",
+          "Vitamin K plays a crucial role in helping the liver produce blood-clotting proteins.",
+          "MRI scanners use strong magnetic fields and radio waves to image soft tissues without X-rays."
         ],
-        "a": "CT scans use sound waves instead of radiation to create cross-sectional images.",
-        "explanation": "Ultrasound uses sound waves; CT scans use rotating X-ray beams."
+        "a": "PET scans rely on strong magnetic fields and radio waves rather than small amounts of radioactive tracers.",
+        "explanation": "PET scans use small radioactive tracers to show metabolic activity; MRI uses magnets and radio waves."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Medical Pro)",
         "options": [
-          "Myelin sheaths wrap around nerve fibers to speed up electrical signaling.",
-          "Epinephrine and adrenaline refer to two completely unrelated hormones from different glands.",
-          "The blood-brain barrier helps protect brain tissue from many circulating pathogens and toxins."
+          "Norepinephrine and epinephrine are the exact same hormone released from the thyroid gland.",
+          "Myelin sheaths insulate nerve fibers to help electrical signals travel faster.",
+          "The blood-brain barrier protects brain tissue from many harmful substances in the bloodstream."
         ],
-        "a": "Epinephrine and adrenaline refer to two completely unrelated hormones from different glands.",
-        "explanation": "Epinephrine and adrenaline are simply two names for the exact same hormone."
+        "a": "Norepinephrine and epinephrine are the exact same hormone released from the thyroid gland.",
+        "explanation": "Epinephrine (adrenaline) and norepinephrine are distinct hormones made by the adrenal glands, not the thyroid."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Medical Pro)",
         "options": [
-          "Vitamin K plays a crucial role in helping the liver make blood-clotting proteins.",
           "The hypothalamus helps regulate body temperature, hunger, and thirst.",
-          "Scurvy is caused by a severe deficiency of vitamin B12."
+          "Scurvy is caused by a severe long-term deficiency of vitamin D.",
+          "Rickets in children is closely linked to prolonged vitamin D deficiency."
         ],
-        "a": "Scurvy is caused by a severe deficiency of vitamin B12.",
-        "explanation": "Scurvy is caused by a severe deficiency of vitamin C, which is needed to build collagen."
+        "a": "Scurvy is caused by a severe long-term deficiency of vitamin D.",
+        "explanation": "Scurvy is caused by vitamin C deficiency, whereas vitamin D deficiency causes rickets."
       }
     ]
   },
@@ -424,52 +424,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: Old School)",
         "options": [
-          "The first known video game 'Easter egg' is widely credited to Atari's Adventure (1979).",
-          "Duck Hunt's Zapper works by briefly flashing the screen black with a white target box.",
-          "The Game Gear had dramatically longer battery life than the original monochrome Game Boy."
+          "The Sega Game Gear generally delivered longer battery life than the original monochrome Game Boy.",
+          "Nintendo released the Game Boy Color in 1998 with backward compatibility.",
+          "The original Game Boy used four AA batteries and a green-tinted reflective screen."
         ],
-        "a": "The Game Gear had dramatically longer battery life than the original monochrome Game Boy.",
-        "explanation": "The backlit color Game Gear chewed through 6 AA batteries in roughly 3 to 5 hours, much shorter than the Game Boy."
+        "a": "The Sega Game Gear generally delivered longer battery life than the original monochrome Game Boy.",
+        "explanation": "The Game Gear's backlit color screen drained 6 AA batteries in about 3–5 hours—far shorter than the Game Boy."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: Old School)",
         "options": [
-          "Mario's mustache and cap were originally designed because drawing hair and a mouth in low-res pixels was hard.",
-          "The Sega Saturn launched smoothly with months of advance notice to U.S. retailers.",
-          "Resident Evil (1996) was known in Japan as Biohazard."
+          "The Sega Saturn enjoyed a year-long retail rollout with full advance notice before its 1995 U.S. launch.",
+          "The Nintendo 64 used ROM cartridges instead of optical CDs.",
+          "Sony's original PlayStation debuted in North America at $299 in September 1995."
         ],
-        "a": "The Sega Saturn launched smoothly with months of advance notice to U.S. retailers.",
-        "explanation": "Sega's surprise early U.S. launch alienated retailers and hurt the Saturn's momentum."
+        "a": "The Sega Saturn enjoyed a year-long retail rollout with full advance notice before its 1995 U.S. launch.",
+        "explanation": "Sega surprise-launched the Saturn months early at E3 1995, catching retailers off guard."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: Old School)",
         "options": [
-          "EarthBound (Mother 2) sold modestly in the U.S. at launch before becoming a cult classic.",
-          "The original PlayStation's controller didn't include analog sticks until the DualShock revision.",
-          "Sonic the Hedgehog was originally blue because he was modeled directly after Mega Man."
+          "Sonic the Hedgehog was originally designed to match Mega Man's color palette from Capcom.",
+          "Yuji Naka and Naoto Ohshima helped lead the creation of Sonic for the Sega Genesis.",
+          "Mario's original arcade name in Donkey Kong (1981) was 'Jumpman.'"
         ],
-        "a": "Sonic the Hedgehog was originally blue because he was modeled directly after Mega Man.",
-        "explanation": "Sonic was colored blue to match Sega's corporate logo."
+        "a": "Sonic the Hedgehog was originally designed to match Mega Man's color palette from Capcom.",
+        "explanation": "Sonic was colored blue to match Sega's corporate logo, not Mega Man."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: Old School)",
         "options": [
-          "Shigeru Miyamoto created Mario, Zelda, and Donkey Kong.",
-          "The Neo Geo home console cost roughly $649 at its 1990 U.S. launch.",
-          "The Game Boy Camera could only capture photos in vibrant full color."
+          "Tetris was bundled with the original North American Game Boy at launch.",
+          "The Game Boy Printer used thermal paper similar to store receipts.",
+          "The 1998 Game Boy Camera captured photos in 16-bit full color."
         ],
-        "a": "The Game Boy Camera could only capture photos in vibrant full color.",
-        "explanation": "The Game Boy Camera shot low-res photos in the Game Boy's four-shade monochrome palette."
+        "a": "The 1998 Game Boy Camera captured photos in 16-bit full color.",
+        "explanation": "The Game Boy Camera took 4-shade monochrome photos at a tiny 128×112 resolution."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: Old School)",
         "options": [
-          "The NES Power Glove achieved huge commercial success and became mandatory for late-era NES hits.",
-          "The Super Nintendo's Mode 7 allowed background layers to scale and rotate for pseudo-3D racing effects.",
-          "Pac-Man creator Toru Iwatani said the character's shape was inspired by a pizza missing a slice."
+          "Mattel licensed and released the Power Glove in North America in 1989.",
+          "The Konami Code famously starts with Up, Up, Down, Down.",
+          "The NES Power Glove became one of Nintendo's highest-rated and best-selling official controllers."
         ],
-        "a": "The NES Power Glove achieved huge commercial success and became mandatory for late-era NES hits.",
-        "explanation": "The Power Glove was notoriously hard to control and only officially supported two dedicated games."
+        "a": "The NES Power Glove became one of Nintendo's highest-rated and best-selling official controllers.",
+        "explanation": "The Power Glove was a notorious commercial flop plagued by awkward motion tracking."
       }
     ]
   },
@@ -582,52 +582,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: New School)",
         "options": [
-          "Elden Ring's world-building lore was co-written by fantasy author George R. R. Martin.",
-          "Hideo Kojima left Konami and founded the independent studio Kojima Productions to build Death Stranding.",
-          "It Takes Two can be played completely solo against AI without a second player."
+          "It Takes Two supports full single-player gameplay with an AI partner for the second character.",
+          "Hazelight Studios also developed A Way Out as a mandatory co-op adventure.",
+          "It Takes Two won Game of the Year at The Game Awards 2021."
         ],
-        "a": "It Takes Two can be played completely solo against AI without a second player.",
-        "explanation": "It Takes Two strictly requires two players in local or online co-op."
+        "a": "It Takes Two supports full single-player gameplay with an AI partner for the second character.",
+        "explanation": "It Takes Two requires two human players (local or online co-op) and has no solo AI partner mode."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: New School)",
         "options": [
-          "Persona 5's soundtrack leans heavily into acid jazz and funk influences.",
-          "Baba Is You lets players win puzzles by physically pushing around the rules as text blocks.",
-          "Celeste was developed exclusively by Nintendo for the Switch."
+          "Celeste was developed internally by Nintendo EPD as a Switch-exclusive platformer.",
+          "Indies like Hollow Knight and Stardew Valley thrived across PC and multiple consoles.",
+          "Celeste originally started as a PICO-8 prototype before expanding into a full release."
         ],
-        "a": "Celeste was developed exclusively by Nintendo for the Switch.",
-        "explanation": "Celeste is an acclaimed indie platformer created by Maddy Makes Games (now Extremely OK Games)."
+        "a": "Celeste was developed internally by Nintendo EPD as a Switch-exclusive platformer.",
+        "explanation": "Celeste was built by indie studio Maddy Makes Games (now Extremely OK Games) and launched on multiple platforms."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: New School)",
         "options": [
-          "The indie hit Vampire Survivors started with a budget of over $50 million.",
-          "Cyberpunk 2077 features Keanu Reeves portraying Johnny Silverhand.",
-          "Subnautica shifted away from traditional combat by focusing on underwater exploration and survival."
+          "Vampire Survivors launched after a multi-year AAA studio development cycle.",
+          "Stardew Valley was initially programmed, drawn, and scored by a single developer, Eric Barone.",
+          "Hollow Knight was largely crafted by a tiny Australian indie team called Team Cherry."
         ],
-        "a": "The indie hit Vampire Survivors started with a budget of over $50 million.",
-        "explanation": "Vampire Survivors began as a tiny, low-budget solo project before becoming a massive hit."
+        "a": "Vampire Survivors launched after a multi-year AAA studio development cycle.",
+        "explanation": "Vampire Survivors was a tiny indie breakout created largely by one developer (Luca Galante) on a shoestring budget."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: New School)",
         "options": [
-          "Disco Elysium centers on dialogue trees and skill checks rather than traditional combat.",
-          "Helldivers 2 launched with zero cooperative multiplayer support.",
-          "FromSoftware created both Dark Souls and Bloodborne."
+          "Baldur's Gate 3 won Game of the Year at The Game Awards 2023.",
+          "Elden Ring blended open-world exploration with FromSoftware's signature combat.",
+          "Helldivers 2 shipped primarily as a turn-based single-player strategy RPG."
         ],
-        "a": "Helldivers 2 launched with zero cooperative multiplayer support.",
-        "explanation": "Helldivers 2 is built specifically around chaotic four-player cooperative squads."
+        "a": "Helldivers 2 shipped primarily as a turn-based single-player strategy RPG.",
+        "explanation": "Helldivers 2 is a third-person cooperative action shooter centered on squad play."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Video Games: New School)",
         "options": [
-          "The term 'Metroidvania' blends Metroid and Castlevania to describe interconnected exploration games.",
-          "Outer Wilds runs on a repeating 22-minute solar system time loop.",
-          "Hades II features Zagreus returning as the sole playable protagonist."
+          "The original Hades won widespread acclaim for weaving roguelike runs directly into its story.",
+          "Hades II stars Zagreus once again as the main playable protagonist.",
+          "Supergiant Games also developed Bastion, Transistor, and Pyre."
         ],
-        "a": "Hades II features Zagreus returning as the sole playable protagonist.",
-        "explanation": "Hades II stars Melinoë, Zagreus's sister and Princess of the Underworld."
+        "a": "Hades II stars Zagreus once again as the main playable protagonist.",
+        "explanation": "Hades II stars Melinoë, Princess of the Underworld and sister of Zagreus."
       }
     ]
   },
@@ -740,52 +740,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Science & Technology)",
         "options": [
-          "GPS satellites must account for Einstein's relativity or their clocks drift every day.",
-          "Quantum entanglement links particle states so measuring one instantly correlates with the other.",
-          "The Heisenberg Uncertainty Principle says we simply lack good enough microscopes today."
+          "GPS satellites must adjust their clocks for relativity or location readings drift daily.",
+          "Quantum entanglement links particle states so measuring one immediately correlates with the other.",
+          "The Heisenberg Uncertainty Principle simply reflects limits in modern microscope lenses."
         ],
-        "a": "The Heisenberg Uncertainty Principle says we simply lack good enough microscopes today.",
-        "explanation": "It is a fundamental limit of quantum mechanics, not an engineering flaw in instruments."
+        "a": "The Heisenberg Uncertainty Principle simply reflects limits in modern microscope lenses.",
+        "explanation": "Uncertainty is a fundamental property of quantum systems, not a flaw in current instruments."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Science & Technology)",
         "options": [
-          "Graphene is a single-atom-thick sheet of carbon atoms arranged in a honeycomb pattern.",
-          "Superconductors experience maximum electrical resistance when cooled below their critical temperature.",
-          "CRISPR-Cas9 was adapted from a natural immune defense system found in bacteria."
+          "Graphene is a single-atom-thick sheet of carbon arranged in a honeycomb lattice.",
+          "Superconductors lose half their electrical resistance when cooled below their critical temperature.",
+          "CRISPR-Cas9 was adapted from a natural immune defense found in bacteria."
         ],
-        "a": "Superconductors experience maximum electrical resistance when cooled below their critical temperature.",
-        "explanation": "Superconductors drop to zero electrical resistance below their critical temperature."
+        "a": "Superconductors lose half their electrical resistance when cooled below their critical temperature.",
+        "explanation": "Below their critical temperature, superconductors drop to essentially zero electrical resistance, not half."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Science & Technology)",
         "options": [
-          "The James Webb Space Telescope primarily observes the universe in infrared light.",
-          "Unix time counts the number of seconds elapsed since January 1, 1970.",
-          "An atom's nucleus accounts for nearly all of its volume rather than its mass."
+          "Unix time tracks seconds elapsed since January 1, 1970 (UTC).",
+          "An atom's nucleus contains nearly all of its volume while electrons carry most of its mass.",
+          "The James Webb Space Telescope observes the universe primarily in infrared light."
         ],
-        "a": "An atom's nucleus accounts for nearly all of its volume rather than its mass.",
-        "explanation": "The nucleus holds almost all of an atom's mass, while the electron cloud makes up nearly all of its volume."
+        "a": "An atom's nucleus contains nearly all of its volume while electrons carry most of its mass.",
+        "explanation": "The nucleus holds nearly all the atom's mass, while the electron cloud makes up almost all its volume."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Science & Technology)",
         "options": [
-          "Water boils at a higher temperature on top of Mount Everest than at sea level.",
-          "The Drake equation estimates the number of communicative civilizations in our galaxy.",
-          "Tardigrades can enter a dried-out state called cryptobiosis to survive extreme conditions."
+          "Tardigrades can enter a dormant dried-out state called cryptobiosis to survive harsh conditions.",
+          "Sound generally travels faster through steel than through air or water.",
+          "Water boils at roughly 100°C (212°F) at high altitude because lower air pressure slows evaporation."
         ],
-        "a": "Water boils at a higher temperature on top of Mount Everest than at sea level.",
-        "explanation": "Lower air pressure at high altitude lowers water's boiling point dramatically."
+        "a": "Water boils at roughly 100°C (212°F) at high altitude because lower air pressure slows evaporation.",
+        "explanation": "Lower air pressure at high altitude lowers water's boiling point (about 70°C on Mount Everest)."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Science & Technology)",
         "options": [
-          "Open-source Linux was initially created by Linus Torvalds in 1991.",
-          "Fission powers the Sun, whereas fusion is used in standard commercial nuclear power plants.",
-          "Carbon-14 dating works on formerly living organic material up to roughly 50,000 years old."
+          "Nuclear fission powers the Sun, while nuclear fusion drives standard commercial power plants.",
+          "Carbon-14 dating is useful on formerly living material up to roughly 50,000 years old.",
+          "Linux was first created by Linus Torvalds in 1991."
         ],
-        "a": "Fission powers the Sun, whereas fusion is used in standard commercial nuclear power plants.",
-        "explanation": "It's the opposite: fusion powers the Sun, and fission runs commercial nuclear plants."
+        "a": "Nuclear fission powers the Sun, while nuclear fusion drives standard commercial power plants.",
+        "explanation": "It's the reverse: fusion powers the Sun, and fission is used in today's commercial reactors."
       }
     ]
   },
@@ -898,52 +898,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (History & Geography)",
         "options": [
-          "The Treaty of Tordesillas divided the newly explored Americas between France and England.",
-          "Australia fought an actual 'Emu War' in 1932 to curb emu crop damage.",
-          "The Ottoman Empire still existed when the Nintendo company was founded in 1889."
+          "Australia ran a brief 'Emu War' military operation in 1932 to reduce emu crop damage.",
+          "The Ottoman Empire still existed when Nintendo was founded in 1889.",
+          "The 1494 Treaty of Tordesillas divided newly explored lands between France and England."
         ],
-        "a": "The Treaty of Tordesillas divided the newly explored Americas between France and England.",
-        "explanation": "The 1494 treaty divided territories between Spain and Portugal."
+        "a": "The 1494 Treaty of Tordesillas divided newly explored lands between France and England.",
+        "explanation": "The Treaty of Tordesillas divided the lands between Spain and Portugal, not France and England."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (History & Geography)",
         "options": [
           "In 1814, a ruptured vat flooded parts of London with over 300,000 gallons of beer.",
-          "The Library of Alexandria declined gradually over centuries rather than vanishing in a single fire.",
-          "Greenland is geographically a part of Europe rather than North America."
+          "The Library of Alexandria declined gradually over centuries rather than in a single fire.",
+          "Greenland belongs geographically to Europe because it is an autonomous territory of Denmark."
         ],
-        "a": "Greenland is geographically a part of Europe rather than North America.",
-        "explanation": "Geographically, Greenland sits on the North American tectonic plate, though it is politically linked to Denmark."
+        "a": "Greenland belongs geographically to Europe because it is an autonomous territory of Denmark.",
+        "explanation": "Politically linked to Denmark, Greenland sits on the North American tectonic plate geographically."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (History & Geography)",
         "options": [
-          "Mansa Musa of Mali was famously wealthy enough to disrupt Cairo's gold prices during his pilgrimage.",
-          "The Roman Empire fell simultaneously in both the East and West in 476 CE.",
-          "The Silk Road was a network of trade routes rather than a single paved highway."
+          "Mansa Musa of Mali spent so much gold during his pilgrimage that it disrupted Cairo's economy.",
+          "Both the Western and Eastern Roman Empires collapsed together in 476 CE.",
+          "The Silk Road was an interconnected network of trade routes rather than one single road."
         ],
-        "a": "The Roman Empire fell simultaneously in both the East and West in 476 CE.",
-        "explanation": "Only the Western Roman Empire collapsed in 476 CE; the Eastern (Byzantine) Empire lasted nearly 1,000 more years."
+        "a": "Both the Western and Eastern Roman Empires collapsed together in 476 CE.",
+        "explanation": "Only the Western Empire fell in 476 CE; the Eastern (Byzantine) Empire lasted until 1453."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (History & Geography)",
         "options": [
-          "The Magna Carta was signed in 1215 to grant voting rights to every peasant in England.",
           "Julius Caesar was never officially titled Roman Emperor.",
-          "The southernmost point of Canada is farther south than the northern border of California."
+          "The southernmost point of Canada lies farther south than California's northern border.",
+          "The Magna Carta of 1215 established universal voting rights across England."
         ],
-        "a": "The Magna Carta was signed in 1215 to grant voting rights to every peasant in England.",
-        "explanation": "It primarily limited King John's power in favor of rebellious feudal barons."
+        "a": "The Magna Carta of 1215 established universal voting rights across England.",
+        "explanation": "The Magna Carta mainly limited the king's power over barons; it did not create universal voting."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (History & Geography)",
         "options": [
-          "Woolly mammoths were still alive on Wrangel Island when the Great Pyramid was built.",
-          "The Byzantine Empire's capital city was originally named Alexandria.",
-          "The Panama Canal connects the Atlantic and Pacific Oceans via a lock system."
+          "The Panama Canal lifts ships between oceans using a series of water-filled locks.",
+          "Constantinople was originally named Alexandria before Constantine renamed it.",
+          "Woolly mammoths still lived on Wrangel Island while the Great Pyramid of Giza was being built."
         ],
-        "a": "The Byzantine Empire's capital city was originally named Alexandria.",
-        "explanation": "Its capital was Constantinople (modern-day Istanbul)."
+        "a": "Constantinople was originally named Alexandria before Constantine renamed it.",
+        "explanation": "Constantinople was originally the Greek city of Byzantium before being renamed in 330 CE."
       }
     ]
   },
@@ -1056,52 +1056,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Society & Culture)",
         "options": [
-          "The word 'okay' (OK) originated directly from a Native American greeting in Oklahoma.",
-          "The term 'podcast' blends the words 'iPod' and 'broadcast.'",
-          "The concept of 'six degrees of separation' was popularized by Stanley Milgram's mail experiment."
+          "The word 'sabotage' is widely linked to the French word 'sabot' (wooden shoe).",
+          "The word 'OK' originated as an acronym from a 19th-century shipping company in Boston.",
+          "The Red Cross emblem reverses the colors of the Swiss flag."
         ],
-        "a": "The word 'okay' (OK) originated directly from a Native American greeting in Oklahoma.",
-        "explanation": "OK most likely began as an 1839 Boston newspaper joke abbreviation for 'oll korrect.'"
+        "a": "The word 'OK' originated as an acronym from a 19th-century shipping company in Boston.",
+        "explanation": "'OK' began as a playful 1839 Boston newspaper abbreviation for 'oll korrect' (all correct)."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Society & Culture)",
         "options": [
-          "The modern white wedding dress became wildly popular in the West after Queen Victoria wore one in 1840.",
-          "The Red Cross emblem was invented independently of the Swiss flag.",
-          "In South Korea, traditionally everyone gained a year of age on New Year's Day until a 2023 legal shift."
+          "The theater phrase 'break a leg' began as a warning to rival actors during Shakespeare's era.",
+          "Many countries drive on the left side of the road due in part to older British/Commonwealth influence.",
+          "Shakespeare's Globe Theatre originally sat on the south bank of the River Thames in London."
         ],
-        "a": "The Red Cross emblem was invented independently of the Swiss flag.",
-        "explanation": "The Red Cross emblem is literally an intentional color inversion of the Swiss national flag."
+        "a": "The theater phrase 'break a leg' began as a warning to rival actors during Shakespeare's era.",
+        "explanation": "'Break a leg' is a theatrical good-luck wish rooted in superstition against wishing someone literal good luck."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Society & Culture)",
         "options": [
-          "Esperanto was created by L. L. Zamenhof in 1887 to foster international understanding.",
-          "The 'Dunbar number' suggests humans comfortably maintain around 150 stable social relationships.",
-          "The modern calendar skips a leap year every single century with zero exceptions."
+          "Blue jeans were patented in 1873 by Levi Strauss and tailor Jacob Davis.",
+          "The first modern passport system with photos began during the Renaissance in Italy.",
+          "The universal SOS distress signal was chosen because it is easy to tap in Morse code (··· --- ···)."
         ],
-        "a": "The modern calendar skips a leap year every single century with zero exceptions.",
-        "explanation": "Century years divisible by 400—like 2000—still get a leap day."
+        "a": "The first modern passport system with photos began during the Renaissance in Italy.",
+        "explanation": "Standardized photo passports became widespread during and after World War I, not the Renaissance."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Society & Culture)",
         "options": [
-          "In Finland, 'kalsarikännit' refers to drinking comfortably at home in your underwear with no plans to go out.",
-          "The 'bystander effect' describes how people are often less likely to help when many others are watching.",
-          "The word 'sabotage' comes from a medieval Latin term for burning bridges."
+          "The word 'sandwich' was named after an Italian baker in 16th-century Venice.",
+          "Tea was originally transported to Europe largely via Dutch and British maritime trade.",
+          "The Earl of Sandwich helped popularize eating meat between slices of bread to keep his hands clean."
         ],
-        "a": "The word 'sabotage' comes from a medieval Latin term for burning bridges.",
-        "explanation": "It derives from French 'sabot' (wooden shoe), linked to workers supposedly disrupting machines or stomping."
+        "a": "The word 'sandwich' was named after an Italian baker in 16th-century Venice.",
+        "explanation": "It's named after John Montagu, the 4th Earl of Sandwich in England, not a Venetian baker."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Society & Culture)",
         "options": [
-          "The phrase 'break a leg' is used in theater exclusively to curse rival actors.",
-          "The 'Pareto principle' observes that roughly 80% of outcomes often come from 20% of causes.",
-          "Most modern keyboards still use QWERTY, originally patented in the 1870s for typewriters."
+          "The modern 7-day week was first standardized globally by the United Nations in 1948.",
+          "Days of the week in English blend Roman and Norse mythological names.",
+          "Roman Emperor Constantine formally established the 7-day week across the Roman Empire in 321 CE."
         ],
-        "a": "The phrase 'break a leg' is used in theater exclusively to curse rival actors.",
-        "explanation": "It is a superstitious good-luck wish meant to avoid jinxing a performer by wishing them good luck directly."
+        "a": "The modern 7-day week was first standardized globally by the United Nations in 1948.",
+        "explanation": "The 7-day week dates back millennia to ancient Babylon and Rome, long before the UN."
       }
     ]
   },
@@ -1214,52 +1214,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Arts & Literature)",
         "options": [
-          "Moby-Dick became an instant blockbuster bestseller the week it released in 1851.",
-          "Ernest Hemingway famously wrote standing up at a tall desk.",
-          "The Mona Lisa didn't achieve worldwide superstar fame until it was stolen from the Louvre in 1911."
+          "The Mona Lisa surged to global fame largely after it was stolen from the Louvre in 1911.",
+          "Moby-Dick became a massive bestseller in its first month of release in 1851.",
+          "Ernest Hemingway famously preferred to write standing up at a tall desk."
         ],
-        "a": "Moby-Dick became an instant blockbuster bestseller the week it released in 1851.",
-        "explanation": "Moby-Dick was a commercial flop on release and was only hailed as a masterpiece decades later."
+        "a": "Moby-Dick became a massive bestseller in its first month of release in 1851.",
+        "explanation": "Moby-Dick sold poorly during Herman Melville's lifetime and gained classic status decades later."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Arts & Literature)",
         "options": [
-          "Virginia Woolf helped found the influential Hogarth Press with her husband.",
-          "Wassily Kandinsky is often credited as a pioneer of pure abstract painting.",
-          "Salvador Dalí refused to collaborate with filmmakers or fashion designers."
+          "Virginia Woolf co-founded the influential Hogarth Press with her husband.",
+          "Wassily Kandinsky is widely recognized as a pioneer of pure abstract painting.",
+          "Salvador Dalí painted strictly realistic portraits and avoided surrealist film projects."
         ],
-        "a": "Salvador Dalí refused to collaborate with filmmakers or fashion designers.",
-        "explanation": "Dalí famously collaborated with Luis Buñuel, Alfred Hitchcock, and Elsa Schiaparelli."
+        "a": "Salvador Dalí painted strictly realistic portraits and avoided surrealist film projects.",
+        "explanation": "Dalí collaborated closely on surrealist films like Un Chien Andalou and Spellbound."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Arts & Literature)",
         "options": [
-          "The poem 'The Waste Land' was written by T. S. Eliot in 1922.",
-          "Rembrandt used bright synthetic acrylic paints invented in the 1600s.",
-          "Hokusai created 'The Great Wave off Kanagawa' as a woodblock print."
+          "T. S. Eliot published the landmark modernist poem 'The Waste Land' in 1922.",
+          "Hokusai created 'The Great Wave off Kanagawa' as a woodblock print.",
+          "Rembrandt pioneered fast-drying acrylic paints during the Dutch Golden Age in the 1600s."
         ],
-        "a": "Rembrandt used bright synthetic acrylic paints invented in the 1600s.",
-        "explanation": "Acrylic paints weren't invented until the 20th century; Rembrandt painted in oils."
+        "a": "Rembrandt pioneered fast-drying acrylic paints during the Dutch Golden Age in the 1600s.",
+        "explanation": "Rembrandt painted with oils; acrylic paints weren't developed until the mid-20th century."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Arts & Literature)",
         "options": [
-          "Maya Angelou's memoir 'I Know Why the Caged Bird Sings' was published in 1969.",
-          "F. Scott Fitzgerald's 'The Great Gatsby' sold a million copies in its first year.",
-          "The 'Bauhaus' school in Germany shaped modern architecture and industrial design."
+          "Maya Angelou's memoir 'I Know Why the Caged Bird Sings' appeared in 1969.",
+          "The Great Gatsby sold nearly a million copies during F. Scott Fitzgerald's lifetime.",
+          "Germany's Bauhaus school reshaped modern architecture and industrial design."
         ],
-        "a": "F. Scott Fitzgerald's 'The Great Gatsby' sold a million copies in its first year.",
-        "explanation": "It sold modestly during his lifetime and surged only after World War II."
+        "a": "The Great Gatsby sold nearly a million copies during F. Scott Fitzgerald's lifetime.",
+        "explanation": "Gatsby sold modestly in Fitzgerald's life (~25,000 copies) before exploding after WWII."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Arts & Literature)",
         "options": [
-          "Franz Kafka instructed his friend Max Brod to burn his unpublished manuscripts after his death.",
-          "Victor Hugo wrote 'Les Misérables' and 'The Hunchback of Notre-Dame.'",
-          "The literary device 'iambic pentameter' consists of twelve stressed beats per line."
+          "Franz Kafka asked his friend Max Brod to burn his unpublished writings after his death.",
+          "Victor Hugo wrote both 'Les Misérables' and 'The Hunchback of Notre-Dame.'",
+          "A line of iambic pentameter contains twelve syllables divided into six stressed pairs."
         ],
-        "a": "The literary device 'iambic pentameter' consists of twelve stressed beats per line.",
-        "explanation": "Iambic pentameter uses five pairs of unstressed/stressed syllables—ten syllables total."
+        "a": "A line of iambic pentameter contains twelve syllables divided into six stressed pairs.",
+        "explanation": "Iambic pentameter has ten syllables per line arranged in five unstressed-stressed pairs."
       }
     ]
   },
@@ -1372,52 +1372,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Film & TV)",
         "options": [
-          "The 'Kuleshov effect' shows how viewers invent meaning from two edited shots placed side by side.",
-          "The Shawshank Redemption broke all-time box office records on opening weekend.",
-          "Orson Welles co-wrote, directed, and starred in Citizen Kane at age 25."
+          "Orson Welles co-wrote, directed, and starred in Citizen Kane at age 25.",
+          "The Shawshank Redemption shattered box office records on its opening weekend in 1994.",
+          "The 'Kuleshov effect' describes how viewers infer emotion from two edited shots placed side by side."
         ],
-        "a": "The Shawshank Redemption broke all-time box office records on opening weekend.",
-        "explanation": "It underperformed in theaters before becoming a massive hit on home video and cable TV."
+        "a": "The Shawshank Redemption shattered box office records on its opening weekend in 1994.",
+        "explanation": "Shawshank underperformed at the box office in 1994 before becoming a legendary hit on home video and cable."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Film & TV)",
         "options": [
-          "Kurosawa's 'The Hidden Fortress' heavily influenced George Lucas's Star Wars.",
-          "The 'MacGuffin' plot device name was popularized by Alfred Hitchcock.",
-          "The classic Hollywood 'Production Code' encouraged filmmakers to show graphic violence openly."
+          "Alfred Hitchcock popularized the storytelling term 'MacGuffin' for a plot-driving object.",
+          "Akira Kurosawa's 'The Hidden Fortress' heavily influenced George Lucas's Star Wars.",
+          "The 1930s Hollywood 'Production Code' relaxed censorship rules to allow grittier crime dramas."
         ],
-        "a": "The classic Hollywood 'Production Code' encouraged filmmakers to show graphic violence openly.",
-        "explanation": "The Hays Code strictly censored violence, profanity, and romance from the 1930s through the 1960s."
+        "a": "The 1930s Hollywood 'Production Code' relaxed censorship rules to allow grittier crime dramas.",
+        "explanation": "The Hays/Production Code strictly tightened Hollywood censorship until it was replaced by MPAA ratings in 1968."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Film & TV)",
         "options": [
-          "The Sopranos finale sparked huge debate with its sudden cut to black.",
           "Mad Max: Fury Road captured roughly 80–90% of its stunts practically in the Namib Desert.",
-          "The first feature-length 'talkie,' The Jazz Singer (1927), had synchronized sound for zero scenes."
+          "The Sopranos series finale sparked widespread debate with its abrupt cut to black.",
+          "The Jazz Singer (1927) featured full synchronized dialogue from start to finish."
         ],
-        "a": "The first feature-length 'talkie,' The Jazz Singer (1927), had synchronized sound for zero scenes.",
-        "explanation": "The Jazz Singer broke ground specifically with synchronized musical numbers and spoken dialogue."
+        "a": "The Jazz Singer (1927) featured full synchronized dialogue from start to finish.",
+        "explanation": "The Jazz Singer was a part-talkie with musical numbers and brief spoken lines, not continuous dialogue."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Film & TV)",
         "options": [
-          "Quentin Tarantino originally wrote the script for True Romance before Tony Scott directed it.",
-          "The term 'jump scare' is closely tied to editing timing and sudden audio spikes.",
-          "The Twilight Zone was hosted and created by Alfred Hitchcock."
+          "Quentin Tarantino wrote the original screenplay for True Romance before Tony Scott directed it.",
+          "Alfred Hitchcock created and hosted the original Twilight Zone television series.",
+          "The classic 'Wilhelm Scream' has been reused as an audio Easter egg in hundreds of films."
         ],
-        "a": "The Twilight Zone was hosted and created by Alfred Hitchcock.",
-        "explanation": "The Twilight Zone was created and hosted by Rod Serling."
+        "a": "Alfred Hitchcock created and hosted the original Twilight Zone television series.",
+        "explanation": "Rod Serling created and hosted The Twilight Zone; Hitchcock hosted Alfred Hitchcock Presents."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Film & TV)",
         "options": [
-          "The animated classic Akira (1988) was created entirely with 3D computer models.",
-          "Bong Joon-ho directed both Snowpiercer and Parasite.",
-          "Francis Ford Coppola almost walked off Apocalypse Now during its notoriously chaotic shoot."
+          "Francis Ford Coppola endured severe weather and production delays filming Apocalypse Now.",
+          "The animated classic Akira (1988) relied primarily on early 3D CGI rather than hand-drawn cels.",
+          "Bong Joon-ho directed both Snowpiercer and Best Picture winner Parasite."
         ],
-        "a": "The animated classic Akira (1988) was created entirely with 3D computer models.",
-        "explanation": "Akira is celebrated for its extraordinarily detailed hand-drawn cel animation."
+        "a": "The animated classic Akira (1988) relied primarily on early 3D CGI rather than hand-drawn cels.",
+        "explanation": "Akira was celebrated for its dense hand-drawn 2D cel animation and custom color palette."
       }
     ]
   },
@@ -1530,52 +1530,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (General Knowledge)",
         "options": [
-          "Oxford's oldest dictionary once accidentally included the ghost word 'dord.'",
-          "The plastic or metal tip on the end of a shoelace is called an 'aglet.'",
-          "Every time zone on Earth is separated by exactly one full hour."
+          "Every official time zone around the world is offset from UTC by a whole number of hours.",
+          "The international date line zigzags around several Pacific island nations.",
+          "Greenland uses fewer time zones than mainland Russia."
         ],
-        "a": "Every time zone on Earth is separated by exactly one full hour.",
-        "explanation": "Several regions use 30-minute or 45-minute offsets, like India (UTC+5:30) and Nepal (UTC+5:45)."
+        "a": "Every official time zone around the world is offset from UTC by a whole number of hours.",
+        "explanation": "Several regions—including India (UTC+5:30) and Nepal (UTC+5:45)—use half- or quarter-hour offsets."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (General Knowledge)",
         "options": [
-          "The fear of long words is ironically named hippopotomonstrosesquippedaliophobia.",
-          "A group of crows is called a 'murder.'",
-          "The word 'alphabet' comes from the first two letters of the Latin alphabet."
+          "The word 'alphabet' derives from the first two letters of the Roman (Latin) alphabet.",
+          "The Olympic rings represent the five inhabited continents linked by sport.",
+          "Paper currency in the United States is printed on a cotton-and-linen blend rather than wood pulp."
         ],
-        "a": "The word 'alphabet' comes from the first two letters of the Latin alphabet.",
-        "explanation": "It comes from the Greek letters alpha and beta."
+        "a": "The word 'alphabet' derives from the first two letters of the Roman (Latin) alphabet.",
+        "explanation": "'Alphabet' comes from the first two Greek letters: alpha and beta."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (General Knowledge)",
         "options": [
-          "The hashtag symbol (#) is technically called an 'octothorpe.'",
-          "Zero was invented in modern Europe during the 1800s.",
-          "There are more possible ways to shuffle a 52-card deck than atoms on Earth."
+          "The Roman numeral system has no standard single symbol for zero.",
+          "The concept of zero as a placeholder digit originated in Renaissance Italy.",
+          "A standard piano keyboard has 52 white keys and 36 black keys."
         ],
-        "a": "Zero was invented in modern Europe during the 1800s.",
-        "explanation": "Zero was developed as a placeholder and number in ancient India and Mesopotamia centuries earlier."
+        "a": "The concept of zero as a placeholder digit originated in Renaissance Italy.",
+        "explanation": "Zero as a written digit developed much earlier in ancient India before spreading via Arabic scholars."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (General Knowledge)",
         "options": [
-          "The shortest month of the year has 27 days in non-leap years.",
-          "Lake Baikal in Russia is the deepest freshwater lake in the world.",
-          "A 'jiffy' in electronics is sometimes defined as one cycle of alternating current."
+          "February has 28 days in common years and 29 days in leap years.",
+          "The Gregorian calendar replaced the Julian calendar to keep seasons better aligned.",
+          "A leap year always occurs every four years, including century years like 1900."
         ],
-        "a": "The shortest month of the year has 27 days in non-leap years.",
-        "explanation": "February has 28 days in common years and 29 in leap years."
+        "a": "A leap year always occurs every four years, including century years like 1900.",
+        "explanation": "Century years are only leap years if divisible by 400—so 1900 was not a leap year, while 2000 was."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (General Knowledge)",
         "options": [
-          "The word 'quarantine' derives from a Venetian phrase meaning forty days.",
-          "Wombat poop is naturally cube-shaped.",
-          "The Equator runs directly through the United States mainland."
+          "Mount Kilimanjaro sits in Kenya near the equator.",
+          "Canada has more coastline than any other country in the world.",
+          "Australia is the only country that is also an entire continent."
         ],
-        "a": "The Equator runs directly through the United States mainland.",
-        "explanation": "The Equator passes far south of the U.S., through South America, Africa, and Indonesia."
+        "a": "Mount Kilimanjaro sits in Kenya near the equator.",
+        "explanation": "Mount Kilimanjaro is located in Tanzania, just south of the Kenyan border."
       }
     ]
   },
@@ -1688,52 +1688,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Sports)",
         "options": [
-          "Kareem Abdul-Jabbar won a record six NBA Most Valuable Player awards.",
-          "The first Super Bowl in 1967 did not sell out the Los Angeles Memorial Coliseum.",
-          "The NBA draft lottery has existed since the league's founding in 1946."
+          "Wimbledon is the only Grand Slam tennis tournament still played on natural grass.",
+          "In baseball, a sacrifice fly counts as a run batted in (RBI) without charging an at-bat.",
+          "The NBA draft lottery has been used since the league's founding in 1946."
         ],
-        "a": "The NBA draft lottery has existed since the league's founding in 1946.",
-        "explanation": "The NBA introduced the draft lottery in 1985."
+        "a": "The NBA draft lottery has been used since the league's founding in 1946.",
+        "explanation": "The NBA introduced the draft lottery in 1985; earlier drafts used a coin flip or worst-record order."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Sports)",
         "options": [
-          "Babe Ruth started his MLB career as a full-time catcher.",
-          "The Triple Crown in thoroughbred racing requires winning the Kentucky Derby, Preakness, and Belmont Stakes.",
-          "In baseball, an 'immaculate inning' is 9 pitches thrown for 3 strikeouts."
+          "A regulation basketball hoop stands 10 feet above the court.",
+          "Babe Ruth began his Major League Baseball career primarily as a catcher.",
+          "Soccer's penalty kick rule was introduced in 1891 to curb tactical fouls near the goal."
         ],
-        "a": "Babe Ruth started his MLB career as a full-time catcher.",
-        "explanation": "Ruth started his pro career as an elite left-handed pitcher before becoming a slugging outfielder."
+        "a": "Babe Ruth began his Major League Baseball career primarily as a catcher.",
+        "explanation": "Babe Ruth started his MLB career as a star left-handed pitcher for the Boston Red Sox."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Sports)",
         "options": [
-          "The 'Miracle on Ice' happened at the 1980 Winter Olympics in Lake Placid.",
-          "Soccer's yellow and red cards were used continuously since 1890.",
-          "The Tour de France leader wears the yellow jersey (maillot jaune)."
+          "A regulation bowling frame uses ten pins arranged in a triangle.",
+          "The modern Olympic Games resumed in Athens in 1896.",
+          "Soccer's yellow and red cards were introduced during the very first World Cup in 1930."
         ],
-        "a": "Soccer's yellow and red cards were used continuously since 1890.",
-        "explanation": "Referees didn't start using yellow and red cards until the 1970 World Cup."
+        "a": "Soccer's yellow and red cards were introduced during the very first World Cup in 1930.",
+        "explanation": "Yellow and red cards debuted at the 1970 World Cup in Mexico."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Sports)",
         "options": [
-          "Wilt Chamberlain famously scored 100 points in a single NBA game in 1962.",
-          "The NHL's original Montreal Canadiens were founded after the Vegas Golden Knights.",
-          "In cricket, a single over normally consists of six legal deliveries."
+          "The Stanley Cup is awarded annually to the NHL playoff champion.",
+          "The NHL's 'Original Six' era included the Vancouver Canucks.",
+          "The Montreal Canadiens are the oldest continuously operating professional hockey team in the world."
         ],
-        "a": "The NHL's original Montreal Canadiens were founded after the Vegas Golden Knights.",
-        "explanation": "The Canadiens were founded in 1909—over a century before Vegas joined in 2017."
+        "a": "The NHL's 'Original Six' era included the Vancouver Canucks.",
+        "explanation": "The Original Six were Boston, Chicago, Detroit, Montreal, New York Rangers, and Toronto."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Sports)",
         "options": [
-          "The 200-meter dash in track starts with staggered lanes to keep every runner's distance equal.",
-          "The golf term 'bogey' originally meant scoring a hole-in-one.",
-          "In boxing, the Marquess of Queensberry Rules mandated gloves and three-minute rounds."
+          "The Masters Tournament is played every year at Augusta National Golf Club.",
+          "In golf, the term 'bogey' originally meant scoring one stroke under par.",
+          "An 'eagle' in golf means finishing a hole two strokes under par."
         ],
-        "a": "The golf term 'bogey' originally meant scoring a hole-in-one.",
-        "explanation": "Early on, 'bogey' meant a par-like score for a good golfer before later shifting to one over par."
+        "a": "In golf, the term 'bogey' originally meant scoring one stroke under par.",
+        "explanation": "Early golf 'bogey' represented the score a solid player should expect on a hole (similar to today's par)."
       }
     ]
   },
@@ -1846,52 +1846,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (CA DMV Permit Test)",
         "options": [
-          "You must dim your high beams when following within 300 feet behind another vehicle.",
-          "You are required to park at least 50 feet away from a fire hydrant in California.",
-          "In California, drivers under 21 are subject to a zero-tolerance BAC limit of 0.01%."
+          "California law requires headlights from 30 minutes after sunset to 30 minutes before sunrise.",
+          "A solid yellow line next to your lane means passing is prohibited from your side.",
+          "In California, you must park at least 50 feet away from a fire hydrant."
         ],
-        "a": "You are required to park at least 50 feet away from a fire hydrant in California.",
-        "explanation": "California law prohibits parking within 15 feet of a fire hydrant."
+        "a": "In California, you must park at least 50 feet away from a fire hydrant.",
+        "explanation": "California requires parking at least 15 feet from a fire hydrant, not 50 feet."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (CA DMV Permit Test)",
         "options": [
-          "A California driver license renewal can be skipped indefinitely if you drive fewer than 1,000 miles a year.",
-          "The 'Three-Second Rule' helps estimate a safe following distance under normal dry conditions.",
-          "In California, you must notify the DMV within 10 days after selling or transferring a vehicle."
+          "U-turns in a business district are allowed only at intersections or where a sign permits them.",
+          "You may make a left turn on a solid red arrow if traffic is clear and you stop first.",
+          "A flashing yellow light tells drivers to slow down and proceed with caution."
         ],
-        "a": "A California driver license renewal can be skipped indefinitely if you drive fewer than 1,000 miles a year.",
-        "explanation": "You must keep your license valid and renewed regardless of how few miles you drive."
+        "a": "You may make a left turn on a solid red arrow if traffic is clear and you stop first.",
+        "explanation": "A solid red arrow always prohibits turning in that direction until the light turns green or yellow."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (CA DMV Permit Test)",
         "options": [
-          "Diamond-shaped yellow signs generally warn of hazards or changing road conditions ahead.",
-          "Parking in a designated bicycle lane is permitted anytime after 6 p.m.",
-          "In California, you must report a crash to the DMV (SR-1) within 10 days if damage exceeds $1,000 or anyone is injured."
+          "White painted curbs indicate short stops for loading or unloading passengers.",
+          "Double solid yellow lines cannot be crossed to pass in ordinary driving.",
+          "A single broken white line separates lanes of traffic moving in opposite directions."
         ],
-        "a": "Parking in a designated bicycle lane is permitted anytime after 6 p.m.",
-        "explanation": "You may not park in a bike lane; you may only briefly cross it when safely preparing to turn right."
+        "a": "A single broken white line separates lanes of traffic moving in opposite directions.",
+        "explanation": "White lines separate lanes traveling in the same direction; yellow lines separate opposing traffic."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (CA DMV Permit Test)",
         "options": [
-          "Under California law, headphones or earbuds covering both ears are generally prohibited while driving.",
-          "Roundabouts move traffic counterclockwise around a central island.",
-          "A solid red arrow still allows you to turn left after coming to a full stop."
+          "In California, drivers may legally park in a designated bike lane after 6:00 p.m.",
+          "When parking downhill with a curb, turn your front wheels toward the curb.",
+          "You may enter a bike lane within 200 feet of making a right turn when it is safe."
         ],
-        "a": "A solid red arrow still allows you to turn left after coming to a full stop.",
-        "explanation": "You may never turn on a steady red arrow in California."
+        "a": "In California, drivers may legally park in a designated bike lane after 6:00 p.m.",
+        "explanation": "Parking in a bike lane is prohibited at all hours unless emergency/signed exceptions apply."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (CA DMV Permit Test)",
         "options": [
-          "A California provisional license restricts teenage drivers from driving alone between 11 p.m. and 5 a.m. for the first 12 months.",
-          "A white broken line separates opposing lanes of two-way traffic.",
-          "You must turn on headlights starting 30 minutes after sunset until 30 minutes before sunrise."
+          "Pedestrians always have the right of way inside marked and unmarked crosswalks at intersections.",
+          "When approaching a stopped school bus with flashing red lights, traffic in both directions usually must stop.",
+          "California's 'Basic Speed Law' sets a flat 55 mph limit regardless of road conditions."
         ],
-        "a": "A white broken line separates opposing lanes of two-way traffic.",
-        "explanation": "Broken white lines separate lanes going in the SAME direction; yellow lines separate opposing traffic."
+        "a": "California's 'Basic Speed Law' sets a flat 55 mph limit regardless of road conditions.",
+        "explanation": "The Basic Speed Law says you may never drive faster than is safe for current conditions, even below the posted limit."
       }
     ]
   },
@@ -2004,52 +2004,52 @@
       {
         "q": "Two Truths & One Lie: Spot the LIE (Hood Trivia)",
         "options": [
-          "The slang phrase 'spill the tea' grew out of Black drag and ballroom culture before going mainstream.",
-          "'Read the room' encourages noticing the vibe before speaking up.",
-          "'Cap' meaning a lie first appeared in 2024 on TikTok."
+          "The slang phrase 'no cap' first became popular in the late 2010s on TikTok before appearing in music.",
+          "In classic 1990s slang, 'props' is short for 'proper respect.'",
+          "Atlanta's hip-hop scene helped push 'cap' and 'no cap' into national mainstream slang."
         ],
-        "a": "'Cap' meaning a lie first appeared in 2024 on TikTok.",
-        "explanation": "'Cap' and 'no cap' existed in Black slang and hip-hop long before TikTok popularized them."
+        "a": "The slang phrase 'no cap' first became popular in the late 2010s on TikTok before appearing in music.",
+        "explanation": "'Cap' meaning lie dates back decades in African American vernacular and surged in Atlanta hip-hop before TikTok."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Hood Trivia)",
         "options": [
-          "The phrase 'it's giving' originated in 19th-century Victorian courtroom transcripts.",
-          "'Code-switching' describes shifting language or tone depending on the social setting.",
-          "Classic cookout wisdom holds that you never bring store-bought potato salad with raisins to the function."
+          "Ballroom culture helped bring 'shade,' 'reading,' and 'serving' into mainstream slang.",
+          "The phrase 'throw shade' originated inside 1990s West Coast skateboarding magazines.",
+          "In Philadelphia slang, 'jawn' can stand in for almost any person, place, or thing."
         ],
-        "a": "The phrase 'it's giving' originated in 19th-century Victorian courtroom transcripts.",
-        "explanation": "'It's giving' emerged from Black ballroom culture and spread widely online."
+        "a": "The phrase 'throw shade' originated inside 1990s West Coast skateboarding magazines.",
+        "explanation": "'Throw shade' grew out of Black and Latino ballroom culture, famously spotlighted in Paris Is Burning (1990)."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Hood Trivia)",
         "options": [
-          "'Bling-bling' was officially invented by a classical symphony orchestra in Vienna.",
-          "'Heavy is the head' points to the pressure that comes with leading or holding status.",
-          "'Standing on business' means handling your responsibilities and keeping your word."
+          "The term 'bling-bling' was popularized nationally by OutKast in Atlanta in 1995.",
+          "New Orleans' Cash Money Records helped make 'bling-bling' a household phrase in 1999.",
+          "Go-go music shaped Washington, D.C.'s distinct live bounce and call-and-response culture."
         ],
-        "a": "'Bling-bling' was officially invented by a classical symphony orchestra in Vienna.",
-        "explanation": "Cash Money Records artists popularized 'bling-bling' in the late 1990s."
+        "a": "The term 'bling-bling' was popularized nationally by OutKast in Atlanta in 1995.",
+        "explanation": "'Bling-bling' was popularized by B.G. and Cash Money Millionaires out of New Orleans in 1999."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Hood Trivia)",
         "options": [
-          "'Aight' is a contracted pronunciation of 'alright.'",
-          "'Finna' evolved from 'fixing to,' meaning about to do something.",
-          "'Cappin' originally referred strictly to putting a lid on a soda bottle."
+          "Chicago slang uses 'tweakin' to describe acting wild or erratic.",
+          "Cab Calloway helped spread 1930s–40s Harlem jazz slang across the country.",
+          "The classic jazz slang word 'hep' (later 'hip') started as a 1980s NYC breakdancing term."
         ],
-        "a": "'Cappin' originally referred strictly to putting a lid on a soda bottle.",
-        "explanation": "It comes from 'high capping' / 'capping' as slang for exaggerating, flexing, or lying."
+        "a": "The classic jazz slang word 'hep' (later 'hip') started as a 1980s NYC breakdancing term.",
+        "explanation": "'Hep' and 'hip' trace back to early 1900s–1940s jazz culture, decades before 1980s breakdancing."
       },
       {
         "q": "Two Truths & One Lie: Spot the LIE (Hood Trivia)",
         "options": [
-          "'Kitchen' in classic Black hair-care talk refers to the nape of the neck.",
-          "'Auntie' in the culture is used solely for your biological parent's sister.",
-          "'Tender-headed' describes someone with a sensitive scalp while getting their hair done."
+          "The term 'second line' refers to New Orleans' brass-band street parade tradition.",
+          "Detroit's classic friendly greeting is 'what up doe.'",
+          "The slang word 'boujee' originally comes from the word 'boogie' used in 1970s disco."
         ],
-        "a": "'Auntie' in the culture is used solely for your biological parent's sister.",
-        "explanation": "It's a warm sign of respect extended to older family friends and trusted community elders too."
+        "a": "The slang word 'boujee' originally comes from the word 'boogie' used in 1970s disco.",
+        "explanation": "'Boujee' comes from 'bourgeois' (French for middle/upper class), not from 'boogie.'"
       }
     ]
   }

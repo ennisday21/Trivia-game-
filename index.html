@@ -410,6 +410,7 @@
                     correctAnswers: Number(correctAnswers) || 0,
                     mode: mode,
                     category: category,
+                    avatarId: (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : (localStorage.getItem('dj_trivia_avatar_id') || 'koala')),
                     timestamp: serverTimestamp()
                 };
                 if (extraFields && typeof extraFields === 'object') {
@@ -446,6 +447,7 @@
                         const tsMs = data.timestamp && typeof data.timestamp.toMillis === 'function' ? data.timestamp.toMillis() : 0;
                         scores.push({
                             name: data.name || data.playerName || 'Anonymous',
+                            avatarId: data.avatarId || null,
                             score: Number(data.score) || 0,
                             totalTimeMs: Number(data.totalTimeMs ?? data.score) || 0,
                             maxStreak: Number(data.bestStreak ?? data.maxStreak) || 0,
@@ -492,7 +494,20 @@
 
 
                     const nameSpan = document.createElement('span');
-                    nameSpan.textContent = `#${index + 1} ${entry.name}`;
+                    nameSpan.className = 'inline-name-with-avatar';
+                    const avSrc = (typeof window.getAvatarSrcById === 'function')
+                        ? window.getAvatarSrcById(entry.avatarId, 'koala')
+                        : './assets/avatar-koala.webp';
+                    const avImg = document.createElement('img');
+                    avImg.src = avSrc;
+                    avImg.alt = `${entry.name} avatar`;
+                    avImg.className = 'inline-avatar-badge';
+                    avImg.loading = 'lazy';
+                    avImg.decoding = 'async';
+                    const txt = document.createElement('span');
+                    txt.textContent = `#${index + 1} ${entry.name}`;
+                    nameSpan.appendChild(avImg);
+                    nameSpan.appendChild(txt);
 
 
                     const isVersus = mode.startsWith('versus_');
@@ -727,6 +742,7 @@
                     order.push(playerObj.id);
                 } else {
                     playersMap[playerObj.id].name = playerObj.name;
+                    if (playerObj.avatarId) playersMap[playerObj.id].avatarId = playerObj.avatarId;
                 }
 
 
@@ -1449,6 +1465,7 @@
                     updatedPlayers[pid] = {
                         id: existing.id || pid,
                         name: existing.name || 'Player',
+                        avatarId: existing.avatarId || null,
                         totalScore: 0,
                         roundScore: 0,
                         arcadePoints: 0,
@@ -2227,57 +2244,108 @@
             background: rgba(250, 204, 21, 0.14);
         }
 
-        /* === VNEXT: Quick Start Inline Bar === */
+        /* === V5: Quick Start Bar (Clean Single-Row & 2-Row Stacked) === */
         .quick-start-bar {
             display: flex;
             flex-wrap: nowrap;
             align-items: center;
-            gap: 0.4rem;
-            background: rgba(15, 23, 42, 0.85);
+            gap: 0.45rem;
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 0.48rem 0.6rem;
+            border-radius: 12px;
+            padding: 0.55rem 0.65rem;
             margin-bottom: 0.85rem;
             width: 100%;
             box-sizing: border-box;
         }
+        .quick-start-bar.qs-stacked {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.5rem;
+        }
+        .qs-row-top {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            width: 100%;
+            min-width: 0;
+        }
         .quick-start-bar select {
             flex: 1 1 0;
             min-width: 0;
+            min-height: 40px;
             background: #1e293b;
             color: #f8fafc;
             border: 1px solid #475569;
             border-radius: 8px;
-            padding: 0.4rem 0.5rem;
-            font-size: 0.84rem;
+            padding: 0.45rem 0.6rem;
+            font-size: 0.86rem;
             text-overflow: ellipsis;
         }
         .quick-start-bar button {
             flex: 0 0 auto;
             white-space: nowrap;
+            min-height: 40px;
         }
-        #vs-qs-save-btn, #results-qs-save-btn {
-            flex: 0 0 auto;
+        #vs-qs-save-btn, #results-qs-save-btn, #solo-qs-save-btn {
+            width: 100%;
+            justify-content: center;
         }
         .quick-start-save-btn {
-            background: transparent;
-            border: 1px dashed #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background: #1e293b;
+            border: 1px solid #475569;
             color: #fde68a;
-            border-radius: 8px;
-            padding: 0.38rem 0.7rem;
-            font-size: 0.82rem;
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            min-height: 42px;
+            font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
         }
         .quick-start-save-btn:hover {
             border-color: var(--accent-gold);
-            background: rgba(250, 204, 21, 0.1);
+            background: rgba(250, 204, 21, 0.12);
         }
         .quick-start-save-btn.saved {
-            border-style: solid;
             border-color: var(--accent-green);
             color: #86efac;
+            background: rgba(34, 197, 94, 0.14);
+        }
+        /* === V5: Balanced 3-Button Versus Rule Set Grid === */
+        .toggle-row-balanced {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .toggle-row-balanced > :nth-child(3):last-child {
+            grid-column: 1 / -1;
+        }
+        .question-style-select-wrap small {
+            color: #94a3b8;
+            font-size: 0.78rem;
+            line-height: 1.35;
+        }
+        @media (max-width: 480px) {
+            .toggle-btn {
+                min-height: 48px;
+                padding: 0.72rem 0.65rem;
+                font-size: 0.9rem;
+                line-height: 1.25;
+            }
+            .dashboard-quiz-btn {
+                min-height: 46px;
+            }
+            .category-checkbox-list {
+                grid-template-columns: 1fr;
+            }
+            .rematch-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* === VNEXT: Anagram Hint Button & Inline Badge === */
@@ -2340,6 +2408,22 @@
             text-shadow: 0 4px 24px rgba(250, 204, 21, 0.45);
             text-align: center;
             animation: winnerPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .inline-avatar-badge {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--accent-gold);
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .inline-name-with-avatar {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-width: 0;
         }
         .winner-celeb-avatar {
             width: min(56vw, 220px);
@@ -2544,7 +2628,7 @@
             </div>
             <div class="dashboard-quiz-row">
                 <button type="button" id="open-vibe-quiz-btn" class="dashboard-quiz-btn">✨ Vibe Quiz — Find My Modes &amp; Categories</button>
-                <button type="button" id="open-personality-quiz-btn" class="dashboard-quiz-btn">🎭 Personality Quizzes (20 Themes)</button>
+                <button type="button" id="open-personality-quiz-btn" class="dashboard-quiz-btn">🎭 Personality Quizzes (50 Themes)</button>
             </div>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
@@ -2589,6 +2673,15 @@
                         <option value="hard">Hard Only</option>
                     </select>
                 </div>
+                <div id="solo-question-style-wrapper" class="form-group question-style-select-wrap">
+                    <label for="solo-question-style-select">Question Style:</label>
+                    <select id="solo-question-style-select" class="form-control">
+                        <option value="standard">Standard</option>
+                        <option value="mix_ttol">Mix in Two Truths &amp; One Lie</option>
+                        <option value="only_ttol">Two Truths &amp; One Lie Only</option>
+                    </select>
+                    <small>Spot the lie rounds pull from your selected factual categories (skips Anagrams).</small>
+                </div>
                 <div id="timecrunch-progression-note" class="hidden" style="background: #0f172a; border: 1px solid var(--accent-purple); border-radius: 10px; padding: 0.75rem 0.9rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.45;">
                     <strong style="color: var(--accent-gold);">Fixed 20-Question Progression:</strong> 10 Easy → 7 Medium → 3 Hard. Timed locally with a stopwatch. Every wrong answer adds <strong>+3.0s</strong>. Lowest total time wins!
                 </div>
@@ -2617,10 +2710,10 @@
                 <!-- Versus Sub-Mode -->
                 <div class="form-group">
                     <label>2. Versus Rule Set:</label>
-                    <div class="toggle-row">
+                    <div class="toggle-row toggle-row-balanced">
                         <button type="button" id="vs-type-survival" class="toggle-btn selected">🔥 Special Mode (3 Hearts)</button>
-                <button type="button" id="vs-type-arcade" class="toggle-btn">🏆 Versus Arcade (Point Race)</button>
-                        <button type="button" id="vs-type-quickdraw" class="toggle-btn hidden">⚡ Quick Draw (Time Trial)</button>
+                        <button type="button" id="vs-type-arcade" class="toggle-btn">🏆 Versus Arcade (Point Race)</button>
+                        <button type="button" id="vs-type-quickdraw" class="toggle-btn">⚡ Quick Draw (Time Trial)</button>
                     </div>
                 </div>
 
@@ -2656,10 +2749,12 @@
                         <label for="vs-room-code-input">Enter 4-Letter Room Code:</label>
                         <input type="text" id="vs-room-code-input" class="form-control" maxlength="12" placeholder="e.g. ABCD" style="text-transform: uppercase;">
                     </div>
-                    <div class="quick-start-bar" style="margin-top:0.5rem; margin-bottom:0;">
-                        <select id="vs-qs-select" aria-label="Versus Quick Start"><option value="">Quick Start (Versus)...</option></select>
-                        <button type="button" id="vs-qs-go-btn" class="btn-gold" style="padding:0.35rem 0.65rem; font-size:0.8rem;" disabled>Go</button>
-                        <button type="button" id="vs-qs-remove-btn" class="btn-secondary" style="padding:0.35rem 0.5rem; font-size:0.78rem;" disabled>×</button>
+                    <div class="quick-start-bar qs-stacked" style="margin-top:0.5rem; margin-bottom:0;">
+                        <div class="qs-row-top">
+                            <select id="vs-qs-select" aria-label="Versus Quick Start"><option value="">Quick Start (Versus)...</option></select>
+                            <button type="button" id="vs-qs-go-btn" class="btn-gold" style="padding:0.4rem 0.85rem; font-size:0.84rem;" disabled>Go</button>
+                            <button type="button" id="vs-qs-remove-btn" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.86rem; line-height:1;" disabled>×</button>
+                        </div>
                         <button type="button" id="vs-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
                     </div>
                 </div>
@@ -2684,6 +2779,16 @@
                                                 <option value="special" class="hidden" disabled>Special (Progressive Cycle)</option>
                     </select>
                         <small id="vs-difficulty-lock-note" class="hidden" style="color: var(--accent-gold); font-weight: 600;">🔒 Locked to All Difficulties (Randomized Mix) in Special Mode so Sabotage stays balanced.</small>
+                    </div>
+
+                    <div id="vs-question-style-wrapper" class="form-group question-style-select-wrap">
+                        <label for="vs-question-style-select">Question Style:</label>
+                        <select id="vs-question-style-select" class="form-control">
+                            <option value="standard">Standard</option>
+                            <option value="mix_ttol">Mix in Two Truths &amp; One Lie</option>
+                            <option value="only_ttol">Two Truths &amp; One Lie Only</option>
+                        </select>
+                        <small>Spot the lie rounds pull from your selected factual categories (skips Anagrams).</small>
                     </div>
 
 
@@ -2963,6 +3068,13 @@
             <!-- Scoreboard strip -->
             <div id="qd-players-bar" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;"></div>
 
+            <!-- Local Pass & Play Quick Draw Handoff Panel -->
+            <div id="qd-local-handoff-panel" class="hidden" style="background: #0f172a; border: 2px solid var(--accent-gold); border-radius: 12px; padding: 1.25rem 1rem; margin-bottom: 0.85rem; text-align: center;">
+                <h3 id="qd-local-handoff-title" style="margin: 0 0 0.4rem; color: var(--accent-gold);">Pass the Phone!</h3>
+                <p id="qd-local-handoff-desc" style="color: #cbd5e1; font-size: 0.92rem; margin: 0 0 1rem; line-height: 1.45;"></p>
+                <button type="button" id="qd-local-ready-btn" class="btn-gold" style="width: 100%; padding: 0.9rem; font-size: 1rem;">⚡ I'm Ready — Start Timer</button>
+            </div>
+
             <!-- Pre-round Challenge / Standard Sabotage panel -->
             <div id="qd-preround-panel" class="hidden" style="background: #0f172a; border: 2px solid var(--accent-gold); border-radius: 12px; padding: 1rem; margin-bottom: 0.85rem; text-align: center;">
                 <h3 id="qd-preround-title" style="margin: 0 0 0.4rem; color: var(--accent-gold);">Pre-Round Decision</h3>
@@ -3140,6 +3252,14 @@
                             </select>
                             <small id="rematch-diff-lock-note" class="hidden" style="color: var(--accent-gold); font-size: 0.75rem;">🔒 Locked to All Difficulties in Special Mode</small>
                         </div>
+                        <div class="form-group">
+                            <label for="rematch-question-style-select" style="font-size: 0.85rem;">Question Style:</label>
+                            <select id="rematch-question-style-select" class="form-control">
+                                <option value="standard">Standard</option>
+                                <option value="mix_ttol">Mix in Two Truths &amp; One Lie</option>
+                                <option value="only_ttol">Two Truths &amp; One Lie Only</option>
+                            </select>
+                        </div>
                     </div>
                     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                         <button type="button" id="online-rematch-any-btn" class="btn-gold hidden" style="flex:1; padding:0.85rem;">🔄 Rematch?</button>
@@ -3149,11 +3269,13 @@
                     <p id="rematch-nonhost-note" class="hidden" style="color: #94a3b8; font-size: 0.85rem; text-align: center; margin: 0;">Tap Rematch? above to host or join the next match!</p>
                 </div>
 
-                <div id="results-quick-start-bar" class="quick-start-bar">
-                    <span style="font-size:0.8rem; font-weight:800; color:var(--accent-gold);">⚡ Quick Start:</span>
-                    <select id="results-qs-select" aria-label="End of round Quick Start"><option value="">Saved setups...</option></select>
-                    <button type="button" id="results-qs-go-btn" class="btn-gold" style="padding:0.35rem 0.65rem; font-size:0.8rem;" disabled>Go</button>
-                    <button type="button" id="results-qs-remove-btn" class="btn-secondary" style="padding:0.35rem 0.5rem; font-size:0.78rem;" disabled>×</button>
+                <div id="results-quick-start-bar" class="quick-start-bar qs-stacked">
+                    <div class="qs-row-top">
+                        <span style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); white-space:nowrap; flex:0 0 auto;">⚡</span>
+                        <select id="results-qs-select" aria-label="End of round Quick Start"><option value="">Saved setups...</option></select>
+                        <button type="button" id="results-qs-go-btn" class="btn-gold" style="padding:0.4rem 0.85rem; font-size:0.84rem;" disabled>Go</button>
+                        <button type="button" id="results-qs-remove-btn" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.86rem; line-height:1;" disabled>×</button>
+                    </div>
                     <button type="button" id="results-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
                 </div>
                 <h2 id="results-headline">Run Complete!</h2>
@@ -3795,7 +3917,7 @@
 
             <!-- Picker View -->
             <div id="pq-picker-view">
-                <p style="margin:0 0 0.7rem; color:#94a3b8; font-size:0.84rem; line-height:1.4;">20 witty, zero-pressure BuzzFeed-style quizzes (20 questions each). Pure fun — no timers, no wrong answers, no leaderboard impact.</p>
+                <p style="margin:0 0 0.7rem; color:#94a3b8; font-size:0.84rem; line-height:1.4;">50 witty, zero-pressure BuzzFeed-style quizzes (20 questions each). Pure fun — no timers, no wrong answers, no leaderboard impact.</p>
                 <div id="pq-grid" class="pq-grid"><p style="color:#94a3b8; font-size:0.85rem;">Loading quizzes...</p></div>
             </div>
 
@@ -3822,7 +3944,7 @@
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                     <button type="button" id="pq-share-btn" class="btn-gold" style="flex:1;">🔗 Share Results</button>
                     <button type="button" id="pq-retake-btn" class="btn-secondary" style="flex:1;">🔄 Retake</button>
-                    <button type="button" id="pq-all-btn" class="btn-secondary" style="flex:1;">📚 All 20 Quizzes</button>
+                    <button type="button" id="pq-all-btn" class="btn-secondary" style="flex:1;">📚 All 50 Quizzes</button>
                 </div>
                 <p id="pq-share-status" style="font-size:0.8rem; color:var(--accent-green); text-align:center; margin:0.45rem 0 0; min-height:1em;"></p>
             </div>
@@ -3875,7 +3997,7 @@
                     <li><strong>Local Versus (Pass &amp; Play):</strong> 2+ players on one device with randomized turn order; the starting player rotates each round in Survival mode.</li>
                     <li><strong>Online Versus:</strong> Private room codes and shareable invite links with live sync.</li>
                     <li><strong>💬 Quick Text &amp; Emoticons (Online Versus):</strong> Both standard Online Versus and Quick Draw matches include a preset-only <strong>Quick Text</strong> dropdown (Away/Timing, Banter, Friendly/Warm, Milestones &amp; Rewards reactions, and emoji reactions) visible to all players in the match with a Recent mini-feed (last 5). There are no private chats or free-text typing inside matches, and quick messages never affect timers, turns, or scores.</li>
-                    <li><strong>⚡ Quick Draw (Online Versus Time Trial):</strong>
+                    <li><strong>⚡ Quick Draw (Local Pass &amp; Play &amp; Online Versus Time Trial):</strong>
                         <ul style="margin: 0.35rem 0 0; padding-left: 1.15rem; line-height: 1.45;">
                             <li><strong>Host Setup:</strong> Pick Category (all 15 incl. CA DMV Permit Test, Anagrams &amp; Hood Trivia), Difficulty (Easy, Medium, Hard, or Special progressive cycle), Rounds (1–10, default 3), and Questions per Round (3–20, default 10). All players get the exact same question sequence per round.</li>
                             <li><strong>Fair Local Timing &amp; Penalty:</strong> Uses a local <code>performance.now()</code> stopwatch (immune to network lag or clock skew). The stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Every wrong answer adds a <strong>+3.0s penalty</strong> (no hard per-question countdown). <strong>While You Wait</strong> Riddles/Fun Facts appear after you finish your round.</li>
@@ -3928,10 +4050,10 @@
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
                     <li><strong>Looping 7-Second Opening Intro &amp; Auto-Skip:</strong> The animated Koala Krew intro plays over a tight <strong>7-second loop</strong> (multi-scenario pool ready for new intros) until you tap <strong>Let's Play!</strong>. Sound starts <strong>muted by default</strong>; toggle <strong>Start with sound on</strong> or <strong>Auto-skip opening intro</strong> anytime in <strong>Options</strong>.</li>
-                    <li><strong>Two Truths &amp; One Lie (Category Modifier):</strong> Select <strong>Two Truths &amp; One Lie</strong> alongside any of the 13 factual categories (excludes Anagrams) to pull matching 3-option rounds where you win by spotting the <strong>LIE</strong>. Typed input stays strictly for Anagrams.</li>
+                    <li><strong>Question Style (Two Truths &amp; One Lie):</strong> Choose <strong>Standard</strong> (default), <strong>Mix in Two Truths &amp; One Lie</strong>, or <strong>Two Truths &amp; One Lie Only</strong> right below Difficulty on every Solo, Versus, and Rematch setup screen. Spot the <strong>LIE</strong> rounds pull strictly from your selected factual categories (all 13 if none/all selected, skipping Anagrams) and are saved in Quick Start presets.</li>
                     <li><strong>Retakeable Vibe Quiz:</strong> Launch from the full-width Dashboard button or <strong>Options</strong> anytime for a fresh rotating mix of casual questions that recommends your <strong>Mode + Categories</strong> (you choose your own difficulty unless the mode uses a fixed progression). Includes one-tap <strong>Share Results</strong>.</li>
-                    <li><strong>Personality Quiz Mode (20 Quizzes):</strong> Browse 20 witty BuzzFeed-style quizzes (20 questions each, including <em>Which Koala Krew Member Are You?</em>) directly from the Dashboard. Pure fun with zero timers, scores, or leaderboard impact, plus one-tap <strong>Share Results</strong>.</li>
-                    <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of 8 locally saved Koala Krew avatars inside <strong>Profile</strong> (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), enjoy the animated main menu background, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their avatar and name before revealing scores.</li>
+                    <li><strong>Personality Quiz Mode (50 Quizzes):</strong> Browse 50 witty BuzzFeed-style quizzes (20 questions each, including <em>Which Koala Krew Member Are You?</em>) directly from the Dashboard. Every result reveals <strong>one concrete named match</strong> (and rotates cleanly to a fresh matching name on retakes!). Pure fun with zero timers, scores, or leaderboard impact, plus one-tap <strong>Share Results</strong>.</li>
+                    <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of <strong>13 locally saved Koala Krew avatars</strong> inside <strong>Profile</strong> (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter, Axolotl Knight, Skater Shiba, Capybara DJ, Arcade Cat, and Knight Crest). Avatars appear next to player names on <strong>Results / Final Standings</strong>, <strong>Quick Draw</strong> recaps, and the <strong>Global Leaderboard</strong>, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their actual avatar badge before revealing scores.</li>
                     <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Save up to <strong>5 Quick Start setups per mode</strong> inline (zero pop-ups). <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
                     <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
@@ -4122,8 +4244,7 @@
             { value: 'sports', label: 'Sports' },
             { value: 'dmv_ca', label: 'CA DMV Permit Test' },
             { value: 'anagrams', label: 'Anagrams' },
-            { value: 'hood_trivia', label: 'Hood Trivia' },
-            { value: 'two_truths_one_lie', label: 'Two Truths & One Lie (Modifier)' }
+            { value: 'hood_trivia', label: 'Hood Trivia' }
         ];
 
         // Shared State
@@ -4131,6 +4252,16 @@
         let currentCategory = 'all';
         let currentCategories = ['all'];
         let currentDifficulty = 'easy';
+        let currentQuestionStyle = 'standard';
+        function normalizeQuestionStyle(val) {
+            if (val === 'mix_ttol' || val === 'only_ttol') return val;
+            return 'standard';
+        }
+        function formatQuestionStyleLabel(val) {
+            if (val === 'only_ttol') return 'Two Truths & One Lie Only';
+            if (val === 'mix_ttol') return 'Mix in Two Truths & One Lie';
+            return 'Standard';
+        }
         let categorySource = 'all';
         let awaitingAnswer = true;
 
@@ -5184,10 +5315,11 @@
             return ['all'];
         }
 
-        function getCategoriesCacheKey(catsOrKey) {
+        function getCategoriesCacheKey(catsOrKey, qStyle) {
             const norm = normalizeCategoriesArray(catsOrKey);
-            if (norm.includes('all')) return 'all';
-            return [...norm].sort().join(',');
+            const effStyle = normalizeQuestionStyle(qStyle || currentQuestionStyle);
+            const catPart = norm.includes('all') ? 'all' : [...norm].sort().join(',');
+            return `${catPart}__${effStyle}`;
         }
 
         function formatCategorySummary(catsOrKey, maxVisible = 3) {
@@ -6434,7 +6566,7 @@
                 const forfeitedHtml = r.forfeited ? ' <span class="forfeited-badge">Forfeited • No longer playing</span>' : '';
                 tr.innerHTML = `
                     <td><strong>#${currentRank}</strong></td>
-                    <td>${r.name || 'Player'}${winnerSet && winnerSet.has(r.id) ? ' 🏆' : ''}${forfeitedHtml}</td>
+                    <td><span class="inline-name-with-avatar">${typeof window.makeAvatarImgHtml === 'function' ? window.makeAvatarImgHtml(r.avatarId, r.name || 'Player', 24, 'trophy') : ''}<span>${r.name || 'Player'}${winnerSet && winnerSet.has(r.id) ? ' 🏆' : ''}${forfeitedHtml}</span></span></td>
                     <td><strong>${r.score || 0}</strong></td>
                     <td>${r.maxStreak || 0}</td>
                     <td>${accStr}</td>
@@ -6801,6 +6933,7 @@
                 joinedRoom = await window.joinOnlineVersusRoom(code, {
                     id: vsMyPlayerId,
                     name: playerDisplayName,
+                    avatarId: (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala'),
                     totalScore: 0,
                     roundScore: 0,
                     arcadePoints: 0,
@@ -6874,14 +7007,7 @@
             vsConnLocalBtn.classList.add('selected');
             vsConnOnlineBtn.classList.remove('selected');
             const qdTypeBtnLocal = document.getElementById('vs-type-quickdraw');
-            if (qdTypeBtnLocal) qdTypeBtnLocal.classList.add('hidden');
-            if (vsSubMode === 'versus_quickdraw') {
-                vsSubMode = 'versus_survival';
-                vsTypeSurvivalBtn.classList.add('selected');
-                if (qdTypeBtnLocal) qdTypeBtnLocal.classList.remove('selected');
-                const qdWrap = document.getElementById('vs-quickdraw-settings-wrapper');
-                if (qdWrap) { qdWrap.classList.add('hidden'); qdWrap.style.display = 'none'; }
-            }
+            if (qdTypeBtnLocal) qdTypeBtnLocal.classList.remove('hidden');
             document.getElementById('vs-local-names-box').classList.remove('hidden');
             document.getElementById('vs-online-box').classList.add('hidden');
             document.getElementById('vs-match-settings-wrapper').classList.remove('hidden');
@@ -7006,6 +7132,7 @@
                     [vsMyPlayerId]: {
                         id: vsMyPlayerId,
                         name: myName,
+                        avatarId: (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala'),
                         totalScore: 0,
                         roundScore: 0,
                         arcadePoints: 0,
@@ -7198,6 +7325,8 @@
             currentCategories = getSelectedCategoriesFromGroup('category-checkbox-list');
             currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
             currentDifficulty = currentMode === 'survival' ? 'scaling' : difficultySelect.value;
+            const soloStyleEl = document.getElementById('solo-question-style-select');
+            currentQuestionStyle = normalizeQuestionStyle(soloStyleEl ? soloStyleEl.value : 'standard');
             categorySource = getCategorySource(currentCategories);
             configScreen.classList.add('hidden');
             if (currentMode === 'time_crunch') {
@@ -7292,8 +7421,9 @@
 
                 currentCategories = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
                 currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
+                currentQuestionStyle = normalizeQuestionStyle(roomData.questionStyle || 'standard');
                 categorySource = getCategorySource(currentCategories);
-                await ensureCategoryBankLoaded(currentCategories);
+                await ensureCategoryBankLoaded(currentCategories, currentQuestionStyle);
                 if (roomData.subMode === 'versus_quickdraw') {
                     applyQuickDrawRoomState(roomData);
                     return;
@@ -7311,6 +7441,8 @@
             currentDifficulty = (vsSubMode === 'versus_survival')
                 ? 'all'
                 : document.getElementById('vs-difficulty-select').value;
+            const vsStyleEl = document.getElementById('vs-question-style-select');
+            currentQuestionStyle = normalizeQuestionStyle(vsStyleEl ? vsStyleEl.value : 'standard');
             vsTargetScore = Number(document.getElementById('vs-target-score-select').value) || 100;
             categorySource = getCategorySource(currentCategories);
 
@@ -7324,6 +7456,12 @@
                 }
                 vsMyPlayerIndex = 0;
                 versusConfigScreen.classList.add('hidden');
+                if (vsSubMode === 'versus_quickdraw') {
+                    const qdRounds = Math.max(1, Math.min(10, Number(document.getElementById('vs-qd-rounds-select')?.value || 3)));
+                    const qdQCount = Math.max(3, Math.min(20, Number(document.getElementById('vs-qd-qcount-select')?.value || 10)));
+                    await window.initLocalQuickDrawMatch(playerNames, currentCategories, currentDifficulty, qdRounds, qdQCount, currentQuestionStyle);
+                    return;
+                }
                 await initLocalVersusMatch(playerNames);
             } else {
                 const myNameInput = document.getElementById('vs-online-my-name');
@@ -7355,6 +7493,7 @@
                         category: currentCategory,
                         categories: currentCategories,
                         difficulty: currentDifficulty,
+                        questionStyle: currentQuestionStyle,
                         targetScore: vsTargetScore,
                         currentRound: 1,
                         roundWinnerId: null,
@@ -7367,6 +7506,7 @@
                             [vsMyPlayerId]: {
                                 id: vsMyPlayerId,
                                 name: myName,
+                                avatarId: (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala'),
                                 totalScore: 0,
                                 roundScore: 0,
                                 arcadePoints: 0,
@@ -7682,12 +7822,13 @@
         }
 
 
-        async function ensureCategoryBankLoaded(catKeyOrArr) {
-            const cacheKey = getCategoriesCacheKey(catKeyOrArr);
+        async function ensureCategoryBankLoaded(catKeyOrArr, qStyle) {
+            const effStyle = normalizeQuestionStyle(qStyle || currentQuestionStyle);
+            const cacheKey = getCategoriesCacheKey(catKeyOrArr, effStyle);
             if (bankLoadedForCategory === cacheKey && (activeQuestionPool.length > 0 || customPools.easy.length > 0 || customPools.medium.length > 0 || customPools.hard.length > 0)) {
                 return true;
             }
-            const loaded = await loadCategoryBank(catKeyOrArr);
+            const loaded = await loadCategoryBank(catKeyOrArr, effStyle);
             if (!loaded) return false;
             bankLoadedForCategory = cacheKey;
             if (loaded.type === 'custom') {
@@ -7706,38 +7847,80 @@
         }
 
 
-        async function loadCategoryBank(catKeyOrArr) {
+        async function fetchTwoTruthsBuckets(selectedArr) {
+            try {
+                const resp = await fetch('./two_truths_one_lie_questions.json');
+                if (!resp.ok) return null;
+                const ttData = await resp.json();
+                const cleanCats = selectedArr.filter(ck => ck !== 'two_truths_one_lie' && ck !== 'all' && ck !== 'anagrams');
+                const targetCats = cleanCats.length ? cleanCats.filter(ck => ttData[ck]) : Object.keys(ttData);
+                const easy = [], medium = [], hard = [];
+                targetCats.forEach(ck => {
+                    const catTitle = (CUSTOM_CATEGORIES[ck] && CUSTOM_CATEGORIES[ck].title) ? CUSTOM_CATEGORIES[ck].title : ck.replace(/_/g, ' ');
+                    const bucket = ttData[ck];
+                    if (!bucket) return;
+                    (bucket.easy || []).forEach(q => easy.push({ ...q, difficulty: 'easy', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
+                    (bucket.medium || []).forEach(q => medium.push({ ...q, difficulty: 'medium', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
+                    (bucket.hard || []).forEach(q => hard.push({ ...q, difficulty: 'hard', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
+                });
+                if (!easy.length && !medium.length && !hard.length) return null;
+                return {
+                    easy: window.shuffleArray(easy),
+                    medium: window.shuffleArray(medium),
+                    hard: window.shuffleArray(hard)
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function mixTwoTruthsIntoBank(normalBank, ttBuckets) {
+            if (!ttBuckets) return normalBank;
+            if (normalBank.type === 'custom') {
+                const mixArr = (norm, extra) => {
+                    if (!extra || !extra.length) return norm;
+                    const cap = Math.max(1, Math.round(norm.length * 0.25));
+                    return window.shuffleArray([...norm, ...extra.slice(0, cap)]);
+                };
+                return {
+                    type: 'custom',
+                    easy: mixArr(normalBank.easy || [], ttBuckets.easy),
+                    medium: mixArr(normalBank.medium || [], ttBuckets.medium),
+                    hard: mixArr(normalBank.hard || [], ttBuckets.hard)
+                };
+            }
+            const combinedTt = window.shuffleArray([
+                ...ttBuckets.easy,
+                ...ttBuckets.medium,
+                ...ttBuckets.hard
+            ]);
+            const normList = normalBank.list || [];
+            const cap = Math.max(2, Math.round(normList.length * 0.25));
+            return {
+                type: 'flat',
+                list: window.shuffleArray([...normList, ...combinedTt.slice(0, cap)])
+            };
+        }
+
+        async function loadCategoryBank(catKeyOrArr, qStyle) {
             const selectedArr = normalizeCategoriesArray(catKeyOrArr);
+            const effStyle = normalizeQuestionStyle(qStyle || currentQuestionStyle);
             const allKeys = Object.keys(CUSTOM_CATEGORIES);
 
-            // Two Truths & One Lie modifier: ONLY pulls rounds matching the other selected categories
-            if (selectedArr.includes('two_truths_one_lie')) {
-                try {
-                    const resp = await fetch('./two_truths_one_lie_questions.json');
-                    if (resp.ok) {
-                        const ttData = await resp.json();
-                        const otherCats = selectedArr.filter(ck => ck !== 'two_truths_one_lie' && ck !== 'all' && ck !== 'anagrams');
-                        const targetCats = otherCats.length ? otherCats.filter(ck => ttData[ck]) : Object.keys(ttData);
-                        const easy = [], medium = [], hard = [];
-                        targetCats.forEach(ck => {
-                            const catTitle = (CUSTOM_CATEGORIES[ck] && CUSTOM_CATEGORIES[ck].title) ? CUSTOM_CATEGORIES[ck].title : ck.replace(/_/g, ' ');
-                            const bucket = ttData[ck];
-                            if (!bucket) return;
-                            (bucket.easy || []).forEach(q => easy.push({ ...q, difficulty: 'easy', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
-                            (bucket.medium || []).forEach(q => medium.push({ ...q, difficulty: 'medium', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
-                            (bucket.hard || []).forEach(q => hard.push({ ...q, difficulty: 'hard', categoryTitle: `2 Truths & 1 Lie • ${catTitle}` }));
-                        });
-                        if (easy.length || medium.length || hard.length) {
-                            return {
-                                type: 'custom',
-                                easy: window.shuffleArray(easy),
-                                medium: window.shuffleArray(medium),
-                                hard: window.shuffleArray(hard)
-                            };
-                        }
-                    }
-                } catch (e) {}
+            // Option B: Two Truths & One Lie Only (strictly from selected factual categories, skipping anagrams)
+            if (effStyle === 'only_ttol' || selectedArr.includes('two_truths_one_lie')) {
+                const tt = await fetchTwoTruthsBuckets(selectedArr);
+                if (tt) {
+                    return {
+                        type: 'custom',
+                        easy: tt.easy,
+                        medium: tt.medium,
+                        hard: tt.hard
+                    };
+                }
             }
+
+            const baseLoader = async () => {
 
             if (selectedArr.includes('all')) {
                 const results = await Promise.all(allKeys.map(async (ck) => {
@@ -7792,6 +7975,13 @@
             }
 
             return getEmergencyFallbackBank('all');
+            };
+            const normalBank = await baseLoader();
+            if (effStyle === 'mix_ttol') {
+                const tt = await fetchTwoTruthsBuckets(selectedArr);
+                return mixTwoTruthsIntoBank(normalBank, tt);
+            }
+            return normalBank;
         }
 
 
@@ -9269,6 +9459,7 @@
             const standingsRows = playersArr.map(p => ({
                 id: p.id,
                 name: p.name || 'Player',
+                avatarId: p.avatarId || null,
                 score: isArcade ? (p.arcadePoints || 0) : (p.totalScore || 0),
                 maxStreak: p.maxStreak || 0,
                 correct: p.correctAnswers || 0,
@@ -9325,8 +9516,17 @@
             const randomizedNames = window.shuffleArray([...playerNames]);
 
 
-            vsPlayers = randomizedNames.map(name => ({
+            const localPool = ['raccoon', 'turtle', 'fox', 'red_panda', 'barn_owl', 'sea_otter', 'axolotl', 'shiba', 'capybara', 'arcade_cat', 'knight_crest', 'trophy'];
+            const myLocalAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala');
+            const origAvByName = {};
+            playerNames.forEach((n, idx) => {
+                if (!(n in origAvByName)) {
+                    origAvByName[n] = idx === 0 ? myLocalAv : localPool[(idx - 1) % localPool.length];
+                }
+            });
+            vsPlayers = randomizedNames.map((name, rIdx) => ({
                 name,
+                avatarId: origAvByName[name] || localPool[rIdx % localPool.length],
                 score: 0,
                 roundScore: 0,
                 lives: startLives,
@@ -10074,7 +10274,10 @@
                 ? `🤝 Match Tie: ${tiedNames}!`
                 : `🏆 ${winner.name} Wins the Match!`;
             if (typeof window.showWinnerCelebration === 'function') {
-                window.showWinnerCelebration((vsIsTie && vsWinnerIndices.length > 1) ? tiedNames : winner.name, null);
+                const winAvSrc = (typeof window.getAvatarSrcById === 'function' && winner && winner.avatarId)
+                    ? window.getAvatarSrcById(winner.avatarId, 'trophy')
+                    : null;
+                window.showWinnerCelebration((vsIsTie && vsWinnerIndices.length > 1) ? tiedNames : winner.name, winAvSrc);
             }
             const lpsBannerLocal = document.getElementById('last-player-standing-banner');
             if (lpsBannerLocal) {
@@ -10097,6 +10300,7 @@
             const standingsRows = vsPlayers.map((p, idx) => ({
                 id: idx,
                 name: p.name || `Player ${idx + 1}`,
+                avatarId: p.avatarId || null,
                 score: p.score || 0,
                 maxStreak: p.maxStreak || 0,
                 correct: p.correctAnswers || 0,
@@ -10814,7 +11018,9 @@
                 const row = document.createElement('div');
                 row.style.cssText = 'display: flex; justify-content: space-between; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.88rem;';
                 if (i === 0) row.style.borderColor = 'var(--accent-gold)';
-                row.innerHTML = `<span><strong>${i + 1}. ${s.name}</strong> (${s.correctCount} correct)</span><span style="font-family: monospace; color: var(--accent-gold);">${formatQdMs(s.totalMs)} <small style="color:#94a3b8;">(${formatQdMs(s.rawMs)} + ${formatQdMs(s.penaltyMs)} pen)</small></span>`;
+                const qdAvId = room.playersMap?.[s.playerId]?.avatarId || null;
+                const qdAvHtml = typeof window.makeAvatarImgHtml === 'function' ? window.makeAvatarImgHtml(qdAvId, s.name, 22, 'koala') : '';
+                row.innerHTML = `<span class="inline-name-with-avatar">${qdAvHtml}<span><strong>${i + 1}. ${s.name}</strong> (${s.correctCount} correct)</span></span><span style="font-family: monospace; color: var(--accent-gold);">${formatQdMs(s.totalMs)} <small style="color:#94a3b8;">(${formatQdMs(s.rawMs)} + ${formatQdMs(s.penaltyMs)} pen)</small></span>`;
                 stEl.appendChild(row);
             });
 
@@ -10892,7 +11098,11 @@
                 ? `🏆 ${standings[0].name} Wins Quick Draw!`
                 : 'Quick Draw Complete';
             if (standings[0] && typeof window.showWinnerCelebration === 'function') {
-                window.showWinnerCelebration(standings[0].name, standings[0].playerId === vsMyPlayerId ? null : './assets/avatar-trophy.webp');
+                const winP = room.playersMap?.[standings[0].playerId];
+                const winAv = (typeof window.getAvatarSrcById === 'function')
+                    ? window.getAvatarSrcById(winP?.avatarId || (standings[0].playerId === vsMyPlayerId ? window.getMyAvatarId() : 'trophy'), 'trophy')
+                    : './assets/avatar-trophy.webp';
+                window.showWinnerCelebration(standings[0].name, winAv);
             }
             const listEl = document.getElementById('qd-final-standings');
             listEl.innerHTML = '';
@@ -10903,7 +11113,7 @@
                 const adjLabel = row.challengeAdjMs === 0 ? '0.00s' : (row.challengeAdjMs > 0 ? `+${formatQdMs(row.challengeAdjMs)}` : formatQdMs(row.challengeAdjMs));
                 card.innerHTML = `
                     <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; margin-bottom:0.3rem;">
-                        <span style="color:${i === 0 ? 'var(--accent-gold)' : '#f8fafc'};">${i + 1}. ${row.name}</span>
+                        <span class="inline-name-with-avatar" style="color:${i === 0 ? 'var(--accent-gold)' : '#f8fafc'};">${typeof window.makeAvatarImgHtml === 'function' ? window.makeAvatarImgHtml(room.playersMap?.[row.playerId]?.avatarId, row.name, 26, 'trophy') : ''}<span>${i + 1}. ${row.name}</span></span>
                         <span style="font-family:monospace; color:var(--accent-green); font-size:1.05rem;">${formatQdMs(row.finalTotalMs)}</span>
                     </div>
                     <div style="font-size:0.8rem; color:#94a3b8; line-height:1.45;">
@@ -11556,8 +11766,32 @@
             { id: 'fox', label: 'Fox', src: './assets/avatar-fox.webp' },
             { id: 'red_panda', label: 'Red Panda', src: './assets/avatar-red-panda.webp' },
             { id: 'barn_owl', label: 'Barn Owl', src: './assets/avatar-barn-owl.webp' },
-            { id: 'sea_otter', label: 'Sea Otter', src: './assets/avatar-sea-otter.webp' }
+            { id: 'sea_otter', label: 'Sea Otter', src: './assets/avatar-sea-otter.webp' },
+            { id: 'axolotl', label: 'Axolotl Knight', src: './assets/avatar-axolotl.webp' },
+            { id: 'shiba', label: 'Skater Shiba', src: './assets/avatar-shiba.webp' },
+            { id: 'capybara', label: 'Capybara DJ', src: './assets/avatar-capybara.webp' },
+            { id: 'arcade_cat', label: 'Arcade Cat', src: './assets/avatar-arcade-cat.webp' },
+            { id: 'knight_crest', label: 'Knight Crest', src: './assets/avatar-knight-crest.webp' }
         ];
+        window.KOALA_AVATARS = KOALA_AVATARS;
+        window.getMyAvatarId = function() {
+            try {
+                const v = localStorage.getItem(KOALA_AVATAR_STORAGE_KEY);
+                if (v && KOALA_AVATARS.some(a => a.id === v)) return v;
+            } catch (e) {}
+            return 'koala';
+        };
+        window.getAvatarSrcById = function(id, fallbackId = 'koala') {
+            const match = id ? KOALA_AVATARS.find(a => a.id === id) : null;
+            if (match) return match.src;
+            const fb = KOALA_AVATARS.find(a => a.id === fallbackId) || KOALA_AVATARS[0];
+            return fb ? fb.src : './assets/avatar-koala.webp';
+        };
+        window.makeAvatarImgHtml = function(id, altText = 'Player avatar', sizePx = 24, fallbackId = 'koala') {
+            const src = window.getAvatarSrcById(id, fallbackId);
+            const safeAlt = String(altText || 'Player avatar').replace(/"/g, '&quot;');
+            return `<img src="${src}" alt="${safeAlt}" class="inline-avatar-badge" style="width:${sizePx}px;height:${sizePx}px;min-width:${sizePx}px;" loading="lazy" decoding="async">`;
+        };
 
         (function initKoalaKrewUI() {
             // Avatar picker & header badge
@@ -12764,13 +12998,16 @@
             const cats = (typeof currentCategories !== 'undefined' && Array.isArray(currentCategories) && currentCategories.length)
                 ? currentCategories.slice() : ['all'];
             const diff = (typeof currentDifficulty !== 'undefined' && currentDifficulty) ? currentDifficulty : 'all';
+            const qStyle = (typeof normalizeQuestionStyle === 'function') ? normalizeQuestionStyle(typeof currentQuestionStyle !== 'undefined' ? currentQuestionStyle : 'standard') : 'standard';
+            const styleLabel = qStyle === 'only_ttol' ? '2 Truths & 1 Lie Only' : (qStyle === 'mix_ttol' ? 'Mix 2 Truths & 1 Lie' : 'Standard');
             const catLabel = cats.length === 1 ? cats[0].replace(/_/g, ' ') : `${cats.length} cats`;
             return {
                 id: 'qs_' + Date.now(),
                 mode,
                 categories: cats,
                 difficulty: diff,
-                label: `${mode.replace(/_/g, ' ')} • ${catLabel} • ${diff}`
+                questionStyle: qStyle,
+                label: `${mode.replace(/_/g, ' ')} • ${catLabel} • ${diff}${qStyle !== 'standard' ? ' • ' + styleLabel : ''}`
             };
         }
         function saveCurrentQuickStart(btnEl) {
@@ -12835,17 +13072,33 @@
         function applyQsById(id) {
             const item = getFlatQsList().find(x => x.id === id);
             if (!item) return;
+            const restoredStyle = (item.questionStyle === 'mix_ttol' || item.questionStyle === 'only_ttol') ? item.questionStyle : 'standard';
             if (typeof currentMode !== 'undefined') currentMode = item.mode;
-            if (typeof currentCategories !== 'undefined') currentCategories = item.categories.slice();
-            if (typeof currentCategory !== 'undefined') currentCategory = item.categories.length === 1 ? item.categories[0] : 'all';
-            if (typeof currentDifficulty !== 'undefined') currentDifficulty = item.difficulty;
+            if (typeof currentCategories !== 'undefined') currentCategories = (item.categories || ['all']).slice();
+            if (typeof currentCategory !== 'undefined') currentCategory = currentCategories.length === 1 ? currentCategories[0] : 'all';
+            if (typeof currentDifficulty !== 'undefined') currentDifficulty = item.difficulty || 'all';
+            if (typeof currentQuestionStyle !== 'undefined') currentQuestionStyle = restoredStyle;
+            ['solo-question-style-select', 'vs-question-style-select', 'rematch-question-style-select'].forEach(selId => {
+                const el = document.getElementById(selId);
+                if (el) el.value = restoredStyle;
+            });
             if (item.mode.startsWith('versus_')) {
                 const card = document.getElementById('mode-versus-card');
                 if (card) card.click();
                 const selBtn = document.getElementById('select-versus-btn');
                 if (selBtn) selBtn.click();
+                if (item.mode === 'versus_quickdraw') {
+                    const qdBtn = document.getElementById('vs-type-quickdraw');
+                    if (qdBtn) qdBtn.click();
+                } else if (item.mode === 'versus_arcade') {
+                    const aBtn = document.getElementById('vs-type-arcade');
+                    if (aBtn) aBtn.click();
+                } else {
+                    const sBtn = document.getElementById('vs-type-survival');
+                    if (sBtn) sBtn.click();
+                }
             } else if (item.mode === 'time_crunch') {
-                const btn = document.getElementById('select-time-crunch-btn');
+                const btn = document.getElementById('select-timecrunch-btn');
                 if (btn) btn.click();
             } else if (item.mode === 'arcade') {
                 const btn = document.getElementById('select-arcade-btn');
@@ -12911,7 +13164,7 @@
                         playerOrder: [myId],
                         playersMap: {
                             [myId]: {
-                                id: myId, name: myName, totalScore: 0, roundScore: 0, arcadePoints: 0,
+                                id: myId, name: myName, avatarId: (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala'), totalScore: 0, roundScore: 0, arcadePoints: 0,
                                 roundStreak: 0, maxStreak: 0, cycleStep: 0, pendingBonusChoice: false,
                                 pendingBonusHard: false, questionsAnswered: 0, correctAnswers: 0,
                                 lives: 3, finishedRound: false, forfeited: false,
@@ -13410,14 +13663,28 @@
             });
         }
 
+        const PQ_ROT_KEY = 'dj_trivia_pq_rot_idx';
+        function pickRotatedConcreteName(quizId, resultKey, res) {
+            const pool = [res.title || resultKey, ...(Array.isArray(res.alternates) ? res.alternates : [])].filter(Boolean);
+            let rotMap = {};
+            try { rotMap = JSON.parse(localStorage.getItem(PQ_ROT_KEY) || '{}') || {}; } catch (e) {}
+            const slotKey = `${quizId}__${resultKey}`;
+            const curIdx = Number(rotMap[slotKey] || 0) % Math.max(1, pool.length);
+            const picked = pool[curIdx] || res.title || resultKey;
+            rotMap[slotKey] = (curIdx + 1) % Math.max(1, pool.length);
+            try { localStorage.setItem(PQ_ROT_KEY, JSON.stringify(rotMap)); } catch (e) {}
+            return picked;
+        }
+
         function showPqResult() {
             if (!activeQuiz) return;
             const resKeys = Object.keys(activeQuiz.results || {});
             const winnerKey = resKeys.sort((a, b) => (pqScores[b] || 0) - (pqScores[a] || 0))[0] || resKeys[0];
             const res = activeQuiz.results[winnerKey];
+            const chosenName = pickRotatedConcreteName(activeQuiz.id, winnerKey, res);
             document.getElementById('pq-res-quiz-name').textContent = activeQuiz.title;
             document.getElementById('pq-res-emoji').textContent = res.emoji || '🎉';
-            document.getElementById('pq-res-title').textContent = res.title || winnerKey;
+            document.getElementById('pq-res-title').textContent = chosenName;
             document.getElementById('pq-res-blurb').textContent = res.blurb || '';
             const traitsEl = document.getElementById('pq-res-traits');
             if (traitsEl) {
@@ -13429,7 +13696,7 @@
                     traitsEl.appendChild(pill);
                 });
             }
-            lastPqShareText = `I took "${activeQuiz.title}" on DJ's Trivia Party and got: ${res.emoji || ''} ${res.title}! ${res.blurb || ''}`;
+            lastPqShareText = `I took "${activeQuiz.title}" on DJ's Trivia Party and got: ${res.emoji || ''} ${chosenName}! ${res.blurb || ''}`;
             showPqView('result');
         }
 
@@ -13441,6 +13708,302 @@
         if (pqShareBtn) pqShareBtn.addEventListener('click', () => {
             window.shareQuizResultText(activeQuiz?.title || "DJ's Trivia Party Quiz", lastPqShareText, pqShareStatus);
         });
+    })();
+    </script>
+
+
+    <script>
+    (function initLocalQuickDrawModule() {
+        let localQd = null;
+        let swRaf = null;
+        let swStartPerf = 0;
+
+        function fmtSec(ms) {
+            return (Math.max(0, ms) / 1000).toFixed(2) + 's';
+        }
+        function stopSw() {
+            if (swRaf) { cancelAnimationFrame(swRaf); swRaf = null; }
+        }
+        function tickSw() {
+            if (!localQd || !localQd.running) return;
+            const el = document.getElementById('qd-stopwatch');
+            if (el) el.textContent = fmtSec(localQd.currentElapsedMs + (performance.now() - swStartPerf));
+            swRaf = requestAnimationFrame(tickSw);
+        }
+        function resumeSw() {
+            if (!localQd) return;
+            localQd.running = true;
+            swStartPerf = performance.now();
+            stopSw();
+            swRaf = requestAnimationFrame(tickSw);
+        }
+        function pauseSw() {
+            if (!localQd || !localQd.running) return;
+            localQd.currentElapsedMs += (performance.now() - swStartPerf);
+            localQd.running = false;
+            stopSw();
+            const el = document.getElementById('qd-stopwatch');
+            if (el) el.textContent = fmtSec(localQd.currentElapsedMs);
+        }
+
+        function hideAllQdPanels() {
+            ['qd-local-handoff-panel', 'qd-preround-panel', 'qd-play-panel', 'qd-waiting-panel', 'qd-recap-panel', 'qd-results-panel'].forEach(id => {
+                document.getElementById(id)?.classList.add('hidden');
+            });
+        }
+
+        function renderLocalQdBar() {
+            const bar = document.getElementById('qd-players-bar');
+            if (!bar || !localQd) return;
+            bar.innerHTML = '';
+            localQd.players.forEach((p, idx) => {
+                const pill = document.createElement('div');
+                pill.style.cssText = 'background:#0f172a;border:1px solid #334155;border-radius:999px;padding:0.28rem 0.68rem;font-size:0.8rem;color:#e2e8f0;font-weight:700;';
+                if (idx === localQd.playerIdx && !localQd.inRecap && !localQd.finished) {
+                    pill.style.borderColor = 'var(--accent-gold)';
+                    pill.style.color = '#fef08a';
+                }
+                const done = localQd.roundResults[idx];
+                pill.textContent = `${p.name}: ${fmtSec(p.totalMs)}${done ? ' ✓' : ''}`;
+                bar.appendChild(pill);
+            });
+        }
+
+        function showHandoff() {
+            if (!localQd) return;
+            hideAllQdPanels();
+            pauseSw();
+            localQd.currentElapsedMs = 0;
+            const sw = document.getElementById('qd-stopwatch');
+            if (sw) sw.textContent = '0.00s';
+            const p = localQd.players[localQd.playerIdx];
+            const meta = document.getElementById('qd-header-meta');
+            if (meta) meta.textContent = `Local Pass & Play • Round ${localQd.round} of ${localQd.totalRounds}`;
+            const title = document.getElementById('qd-local-handoff-title');
+            const desc = document.getElementById('qd-local-handoff-desc');
+            if (title) title.textContent = `Pass to ${p.name}!`;
+            if (desc) desc.textContent = `Round ${localQd.round} of ${localQd.totalRounds} • ${localQd.questionsPerRound} questions. Timer pauses between questions. Wrong answers add +3.0s.`;
+            document.getElementById('qd-local-handoff-panel')?.classList.remove('hidden');
+            renderLocalQdBar();
+        }
+
+        function renderCurrentQuestion() {
+            if (!localQd) return;
+            const qList = localQd.roundQuestions;
+            if (localQd.qIdx >= qList.length) {
+                finishPlayerRound();
+                return;
+            }
+            hideAllQdPanels();
+            const qObj = qList[localQd.qIdx];
+            const playPanel = document.getElementById('qd-play-panel');
+            playPanel?.classList.remove('hidden');
+            const p = localQd.players[localQd.playerIdx];
+            const prog = document.getElementById('qd-progress-label');
+            if (prog) prog.textContent = `${p.name} • Q${localQd.qIdx + 1} of ${qList.length}${qObj.categoryTitle ? ' • ' + qObj.categoryTitle : ''}`;
+            const qText = document.getElementById('qd-question-text');
+            if (qText) qText.textContent = qObj.q || '';
+            const fb = document.getElementById('qd-feedback-text');
+            if (fb) fb.textContent = '';
+            const nextBtn = document.getElementById('qd-next-btn');
+            if (nextBtn) {
+                nextBtn.classList.add('hidden');
+                nextBtn.textContent = (localQd.qIdx + 1 >= qList.length) ? 'Finish My Turn →' : 'Next Question →';
+                nextBtn.onclick = () => {
+                    localQd.qIdx += 1;
+                    renderCurrentQuestion();
+                };
+            }
+            const optsEl = document.getElementById('qd-options-list');
+            if (optsEl) {
+                optsEl.innerHTML = '';
+                const opts = Array.isArray(qObj.options) ? qObj.options : [];
+                opts.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'btn-secondary';
+                    b.style.cssText = 'text-align:left;padding:0.75rem 0.9rem;font-size:0.95rem;min-height:46px;';
+                    b.textContent = opt;
+                    b.addEventListener('click', () => {
+                        pauseSw();
+                        Array.from(optsEl.querySelectorAll('button')).forEach(x => x.disabled = true);
+                        const isRight = String(opt).trim().toLowerCase() === String(qObj.a).trim().toLowerCase();
+                        if (isRight) {
+                            b.style.borderColor = '#22c55e';
+                            b.style.background = 'rgba(34, 197, 94, 0.2)';
+                            b.style.color = '#bbf7d0';
+                            localQd.turnCorrect += 1;
+                            if (fb) { fb.style.color = '#86efac'; fb.textContent = '✓ Correct!'; }
+                        } else {
+                            b.style.borderColor = '#ef4444';
+                            b.style.background = 'rgba(239, 68, 68, 0.2)';
+                            b.style.color = '#fecaca';
+                            localQd.turnPenaltyMs += 3000;
+                            localQd.currentElapsedMs += 3000;
+                            const sw = document.getElementById('qd-stopwatch');
+                            if (sw) sw.textContent = fmtSec(localQd.currentElapsedMs);
+                            if (fb) { fb.style.color = '#fca5a5'; fb.textContent = `✗ +3.0s! Answer: ${qObj.a}`; }
+                            Array.from(optsEl.querySelectorAll('button')).forEach(x => {
+                                if (x.textContent.trim().toLowerCase() === String(qObj.a).trim().toLowerCase()) {
+                                    x.style.borderColor = '#22c55e';
+                                }
+                            });
+                        }
+                        if (nextBtn) nextBtn.classList.remove('hidden');
+                    });
+                    optsEl.appendChild(b);
+                });
+            }
+            resumeSw();
+        }
+
+        function finishPlayerRound() {
+            pauseSw();
+            const p = localQd.players[localQd.playerIdx];
+            p.totalMs += localQd.currentElapsedMs;
+            p.totalCorrect += localQd.turnCorrect;
+            p.totalPenaltyMs += localQd.turnPenaltyMs;
+            localQd.roundResults[localQd.playerIdx] = {
+                name: p.name,
+                avatarId: p.avatarId,
+                ms: localQd.currentElapsedMs,
+                correct: localQd.turnCorrect,
+                penaltyMs: localQd.turnPenaltyMs
+            };
+            if (localQd.playerIdx + 1 < localQd.players.length) {
+                localQd.playerIdx += 1;
+                showHandoff();
+            } else {
+                showRoundRecap();
+            }
+        }
+
+        function showRoundRecap() {
+            localQd.inRecap = true;
+            hideAllQdPanels();
+            renderLocalQdBar();
+            document.getElementById('qd-recap-panel')?.classList.remove('hidden');
+            const title = document.getElementById('qd-recap-title');
+            if (title) title.textContent = `Round ${localQd.round} Complete!`;
+            const stand = document.getElementById('qd-recap-standings');
+            if (stand) {
+                stand.innerHTML = '';
+                const sorted = localQd.roundResults.filter(Boolean).slice().sort((a, b) => a.ms - b.ms || b.correct - a.correct);
+                sorted.forEach((r, idx) => {
+                    const row = document.createElement('div');
+                    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:0.65rem 0.85rem;font-size:0.9rem;';
+                    if (idx === 0) row.style.borderColor = 'var(--accent-gold)';
+                    const av = typeof window.makeAvatarImgHtml === 'function' ? window.makeAvatarImgHtml(r.avatarId, r.name, 22, 'koala') : '';
+                    row.innerHTML = `<span class="inline-name-with-avatar">${av}<span><strong>#${idx + 1} ${r.name}</strong> <small style="color:#94a3b8;">(${r.correct}/${localQd.questionsPerRound} right)</small></span></span><strong style="color:var(--accent-gold);">${fmtSec(r.ms)}</strong>`;
+                    stand.appendChild(row);
+                });
+            }
+            const qBox = document.getElementById('qd-recap-questions');
+            if (qBox) {
+                qBox.innerHTML = '';
+                let btn = document.getElementById('qd-local-next-round-btn');
+                if (!btn) {
+                    btn = document.createElement('button');
+                    btn.id = 'qd-local-next-round-btn';
+                    btn.type = 'button';
+                    btn.className = 'btn-gold';
+                    btn.style.cssText = 'width:100%;padding:0.85rem;margin-top:0.4rem;';
+                    qBox.parentNode.appendChild(btn);
+                }
+                const isLast = localQd.round >= localQd.totalRounds;
+                btn.textContent = isLast ? '🏆 View Final Standings' : `Start Round ${localQd.round + 1} →`;
+                btn.classList.remove('hidden');
+                btn.onclick = async () => {
+                    btn.classList.add('hidden');
+                    if (isLast) {
+                        showFinalStandings();
+                    } else {
+                        localQd.round += 1;
+                        localQd.playerIdx = 0;
+                        localQd.inRecap = false;
+                        localQd.roundResults = [];
+                        localQd.roundQuestions = await buildQdQuestionBatch(localQd.categories, localQd.difficulty, localQd.questionsPerRound);
+                        showHandoff();
+                    }
+                };
+            }
+        }
+
+        function showFinalStandings() {
+            localQd.finished = true;
+            hideAllQdPanels();
+            document.getElementById('qd-results-panel')?.classList.remove('hidden');
+            const sorted = localQd.players.slice().sort((a, b) => a.totalMs - b.totalMs || b.totalCorrect - a.totalCorrect);
+            const winTitle = document.getElementById('qd-final-winner-title');
+            if (winTitle) winTitle.textContent = `🏆 ${sorted[0].name} Wins Quick Draw!`;
+            const stand = document.getElementById('qd-final-standings');
+            if (stand) {
+                stand.innerHTML = '';
+                sorted.forEach((p, idx) => {
+                    const row = document.createElement('div');
+                    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:0.75rem 0.9rem;font-size:0.95rem;';
+                    if (idx === 0) row.style.borderColor = 'var(--accent-gold)';
+                    const av = typeof window.makeAvatarImgHtml === 'function' ? window.makeAvatarImgHtml(p.avatarId, p.name, 26, 'trophy') : '';
+                    row.innerHTML = `<span class="inline-name-with-avatar">${av}<span><strong>#${idx + 1} ${p.name}</strong><br><small style="color:#94a3b8;">${p.totalCorrect} right • +${fmtSec(p.totalPenaltyMs)} pen</small></span></span><strong style="color:var(--accent-gold);font-size:1.05rem;">${fmtSec(p.totalMs)}</strong>`;
+                    stand.appendChild(row);
+                });
+            }
+            if (typeof window.showWinnerCelebration === 'function') {
+                const winAv = (typeof window.getAvatarSrcById === 'function') ? window.getAvatarSrcById(sorted[0].avatarId, 'trophy') : null;
+                window.showWinnerCelebration(sorted[0].name, winAv);
+            }
+        }
+
+        document.getElementById('qd-local-ready-btn')?.addEventListener('click', () => {
+            if (!localQd) return;
+            localQd.qIdx = 0;
+            localQd.currentElapsedMs = 0;
+            localQd.turnCorrect = 0;
+            localQd.turnPenaltyMs = 0;
+            renderCurrentQuestion();
+        });
+
+        document.getElementById('qd-home-btn')?.addEventListener('click', () => {
+            pauseSw();
+            localQd = null;
+        });
+
+        window.initLocalQuickDrawMatch = async function(playerNames, categories, difficulty, totalRounds, qPerRound, qStyle) {
+            if (typeof setModeBackground === 'function') setModeBackground('speed');
+            currentQuestionStyle = normalizeQuestionStyle(qStyle || 'standard');
+            await ensureCategoryBankLoaded(categories, currentQuestionStyle);
+            const roundQuestions = await buildQdQuestionBatch(categories, difficulty, qPerRound);
+            localQd = {
+                players: playerNames.map((n, idx) => {
+                    const pool = ['raccoon', 'turtle', 'fox', 'red_panda', 'barn_owl', 'sea_otter', 'axolotl', 'shiba', 'capybara', 'arcade_cat', 'knight_crest', 'trophy'];
+                    const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala');
+                    return { name: n, avatarId: idx === 0 ? myAv : pool[(idx - 1) % pool.length], totalMs: 0, totalCorrect: 0, totalPenaltyMs: 0 };
+                }),
+                categories: categories.slice(),
+                difficulty: difficulty || 'all',
+                totalRounds: Math.max(1, Number(totalRounds || 3)),
+                questionsPerRound: Math.max(3, Number(qPerRound || 10)),
+                round: 1,
+                playerIdx: 0,
+                qIdx: 0,
+                roundQuestions,
+                roundResults: [],
+                currentElapsedMs: 0,
+                turnCorrect: 0,
+                turnPenaltyMs: 0,
+                running: false,
+                inRecap: false,
+                finished: false
+            };
+            document.getElementById('dashboard')?.classList.add('hidden');
+            document.getElementById('config-screen')?.classList.add('hidden');
+            document.getElementById('versus-config-screen')?.classList.add('hidden');
+            document.getElementById('results-screen')?.classList.add('hidden');
+            document.getElementById('game-container')?.classList.add('hidden');
+            document.getElementById('quickdraw-screen')?.classList.remove('hidden');
+            document.getElementById('home-btn')?.classList.remove('hidden');
+            showHandoff();
+        };
     })();
     </script>
 
