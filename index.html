@@ -1662,6 +1662,204 @@
         .option-btn.spectator-btn:disabled { background-color: #273549; color: #e2e8f0; border-color: #475569; opacity: 0.95; cursor: default; }
         .option-btn.correct { background-color: var(--accent-green) !important; border-color: var(--accent-green); color: white; opacity: 1 !important; }
         .option-btn.wrong { background-color: var(--accent-red) !important; border-color: var(--accent-red); color: white; opacity: 1 !important; }
+        .anagram-input-li { grid-column: 1 / -1; width: 100%; list-style: none; }
+        .anagram-input-wrap { display: flex; flex-direction: column; gap: 0.65rem; width: 100%; grid-column: 1 / -1; }
+        .anagram-text-input { width: 100%; box-sizing: border-box; padding: 0.95rem 1rem; border-radius: 10px; border: 2px solid #475569; background-color: #0f172a; color: #f8fafc; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.04em; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; }
+        .anagram-text-input::placeholder { color: #94a3b8; font-weight: 500; letter-spacing: normal; }
+        .anagram-text-input:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25); }
+        .anagram-text-input:disabled { opacity: 0.9; cursor: default; }
+        .anagram-text-input.correct { border-color: var(--accent-green) !important; background-color: rgba(16, 185, 129, 0.16) !important; color: #d1fae5 !important; }
+        .anagram-text-input.wrong { border-color: var(--accent-red) !important; background-color: rgba(239, 68, 68, 0.16) !important; color: #fee2e2 !important; }
+        .anagram-submit-btn { width: 100%; padding: 0.95rem 1.2rem; border-radius: 10px; border: none; background-color: var(--accent-blue); color: #ffffff; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em; cursor: pointer; transition: transform 0.12s, background-color 0.2s, opacity 0.2s; }
+        .anagram-submit-btn:hover:not(:disabled) { background-color: #2563eb; }
+        .anagram-submit-btn:active:not(:disabled) { transform: scale(0.99); }
+        .anagram-submit-btn:disabled { opacity: 0.55; cursor: default; }
+        .anagram-helper-note { font-size: 0.8rem; color: #94a3b8; text-align: center; }
+        .anagram-answer-reveal { font-size: 0.95rem; font-weight: 700; color: var(--accent-green); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 8px; padding: 0.6rem 0.8rem; text-align: center; }
+        .anagram-compact .anagram-text-input { padding: 0.65rem 0.8rem; font-size: 1rem; }
+        .anagram-compact .anagram-submit-btn { padding: 0.65rem 0.95rem; font-size: 0.95rem; }
+        .anagram-compact .anagram-helper-note { font-size: 0.75rem; }
+        @keyframes anagramShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .anagram-shake { animation: anagramShake 0.28s ease-in-out; }
+        html.large-text-mode .anagram-text-input, html.large-text-mode .anagram-submit-btn { font-size: 1.15rem; }
+
+        /* ==========================================
+           KOALA KREW SPLASH COMIC & AVATAR SYSTEM
+           ========================================== */
+        #koala-splash-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #101d23;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+        #koala-splash-overlay.hidden { display: none !important; }
+        #koala-splash-overlay.fade-out { opacity: 0; pointer-events: none; }
+        .koala-splash-stage {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            flex: 1 1 auto;
+            max-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 2px solid rgba(242, 183, 5, 0.35);
+            background: #0d181e;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+        .koala-splash-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #0d181e;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+        }
+        .koala-splash-frame.active { opacity: 1; }
+        .koala-splash-controls {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+        .koala-splash-dots { display: flex; gap: 0.45rem; align-items: center; }
+        .koala-splash-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #334155;
+            transition: background-color 0.25s, transform 0.25s;
+        }
+        .koala-splash-dot.active { background: var(--accent-gold); transform: scale(1.25); }
+        .koala-splash-btn {
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid #475569;
+            background: rgba(30, 41, 59, 0.9);
+            color: #f8fafc;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .koala-splash-btn.primary {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: #0f172a;
+        }
+        #header-avatar-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+            background: #1c2e35;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .nav-brand { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .koala-avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+        .koala-avatar-btn {
+            padding: 0.2rem;
+            border-radius: 50%;
+            border: 2px solid #334155;
+            background: #1c2e35;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+            overflow: hidden;
+        }
+        .koala-avatar-btn:hover { transform: scale(1.04); border-color: #64748b; }
+        .koala-avatar-btn.selected {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.28);
+        }
+        .koala-avatar-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+        .dashboard-hero-banner {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: linear-gradient(135deg, rgba(28, 46, 53, 0.96), rgba(15, 23, 42, 0.96));
+            border: 1px solid rgba(242, 183, 5, 0.35);
+            border-radius: 12px;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .dashboard-hero-thumb {
+            width: 68px;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: contain;
+            background: #0d181e;
+            border: 1px solid rgba(242, 183, 5, 0.45);
+            flex-shrink: 0;
+        }
+        @media (max-width: 480px) {
+            .dashboard-hero-thumb { width: 56px; height: 99px; }
+        }
+
+        /* ==========================================
+           KOALA KREW MODE BACKGROUNDS (ZERO ZOOM)
+           ========================================== */
+        body.has-mode-bg::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-color: #16262d;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain;
+            opacity: 0.42;
+            pointer-events: none;
+            transition: background-image 0.25s ease, opacity 0.25s ease;
+        }
+        body.bg-mode-arcade::before { background-image: url('./assets/bg-arcade-survival.webp'); }
+        body.bg-mode-speed::before { background-image: url('./assets/bg-speed-modes.webp'); }
+        body.bg-mode-versus::before { background-image: url('./assets/bg-versus.webp'); }
+        body.bg-mode-special::before { background-image: url('./assets/bg-special-3hearts.webp'); }
+        body.bg-mode-watch::before { background-image: url('./assets/bg-watch-opponent.webp'); }
+        @media (max-width: 600px) {
+            body.has-mode-bg::before {
+                background-position: center bottom;
+                opacity: 0.38;
+            }
+        }
+        #wait-watch-section {
+            position: relative;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(242, 183, 5, 0.28);
+            padding: 0.65rem;
+        }
 
 
         #difficulty-indicator { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
@@ -1916,6 +2114,26 @@
     </style>
 </head>
 <body>
+    <!-- KOALA KREW 3-PANEL OPENING COMIC SPLASH -->
+    <div id="koala-splash-overlay" class="hidden" role="dialog" aria-modal="true" aria-label="DJ's Trivia Party Opening Comic">
+        <div class="koala-splash-stage" id="koala-splash-stage">
+            <img src="./assets/splash-1-patio.webp" alt="Game Night Round 1 - Easy, I know everything." class="koala-splash-frame active" data-splash-idx="0" decoding="async">
+            <img src="./assets/splash-2-panic.webp" alt="3 seconds later - Wait, what year?!" class="koala-splash-frame" data-splash-idx="1" decoding="async">
+            <img src="./assets/splash-3-party.webp" alt="DJ's Trivia Party!" class="koala-splash-frame" data-splash-idx="2" decoding="async">
+        </div>
+        <div class="koala-splash-controls">
+            <div class="koala-splash-dots" id="koala-splash-dots" aria-hidden="true">
+                <span class="koala-splash-dot active"></span>
+                <span class="koala-splash-dot"></span>
+                <span class="koala-splash-dot"></span>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="button" id="koala-splash-next-btn" class="koala-splash-btn">Next →</button>
+                <button type="button" id="koala-splash-skip-btn" class="koala-splash-btn primary">Let's Play!</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QQ7J48G"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1923,7 +2141,7 @@
 
 
     <header>
-        <div class="nav-brand">DJ's Trivia Party</div>
+        <div class="nav-brand"><img id="header-avatar-badge" src="./assets/avatar-koala.webp" alt="Your Koala Krew avatar" title="Change avatar in Options"><span>DJ's Trivia Party</span></div>
         <div class="nav-controls">
             <span id="streak-counter" class="hidden">🔥 Streak: 0</span>
             <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
@@ -1940,8 +2158,13 @@
     <main>
         <!-- DASHBOARD -->
         <section id="dashboard" class="card">
-            <h1>Select Game Mode</h1>
-            <p style="margin-top: 0.5rem; color: #cbd5e1;">Choose solo play or go head-to-head in Versus Mode.</p>
+            <div class="dashboard-hero-banner">
+                <img src="./assets/bg-home-hero.webp" alt="DJ's Trivia Party Koala Krew crew on stage" class="dashboard-hero-thumb" loading="lazy" decoding="async">
+                <div style="min-width: 0;">
+                    <h1 style="margin: 0; font-size: 1.45rem; line-height: 1.2;">Select Game Mode</h1>
+                    <p style="margin: 0.35rem 0 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.4;">Choose solo play or go head-to-head in Versus Mode with the Koala Krew.</p>
+                </div>
+            </div>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
                     <h3>Endless Arcade</h3>
@@ -3024,6 +3247,16 @@
                 </div>
             </div>
 
+            <div id="options-avatar-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <span style="font-weight: 700; color: #f8fafc;">Koala Krew Avatar</span>
+                    <span id="options-avatar-label" style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700;">Koala</span>
+                </div>
+                <p style="font-size: 0.78rem; color: #94a3b8; margin: 0 0 0.45rem; line-height: 1.35;">Saved locally on this device and shown in the top bar.</p>
+                <div id="koala-avatar-grid" class="koala-avatar-grid" role="radiogroup" aria-label="Choose your Koala Krew avatar"></div>
+                <button type="button" id="replay-splash-btn" class="btn-secondary" style="width: 100%; margin-top: 0.75rem; font-size: 0.86rem;">🎬 Replay Opening Comic Intro</button>
+            </div>
+
             <div id="options-guide-section" style="background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 1.25rem;">
                 <div style="font-weight: 700; color: #f8fafc; margin-bottom: 0.35rem;">Game Guide</div>
                 <button type="button" id="open-game-guide-btn" style="width: 100%; background-color: var(--accent-purple); margin-bottom: 0.35rem;">📖 Open Game Guide</button>
@@ -3145,11 +3378,15 @@
                 <p style="margin: 0 0 0.45rem; color: #cbd5e1; font-size: 0.86rem; line-height: 1.45;">
                     <strong>14 Categories:</strong> All Categories (Randomized Mix), Culinary Master, Medical Pro, Video Games: Old School, Video Games: New School, Science &amp; Technology, History &amp; Geography, Society &amp; Culture, Arts &amp; Literature, Film &amp; TV, General Knowledge, Sports, <strong>CA DMV Permit Test</strong>, and <strong>Anagrams</strong>.
                 </p>
+                <p style="margin: 0 0 0.55rem; color: #fde68a; font-size: 0.84rem; line-height: 1.45;">
+                    <strong>🔤 Anagrams (Typed Input):</strong> Across every mode (including Time Crunch, Quick Draw, Local/Online Versus, Special Mode, and Watch Opponent), anagram questions are now <strong>typed out</strong> in a text box instead of multiple choice. Press <strong>Enter</strong> or tap <strong>Submit</strong>. Matching is case-insensitive and ignores extra spaces (and missing punctuation).
+                </p>
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.85rem; line-height: 1.45;">
                     <li><strong>Alerts &amp; Notification Sound:</strong> Opt-in browser alerts showing high-level status only (no scores, streaks, or question numbers).</li>
                     <li><strong>Per-Type Alert Toggles:</strong> Individually enable Nudges, Next round started, Reward turn, and Rematch invites.</li>
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
+                    <li><strong>Koala Krew Intro Comic, Avatars &amp; Mode Art:</strong> Opening 3-panel comic splash (<em>patio → panic → party</em>) holds ~2.4s per panel with tap-to-advance/skip and can be replayed anytime in <strong>Options</strong>. Pick any of 8 locally saved Koala Krew avatars (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), plus custom full-frame mode backgrounds for Solo Arcade &amp; Survival, Quick Draw &amp; Time Crunch, Local/Online Versus, Special Mode (3 Hearts), and Watch Opponent.</li>
                     <li><strong>Recent Opponents &amp; Clear My Local Data:</strong> Locally stored quick-invite list and two-step inline data reset.</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
                     <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
@@ -3864,6 +4101,113 @@
             waitIdx = 0;
         }
 
+        // ==========================================
+        // ANAGRAM TYPED-INPUT HELPERS (ALL MODES)
+        // ==========================================
+        function isAnagramQuestion(qObj) {
+            if (!qObj || typeof qObj !== 'object') return false;
+            if (qObj.isAnagram === true) return true;
+            const cat = String(qObj.category || qObj.categoryKey || qObj.sourceCategory || '').trim().toLowerCase();
+            const catTitle = String(qObj.categoryTitle || '').trim().toLowerCase();
+            if (cat === 'anagrams' || cat === 'anagram' || catTitle === 'anagrams' || catTitle === 'anagram') {
+                return true;
+            }
+            const qText = String(qObj.q || '').trim();
+            if (/^unscramble\s+(this|the)\s+(word|phrase|letters)\s*:/i.test(qText)) {
+                return true;
+            }
+            return false;
+        }
+
+        function normalizeAnagramAnswer(value) {
+            return String(value || '')
+                .toLowerCase()
+                .replace(/[-–—]+/g, ' ')
+                .replace(/[^\p{L}\p{N}\s]+/gu, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function isAnagramAnswerMatch(submitted, correctAnswer) {
+            const normSub = normalizeAnagramAnswer(submitted);
+            const normCorrect = normalizeAnagramAnswer(correctAnswer);
+            if (!normSub || !normCorrect) return false;
+            return normSub === normCorrect;
+        }
+
+        function buildAnagramInputControl(correctAnswer, opts = {}) {
+            const compact = Boolean(opts.compact);
+            const disabled = Boolean(opts.disabled);
+            const onSubmit = typeof opts.onSubmit === 'function' ? opts.onSubmit : null;
+
+            const wrap = document.createElement('form');
+            wrap.className = compact ? 'anagram-input-wrap anagram-compact' : 'anagram-input-wrap';
+            wrap.dataset.anagram = 'true';
+            wrap.setAttribute('autocomplete', 'off');
+            wrap.setAttribute('novalidate', 'novalidate');
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'anagram-text-input';
+            input.placeholder = 'Type the unscrambled word...';
+            input.setAttribute('autocomplete', 'off');
+            input.setAttribute('autocorrect', 'off');
+            input.setAttribute('autocapitalize', 'characters');
+            input.setAttribute('spellcheck', 'false');
+            input.setAttribute('enterkeyhint', 'send');
+            input.setAttribute('aria-label', 'Type the unscrambled word');
+            input.disabled = disabled;
+
+            const btn = document.createElement('button');
+            btn.type = 'submit';
+            btn.className = 'anagram-submit-btn';
+            btn.dataset.anagramSubmit = 'true';
+            btn.textContent = 'Submit';
+            btn.disabled = disabled;
+
+            const helper = document.createElement('div');
+            helper.className = 'anagram-helper-note';
+            helper.textContent = 'Case-insensitive • Press Enter or tap Submit';
+
+            const reveal = document.createElement('div');
+            reveal.className = 'anagram-answer-reveal hidden';
+
+            wrap.appendChild(input);
+            wrap.appendChild(btn);
+            wrap.appendChild(helper);
+            wrap.appendChild(reveal);
+
+            let locked = disabled;
+            const setResultState = (isCorrect, answerText) => {
+                locked = true;
+                input.disabled = true;
+                btn.disabled = true;
+                input.classList.remove('correct', 'wrong');
+                input.classList.add(isCorrect ? 'correct' : 'wrong');
+                if (!isCorrect && answerText) {
+                    reveal.textContent = `Correct word: ${answerText}`;
+                    reveal.classList.remove('hidden');
+                }
+            };
+
+            wrap.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (locked) return;
+                const raw = input.value;
+                if (!normalizeAnagramAnswer(raw)) {
+                    input.focus();
+                    input.classList.add('anagram-shake');
+                    setTimeout(() => input.classList.remove('anagram-shake'), 320);
+                    return;
+                }
+                if (onSubmit) {
+                    onSubmit(raw, { input, button: btn, reveal, wrap, setResultState });
+                }
+            });
+
+            return { wrap, input, button: btn, reveal, setResultState };
+        }
+
         // Pure helpers for Watch Opponent (zero Firestore writes, zero opponent pick/score leaks)
         function getActiveUnfinishedOpponents(roomData, myId) {
             if (!roomData || !roomData.playersMap) return [];
@@ -3909,31 +4253,41 @@
                 const idx = typeof opp.qdActiveQIndex === 'number' ? opp.qdActiveQIndex : -1;
                 if (idx < 0 || idx >= questions.length) return null;
                 const qObj = questions[idx];
-                if (!qObj || !qObj.q || !Array.isArray(qObj.options)) return null;
+                const qIsAnagram = isAnagramQuestion(qObj);
+                if (!qObj || !qObj.q || (!qIsAnagram && !Array.isArray(qObj.options))) return null;
                 return {
                     q: String(qObj.q),
-                    options: qObj.options.map(String),
+                    options: Array.isArray(qObj.options) ? qObj.options.map(String) : [],
                     a: String(qObj.a || ''),
                     category: qObj.category ? String(qObj.category) : '',
+                    isAnagram: qIsAnagram,
                     progressLabel: `Q${idx + 1} of ${questions.length}`
                 };
             }
             const aq = opp.activeQuestion;
-            if (!aq || !aq.q || !Array.isArray(aq.options)) return null;
+            const aqIsAnagram = isAnagramQuestion(aq);
+            if (!aq || !aq.q || (!aqIsAnagram && !Array.isArray(aq.options))) return null;
             return {
                 q: String(aq.q),
-                options: aq.options.map(String),
+                options: Array.isArray(aq.options) ? aq.options.map(String) : [],
                 a: String(aq.a || ''),
                 category: aq.category ? String(aq.category) : '',
+                isAnagram: aqIsAnagram,
                 progressLabel: ''
             };
         }
 
-        function checkLocalSpectatorGuess(chosen, correctAnswer) {
-            const isCorrect = String(chosen || '') === String(correctAnswer || '');
+        function checkLocalSpectatorGuess(chosen, correctAnswer, isAnagram = false) {
+            const isCorrect = isAnagram
+                ? isAnagramAnswerMatch(chosen, correctAnswer)
+                : (String(chosen || '') === String(correctAnswer || ''));
             return {
                 correct: isCorrect,
-                message: isCorrect ? '✓ Nice guess! (Just for fun)' : '✗ Good try! (Just for fun)'
+                message: isCorrect
+                    ? '✓ Nice guess! (Just for fun)'
+                    : (isAnagram && correctAnswer
+                        ? `✗ Good try! Correct word: ${correctAnswer} (Just for fun)`
+                        : '✗ Good try! (Just for fun)')
             };
         }
 
@@ -4002,30 +4356,52 @@
             waitWatchMeta.textContent = metaParts.join(' • ');
             waitWatchQuestion.textContent = qData.q;
 
-            qData.options.forEach(optText => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'option-btn';
-                btn.style.cssText = 'text-align: left; padding: 0.55rem 0.75rem; font-size: 0.88rem;';
-                btn.textContent = optText;
-                btn.addEventListener('click', () => {
-                    if (watchLocalGuessed) return;
-                    watchLocalGuessed = true;
-                    const res = checkLocalSpectatorGuess(optText, qData.a);
-                    waitWatchOptions.querySelectorAll('button').forEach(b => {
-                        b.disabled = true;
-                        if (b.textContent === qData.a) b.classList.add('correct');
-                    });
-                    if (!res.correct) btn.classList.add('wrong');
-                    waitWatchFeedback.style.color = res.correct ? 'var(--accent-green)' : 'var(--accent-red)';
-                    waitWatchFeedback.textContent = res.message;
+            if (isAnagramQuestion(qData)) {
+                const ctrl = buildAnagramInputControl(qData.a, {
+                    compact: true,
+                    disabled: watchLocalGuessed,
+                    onSubmit: (raw, state) => {
+                        if (watchLocalGuessed) return;
+                        watchLocalGuessed = true;
+                        const res = checkLocalSpectatorGuess(raw, qData.a, true);
+                        state.setResultState(res.correct, qData.a);
+                        waitWatchFeedback.style.color = res.correct ? 'var(--accent-green)' : 'var(--accent-red)';
+                        waitWatchFeedback.textContent = res.message;
+                    }
                 });
-                waitWatchOptions.appendChild(btn);
-            });
+                waitWatchOptions.appendChild(ctrl.wrap);
+            } else {
+                qData.options.forEach(optText => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.style.cssText = 'text-align: left; padding: 0.55rem 0.75rem; font-size: 0.88rem;';
+                    btn.textContent = optText;
+                    btn.addEventListener('click', () => {
+                        if (watchLocalGuessed) return;
+                        watchLocalGuessed = true;
+                        const res = checkLocalSpectatorGuess(optText, qData.a, false);
+                        waitWatchOptions.querySelectorAll('button').forEach(b => {
+                            b.disabled = true;
+                            if (b.textContent === qData.a) b.classList.add('correct');
+                        });
+                        if (!res.correct) btn.classList.add('wrong');
+                        waitWatchFeedback.style.color = res.correct ? 'var(--accent-green)' : 'var(--accent-red)';
+                        waitWatchFeedback.textContent = res.message;
+                    });
+                    waitWatchOptions.appendChild(btn);
+                });
+            }
         }
 
         function toggleWaitPanelModeUI() {
             const isWatch = waitMode === 'watch';
+            if (typeof setModeBackground === 'function') {
+                if (isWatch) setModeBackground('watch');
+                else if (typeof vsSubMode === 'string' && vsSubMode === 'versus_quickdraw') setModeBackground('speed');
+                else if (typeof vsSubMode === 'string' && vsSubMode === 'versus_survival') setModeBackground('special');
+                else if (isVersus) setModeBackground('versus');
+            }
             if (waitWatchSection) waitWatchSection.classList.toggle('hidden', !isWatch);
             if (waitingActivityBadgeRow) waitingActivityBadgeRow.classList.toggle('hidden', isWatch);
             if (waitingActivityText) waitingActivityText.classList.toggle('hidden', isWatch);
@@ -6478,6 +6854,7 @@
 
 
         function resetToDashboard() {
+            if (typeof setModeBackground === 'function') setModeBackground(null);
             if (vsUnsubscribe) {
                 vsUnsubscribe();
                 vsUnsubscribe = null;
@@ -6816,6 +7193,13 @@
                     };
                 }
                 if (parsed) {
+                    if (String(url || '').toLowerCase().includes('anagram')) {
+                        ['easy', 'medium', 'hard'].forEach(diffKey => {
+                            if (Array.isArray(parsed[diffKey])) {
+                                parsed[diffKey] = parsed[diffKey].map(item => ({ ...item, isAnagram: true, category: item.category || 'anagrams' }));
+                            }
+                        });
+                    }
                     localJsonBankCache[url] = parsed;
                 }
                 return parsed;
@@ -6830,6 +7214,7 @@
         // SOLO GAME LOGIC
         // ==========================================
         async function initSoloGameSession() {
+            if (typeof setModeBackground === 'function') setModeBackground('arcade');
             score = 0;
             lives = currentMode === 'arcade' ? Infinity : 3;
             questionCount = 0;
@@ -7022,14 +7407,17 @@
         function renderQuestion(qData, interactive = true, preserveOrder = false) {
             currentQuestionObj = qData;
             questionText.textContent = qData.q;
-            const displayOptions = preserveOrder ? [...qData.options] : window.shuffleArray([...qData.options]);
+            const isAnagram = isAnagramQuestion(qData);
+            const rawOpts = Array.isArray(qData.options) ? qData.options : [];
+            const displayOptions = isAnagram ? rawOpts : (preserveOrder ? [...rawOpts] : window.shuffleArray([...rawOpts]));
             if (interactive && vsRoomCode && vsMyPlayerId && typeof currentMode === 'string' && currentMode.startsWith('versus_') && currentMode !== 'versus_quickdraw' && typeof window.updateOnlineVersusRoom === 'function') {
                 const stdPatch = {
                     [`playersMap.${vsMyPlayerId}.activeQuestion`]: {
                         q: String(qData.q || ''),
-                        options: displayOptions.map(String),
+                        options: isAnagram ? [] : displayOptions.map(String),
                         a: String(qData.a || ''),
-                        category: qData.category ? String(qData.category) : ''
+                        category: qData.category ? String(qData.category) : (isAnagram ? 'anagrams' : ''),
+                        isAnagram: isAnagram
                     }
                 };
                 if (latestOnlineRoomData?.playersMap?.[vsMyPlayerId]?.waitAlertOptIn) {
@@ -7043,6 +7431,32 @@
 
 
             answerOptions.innerHTML = '';
+            if (isAnagram) {
+                const li = document.createElement('li');
+                li.className = 'anagram-input-li';
+                const ctrl = buildAnagramInputControl(qData.a, {
+                    disabled: !interactive,
+                    onSubmit: (raw, state) => {
+                        if (isVersus) {
+                            if (vsConnection === 'online') {
+                                handleOnlineTacticalAnswer(state.button, raw, qData.a, state);
+                            } else {
+                                handleLocalVersusAnswer(state.button, raw, qData.a, state);
+                            }
+                        } else {
+                            window.checkAnswer(state.button, raw, qData.a, state);
+                        }
+                    }
+                });
+                li.appendChild(ctrl.wrap);
+                answerOptions.appendChild(li);
+                if (interactive) {
+                    setTimeout(() => {
+                        try { ctrl.input.focus({ preventScroll: true }); } catch (e) { ctrl.input.focus(); }
+                    }, 40);
+                }
+                return displayOptions;
+            }
             displayOptions.forEach(ans => {
                 const li = document.createElement('li');
                 const btn = document.createElement('button');
@@ -7122,18 +7536,25 @@
         });
 
 
-        window.checkAnswer = function(buttonElement, selectedAnswer, correctAnswer) {
+        window.checkAnswer = function(buttonElement, selectedAnswer, correctAnswer, anagramCtrl = null) {
             if (!awaitingAnswer) return;
             awaitingAnswer = false;
             questionsAttempted++;
 
 
+            const isAnagram = Boolean(anagramCtrl) || isAnagramQuestion(currentQuestionObj);
+            const isCorrect = isAnagram
+                ? isAnagramAnswerMatch(selectedAnswer, correctAnswer)
+                : (selectedAnswer === correctAnswer);
             const buttons = answerOptions.querySelectorAll('.option-btn');
             buttons.forEach(btn => btn.disabled = true);
+            if (anagramCtrl && typeof anagramCtrl.setResultState === 'function') {
+                anagramCtrl.setResultState(isCorrect, correctAnswer);
+            }
 
 
-            if (selectedAnswer === correctAnswer) {
-                buttonElement.classList.add('correct');
+            if (isCorrect) {
+                if (buttonElement && !anagramCtrl) buttonElement.classList.add('correct');
                 correctAnswers++;
                 currentStreak++;
                 if (currentStreak > maxStreak) maxStreak = currentStreak;
@@ -7172,7 +7593,7 @@
                 feedbackText.style.color = "var(--accent-green)";
                 feedbackText.textContent = `✓ Correct! (+${formatPtsLabel(pointsEarned)})${bonusEarnedMsg}`;
             } else {
-                buttonElement.classList.add('wrong');
+                if (buttonElement && !anagramCtrl) buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
                 });
@@ -7183,6 +7604,7 @@
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
 
 
+                const revealSuffix = isAnagram ? ` Correct word: ${correctAnswer}.` : '';
                 if (currentMode === 'survival') {
                     const missedBonus = soloPendingBonusHard;
                     soloPendingBonusHard = false;
@@ -7192,11 +7614,11 @@
                     livesDisplay.textContent = lives;
                     feedbackText.style.color = "var(--accent-red)";
                     feedbackText.textContent = missedBonus
-                        ? "✗ Missed Bonus Hard! You lost a life (normal miss)."
-                        : "✗ Wrong Answer! You lost a life.";
+                        ? `✗ Missed Bonus Hard!${revealSuffix} You lost a life (normal miss).`
+                        : `✗ Wrong Answer!${revealSuffix} You lost a life.`;
                 } else {
                     feedbackText.style.color = "var(--accent-red)";
-                    feedbackText.textContent = "✗ Wrong Answer! Streak reset.";
+                    feedbackText.textContent = `✗ Wrong Answer!${revealSuffix} Streak reset.`;
                 }
             }
             showQuestionSourceButton(currentQuestionObj);
@@ -7284,6 +7706,7 @@
         // ONLINE TACTICAL ROUNDS, REWARDS & RPS TIEBREAKER
         // ==========================================
                 function setupVersusGameContainerUI() {
+            if (typeof setModeBackground === 'function') setModeBackground(vsSubMode === 'versus_survival' ? 'special' : 'versus');
             gameInfoBar.classList.add('hidden');
             versusScoreboard.classList.remove('hidden');
             endRunBtn.classList.add('hidden');
@@ -7525,16 +7948,22 @@
         }
 
 
-        async function handleOnlineTacticalAnswer(buttonElement, selectedAnswer, correctAnswer) {
+        async function handleOnlineTacticalAnswer(buttonElement, selectedAnswer, correctAnswer, anagramCtrl = null) {
             if (!awaitingAnswer) return;
             awaitingAnswer = false;
 
 
+            const isAnagram = Boolean(anagramCtrl) || isAnagramQuestion(currentQuestionObj);
             const buttons = answerOptions.querySelectorAll('.option-btn');
             buttons.forEach(btn => btn.disabled = true);
 
 
-            const isCorrect = selectedAnswer === correctAnswer;
+            const isCorrect = isAnagram
+                ? isAnagramAnswerMatch(selectedAnswer, correctAnswer)
+                : (selectedAnswer === correctAnswer);
+            if (anagramCtrl && typeof anagramCtrl.setResultState === 'function') {
+                anagramCtrl.setResultState(isCorrect, correctAnswer);
+            }
             const meBefore = latestOnlineRoomData?.playersMap?.[vsMyPlayerId] || {};
             const isSpecial = vsSubMode === 'versus_survival';
             const wasSabotaged = Boolean(meBefore.activePerks?.sabotageRemaining > 0);
@@ -7547,9 +7976,9 @@
                 : (qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10));
 
             if (isCorrect) {
-                buttonElement.classList.add('correct');
+                if (buttonElement && !anagramCtrl) buttonElement.classList.add('correct');
             } else {
-                buttonElement.classList.add('wrong');
+                if (buttonElement && !anagramCtrl) buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
                 });
@@ -7584,18 +8013,20 @@
                 }
                 nextBtn.disabled = false;
             } else if (res.outcome.shieldAbsorbed) {
+                const revealSuffix = isAnagram ? ` (Correct word: ${correctAnswer})` : '';
                 feedbackText.style.color = "var(--accent-gold)";
                 feedbackText.textContent = wasBonusHard
-                    ? "🛡️ STREAK SHIELD ACTIVATED! Bonus Hard miss absorbed (free try) — looping back to Easy!"
-                    : "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
+                    ? `🛡️ STREAK SHIELD ACTIVATED!${revealSuffix} Bonus Hard miss absorbed (free try) — looping back to Easy!`
+                    : `🛡️ STREAK SHIELD ACTIVATED!${revealSuffix} Miss absorbed — keep your streak going!`;
                 nextBtn.disabled = false;
             } else {
+                const revealSuffix = isAnagram ? ` Correct word: ${correctAnswer}.` : '';
                 feedbackText.style.color = "var(--accent-red)";
                 feedbackText.textContent = isSpecial
                     ? (res.outcome.soloLifeLost
-                        ? `✗ Streak ended at ${res.updatedPlayer.roundStreak}! (-1 ❤️)`
-                        : `✗ Streak ended at ${res.updatedPlayer.roundStreak}! Lives update when round winner is decided. Waiting for other players...`)
-                    : `✗ Streak ended at ${res.updatedPlayer.roundStreak}! Waiting for other players...`;
+                        ? `✗ Streak ended at ${res.updatedPlayer.roundStreak}!${revealSuffix} (-1 ❤️)`
+                        : `✗ Streak ended at ${res.updatedPlayer.roundStreak}!${revealSuffix} Lives update when round winner is decided. Waiting for other players...`)
+                    : `✗ Streak ended at ${res.updatedPlayer.roundStreak}!${revealSuffix} Waiting for other players...`;
                 nextBtn.disabled = true;
             }
             showQuestionSourceButton(currentQuestionObj);
@@ -8801,25 +9232,31 @@
         }
 
 
-        async function handleLocalVersusAnswer(buttonElement, selectedAnswer, correctAnswer) {
+        async function handleLocalVersusAnswer(buttonElement, selectedAnswer, correctAnswer, anagramCtrl = null) {
             if (!awaitingAnswer) return;
             awaitingAnswer = false;
 
 
             const activePlayer = vsPlayers[vsCurrentTurn];
             if (!activePlayer || (vsSubMode === 'versus_survival' && activePlayer.finishedRound)) return;
+            const isAnagram = Boolean(anagramCtrl) || isAnagramQuestion(currentQuestionObj);
             const buttons = answerOptions.querySelectorAll('.option-btn');
             buttons.forEach(btn => btn.disabled = true);
 
 
-            const isCorrect = selectedAnswer === correctAnswer;
+            const isCorrect = isAnagram
+                ? isAnagramAnswerMatch(selectedAnswer, correctAnswer)
+                : (selectedAnswer === correctAnswer);
+            if (anagramCtrl && typeof anagramCtrl.setResultState === 'function') {
+                anagramCtrl.setResultState(isCorrect, correctAnswer);
+            }
 
 
             if (isCorrect) {
-                buttonElement.classList.add('correct');
+                if (buttonElement && !anagramCtrl) buttonElement.classList.add('correct');
             } else {
                 recordDmvMissedQuestion(currentQuestionObj, correctAnswer);
-                buttonElement.classList.add('wrong');
+                if (buttonElement && !anagramCtrl) buttonElement.classList.add('wrong');
                 buttons.forEach(btn => {
                     if (btn.textContent === correctAnswer) btn.classList.add('correct');
                 });
@@ -8882,10 +9319,11 @@
                         activePlayer.pendingBonusChoice = false;
                         activePlayer.cycleStep = 0;
                     }
+                    const revealSuffix = isAnagram ? ` (Correct word: ${correctAnswer})` : '';
                     feedbackText.style.color = "var(--accent-gold)";
                     feedbackText.textContent = wasBonusHard
-                        ? "🛡️ STREAK SHIELD ACTIVATED! Bonus Hard miss absorbed (free try) — looping back to Easy!"
-                        : "🛡️ STREAK SHIELD ACTIVATED! Miss absorbed — keep your streak going!";
+                        ? `🛡️ STREAK SHIELD ACTIVATED!${revealSuffix} Bonus Hard miss absorbed (free try) — looping back to Easy!`
+                        : `🛡️ STREAK SHIELD ACTIVATED!${revealSuffix} Miss absorbed — keep your streak going!`;
                     updateLocalVersusScoreboardUI();
                     showQuestionSourceButton(currentQuestionObj);
                     nextBtn.disabled = false;
@@ -8903,10 +9341,11 @@
                     }
                     activePlayer.streak = 0;
                     activePlayer.finishedRound = true;
+                    const revealSuffix = isAnagram ? ` Correct word: ${correctAnswer}.` : '';
                     feedbackText.style.color = "var(--accent-red)";
                     feedbackText.textContent = soloLifeLost
-                        ? `✗ Streak ended at ${activePlayer.roundStreak}! (-1 ❤️)`
-                        : `✗ Streak ended at ${activePlayer.roundStreak}! Lives update when round winner is decided.`;
+                        ? `✗ Streak ended at ${activePlayer.roundStreak}!${revealSuffix} (-1 ❤️)`
+                        : `✗ Streak ended at ${activePlayer.roundStreak}!${revealSuffix} Lives update when round winner is decided.`;
                     updateLocalVersusScoreboardUI();
                     showQuestionSourceButton(currentQuestionObj);
                     await evaluateLocalSurvivalRoundTransition(`${activePlayer.name} finished Round ${localCurrentRound} (Streak: ${activePlayer.roundStreak}).`);
@@ -8934,8 +9373,9 @@
             } else {
                 activePlayer.streak = 0;
                 turnMustSwitch = true;
+                const revealSuffix = isAnagram ? ` Correct word: ${correctAnswer}.` : '';
                 feedbackText.style.color = "var(--accent-red)";
-                feedbackText.textContent = `✗ Wrong! Turn passes to ${defaultOpponent.name}!`;
+                feedbackText.textContent = `✗ Wrong!${revealSuffix} Turn passes to ${defaultOpponent.name}!`;
                 passMessage = `${activePlayer.name} missed! Hand the device to ${defaultOpponent.name}.`;
             }
 
@@ -9423,6 +9863,7 @@
         }
 
         async function launchQuickDrawMatch(roomData) {
+            if (typeof setModeBackground === 'function') setModeBackground('speed');
             const cats = normalizeCategoriesArray(roomData.categories, roomData.category || 'all');
             const qCount = Math.max(3, Math.min(20, Number(roomData.qdQuestionsPerRound || 10)));
             const baseDiff = roomData.difficulty || 'all';
@@ -9498,25 +9939,45 @@
                 qdTimer.startQuestion(nowPerf);
                 startQdStopwatchLoop();
             }
-            (qObj.options || []).forEach(optText => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'option-btn';
-                btn.textContent = optText;
-                btn.addEventListener('click', () => {
-                    if (!qdAwaitingAnswer) return;
-                    qdAwaitingAnswer = false;
-                    optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
-                    let qElapsedMs = 0;
-                    if (!qdInGauntlet) {
-                        qElapsedMs = qdTimer.stopAndAccumulate(performance.now());
-                        stopQdStopwatch();
+            if (isAnagramQuestion(qObj)) {
+                const ctrl = buildAnagramInputControl(qObj.a, {
+                    onSubmit: (raw, state) => {
+                        if (!qdAwaitingAnswer) return;
+                        qdAwaitingAnswer = false;
+                        let qElapsedMs = 0;
+                        if (!qdInGauntlet) {
+                            qElapsedMs = qdTimer.stopAndAccumulate(performance.now());
+                            stopQdStopwatch();
+                        }
+                        onPick(state.button, raw, qElapsedMs, state);
+                        if (!qdInGauntlet) updateQdStopwatchDisplay(true);
                     }
-                    onPick(btn, optText, qElapsedMs);
-                    if (!qdInGauntlet) updateQdStopwatchDisplay(true);
                 });
-                optsEl.appendChild(btn);
-            });
+                optsEl.appendChild(ctrl.wrap);
+                setTimeout(() => {
+                    try { ctrl.input.focus({ preventScroll: true }); } catch (e) { ctrl.input.focus(); }
+                }, 40);
+            } else {
+                (qObj.options || []).forEach(optText => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.textContent = optText;
+                    btn.addEventListener('click', () => {
+                        if (!qdAwaitingAnswer) return;
+                        qdAwaitingAnswer = false;
+                        optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
+                        let qElapsedMs = 0;
+                        if (!qdInGauntlet) {
+                            qElapsedMs = qdTimer.stopAndAccumulate(performance.now());
+                            stopQdStopwatch();
+                        }
+                        onPick(btn, optText, qElapsedMs, null);
+                        if (!qdInGauntlet) updateQdStopwatchDisplay(true);
+                    });
+                    optsEl.appendChild(btn);
+                });
+            }
             playPanel.classList.remove('hidden');
         }
 
@@ -9590,9 +10051,13 @@
                     notifyOptedInWaitersOfMove(latestOnlineRoomData, vsMyPlayerId, vsRoomCode);
                 }
             }
-            renderQdQuestion(qObj, label, (btn, chosen, measuredMs) => {
+            renderQdQuestion(qObj, label, (btn, chosen, measuredMs, anagramCtrl) => {
                 const elapsedMs = typeof measuredMs === 'number' && measuredMs >= 0 ? measuredMs : Math.max(0, performance.now() - qdQuestionStartedPerf);
-                const isCorrect = chosen === qObj.a;
+                const isAnagram = Boolean(anagramCtrl) || isAnagramQuestion(qObj);
+                const isCorrect = isAnagram ? isAnagramAnswerMatch(chosen, qObj.a) : (chosen === qObj.a);
+                if (anagramCtrl && typeof anagramCtrl.setResultState === 'function') {
+                    anagramCtrl.setResultState(isCorrect, qObj.a);
+                }
                 const res = applyQuickDrawAnswer(elapsedMs, isCorrect, qdLocalHasShield);
                 if (res.shieldUsed) {
                     qdLocalHasShield = false;
@@ -9614,19 +10079,20 @@
                 const optsEl = document.getElementById('qd-options-list');
                 const fb = document.getElementById('qd-feedback-text');
                 if (isCorrect) {
-                    btn.classList.add('correct');
+                    if (btn && !anagramCtrl) btn.classList.add('correct');
                     fb.style.color = 'var(--accent-green)';
                     fb.textContent = `✓ Correct! (${formatQdMs(res.elapsedMs)})`;
                 } else {
-                    btn.classList.add('wrong');
+                    if (btn && !anagramCtrl) btn.classList.add('wrong');
                     optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
+                    const revealSuffix = isAnagram ? ` Correct word: ${qObj.a}.` : '';
                     if (res.shieldUsed) {
                         fb.style.color = 'var(--accent-gold)';
-                        fb.textContent = '🛡️ Shield absorbed the +3.0s penalty!';
+                        fb.textContent = `🛡️ Shield absorbed the +3.0s penalty!${revealSuffix}`;
                         document.getElementById('qd-shield-pill').classList.add('hidden');
                     } else {
                         fb.style.color = 'var(--accent-red)';
-                        fb.textContent = `✗ Wrong! +3.0s penalty (${formatQdMs(res.elapsedMs)} + 3.00s)`;
+                        fb.textContent = `✗ Wrong!${revealSuffix} +3.0s penalty (${formatQdMs(res.elapsedMs)} + 3.00s)`;
                     }
                 }
                 showQdSourceIfAvailable(qObj);
@@ -9949,21 +10415,26 @@
                 qdInGauntlet = false;
                 return;
             }
-            renderQdQuestion(qObj, `🔥 4-Q Hard Gauntlet (${qdGauntletIdx + 1}/4) — Untimed`, (btn, chosen) => {
-                const isCorrect = chosen === qObj.a;
+            renderQdQuestion(qObj, `🔥 4-Q Hard Gauntlet (${qdGauntletIdx + 1}/4) — Untimed`, (btn, chosen, measuredMs, anagramCtrl) => {
+                const isAnagram = Boolean(anagramCtrl) || isAnagramQuestion(qObj);
+                const isCorrect = isAnagram ? isAnagramAnswerMatch(chosen, qObj.a) : (chosen === qObj.a);
+                if (anagramCtrl && typeof anagramCtrl.setResultState === 'function') {
+                    anagramCtrl.setResultState(isCorrect, qObj.a);
+                }
                 const outcome = resolveQuickDrawGauntletStep(qdGauntletState, isCorrect);
                 qdGauntletState = { correctCount: outcome.correctCount };
                 const fb = document.getElementById('qd-feedback-text');
                 const optsEl = document.getElementById('qd-options-list');
                 if (isCorrect) {
-                    btn.classList.add('correct');
+                    if (btn && !anagramCtrl) btn.classList.add('correct');
                     fb.style.color = 'var(--accent-green)';
                     fb.textContent = outcome.won ? '🎉 4/4! You earned −3.0s!' : `✓ Correct! (${outcome.correctCount}/4)`;
                 } else {
-                    btn.classList.add('wrong');
+                    if (btn && !anagramCtrl) btn.classList.add('wrong');
                     optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
+                    const revealSuffix = isAnagram ? ` Correct word: ${qObj.a}.` : '';
                     fb.style.color = 'var(--accent-red)';
-                    fb.textContent = '✗ Missed! Gauntlet ended (+3.0s penalty applied).';
+                    fb.textContent = `✗ Missed!${revealSuffix} Gauntlet ended (+3.0s penalty applied).`;
                 }
                 showQdSourceIfAvailable(qObj);
                 const nextBtn = document.getElementById('qd-next-btn');
@@ -10181,6 +10652,7 @@
         }
 
         async function startTimeCrunchSession(catsArr) {
+            if (typeof setModeBackground === 'function') setModeBackground('speed');
             tcCategoriesArr = normalizeCategoriesArray(catsArr, 'all');
             tcCategoryKey = tcCategoriesArr.length === 1 ? tcCategoriesArr[0] : 'all';
             await ensureCategoryBankLoaded(tcCategoriesArr);
@@ -10255,51 +10727,75 @@
             tcAwaiting = true;
             tcTimer.startQuestion(performance.now());
             startTcStopwatch();
-            const opts = Array.isArray(qObj.options) ? window.shuffleArray([...qObj.options]) : [];
-            opts.forEach(optText => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'option-btn';
-                btn.textContent = optText;
-                btn.addEventListener('click', () => {
-                    if (!tcAwaiting) return;
-                    tcAwaiting = false;
-                    const qElapsedMs = tcTimer.stopAndAccumulate(performance.now());
-                    stopTcStopwatch();
-                    tcPerQ.push({ correct: optText === qObj.a, elapsedMs: qElapsedMs });
-                    optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
-                    if (optText === qObj.a) {
-                        btn.classList.add('correct');
-                        tcCorrect++;
-                        tcCurrentStreak++;
-                        if (tcCurrentStreak > tcBestStreak) tcBestStreak = tcCurrentStreak;
-                        fb.style.color = 'var(--accent-green)';
-                        fb.textContent = tcCurrentStreak > 1 ? `✓ Correct! (${tcCurrentStreak} streak)` : '✓ Correct!';
-                    } else {
-                        btn.classList.add('wrong');
-                        optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
-                        tcWrong++;
-                        tcCurrentStreak = 0;
-                        const penBadge = document.getElementById('tc-penalty-badge');
-                        penBadge.textContent = `+${(tcWrong * 3).toFixed(1)}s pen`;
-                        penBadge.classList.remove('hidden');
-                        fb.style.color = 'var(--accent-red)';
-                        fb.textContent = '✗ Wrong! +3.0s penalty';
-                        if (typeof recordDmvMissedQuestion === 'function') {
-                            recordDmvMissedQuestion(qObj, qObj.a);
-                        }
+            const finishTcPick = (isCorrect, qElapsedMs, btn, anagramCtrl) => {
+                tcPerQ.push({ correct: isCorrect, elapsedMs: qElapsedMs });
+                optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
+                if (anagramCtrl && typeof anagramCtrl.setResultState === 'function') {
+                    anagramCtrl.setResultState(isCorrect, qObj.a);
+                }
+                if (isCorrect) {
+                    if (btn && !anagramCtrl) btn.classList.add('correct');
+                    tcCorrect++;
+                    tcCurrentStreak++;
+                    if (tcCurrentStreak > tcBestStreak) tcBestStreak = tcCurrentStreak;
+                    fb.style.color = 'var(--accent-green)';
+                    fb.textContent = tcCurrentStreak > 1 ? `✓ Correct! (${tcCurrentStreak} streak)` : '✓ Correct!';
+                } else {
+                    if (btn && !anagramCtrl) btn.classList.add('wrong');
+                    optsEl.querySelectorAll('button').forEach(b => { if (b.textContent === qObj.a) b.classList.add('correct'); });
+                    tcWrong++;
+                    tcCurrentStreak = 0;
+                    const penBadge = document.getElementById('tc-penalty-badge');
+                    penBadge.textContent = `+${(tcWrong * 3).toFixed(1)}s pen`;
+                    penBadge.classList.remove('hidden');
+                    const revealSuffix = anagramCtrl ? ` Correct word: ${qObj.a}.` : '';
+                    fb.style.color = 'var(--accent-red)';
+                    fb.textContent = `✗ Wrong!${revealSuffix} +3.0s penalty`;
+                    if (typeof recordDmvMissedQuestion === 'function') {
+                        recordDmvMissedQuestion(qObj, qObj.a);
                     }
-                    updateTcStopwatchDisplay(true);
-                    showTcSourceIfAvailable(qObj);
-                    nextBtn.textContent = (tcIdx + 1 >= tcQuestions.length) ? 'Finish Time Crunch →' : 'Next Question →';
-                    nextBtn.classList.remove('hidden');
-                    nextBtn.onclick = () => {
-                        tcIdx++;
-                        renderTcQuestion();
-                    };
+                }
+                updateTcStopwatchDisplay(true);
+                showTcSourceIfAvailable(qObj);
+                nextBtn.textContent = (tcIdx + 1 >= tcQuestions.length) ? 'Finish Time Crunch →' : 'Next Question →';
+                nextBtn.classList.remove('hidden');
+                nextBtn.onclick = () => {
+                    tcIdx++;
+                    renderTcQuestion();
+                };
+            };
+
+            if (isAnagramQuestion(qObj)) {
+                const ctrl = buildAnagramInputControl(qObj.a, {
+                    onSubmit: (raw, state) => {
+                        if (!tcAwaiting) return;
+                        tcAwaiting = false;
+                        const qElapsedMs = tcTimer.stopAndAccumulate(performance.now());
+                        stopTcStopwatch();
+                        finishTcPick(isAnagramAnswerMatch(raw, qObj.a), qElapsedMs, state.button, state);
+                    }
                 });
-                optsEl.appendChild(btn);
-            });
+                optsEl.appendChild(ctrl.wrap);
+                setTimeout(() => {
+                    try { ctrl.input.focus({ preventScroll: true }); } catch (e) { ctrl.input.focus(); }
+                }, 40);
+            } else {
+                const opts = Array.isArray(qObj.options) ? window.shuffleArray([...qObj.options]) : [];
+                opts.forEach(optText => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.textContent = optText;
+                    btn.addEventListener('click', () => {
+                        if (!tcAwaiting) return;
+                        tcAwaiting = false;
+                        const qElapsedMs = tcTimer.stopAndAccumulate(performance.now());
+                        stopTcStopwatch();
+                        finishTcPick(optText === qObj.a, qElapsedMs, btn, null);
+                    });
+                    optsEl.appendChild(btn);
+                });
+            }
         }
 
         async function finishTimeCrunchSession() {
@@ -10383,6 +10879,186 @@
             card.classList.toggle('hidden', !isHidden);
             tcToggleSrcBtn.textContent = isHidden ? 'Hide Source' : '📖 Source';
         });
+
+        // ==========================================
+        // KOALA KREW SPLASH COMIC & AVATAR CONTROLLER
+        // ==========================================
+        const KOALA_MODE_BG_CLASSES = ['bg-mode-arcade', 'bg-mode-speed', 'bg-mode-versus', 'bg-mode-special', 'bg-mode-watch'];
+        function setModeBackground(modeKey) {
+            const body = document.body;
+            if (!body) return;
+            body.classList.remove('has-mode-bg', ...KOALA_MODE_BG_CLASSES);
+            const map = {
+                arcade: 'bg-mode-arcade',
+                survival: 'bg-mode-arcade',
+                speed: 'bg-mode-speed',
+                versus: 'bg-mode-versus',
+                special: 'bg-mode-special',
+                watch: 'bg-mode-watch'
+            };
+            const cls = map[modeKey];
+            if (cls) {
+                body.classList.add('has-mode-bg', cls);
+            }
+        }
+
+        const KOALA_AVATAR_STORAGE_KEY = 'dj_trivia_avatar_id';
+        const KOALA_SPLASH_SEEN_KEY = 'dj_trivia_splash_seen';
+        const KOALA_SPLASH_HOLD_MS = 2400; // generous ~2.4s per panel so each joke lands
+        const KOALA_AVATARS = [
+            { id: 'koala', label: 'Koala', src: './assets/avatar-koala.webp' },
+            { id: 'raccoon', label: 'Raccoon', src: './assets/avatar-raccoon.webp' },
+            { id: 'turtle', label: 'Turtle', src: './assets/avatar-turtle.webp' },
+            { id: 'trophy', label: 'Trophy', src: './assets/avatar-trophy.webp' },
+            { id: 'fox', label: 'Fox', src: './assets/avatar-fox.webp' },
+            { id: 'red_panda', label: 'Red Panda', src: './assets/avatar-red-panda.webp' },
+            { id: 'barn_owl', label: 'Barn Owl', src: './assets/avatar-barn-owl.webp' },
+            { id: 'sea_otter', label: 'Sea Otter', src: './assets/avatar-sea-otter.webp' }
+        ];
+
+        (function initKoalaKrewUI() {
+            // Avatar picker & header badge
+            const headerBadge = document.getElementById('header-avatar-badge');
+            const grid = document.getElementById('koala-avatar-grid');
+            const labelEl = document.getElementById('options-avatar-label');
+
+            function getSavedAvatarId() {
+                try {
+                    const v = localStorage.getItem(KOALA_AVATAR_STORAGE_KEY);
+                    if (v && KOALA_AVATARS.some(a => a.id === v)) return v;
+                } catch (e) {}
+                return 'koala';
+            }
+
+            function applyAvatar(id) {
+                const chosen = KOALA_AVATARS.find(a => a.id === id) || KOALA_AVATARS[0];
+                try { localStorage.setItem(KOALA_AVATAR_STORAGE_KEY, chosen.id); } catch (e) {}
+                if (headerBadge) {
+                    headerBadge.src = chosen.src;
+                    headerBadge.alt = `${chosen.label} avatar`;
+                }
+                if (labelEl) labelEl.textContent = chosen.label;
+                if (grid) {
+                    grid.querySelectorAll('.koala-avatar-btn').forEach(btn => {
+                        const isSel = btn.dataset.avatarId === chosen.id;
+                        btn.classList.toggle('selected', isSel);
+                        btn.setAttribute('aria-checked', String(isSel));
+                    });
+                }
+            }
+
+            if (grid) {
+                grid.innerHTML = '';
+                KOALA_AVATARS.forEach(av => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'koala-avatar-btn';
+                    btn.dataset.avatarId = av.id;
+                    btn.setAttribute('role', 'radio');
+                    btn.setAttribute('aria-label', av.label);
+                    btn.title = av.label;
+                    const img = document.createElement('img');
+                    img.src = av.src;
+                    img.alt = av.label;
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    btn.appendChild(img);
+                    btn.addEventListener('click', () => applyAvatar(av.id));
+                    grid.appendChild(btn);
+                });
+            }
+            applyAvatar(getSavedAvatarId());
+
+            if (headerBadge) {
+                headerBadge.addEventListener('click', () => {
+                    const optBtn = document.getElementById('options-btn');
+                    if (optBtn) optBtn.click();
+                });
+            }
+
+            // 3-panel opening comic splash
+            const overlay = document.getElementById('koala-splash-overlay');
+            const stage = document.getElementById('koala-splash-stage');
+            const frames = overlay ? Array.from(overlay.querySelectorAll('.koala-splash-frame')) : [];
+            const dots = overlay ? Array.from(overlay.querySelectorAll('.koala-splash-dot')) : [];
+            const nextBtnSplash = document.getElementById('koala-splash-next-btn');
+            const skipBtnSplash = document.getElementById('koala-splash-skip-btn');
+            const replayBtn = document.getElementById('replay-splash-btn');
+
+            let splashIdx = 0;
+            let splashTimer = null;
+
+            function clearSplashTimer() {
+                if (splashTimer) {
+                    clearTimeout(splashTimer);
+                    splashTimer = null;
+                }
+            }
+
+            function closeSplash() {
+                clearSplashTimer();
+                if (!overlay) return;
+                try { sessionStorage.setItem(KOALA_SPLASH_SEEN_KEY, '1'); } catch (e) {}
+                overlay.classList.add('fade-out');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('fade-out');
+                }, 420);
+            }
+
+            function showSplashFrame(idx) {
+                clearSplashTimer();
+                splashIdx = idx;
+                frames.forEach((f, i) => f.classList.toggle('active', i === splashIdx));
+                dots.forEach((d, i) => d.classList.toggle('active', i === splashIdx));
+                if (nextBtnSplash) {
+                    nextBtnSplash.textContent = splashIdx >= frames.length - 1 ? 'Start →' : 'Next →';
+                }
+                const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!reduced) {
+                    splashTimer = setTimeout(() => {
+                        if (splashIdx < frames.length - 1) {
+                            showSplashFrame(splashIdx + 1);
+                        } else {
+                            closeSplash();
+                        }
+                    }, KOALA_SPLASH_HOLD_MS);
+                }
+            }
+
+            function openSplash() {
+                if (!overlay || !frames.length) return;
+                overlay.classList.remove('hidden', 'fade-out');
+                showSplashFrame(0);
+            }
+
+            if (nextBtnSplash) {
+                nextBtnSplash.addEventListener('click', () => {
+                    if (splashIdx < frames.length - 1) showSplashFrame(splashIdx + 1);
+                    else closeSplash();
+                });
+            }
+            if (skipBtnSplash) skipBtnSplash.addEventListener('click', closeSplash);
+            if (stage) {
+                stage.addEventListener('click', () => {
+                    if (splashIdx < frames.length - 1) showSplashFrame(splashIdx + 1);
+                    else closeSplash();
+                });
+            }
+            if (replayBtn) {
+                replayBtn.addEventListener('click', () => {
+                    const optModal = document.getElementById('options-modal');
+                    if (optModal) optModal.classList.add('hidden');
+                    openSplash();
+                });
+            }
+
+            let seen = false;
+            try { seen = sessionStorage.getItem(KOALA_SPLASH_SEEN_KEY) === '1'; } catch (e) {}
+            if (!seen) {
+                openSplash();
+            }
+        })();
 
         (function initGameGuideModal() {
             const openBtn = document.getElementById('open-game-guide-btn');
