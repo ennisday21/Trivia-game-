@@ -2599,8 +2599,8 @@
             <span id="streak-counter" class="hidden">🔥 Streak: 0</span>
             <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
             <button type="button" id="friends-header-btn" class="btn-secondary">👥 Friends</button>
-            <button id="profile-btn" class="btn-secondary">⚙️ Profile</button>
-            <button type="button" id="options-btn" class="btn-secondary">☰ Options</button>
+            <button id="profile-btn" class="btn-secondary" style="display:inline-flex;align-items:center;gap:0.35rem;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg><span>Profile</span></button>
+            <button type="button" id="options-btn" class="btn-secondary">⚙️ Options</button>
             <button id="chat-btn" style="position: relative;">💬 Global Chat<span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span></button>
             <button id="leaderboard-btn">Leaderboard</button>
             <button id="home-btn" class="hidden">Home</button>
@@ -2619,12 +2619,6 @@
                     <h1 style="margin: 0; font-size: 1.45rem; line-height: 1.2;">Select Game Mode</h1>
                     <p style="margin: 0.35rem 0 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.4;">Choose solo play or go head-to-head in Versus Mode with the Koala Krew.</p>
                 </div>
-            </div>
-            <div id="dashboard-quick-start-bar" class="quick-start-bar">
-                <span style="font-size:0.82rem; font-weight:800; color:var(--accent-gold); white-space:nowrap; flex:0 0 auto;">⚡</span>
-                <select id="dashboard-qs-select" aria-label="Quick Start saved setup"><option value="">Quick Start...</option></select>
-                <button type="button" id="dashboard-qs-go-btn" class="btn-gold" style="padding:0.38rem 0.65rem; font-size:0.82rem;" disabled>Go</button>
-                <button type="button" id="dashboard-qs-remove-btn" class="btn-secondary" style="padding:0.38rem 0.5rem; font-size:0.82rem; line-height:1;" title="Remove selected preset" disabled>×</button>
             </div>
             <div class="dashboard-quiz-row">
                 <button type="button" id="open-vibe-quiz-btn" class="dashboard-quiz-btn">✨ Vibe Quiz — Find My Modes &amp; Categories</button>
@@ -2658,6 +2652,14 @@
         <!-- SOLO CONFIG SCREEN -->
         <section id="config-screen" class="card hidden">
             <h2 id="config-title">Configure Run</h2>
+            <div id="solo-quick-start-bar" class="quick-start-bar qs-stacked" style="margin-top:0.65rem; margin-bottom:0;">
+                <div class="qs-row-top">
+                    <select id="solo-qs-select" aria-label="Quick Start saved setup"><option value="">Quick Start (this mode)...</option></select>
+                    <button type="button" id="solo-qs-go-btn" class="btn-gold" style="padding:0.4rem 0.85rem; font-size:0.84rem;" disabled>Go</button>
+                    <button type="button" id="solo-qs-remove-btn" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.86rem; line-height:1;" title="Remove selected preset" disabled>×</button>
+                </div>
+                <button type="button" id="solo-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
+            </div>
             <div style="margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1rem;">
                 <div class="form-group">
                     <label>Select Categories (Check 1 or more):</label>
@@ -2694,6 +2696,14 @@
         <section id="versus-config-screen" class="card hidden">
             <h2 style="color: var(--accent-gold);">⚔️ Versus Match Setup</h2>
             <p style="color: #cbd5e1; margin-top: 0.35rem;">Build the highest streak each round! Top round scorer wins Extra Hearts, Streak Shields, or Sabotage.</p>
+            <div id="vs-quick-start-bar" class="quick-start-bar qs-stacked" style="margin-top:0.65rem; margin-bottom:0.85rem;">
+                <div class="qs-row-top">
+                    <select id="vs-qs-select" aria-label="Versus Quick Start"><option value="">Quick Start (Versus)...</option></select>
+                    <button type="button" id="vs-qs-go-btn" class="btn-gold" style="padding:0.4rem 0.85rem; font-size:0.84rem;" disabled>Go</button>
+                    <button type="button" id="vs-qs-remove-btn" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.86rem; line-height:1;" title="Remove selected preset" disabled>×</button>
+                </div>
+                <button type="button" id="vs-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
+            </div>
 
 
             <div style="margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1.15rem;">
@@ -2748,14 +2758,6 @@
                                         <div id="vs-join-code-wrapper" class="form-group hidden">
                         <label for="vs-room-code-input">Enter 4-Letter Room Code:</label>
                         <input type="text" id="vs-room-code-input" class="form-control" maxlength="12" placeholder="e.g. ABCD" style="text-transform: uppercase;">
-                    </div>
-                    <div class="quick-start-bar qs-stacked" style="margin-top:0.5rem; margin-bottom:0;">
-                        <div class="qs-row-top">
-                            <select id="vs-qs-select" aria-label="Versus Quick Start"><option value="">Quick Start (Versus)...</option></select>
-                            <button type="button" id="vs-qs-go-btn" class="btn-gold" style="padding:0.4rem 0.85rem; font-size:0.84rem;" disabled>Go</button>
-                            <button type="button" id="vs-qs-remove-btn" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.86rem; line-height:1;" disabled>×</button>
-                        </div>
-                        <button type="button" id="vs-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
                     </div>
                 </div>
 
@@ -3403,7 +3405,7 @@
   <p style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 20px 0;">
     <strong style="color: #cbd5e1;">App:</strong> DJ's Trivia Party &nbsp;|&nbsp;
     <strong style="color: #cbd5e1;">Operator:</strong> Dennis Patrick Trebes &nbsp;|&nbsp;
-    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> December 20, 2026
+    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> December 25, 2026
   </p>
 
   <p style="margin: 0 0 16px 0;">
@@ -3457,7 +3459,7 @@
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_private_history</code> &mdash; your private saved match history (date, mode, category, score, best streak, accuracy, and outcome) when you tap <em>Save to My Profile</em>. <strong style="color: #f8fafc;">This data stays strictly on your device and is never sent to Firebase or shared with other players.</strong></li>
   </ul>
   <p style="margin: 0 0 14px 0;">
-    You can delete individual saved matches or clear all history inside the Profile modal, or delete all keys at any time by clearing site data or browser storage for this website in your browser's privacy or settings menu. Clearing storage removes your saved display name, private match history, alert preferences, and saved Versus room sessions.
+    Additionally, newer app features store preferences strictly in your browser&rsquo;s local storage: your selected Koala Krew avatar (<code style="background-color: #0f172a; color: #c4b5fd; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_avatar_id</code>), Friends &amp; Recently Played lists, per-mode Quick Start presets (including Question Style for Two Truths &amp; One Lie), sound-on preference (<code style="background-color: #0f172a; color: #c4b5fd; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_start_sound_on</code>, muted by default), auto-skip opening intro toggle, and Personality Quiz result-rotation history. When you join Online Versus matches or submit to the Global Leaderboard, your chosen avatar ID (<code style="background-color: #0f172a; color: #c4b5fd; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">avatarId</code>) is shared solely to display your circular badge next to your display name on Standings, Quick Draw recaps, and the Leaderboard. You can delete individual saved matches or clear all history inside the Profile modal, or delete all keys at any time by clearing site data or browser storage for this website in your browser's privacy or settings menu. Clearing storage removes your saved display name, private match history, alert preferences, and saved Versus room sessions.
   </p>
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">4. Opt-In / Opt-Out Browser &amp; Push Notifications</h2>
@@ -3532,7 +3534,7 @@
   <p style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 20px 0;">
     <strong style="color: #cbd5e1;">App:</strong> DJ's Trivia Party &nbsp;|&nbsp;
     <strong style="color: #cbd5e1;">Operator:</strong> Dennis Patrick Trebes &nbsp;|&nbsp;
-    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> December 20, 2026
+    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> December 25, 2026
   </p>
 
   <p style="margin: 0 0 16px 0;">
@@ -3573,7 +3575,7 @@
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">5. Intellectual Property &amp; Third-Party Content</h2>
   <p style="margin: 0 0 14px 0;">
-    The original design, layout, game logic, and all 11 static trivia question banks (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">culinary_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">medical_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">videogames_oldschool_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">videogames_newschool_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">science_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">history_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">society_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">arts_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">film_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">general_questions.json</code>, and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">sports_questions.json</code>) of DJ's Trivia Party are served directly from the app's own host and owned by Dennis Patrick Trebes, except where content is supplied by third parties. Backend, analytics, and hosting services are provided by Google Firebase, Google Tag Manager, Google Analytics, and the app's static host. Those third-party materials and trademarks remain the property of their respective owners.
+    The original design, layout, game logic, and all static trivia question banks, Hood Trivia, Anagrams, Two Truths &amp; One Lie rounds, Vibe Quiz, and all 50 Personality Quizzes (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">culinary_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">medical_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">videogames_oldschool_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">videogames_newschool_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">science_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">history_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">society_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">arts_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">film_questions.json</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">general_questions.json</code>, and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">sports_questions.json</code>) of DJ's Trivia Party are served directly from the app's own host and owned by Dennis Patrick Trebes, except where content is supplied by third parties. Backend, analytics, and hosting services are provided by Google Firebase, Google Tag Manager, Google Analytics, and the app's static host. Those third-party materials and trademarks remain the property of their respective owners.
   </p>
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">6. Trivia Accuracy &amp; Entertainment Only</h2>
@@ -4049,12 +4051,12 @@
                     <li><strong>Per-Type Alert Toggles:</strong> Individually enable Nudges, Next round started, Reward turn, and Rematch invites.</li>
                     <li><strong>Text Size &amp; Vibration / Haptics:</strong> Switch between Normal/Large text; haptics follow your device settings.</li>
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
-                    <li><strong>Looping 7-Second Opening Intro &amp; Auto-Skip:</strong> The animated Koala Krew intro plays over a tight <strong>7-second loop</strong> (multi-scenario pool ready for new intros) until you tap <strong>Let's Play!</strong>. Sound starts <strong>muted by default</strong>; toggle <strong>Start with sound on</strong> or <strong>Auto-skip opening intro</strong> anytime in <strong>Options</strong>.</li>
+                    <li><strong>Looping 7-Second Opening Intro &amp; Warm Sound Engine:</strong> The animated Koala Krew intro plays over a tight <strong>7-second loop</strong> until you tap <strong>Let's Play!</strong>. Sound starts <strong>muted by default</strong>; toggle <strong>Start with sound on</strong> from the intro screen, the header music-note button, or <strong>⚙️ Options</strong> (all three stay in sync). When enabled, you'll hear warm lowpass-filtered intro chimes/pads, subtle button taps, rising correct/streak chimes, gentle wrong-answer tones, bonus cues, and a winner fanfare. You can also turn on <strong>Auto-skip opening intro</strong> in <strong>⚙️ Options</strong>.</li>
                     <li><strong>Question Style (Two Truths &amp; One Lie):</strong> Choose <strong>Standard</strong> (default), <strong>Mix in Two Truths &amp; One Lie</strong>, or <strong>Two Truths &amp; One Lie Only</strong> right below Difficulty on every Solo, Versus, and Rematch setup screen. Spot the <strong>LIE</strong> rounds pull strictly from your selected factual categories (all 13 if none/all selected, skipping Anagrams) and are saved in Quick Start presets.</li>
                     <li><strong>Retakeable Vibe Quiz:</strong> Launch from the full-width Dashboard button or <strong>Options</strong> anytime for a fresh rotating mix of casual questions that recommends your <strong>Mode + Categories</strong> (you choose your own difficulty unless the mode uses a fixed progression). Includes one-tap <strong>Share Results</strong>.</li>
                     <li><strong>Personality Quiz Mode (50 Quizzes):</strong> Browse 50 witty BuzzFeed-style quizzes (20 questions each, including <em>Which Koala Krew Member Are You?</em>) directly from the Dashboard. Every result reveals <strong>one concrete named match</strong> (and rotates cleanly to a fresh matching name on retakes!). Pure fun with zero timers, scores, or leaderboard impact, plus one-tap <strong>Share Results</strong>.</li>
                     <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of <strong>13 locally saved Koala Krew avatars</strong> inside <strong>Profile</strong> (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter, Axolotl Knight, Skater Shiba, Capybara DJ, Arcade Cat, and Knight Crest). Avatars appear next to player names on <strong>Results / Final Standings</strong>, <strong>Quick Draw</strong> recaps, and the <strong>Global Leaderboard</strong>, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their actual avatar badge before revealing scores.</li>
-                    <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Save up to <strong>5 Quick Start setups per mode</strong> inline (zero pop-ups). <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
+                    <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Quick Start now lives right below the <strong>Configure</strong> heading inside each Solo and Versus setup screen (removed from the main Dashboard for a cleaner home view), saving up to <strong>5 setups per mode</strong> inline (zero pop-ups). Use the <strong>Profile</strong> button (person icon) for your avatar &amp; history, and <strong>⚙️ Options</strong> for settings &amp; this guide. <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
                     <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
                 </ul>
@@ -6727,14 +6729,17 @@
             const tcNote = document.getElementById('timecrunch-progression-note');
             if (selectedMode === 'arcade') {
                 configTitle.textContent = 'Configure Endless Arcade';
+                if (typeof window.refreshAllQsDropdowns === 'function') window.refreshAllQsDropdowns();
                 tierSelectionWrapper.classList.remove('hidden');
                 if (tcNote) tcNote.classList.add('hidden');
             } else if (selectedMode === 'time_crunch') {
                 configTitle.textContent = 'Configure Time Crunch';
+                if (typeof window.refreshAllQsDropdowns === 'function') window.refreshAllQsDropdowns();
                 tierSelectionWrapper.classList.add('hidden');
                 if (tcNote) tcNote.classList.remove('hidden');
             } else {
                 configTitle.textContent = 'Configure Survival Mode';
+                if (typeof window.refreshAllQsDropdowns === 'function') window.refreshAllQsDropdowns();
                 tierSelectionWrapper.classList.add('hidden');
                 if (tcNote) tcNote.classList.add('hidden');
             }
@@ -8372,6 +8377,7 @@
             if (isCorrect) {
                 if (buttonElement && !anagramCtrl) buttonElement.classList.add('correct');
                 correctAnswers++;
+                if (window.djSound) { if ((currentStreak + 1) >= 3 && (currentStreak + 1) % 3 === 0) window.djSound.playStreak(); else window.djSound.playCorrect(); }
                 currentStreak++;
                 if (currentStreak > maxStreak) maxStreak = currentStreak;
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
@@ -8415,6 +8421,7 @@
                 });
 
 
+                if (window.djSound) window.djSound.playWrong();
                 recordDmvMissedQuestion(currentQuestionObj, correctAnswer);
                 currentStreak = 0;
                 streakCounter.textContent = `🔥 Streak: ${currentStreak}`;
@@ -8791,6 +8798,7 @@
                 ? getSpecialDifficultyPoints(qDiff)
                 : (qDiff === 'hard' ? 20 : (qDiff === 'medium' ? 15 : 10));
 
+            if (window.djSound) { if (isCorrect) window.djSound.playCorrect(); else window.djSound.playWrong(); }
             if (isCorrect) {
                 if (buttonElement && !anagramCtrl) buttonElement.classList.add('correct');
             } else {
@@ -9006,6 +9014,7 @@
                 const winner = vsPlayers[localRoundWinnerIndex];
                 if (!winner) return;
                 winner.activePerks.streakShield = true;
+                if (window.djSound) window.djSound.playBonus();
                 startNextLocalSurvivalRound(`${winner.name} claimed a 🛡️ Streak Shield!`);
                 return;
             }
@@ -10078,6 +10087,7 @@
             }
 
 
+            if (window.djSound) { if (isCorrect) window.djSound.playCorrect(); else window.djSound.playWrong(); }
             if (isCorrect) {
                 if (buttonElement && !anagramCtrl) buttonElement.classList.add('correct');
             } else {
@@ -12641,18 +12651,32 @@
             }
         };
 
-        // ---- 2. Sound & Quick-Mute Engine (DEFAULT MUTED) ----
+        // ---- 2. Warm WebAudio Sound & Quick-Mute Engine (DEFAULT MUTED) ----
         const SOUND_PREF_KEY = 'dj_trivia_start_sound_on';
         function getSavedStartSoundOn() {
             try { return localStorage.getItem(SOUND_PREF_KEY) === '1'; } catch (e) { return false; }
         }
+        function saveStartSoundPref(val) {
+            try { localStorage.setItem(SOUND_PREF_KEY, val ? '1' : '0'); } catch (e) {}
+        }
         let soundEnabled = getSavedStartSoundOn();
         let audioCtx = null;
+        let masterBus = null;
 
         function ensureAudioCtx() {
             if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
                 const Ctx = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new Ctx();
+                // Warm lowpass master bus so every chime/pad sounds rounded and cozy (zero harshness)
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 1950;
+                filter.Q.value = 0.65;
+                const masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.92;
+                filter.connect(masterGain);
+                masterGain.connect(audioCtx.destination);
+                masterBus = filter;
             }
             if (audioCtx && audioCtx.state === 'suspended') {
                 audioCtx.resume().catch(() => {});
@@ -12660,55 +12684,132 @@
             return audioCtx;
         }
 
-        function playTone(freq, dur, type, vol, delay) {
+        function unlockAudioOnce() {
+            if (!soundEnabled) return;
+            ensureAudioCtx();
+        }
+        ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, unlockAudioOnce, { passive: true });
+        });
+
+        function playTone(freq, dur, type, vol, delay, opts = {}) {
             if (!soundEnabled) return;
             const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            const t = ctx.currentTime + (delay || 0);
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type || 'sine';
-            osc.frequency.setValueAtTime(freq, t);
-            gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(t);
-            osc.stop(t + dur + 0.02);
+            if (!ctx || !masterBus) return;
+            const startPlay = () => {
+                const t = ctx.currentTime + (delay || 0);
+                const attack = Math.max(0.008, opts.attack || 0.025);
+                const peak = Math.max(0.0005, vol || 0.07);
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                if (opts.slideTo) {
+                    osc.frequency.exponentialRampToValueAtTime(opts.slideTo, t + Math.max(0.04, dur));
+                }
+                if (opts.detune) osc.detune.value = opts.detune;
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(peak, t + attack);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(attack + 0.03, dur));
+                osc.connect(gain);
+                gain.connect(masterBus);
+                osc.start(t);
+                osc.stop(t + Math.max(attack + 0.05, dur) + 0.04);
+            };
+            if (ctx.state === 'suspended') {
+                ctx.resume().then(startPlay).catch(() => {});
+            } else {
+                startPlay();
+            }
+        }
+
+        function playPadChord(freqs, dur, vol, delay) {
+            freqs.forEach((f, idx) => {
+                playTone(f, dur, 'sine', vol, (delay || 0) + idx * 0.025, { attack: 0.28, detune: idx % 2 === 0 ? -3 : 3 });
+                playTone(f, dur * 0.92, 'triangle', vol * 0.35, (delay || 0) + idx * 0.025, { attack: 0.32, detune: idx % 2 === 0 ? 4 : -4 });
+            });
         }
 
         window.djSound = {
             isEnabled: () => soundEnabled,
             setEnabled: (val) => {
                 soundEnabled = Boolean(val);
+                saveStartSoundPref(soundEnabled);
+                if (soundEnabled) ensureAudioCtx();
                 syncSoundUI();
             },
             toggle: () => {
                 soundEnabled = !soundEnabled;
+                saveStartSoundPref(soundEnabled);
                 if (soundEnabled) ensureAudioCtx();
                 syncSoundUI();
                 return soundEnabled;
             },
+            playClick: () => {
+                if (!soundEnabled) return;
+                playTone(540, 0.065, 'triangle', 0.042, 0, { attack: 0.006, slideTo: 360 });
+            },
             playSplashCue: (panelIdx) => {
                 if (!soundEnabled) return;
+                // Warm lowpass-filtered pad swell + soft ascending chimes (zero raw sawtooth or dry "dots")
                 if (panelIdx === 0) {
-                    playTone(523.25, 0.28, 'sine', 0.07, 0);
-                    playTone(659.25, 0.35, 'sine', 0.06, 0.14);
+                    playPadChord([261.63, 329.63, 392.00], 2.15, 0.032, 0);
+                    [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.85, 'sine', 0.048, 0.14 + i * 0.18, { attack: 0.045 }));
                 } else if (panelIdx === 1) {
-                    playTone(293.66, 0.16, 'triangle', 0.09, 0);
-                    playTone(220.00, 0.24, 'sawtooth', 0.04, 0.12);
+                    playPadChord([293.66, 349.23, 440.00], 2.10, 0.030, 0);
+                    [587.33, 659.25, 880.00].forEach((f, i) => playTone(f, 0.82, 'sine', 0.046, 0.12 + i * 0.19, { attack: 0.05 }));
                 } else {
-                    playTone(523.25, 0.22, 'triangle', 0.07, 0);
-                    playTone(659.25, 0.22, 'triangle', 0.07, 0.1);
-                    playTone(783.99, 0.42, 'triangle', 0.08, 0.2);
+                    playPadChord([261.63, 392.00, 493.88], 2.35, 0.034, 0);
+                    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playTone(f, 0.95, 'sine', 0.048, 0.10 + i * 0.16, { attack: 0.045 }));
                 }
+            },
+            playCorrect: () => {
+                if (!soundEnabled) return;
+                playTone(523.25, 0.24, 'sine', 0.068, 0, { attack: 0.014 });
+                playTone(659.25, 0.28, 'triangle', 0.062, 0.09, { attack: 0.016 });
+                playTone(783.99, 0.42, 'sine', 0.072, 0.18, { attack: 0.018 });
+            },
+            playWrong: () => {
+                if (!soundEnabled) return;
+                playTone(293.66, 0.20, 'triangle', 0.055, 0, { attack: 0.015, slideTo: 246.94 });
+                playTone(233.08, 0.30, 'sine', 0.058, 0.11, { attack: 0.018, slideTo: 196.00 });
+            },
+            playStreak: () => {
+                if (!soundEnabled) return;
+                [659.25, 830.61, 987.77, 1318.51].forEach((f, i) => playTone(f, 0.36, 'sine', 0.055, i * 0.075, { attack: 0.015 }));
+            },
+            playBonus: () => {
+                if (!soundEnabled) return;
+                playPadChord([392.00, 493.88, 587.33], 0.85, 0.025, 0);
+                [587.33, 783.99, 987.77].forEach((f, i) => playTone(f, 0.38, 'sine', 0.06, 0.04 + i * 0.08, { attack: 0.018 }));
+            },
+            playCountdownTick: () => {
+                if (!soundEnabled) return;
+                playTone(740, 0.06, 'sine', 0.036, 0, { attack: 0.006, slideTo: 580 });
+            },
+            playTimeUp: () => {
+                if (!soundEnabled) return;
+                playTone(440.00, 0.28, 'triangle', 0.055, 0, { attack: 0.02 });
+                playTone(349.23, 0.48, 'sine', 0.055, 0.22, { attack: 0.025 });
             },
             playWinFanfare: () => {
                 if (!soundEnabled) return;
-                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.32, 'triangle', 0.07, i * 0.11));
+                playPadChord([261.63, 329.63, 392.00], 1.85, 0.032, 0);
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playTone(f, 0.62, 'sine', 0.072, i * 0.11, { attack: 0.02 }));
+                playTone(1046.50, 0.95, 'triangle', 0.042, 0.33, { attack: 0.04, detune: 5 });
             }
         };
+
+        // One delegated tactile click listener for buttons, toggles, cards, and choice buttons
+        document.addEventListener('click', (e) => {
+            if (!soundEnabled) return;
+            const target = e.target && e.target.closest
+                ? e.target.closest('button, [role="button"], .mode-card, .option-btn, .choice-btn, .personality-choice-btn, .vibe-choice-btn, select, input[type="checkbox"]')
+                : null;
+            if (!target || target.disabled) return;
+            if (target.id === 'header-sound-btn' || target.id === 'koala-splash-sound-btn' || target.id === 'options-start-sound-toggle') return;
+            window.djSound.playClick();
+        }, true);
 
         const headerSoundBtn = document.getElementById('header-sound-btn');
         const splashSoundBtn = document.getElementById('koala-splash-sound-btn');
@@ -12725,15 +12826,14 @@
                 splashSoundBtn.classList.toggle('sound-on', soundEnabled);
             }
             if (optSoundToggle) {
-                optSoundToggle.checked = getSavedStartSoundOn();
+                optSoundToggle.checked = Boolean(soundEnabled);
             }
         }
 
         if (headerSoundBtn) {
             headerSoundBtn.addEventListener('click', () => {
                 const nowOn = window.djSound.toggle();
-                try { localStorage.setItem(SOUND_PREF_KEY, nowOn ? '1' : '0'); } catch (e) {}
-                if (nowOn) playTone(659.25, 0.18, 'sine', 0.06, 0);
+                if (nowOn) window.djSound.playCorrect();
             });
         }
         if (splashSoundBtn) {
@@ -12745,9 +12845,9 @@
         }
         if (optSoundToggle) {
             optSoundToggle.addEventListener('change', () => {
-                const val = optSoundToggle.checked;
-                try { localStorage.setItem(SOUND_PREF_KEY, val ? '1' : '0'); } catch (e) {}
+                const val = Boolean(optSoundToggle.checked);
                 window.djSound.setEnabled(val);
+                if (val) window.djSound.playClick();
             });
         }
         syncSoundUI();
@@ -13034,15 +13134,20 @@
             });
             return out;
         }
-        function populateQsSelect(selId, goId, rmId) {
+        function populateQsSelect(selId, goId, rmId, modeFilter) {
             const sel = document.getElementById(selId);
             const go = document.getElementById(goId);
             const rm = document.getElementById(rmId);
             if (!sel) return;
-            const list = getFlatQsList();
+            const allList = getFlatQsList();
+            const list = modeFilter === 'versus'
+                ? allList.filter(x => x && typeof x.mode === 'string' && x.mode.startsWith('versus_'))
+                : (modeFilter && modeFilter !== 'all'
+                    ? allList.filter(x => x && x.mode === modeFilter)
+                    : allList);
             sel.innerHTML = '';
             if (!list.length) {
-                sel.innerHTML = '<option value="">No saved setups yet</option>';
+                sel.innerHTML = '<option value="">No saved setups for this mode yet</option>';
                 if (go) go.disabled = true;
                 if (rm) rm.disabled = true;
                 return;
@@ -13057,10 +13162,12 @@
             if (rm) rm.disabled = false;
         }
         function refreshAllQsDropdowns() {
-            populateQsSelect('dashboard-qs-select', 'dashboard-qs-go-btn', 'dashboard-qs-remove-btn');
-            populateQsSelect('vs-qs-select', 'vs-qs-go-btn', 'vs-qs-remove-btn');
-            populateQsSelect('results-qs-select', 'results-qs-go-btn', 'results-qs-remove-btn');
+            const soloMode = (typeof currentMode === 'string' && !currentMode.startsWith('versus_')) ? currentMode : 'all';
+            populateQsSelect('solo-qs-select', 'solo-qs-go-btn', 'solo-qs-remove-btn', soloMode);
+            populateQsSelect('vs-qs-select', 'vs-qs-go-btn', 'vs-qs-remove-btn', 'versus');
+            populateQsSelect('results-qs-select', 'results-qs-go-btn', 'results-qs-remove-btn', 'all');
         }
+        window.refreshAllQsDropdowns = refreshAllQsDropdowns;
         function removeQsById(id) {
             const all = loadAllQs();
             Object.keys(all).forEach(m => {
@@ -13108,7 +13215,7 @@
                 if (btn) btn.click();
             }
         }
-        [['dashboard-qs-select', 'dashboard-qs-go-btn', 'dashboard-qs-remove-btn'],
+        [['solo-qs-select', 'solo-qs-go-btn', 'solo-qs-remove-btn'],
          ['vs-qs-select', 'vs-qs-go-btn', 'vs-qs-remove-btn'],
          ['results-qs-select', 'results-qs-go-btn', 'results-qs-remove-btn']].forEach(([sId, gId, rId]) => {
             const s = document.getElementById(sId);
@@ -13117,8 +13224,10 @@
             if (g && s) g.addEventListener('click', () => applyQsById(s.value));
             if (r && s) r.addEventListener('click', () => removeQsById(s.value));
         });
+        const soloQsSave = document.getElementById('solo-qs-save-btn');
         const vsQsSave = document.getElementById('vs-qs-save-btn');
         const resQsSave = document.getElementById('results-qs-save-btn');
+        if (soloQsSave) soloQsSave.addEventListener('click', () => saveCurrentQuickStart(soloQsSave));
         if (vsQsSave) vsQsSave.addEventListener('click', () => saveCurrentQuickStart(vsQsSave));
         if (resQsSave) resQsSave.addEventListener('click', () => saveCurrentQuickStart(resQsSave));
         refreshAllQsDropdowns();
