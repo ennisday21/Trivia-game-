@@ -2393,6 +2393,84 @@
             padding: 0.48rem 0.6rem;
         }
 
+    
+        /* === V3: Full-Width Dashboard Quiz Buttons === */
+        .dashboard-quiz-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+            width: 100%;
+            margin: 0 0 0.85rem;
+        }
+        @media (max-width: 520px) {
+            .dashboard-quiz-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .dashboard-quiz-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid #334155;
+            color: #fde68a;
+            border-radius: 12px;
+            padding: 0.78rem 1rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .dashboard-quiz-btn:hover {
+            border-color: var(--accent-gold);
+            background: rgba(30, 41, 59, 0.94);
+        }
+        .pq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.55rem;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding-right: 0.15rem;
+        }
+        @media (max-width: 480px) {
+            .pq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .pq-card-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 0.7rem 0.75rem;
+            text-align: left;
+            cursor: pointer;
+        }
+        .pq-card-btn:hover {
+            border-color: var(--accent-gold);
+            background: #1e293b;
+        }
+        .pq-trait-pill {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #bae6fd;
+            border-radius: 999px;
+            padding: 0.18rem 0.6rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
     </style>
 </head>
 <body>
@@ -2464,8 +2542,9 @@
                 <button type="button" id="dashboard-qs-go-btn" class="btn-gold" style="padding:0.38rem 0.65rem; font-size:0.82rem;" disabled>Go</button>
                 <button type="button" id="dashboard-qs-remove-btn" class="btn-secondary" style="padding:0.38rem 0.5rem; font-size:0.82rem; line-height:1;" title="Remove selected preset" disabled>×</button>
             </div>
-            <div style="display:flex; justify-content:flex-end; margin:-0.45rem 0 0.75rem;">
-                <button type="button" id="open-vibe-quiz-btn" class="quick-start-save-btn">✨ Retakeable Vibe Quiz — Find My Modes &amp; Categories</button>
+            <div class="dashboard-quiz-row">
+                <button type="button" id="open-vibe-quiz-btn" class="dashboard-quiz-btn">✨ Vibe Quiz — Find My Modes &amp; Categories</button>
+                <button type="button" id="open-personality-quiz-btn" class="dashboard-quiz-btn">🎭 Personality Quizzes (20 Themes)</button>
             </div>
             <div class="mode-select-grid">
                 <div class="mode-card" id="mode-arcade-card">
@@ -3705,6 +3784,51 @@
     </div>
 
 
+
+    <!-- PERSONALITY QUIZZES MODAL -->
+    <div id="personality-quiz-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pq-modal-title">
+        <div class="modal-content" style="max-width: 560px; width: 95%; max-height: 90vh; overflow-y: auto; text-align: left; border: 1px solid var(--accent-gold);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.4rem;">
+                <h2 id="pq-modal-title" style="margin:0; color:var(--accent-gold); font-size:1.2rem;">🎭 Personality Quizzes</h2>
+                <button type="button" id="close-pq-modal-btn" class="btn-secondary" style="padding:0.2rem 0.55rem; font-size:0.85rem;">×</button>
+            </div>
+
+            <!-- Picker View -->
+            <div id="pq-picker-view">
+                <p style="margin:0 0 0.7rem; color:#94a3b8; font-size:0.84rem; line-height:1.4;">20 witty, zero-pressure BuzzFeed-style quizzes (20 questions each). Pure fun — no timers, no wrong answers, no leaderboard impact.</p>
+                <div id="pq-grid" class="pq-grid"><p style="color:#94a3b8; font-size:0.85rem;">Loading quizzes...</p></div>
+            </div>
+
+            <!-- Active Quiz View -->
+            <div id="pq-play-view" class="hidden">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
+                    <span id="pq-play-title" style="font-size:0.84rem; font-weight:700; color:var(--accent-gold);"></span>
+                    <button type="button" id="pq-back-picker-btn" class="btn-secondary" style="padding:0.2rem 0.55rem; font-size:0.76rem;">← All Quizzes</button>
+                </div>
+                <div id="pq-progress" style="font-size:0.78rem; color:var(--accent-blue); font-weight:700; margin-bottom:0.5rem;">Question 1 of 20</div>
+                <p id="pq-prompt" style="color:#f8fafc; font-size:1.02rem; font-weight:700; line-height:1.45; margin:0 0 0.75rem;"></p>
+                <div id="pq-options" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+            </div>
+
+            <!-- Result View -->
+            <div id="pq-result-view" class="hidden">
+                <div style="background:#0f172a; border:1px solid var(--accent-gold); border-radius:12px; padding:1rem; text-align:center; margin-bottom:0.85rem;">
+                    <div id="pq-res-quiz-name" style="font-size:0.8rem; color:#94a3b8; margin-bottom:0.35rem;"></div>
+                    <div id="pq-res-emoji" style="font-size:2.4rem; line-height:1.1; margin-bottom:0.25rem;">🎉</div>
+                    <div id="pq-res-title" style="font-size:1.3rem; font-weight:800; color:var(--accent-gold); margin-bottom:0.45rem;"></div>
+                    <p id="pq-res-blurb" style="font-size:0.9rem; color:#e2e8f0; line-height:1.45; margin:0 0 0.7rem;"></p>
+                    <div id="pq-res-traits" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem;"></div>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <button type="button" id="pq-share-btn" class="btn-gold" style="flex:1;">🔗 Share Results</button>
+                    <button type="button" id="pq-retake-btn" class="btn-secondary" style="flex:1;">🔄 Retake</button>
+                    <button type="button" id="pq-all-btn" class="btn-secondary" style="flex:1;">📚 All 20 Quizzes</button>
+                </div>
+                <p id="pq-share-status" style="font-size:0.8rem; color:var(--accent-green); text-align:center; margin:0.45rem 0 0; min-height:1em;"></p>
+            </div>
+        </div>
+    </div>
+
     <!-- RETAKEABLE VIBE QUIZ MODAL -->
     <div id="vibe-quiz-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vibe-quiz-title">
         <div class="modal-content" style="max-width: 480px; width: 95%; text-align: left; border: 1px solid var(--accent-gold);">
@@ -3728,8 +3852,10 @@
                 </div>
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                     <button type="button" id="vibe-save-qs-btn" class="btn-gold" style="flex:1;">☆ Save to Quick Start</button>
+                    <button type="button" id="vibe-share-btn" class="btn-secondary" style="flex:1;">🔗 Share Results</button>
                     <button type="button" id="vibe-retake-btn" class="btn-secondary" style="flex:1;">🔄 Retake (New Mix)</button>
                 </div>
+                <p id="vibe-share-status" style="font-size:0.8rem; color:var(--accent-green); text-align:center; margin:0.45rem 0 0; min-height:1em;"></p>
             </div>
         </div>
     </div>
@@ -3803,7 +3929,8 @@
                     <li><strong>Install App &amp; Share App:</strong> One-tap install on Android/Chrome &amp; Edge; Share → Add to Home Screen on iPhone/iPad Safari.</li>
                     <li><strong>Looping 7-Second Opening Intro &amp; Auto-Skip:</strong> The animated Koala Krew intro plays over a tight <strong>7-second loop</strong> (multi-scenario pool ready for new intros) until you tap <strong>Let's Play!</strong>. Sound starts <strong>muted by default</strong>; toggle <strong>Start with sound on</strong> or <strong>Auto-skip opening intro</strong> anytime in <strong>Options</strong>.</li>
                     <li><strong>Two Truths &amp; One Lie (Category Modifier):</strong> Select <strong>Two Truths &amp; One Lie</strong> alongside any of the 13 factual categories (excludes Anagrams) to pull matching 3-option rounds where you win by spotting the <strong>LIE</strong>. Typed input stays strictly for Anagrams.</li>
-                    <li><strong>Retakeable Vibe Quiz:</strong> Launch from the Dashboard or <strong>Options</strong> anytime for a fresh rotating mix of casual questions that recommends your <strong>Mode + Categories</strong> (you always choose your own difficulty unless the mode uses a fixed progression).</li>
+                    <li><strong>Retakeable Vibe Quiz:</strong> Launch from the full-width Dashboard button or <strong>Options</strong> anytime for a fresh rotating mix of casual questions that recommends your <strong>Mode + Categories</strong> (you choose your own difficulty unless the mode uses a fixed progression). Includes one-tap <strong>Share Results</strong>.</li>
+                    <li><strong>Personality Quiz Mode (20 Quizzes):</strong> Browse 20 witty BuzzFeed-style quizzes (20 questions each, including <em>Which Koala Krew Member Are You?</em>) directly from the Dashboard. Pure fun with zero timers, scores, or leaderboard impact, plus one-tap <strong>Share Results</strong>.</li>
                     <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of 8 locally saved Koala Krew avatars inside <strong>Profile</strong> (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter), enjoy the animated main menu background, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their avatar and name before revealing scores.</li>
                     <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Save up to <strong>5 Quick Start setups per mode</strong> inline (zero pop-ups). <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
@@ -12939,7 +13066,7 @@
                 { t: 'Deep-diving a weird historical mystery', cat: { history: 2, arts: 1 } },
                 { t: 'Bouncing between totally random clips', cat: { all: 2, general: 1 } }
             ]},
-            { id: 'v02', q: 'Which controller sounds most like home?', opts: [
+            { id: 'v02', q: 'Which era of gaming feels most like home?', opts: [
                 { t: 'Cartridge slots and 8-bit soundtracks', cat: { videogames_oldschool: 2 } },
                 { t: 'Modern RPGs, battle royales, and indies', cat: { videogames_newschool: 2 } },
                 { t: 'Honestly, I love both eras equally', cat: { videogames_oldschool: 1, videogames_newschool: 1 } },
@@ -12951,7 +13078,7 @@
                 { t: "Who's winning the big game this weekend", cat: { sports: 2 } },
                 { t: 'What makes the best marinade', cat: { culinary: 2 } }
             ]},
-            { id: 'v04', q: 'When a trivia question hits the table, you love...', opts: [
+            { id: 'v04', q: "When a trivia question hits the table, you hope it's about...", opts: [
                 { t: 'How the body works & medical myths', cat: { medical: 2, science: 1 } },
                 { t: 'Space, tech gadgets & wild lab facts', cat: { science: 2 } },
                 { t: 'Championship games & legend stats', cat: { sports: 2 } },
@@ -12967,7 +13094,7 @@
                 { t: 'Love it — typing beats guessing buttons', cat: { anagrams: 2 } },
                 { t: 'Fun as a change of pace now and then', cat: { anagrams: 1, all: 1 } },
                 { t: 'Only if I can unlock a quick hint when stuck', cat: { anagrams: 1 } },
-                { t: 'Give me classic multiple choice', cat: { general: 1, all: 1 } }
+                { t: 'Not my thing, I prefer classic multiple choice.', cat: { general: 1, all: 1 } }
             ]},
             { id: 'v07', q: 'Pick your favorite kind of "Wait, really?" fact:', opts: [
                 { t: 'Wild human anatomy or nutrition quirks', cat: { medical: 2, culinary: 1 } },
@@ -12981,7 +13108,7 @@
                 { t: 'Turns license plates into word scrambles', cat: { anagrams: 2 } },
                 { t: 'Controls the aux and movie-quote game', cat: { film: 1, society: 1 } }
             ]},
-            { id: 'v09', q: 'Pick a bonus round that makes you grin instantly:', opts: [
+            { id: 'v09', q: 'Which bonus round sounds the most fun?', opts: [
                 { t: 'Spot the LIE out of 3 wild statements', cat: { two_truths_one_lie: 2, general: 1 } },
                 { t: 'Name that spice, sauce, or knife cut', cat: { culinary: 2 } },
                 { t: 'Unscramble a tricky word with zero choices', cat: { anagrams: 2 } },
@@ -12993,13 +13120,13 @@
                 { t: 'Neutral — care more about accuracy', mode: { survival: 1, arcade: 1 } },
                 { t: "No clock please, I'm playing to relax", mode: { arcade: 2 } }
             ]},
-            { id: 'v11', q: 'Who are you playing with most often?', opts: [
+            { id: 'v11', q: 'How do you play most often?', opts: [
                 { t: 'Mostly solo while chilling or waiting', mode: { arcade: 1, survival: 1, time_crunch: 1 } },
                 { t: 'Passing one phone on the couch', mode: { versus_arcade: 2 } },
                 { t: 'Online rooms with friends elsewhere', mode: { versus_survival: 2 } },
                 { t: "Fast online sprints vs. friends' times", mode: { quick_draw: 2 } }
             ]},
-            { id: 'v12', q: 'Pick your favorite kind of friendly chaos:', opts: [
+            { id: 'v12', q: 'Pick your favorite kind of match energy:', opts: [
                 { t: 'Shields, 3 hearts & sabotaging a friend', mode: { versus_survival: 2 } },
                 { t: 'Pure speed duels (+3s per miss)', mode: { quick_draw: 2 } },
                 { t: 'Clean point race with zero tricks', mode: { versus_arcade: 2 } },
@@ -13132,6 +13259,188 @@
                 setTimeout(() => { saveQsBtn.textContent = '☆ Save to Quick Start'; }, 1600);
             });
         }
+    })();
+    </script>
+
+
+    <script>
+    (function initV3QuizAndShare() {
+        const SHARE_URL = 'https://trivia.ennisday21dev.com/';
+
+        window.shareQuizResultText = async function(title, text, statusEl) {
+            const fullText = `${text}\n${SHARE_URL}`;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title, text, url: SHARE_URL });
+                    if (statusEl) { statusEl.textContent = 'Shared!'; setTimeout(() => { statusEl.textContent = ''; }, 1800); }
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(fullText);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = fullText;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                if (statusEl) { statusEl.textContent = 'Copied!'; setTimeout(() => { statusEl.textContent = ''; }, 1800); }
+            } catch (e) {
+                if (statusEl) { statusEl.textContent = 'Copy unavailable on this device.'; }
+            }
+        };
+
+        // Vibe Quiz Share button
+        const vibeShareBtn = document.getElementById('vibe-share-btn');
+        const vibeShareStatus = document.getElementById('vibe-share-status');
+        if (vibeShareBtn) {
+            vibeShareBtn.addEventListener('click', () => {
+                const modeTxt = document.getElementById('vibe-res-mode')?.textContent?.trim() || 'Endless Arcade';
+                const cats = Array.from(document.getElementById('vibe-res-cats')?.querySelectorAll('span') || [])
+                    .map(s => s.textContent.trim()).filter(Boolean).join(', ');
+                const msg = `DJ's Trivia Party — Vibe Quiz! My match: ${modeTxt}` + (cats ? ` • Top categories: ${cats}.` : '.');
+                window.shareQuizResultText("DJ's Trivia Party — Vibe Quiz", msg, vibeShareStatus);
+            });
+        }
+
+        // Personality Quiz Mode
+        const pqModal = document.getElementById('personality-quiz-modal');
+        const openPqBtn = document.getElementById('open-personality-quiz-btn');
+        const closePqBtn = document.getElementById('close-pq-modal-btn');
+        const pickerView = document.getElementById('pq-picker-view');
+        const playView = document.getElementById('pq-play-view');
+        const resultView = document.getElementById('pq-result-view');
+        const pqGrid = document.getElementById('pq-grid');
+        const pqPlayTitle = document.getElementById('pq-play-title');
+        const pqProgress = document.getElementById('pq-progress');
+        const pqPrompt = document.getElementById('pq-prompt');
+        const pqOptions = document.getElementById('pq-options');
+        const pqBackBtn = document.getElementById('pq-back-picker-btn');
+        const pqShareBtn = document.getElementById('pq-share-btn');
+        const pqShareStatus = document.getElementById('pq-share-status');
+        const pqRetakeBtn = document.getElementById('pq-retake-btn');
+        const pqAllBtn = document.getElementById('pq-all-btn');
+
+        let pqCache = null;
+        let activeQuiz = null;
+        let pqIdx = 0;
+        let pqScores = {};
+        let lastPqShareText = '';
+
+        function showPqView(which) {
+            if (pickerView) pickerView.classList.toggle('hidden', which !== 'picker');
+            if (playView) playView.classList.toggle('hidden', which !== 'play');
+            if (resultView) resultView.classList.toggle('hidden', which !== 'result');
+        }
+
+        async function loadPersonalityQuizzes() {
+            if (pqCache) return pqCache;
+            const resp = await fetch('./personality_quizzes.json');
+            if (!resp.ok) throw new Error('Failed to load personality_quizzes.json');
+            const data = await resp.json();
+            pqCache = Array.isArray(data.quizzes) ? data.quizzes : [];
+            return pqCache;
+        }
+
+        async function openPicker() {
+            if (!pqModal) return;
+            pqModal.classList.remove('hidden');
+            showPqView('picker');
+            if (!pqGrid) return;
+            try {
+                const quizzes = await loadPersonalityQuizzes();
+                pqGrid.innerHTML = '';
+                quizzes.forEach(qz => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'pq-card-btn';
+                    btn.innerHTML = `<div style="font-size:0.95rem;font-weight:800;color:#f8fafc;">${qz.emoji || '✨'} ${qz.title}</div><div style="font-size:0.78rem;color:#94a3b8;line-height:1.35;">${qz.tagline || ''}</div>`;
+                    btn.addEventListener('click', () => startQuiz(qz));
+                    pqGrid.appendChild(btn);
+                });
+            } catch (e) {
+                pqGrid.innerHTML = '<p style="color:#fca5a5;font-size:0.85rem;">Could not load personality quizzes right now.</p>';
+            }
+        }
+
+        function startQuiz(qz) {
+            activeQuiz = qz;
+            pqIdx = 0;
+            pqScores = {};
+            if (pqShareStatus) pqShareStatus.textContent = '';
+            showPqView('play');
+            renderPqQuestion();
+        }
+
+        function renderPqQuestion() {
+            if (!activeQuiz) return;
+            if (pqIdx >= activeQuiz.questions.length) {
+                showPqResult();
+                return;
+            }
+            const q = activeQuiz.questions[pqIdx];
+            if (pqPlayTitle) pqPlayTitle.textContent = `${activeQuiz.emoji || '✨'} ${activeQuiz.title}`;
+            if (pqProgress) pqProgress.textContent = `Question ${pqIdx + 1} of ${activeQuiz.questions.length}`;
+            if (pqPrompt) pqPrompt.textContent = q.prompt;
+            if (!pqOptions) return;
+            pqOptions.innerHTML = '';
+            q.options.forEach(opt => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'btn-secondary';
+                b.style.cssText = 'text-align:left;padding:0.65rem 0.8rem;font-size:0.9rem;';
+                b.textContent = opt.text;
+                b.addEventListener('click', () => {
+                    if (opt.weights) {
+                        Object.entries(opt.weights).forEach(([k, v]) => {
+                            pqScores[k] = (pqScores[k] || 0) + v;
+                        });
+                    }
+                    pqIdx += 1;
+                    renderPqQuestion();
+                });
+                pqOptions.appendChild(b);
+            });
+        }
+
+        function showPqResult() {
+            if (!activeQuiz) return;
+            const resKeys = Object.keys(activeQuiz.results || {});
+            const winnerKey = resKeys.sort((a, b) => (pqScores[b] || 0) - (pqScores[a] || 0))[0] || resKeys[0];
+            const res = activeQuiz.results[winnerKey];
+            document.getElementById('pq-res-quiz-name').textContent = activeQuiz.title;
+            document.getElementById('pq-res-emoji').textContent = res.emoji || '🎉';
+            document.getElementById('pq-res-title').textContent = res.title || winnerKey;
+            document.getElementById('pq-res-blurb').textContent = res.blurb || '';
+            const traitsEl = document.getElementById('pq-res-traits');
+            if (traitsEl) {
+                traitsEl.innerHTML = '';
+                (res.traits || []).forEach(tr => {
+                    const pill = document.createElement('span');
+                    pill.className = 'pq-trait-pill';
+                    pill.textContent = tr;
+                    traitsEl.appendChild(pill);
+                });
+            }
+            lastPqShareText = `I took "${activeQuiz.title}" on DJ's Trivia Party and got: ${res.emoji || ''} ${res.title}! ${res.blurb || ''}`;
+            showPqView('result');
+        }
+
+        if (openPqBtn) openPqBtn.addEventListener('click', openPicker);
+        if (closePqBtn) closePqBtn.addEventListener('click', () => pqModal?.classList.add('hidden'));
+        if (pqBackBtn) pqBackBtn.addEventListener('click', () => showPqView('picker'));
+        if (pqAllBtn) pqAllBtn.addEventListener('click', () => showPqView('picker'));
+        if (pqRetakeBtn) pqRetakeBtn.addEventListener('click', () => { if (activeQuiz) startQuiz(activeQuiz); });
+        if (pqShareBtn) pqShareBtn.addEventListener('click', () => {
+            window.shareQuizResultText(activeQuiz?.title || "DJ's Trivia Party Quiz", lastPqShareText, pqShareStatus);
+        });
     })();
     </script>
 
