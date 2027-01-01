@@ -2133,7 +2133,7 @@
         /* === VNEXT: Animated Dashboard BG & Ambient Particles === */
         body.bg-mode-dashboard {
             background-color: #0b1622;
-            background-image: linear-gradient(rgba(11, 22, 34, 0.22), rgba(11, 22, 34, 0.30)), url('./assets/bg-dashboard-menu.webp');
+            background-image: linear-gradient(rgba(11, 22, 34, 0.14), rgba(11, 22, 34, 0.22)), url('./assets/bg-dashboard-menu.webp');
             background-size: contain;
             background-position: center center;
             background-repeat: no-repeat;
@@ -3356,6 +3356,36 @@
             color: #042f2e !important;
             font-weight: 800 !important;
         }
+
+        /* =========================================================
+           v12 FROSTED-GLASS CARD TRANSLUCENCY
+           ========================================================= */
+        .dashboard-hero-banner.hero-text-only {
+            background: rgba(15, 23, 42, 0.48) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .dashboard-tabs {
+            background: rgba(15, 23, 42, 0.46) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .mode-card {
+            background: rgba(15, 23, 42, 0.52) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .mode-card h3,
+        .mode-card p,
+        .dashboard-hero-banner.hero-text-only h1,
+        .dashboard-hero-banner.hero-text-only p {
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+        }
+        .bottom-nav {
+            background: rgba(15, 23, 42, 0.78) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
     </style>
 </head>
 <body>
@@ -4395,7 +4425,7 @@
 
 
     <footer>
-        <span>&copy; 2026 DJ's Trivia Party</span>
+        <span>&copy; 2027 DJ's Trivia Party</span>
         <span>&bull;</span>
         <button type="button" id="open-privacy-btn" class="footer-link-btn">Privacy Policy</button>
         <span>&bull;</span>
@@ -4470,7 +4500,7 @@
     </li>
     <li style="margin-bottom: 8px;">
       <strong style="color: #f8fafc;">Online Versus Rooms (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">versus_rooms</code>):</strong>
-      Room code and room state (including Dots &amp; Boxes board edges, claimed boxes, point values, shielded/mystery/golden box markers, active trivia twists (up to 6 players), Fastest Finger elapsed reaction times, category/difficulty, and prompt status in online Dots &amp; Boxes rooms), turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
+      Room code and room state (including Dots &amp; Boxes board edges, claimed boxes, point values, shielded/mystery/golden box markers, active trivia twists (2–6 players), Fastest Finger elapsed reaction times, category/difficulty, and prompt status in online Dots &amp; Boxes rooms), turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
     <li style="margin-bottom: 8px;"><strong style="color: #f8fafc;">Optional Push Notification Tokens (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">push_tokens</code>):</strong> Only created if you explicitly switch ON the <em>Alerts</em> toggle in the Options menu. Stores your random client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), browser Web Push/FCM token, your Notification Sound preference (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">soundEnabled</code>), your optional per-type Versus alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNudges</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNextRound</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertReward</code>, and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertInvites</code>), and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>. Automatically deleted when you turn <em>Alerts</em> OFF or on request via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>.
     </li>
   </ul>
@@ -4603,7 +4633,7 @@
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">3. Local Storage, Private Match History &amp; Silent Alerts</h2>
   <p style="margin: 0 0 14px 0;">
-    Certain features&mdash;including your saved display name, your <em>My Matches</em> room list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_vs_rooms</code>), your optional <em>Recent Opponents</em> list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_recent_opponents</code>, max 10 entries, removable or clearable anytime), your Dots &amp; Boxes Quick Start presets (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_db_quickstart</code>), your private saved match history (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_private_history</code>), and optional browser alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_enabled</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_sound_enabled</code>, and per-type Versus alert toggles for Nudges, Next round started, Reward turn, and Rematch invites)&mdash;are stored in your browser's <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code>. You can remove these local records anytime using <em>Clear My Local Data</em> inside the <em>Options</em> menu (which also deletes your device&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> record if Alerts was enabled) or by clearing browser data. Optional Text Size (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_text_size</code>) and Vibration/Haptics (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_haptics_enabled</code>) preferences are stored locally only and respect your device&rsquo;s system settings. Alerts are opt-in and OFF by default, include optional Notification Sound and per-type sub-toggles when enabled (stored in <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> while Alerts is ON), contain high-level status text only (never scores, streaks, or question numbers), and may optionally be delivered while the app is closed (including optional rematch invites) via Firebase Cloud Messaging (FCM) and a Cloudflare Worker. Shareable invite links use an optional <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?room=CODE</code> query parameter strictly to join a match. Delivery is best-effort and depends on your browser, network, and device battery/notification settings.
+    Certain features&mdash;including your saved display name, your <em>My Matches</em> room list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_vs_rooms</code>), your optional <em>Recent Opponents</em> list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_recent_opponents</code>, max 10 entries, removable or clearable anytime), your Dots &amp; Boxes Quick Start presets (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_db_quickstart</code>), your last selected Dashboard tab (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_dashboard_tab</code>), your private saved match history (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_private_history</code>), and optional browser alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_enabled</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_sound_enabled</code>, and per-type Versus alert toggles for Nudges, Next round started, Reward turn, and Rematch invites)&mdash;are stored in your browser's <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code>. You can remove these local records anytime using <em>Clear My Local Data</em> inside the <em>Options</em> menu (which also deletes your device&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> record if Alerts was enabled) or by clearing browser data. Optional Text Size (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_text_size</code>) and Vibration/Haptics (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_haptics_enabled</code>) preferences are stored locally only and respect your device&rsquo;s system settings. Alerts are opt-in and OFF by default, include optional Notification Sound and per-type sub-toggles when enabled (stored in <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> while Alerts is ON), contain high-level status text only (never scores, streaks, or question numbers), and may optionally be delivered while the app is closed (including optional rematch invites) via Firebase Cloud Messaging (FCM) and a Cloudflare Worker. Shareable invite links use an optional <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?room=CODE</code> query parameter strictly to join a match. Online Dots &amp; Boxes lobbies support <strong>2–6 players</strong> via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?dbroom=CODE</code> links, and casual modes including <strong>Fastest Finger</strong> use on-device <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">performance.now()</code> timing with no anti-cheat forfeits. Delivery is best-effort and depends on your browser, network, and device battery/notification settings.
   </p>
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">4. Fair Play &amp; Acceptable Use</h2>
@@ -7397,6 +7427,26 @@
             if (roomData.status === 'gameover' || roomData.status === 'finished' || roomData.qdPhase === 'gameover') {
                 return { label: 'Finished', cls: 'finished', isAction: false };
             }
+            if (roomData.roomType === 'dots_and_boxes') {
+                const order = Array.isArray(roomData.playerOrder) ? roomData.playerOrder : [];
+                if (roomData.status === 'lobby') {
+                    const isHost = roomData.hostId === myId;
+                    const ready = order.length >= 2;
+                    if (isHost && ready) return { label: `Ready to Start (${order.length}/6)`, cls: 'your-turn', isAction: true };
+                    return { label: `Lobby (${order.length}/6)`, cls: '', isAction: false };
+                }
+                const prompt = roomData.dbActivePrompt;
+                if (prompt && prompt.kind === 'fastest_finger') {
+                    const subs = Array.isArray(roomData.dbFfSubmissions) ? roomData.dbFfSubmissions : [];
+                    const done = subs.some(s => s && s.playerId === myId);
+                    if (!done) return { label: 'Fastest Finger!', cls: 'your-turn', isAction: true };
+                    return { label: 'Waiting for answers...', cls: '', isAction: false };
+                }
+                if (roomData.dbTurnId === myId) {
+                    return { label: 'Your turn', cls: 'your-turn', isAction: true };
+                }
+                return { label: 'Waiting for opponents...', cls: '', isAction: false };
+            }
             if (roomData.status === 'waiting') {
                 const isHost = roomData.hostId === myId;
                 return { label: isHost ? 'Your turn (Lobby)' : 'Waiting for opponents...', cls: isHost ? 'your-turn' : '', isAction: isHost };
@@ -7483,14 +7533,26 @@
                     }).join(', ')
                     : 'Room no longer available';
                 const isFinished = !data || data.status === 'gameover' || data.status === 'finished';
-                const isSpecialRoom = data?.subMode === 'versus_survival';
+                const isDbRoom = data?.roomType === 'dots_and_boxes';
+                const isSpecialRoom = !isDbRoom && data?.subMode === 'versus_survival';
                 const lastMoveText = (typeof formatRoomLastMoveTime === 'function') ? formatRoomLastMoveTime(data) : '';
                 const lastMoveHtml = lastMoveText
                     ? `<div style="font-size:0.78rem; color:#94a3b8;">${lastMoveText}</div>`
                     : '';
-                const roundHtml = (data && data.status !== 'waiting')
-                    ? `<div style="font-size:0.82rem; color:#fde68a; font-weight:700;">Round ${data.currentRound || 1}</div>`
+                const dbTwistsCount = isDbRoom
+                    ? (Array.isArray(data.dbTwists) ? data.dbTwists.length : (data.dbTwist ? 1 : 0))
+                    : 0;
+                const dbModeText = isDbRoom
+                    ? (data.dbVersion === 'classic' ? 'Classic Mode' : `Trivia (${dbTwistsCount} twist${dbTwistsCount === 1 ? '' : 's'})`)
                     : '';
+                const dbOrderLen = isDbRoom
+                    ? (Array.isArray(data.playerOrder) ? data.playerOrder.length : Object.keys(data.playersMap || {}).length)
+                    : 0;
+                const roundHtml = isDbRoom
+                    ? `<div style="font-size:0.82rem; color:#34d399; font-weight:800;">🟩 Dots &amp; Boxes &bull; ${dbOrderLen}/6 Players &bull; ${Number(data.dbGridSize) || 5}&times;${Number(data.dbGridSize) || 5} &bull; ${dbModeText}</div>`
+                    : ((data && data.status !== 'waiting')
+                        ? `<div style="font-size:0.82rem; color:#fde68a; font-weight:700;">Round ${data.currentRound || 1}</div>`
+                        : '');
                 const heartsHtml = (isSpecialRoom && data?.playersMap)
                     ? `<div style="font-size:0.82rem; color:#f8fafc;">${(data.playerOrder || Object.keys(data.playersMap)).map(pid => {
                         const p = data.playersMap[pid];
@@ -7539,6 +7601,15 @@
             if (!roomData) {
                 window.removeSavedVersusRoom(code);
                 updateMyMatchesBadge();
+                return false;
+            }
+            if (roomData.roomType === 'dots_and_boxes') {
+                const myResolvedId = playerId || (typeof window.getOrCreateClientId === 'function' ? window.getOrCreateClientId() : '');
+                if (typeof window.resumeDotsBoxesRoomByCode === 'function') {
+                    await window.resumeDotsBoxesRoomByCode(code, roomData, myResolvedId);
+                    updateMyMatchesBadge();
+                    return true;
+                }
                 return false;
             }
             isVersus = true;
@@ -13717,21 +13788,52 @@
         let soundEnabled = getSavedStartSoundOn();
         let audioCtx = null;
         let masterBus = null;
+        let echoBus = null;
 
         function ensureAudioCtx() {
             if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
                 const Ctx = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new Ctx();
-                // Warm lowpass master bus so every chime/pad sounds rounded and cozy (zero harshness)
+                // Soft limiter so layered marimba/bell chords feel rich without clipping
+                const comp = audioCtx.createDynamicsCompressor();
+                comp.threshold.value = -16;
+                comp.knee.value = 18;
+                comp.ratio.value = 4;
+                comp.attack.value = 0.008;
+                comp.release.value = 0.14;
+
+                const masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.9;
+
                 const filter = audioCtx.createBiquadFilter();
                 filter.type = 'lowpass';
-                filter.frequency.value = 1950;
-                filter.Q.value = 0.65;
-                const masterGain = audioCtx.createGain();
-                masterGain.gain.value = 0.92;
-                filter.connect(masterGain);
+                filter.frequency.value = 2850;
+                filter.Q.value = 0.55;
+
+                // Subtle feedback delay / echo tail bus
+                const delay = audioCtx.createDelay(0.6);
+                delay.delayTime.value = 0.17;
+                const delayFilter = audioCtx.createBiquadFilter();
+                delayFilter.type = 'lowpass';
+                delayFilter.frequency.value = 1450;
+                const feedback = audioCtx.createGain();
+                feedback.gain.value = 0.24;
+                const wetGain = audioCtx.createGain();
+                wetGain.gain.value = 0.22;
+
+                filter.connect(comp);
+                filter.connect(delay);
+                delay.connect(delayFilter);
+                delayFilter.connect(feedback);
+                feedback.connect(delay);
+                delayFilter.connect(wetGain);
+                wetGain.connect(comp);
+
+                comp.connect(masterGain);
                 masterGain.connect(audioCtx.destination);
+
                 masterBus = filter;
+                echoBus = delay;
             }
             if (audioCtx && audioCtx.state === 'suspended') {
                 audioCtx.resume().catch(() => {});
@@ -13753,23 +13855,43 @@
             if (!ctx || !masterBus) return;
             const startPlay = () => {
                 const t = ctx.currentTime + (delay || 0);
-                const attack = Math.max(0.008, opts.attack || 0.025);
-                const peak = Math.max(0.0005, vol || 0.07);
+                const attack = Math.max(0.005, opts.attack || 0.014);
+                const peak = Math.max(0.0008, vol || 0.11);
+                const safeDur = Math.max(attack + 0.04, dur);
+
+                const noteGain = ctx.createGain();
+                noteGain.gain.setValueAtTime(0.0001, t);
+                noteGain.gain.linearRampToValueAtTime(peak, t + attack);
+                noteGain.gain.exponentialRampToValueAtTime(0.0001, t + safeDur);
+                noteGain.connect(masterBus);
+
+                // Fundamental oscillator
                 const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = type || 'sine';
+                osc.type = type || 'triangle';
                 osc.frequency.setValueAtTime(freq, t);
                 if (opts.slideTo) {
-                    osc.frequency.exponentialRampToValueAtTime(opts.slideTo, t + Math.max(0.04, dur));
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(40, opts.slideTo), t + safeDur);
                 }
                 if (opts.detune) osc.detune.value = opts.detune;
-                gain.gain.setValueAtTime(0.0001, t);
-                gain.gain.linearRampToValueAtTime(peak, t + attack);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(attack + 0.03, dur));
-                osc.connect(gain);
-                gain.connect(masterBus);
+                osc.connect(noteGain);
                 osc.start(t);
-                osc.stop(t + Math.max(attack + 0.05, dur) + 0.04);
+                osc.stop(t + safeDur + 0.04);
+
+                // Optional marimba / bell harmonic overtones
+                if (opts.harmonics !== false && freq > 140) {
+                    const over2 = ctx.createOscillator();
+                    const over2Gain = ctx.createGain();
+                    over2.type = 'sine';
+                    over2.frequency.setValueAtTime(freq * 2, t);
+                    if (opts.slideTo) over2.frequency.exponentialRampToValueAtTime(Math.max(80, opts.slideTo * 2), t + safeDur * 0.72);
+                    over2Gain.gain.setValueAtTime(0.0001, t);
+                    over2Gain.gain.linearRampToValueAtTime(peak * 0.28, t + attack);
+                    over2Gain.gain.exponentialRampToValueAtTime(0.0001, t + safeDur * 0.72);
+                    over2.connect(over2Gain);
+                    over2Gain.connect(masterBus);
+                    over2.start(t);
+                    over2.stop(t + safeDur * 0.78 + 0.03);
+                }
             };
             if (ctx.state === 'suspended') {
                 ctx.resume().then(startPlay).catch(() => {});
@@ -13780,8 +13902,8 @@
 
         function playPadChord(freqs, dur, vol, delay) {
             freqs.forEach((f, idx) => {
-                playTone(f, dur, 'sine', vol, (delay || 0) + idx * 0.025, { attack: 0.28, detune: idx % 2 === 0 ? -3 : 3 });
-                playTone(f, dur * 0.92, 'triangle', vol * 0.35, (delay || 0) + idx * 0.025, { attack: 0.32, detune: idx % 2 === 0 ? 4 : -4 });
+                playTone(f, dur, 'sine', vol, (delay || 0) + idx * 0.03, { attack: 0.22, detune: idx % 2 === 0 ? -4 : 4, harmonics: false });
+                playTone(f, dur * 0.9, 'triangle', vol * 0.42, (delay || 0) + idx * 0.03, { attack: 0.26, detune: idx % 2 === 0 ? 5 : -5, harmonics: false });
             });
         }
 
@@ -13802,56 +13924,97 @@
             },
             playClick: () => {
                 if (!soundEnabled) return;
-                playTone(540, 0.065, 'triangle', 0.042, 0, { attack: 0.006, slideTo: 360 });
+                playTone(520, 0.065, 'triangle', 0.085, 0, { attack: 0.005, slideTo: 340, harmonics: false });
+            },
+            playLineDraw: () => {
+                if (!soundEnabled) return;
+                // Crisp woody pop / snap
+                playTone(390, 0.075, 'triangle', 0.13, 0, { attack: 0.005, slideTo: 195, harmonics: false });
+                playTone(880, 0.045, 'sine', 0.06, 0.004, { attack: 0.004, slideTo: 620, harmonics: false });
+            },
+            playBoxClaim: () => {
+                if (!soundEnabled) return;
+                // Warm rising two-note marimba chime
+                playTone(523.25, 0.26, 'triangle', 0.15, 0, { attack: 0.008 });
+                playTone(783.99, 0.42, 'sine', 0.16, 0.085, { attack: 0.01 });
+            },
+            playBoxSteal: (stolen = true) => {
+                if (!soundEnabled) return;
+                if (stolen) {
+                    // Punchy two-step steal rise
+                    playTone(329.63, 0.18, 'triangle', 0.16, 0, { attack: 0.006, slideTo: 440 });
+                    playTone(659.25, 0.36, 'triangle', 0.17, 0.09, { attack: 0.008, slideTo: 880 });
+                    playTone(987.77, 0.45, 'sine', 0.11, 0.17, { attack: 0.01 });
+                } else {
+                    // Low thump on missed steal
+                    playTone(185, 0.24, 'triangle', 0.16, 0, { attack: 0.008, slideTo: 110, harmonics: false });
+                    playTone(138, 0.28, 'sine', 0.13, 0.09, { attack: 0.01, slideTo: 92, harmonics: false });
+                }
+            },
+            playGoldenBox: () => {
+                if (!soundEnabled) return;
+                // Sparkling 4-note major-9th arpeggio
+                playPadChord([261.63, 392.00, 493.88], 1.1, 0.055, 0);
+                [523.25, 659.25, 783.99, 1174.66].forEach((f, i) => {
+                    playTone(f, 0.56, 'sine', 0.14, 0.03 + i * 0.075, { attack: 0.01 });
+                });
+            },
+            playPowerUp: () => {
+                if (!soundEnabled) return;
+                // Playful shimmer sweep
+                [440.00, 587.33, 739.99, 987.77].forEach((f, i) => {
+                    playTone(f, 0.28, 'triangle', 0.11, i * 0.055, { attack: 0.008, slideTo: f * 1.08 });
+                });
             },
             playSplashCue: (panelIdx) => {
                 if (!soundEnabled) return;
-                // Warm lowpass-filtered pad swell + soft ascending chimes (zero raw sawtooth or dry "dots")
                 if (panelIdx === 0) {
-                    playPadChord([261.63, 329.63, 392.00], 2.15, 0.032, 0);
-                    [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.85, 'sine', 0.048, 0.14 + i * 0.18, { attack: 0.045 }));
+                    playPadChord([261.63, 329.63, 392.00], 2.15, 0.06, 0);
+                    [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.9, 'sine', 0.10, 0.12 + i * 0.17, { attack: 0.03 }));
                 } else if (panelIdx === 1) {
-                    playPadChord([293.66, 349.23, 440.00], 2.10, 0.030, 0);
-                    [587.33, 659.25, 880.00].forEach((f, i) => playTone(f, 0.82, 'sine', 0.046, 0.12 + i * 0.19, { attack: 0.05 }));
+                    playPadChord([293.66, 349.23, 440.00], 2.10, 0.058, 0);
+                    [587.33, 659.25, 880.00].forEach((f, i) => playTone(f, 0.88, 'sine', 0.10, 0.11 + i * 0.18, { attack: 0.03 }));
                 } else {
-                    playPadChord([261.63, 392.00, 493.88], 2.35, 0.034, 0);
-                    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playTone(f, 0.95, 'sine', 0.048, 0.10 + i * 0.16, { attack: 0.045 }));
+                    playPadChord([261.63, 392.00, 493.88], 2.35, 0.065, 0);
+                    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playTone(f, 1.0, 'sine', 0.105, 0.10 + i * 0.15, { attack: 0.03 }));
                 }
             },
             playCorrect: () => {
                 if (!soundEnabled) return;
-                playTone(523.25, 0.24, 'sine', 0.068, 0, { attack: 0.014 });
-                playTone(659.25, 0.28, 'triangle', 0.062, 0.09, { attack: 0.016 });
-                playTone(783.99, 0.42, 'sine', 0.072, 0.18, { attack: 0.018 });
+                playTone(523.25, 0.26, 'triangle', 0.14, 0, { attack: 0.01 });
+                playTone(659.25, 0.30, 'triangle', 0.135, 0.08, { attack: 0.012 });
+                playTone(783.99, 0.46, 'sine', 0.15, 0.16, { attack: 0.014 });
+                playTone(1046.50, 0.42, 'sine', 0.08, 0.18, { attack: 0.02, harmonics: false });
             },
             playWrong: () => {
                 if (!soundEnabled) return;
-                playTone(293.66, 0.20, 'triangle', 0.055, 0, { attack: 0.015, slideTo: 246.94 });
-                playTone(233.08, 0.30, 'sine', 0.058, 0.11, { attack: 0.018, slideTo: 196.00 });
+                playTone(293.66, 0.24, 'triangle', 0.13, 0, { attack: 0.01, slideTo: 246.94, harmonics: false });
+                playTone(220.00, 0.36, 'sine', 0.135, 0.11, { attack: 0.014, slideTo: 185.00, harmonics: false });
             },
             playStreak: () => {
                 if (!soundEnabled) return;
-                [659.25, 830.61, 987.77, 1318.51].forEach((f, i) => playTone(f, 0.36, 'sine', 0.055, i * 0.075, { attack: 0.015 }));
+                [659.25, 830.61, 987.77, 1318.51].forEach((f, i) => playTone(f, 0.42, 'triangle', 0.125, i * 0.07, { attack: 0.012 }));
             },
             playBonus: () => {
                 if (!soundEnabled) return;
-                playPadChord([392.00, 493.88, 587.33], 0.85, 0.025, 0);
-                [587.33, 783.99, 987.77].forEach((f, i) => playTone(f, 0.38, 'sine', 0.06, 0.04 + i * 0.08, { attack: 0.018 }));
+                playPadChord([392.00, 493.88, 587.33], 0.9, 0.055, 0);
+                [587.33, 783.99, 987.77].forEach((f, i) => playTone(f, 0.44, 'triangle', 0.13, 0.03 + i * 0.075, { attack: 0.012 }));
             },
             playCountdownTick: () => {
                 if (!soundEnabled) return;
-                playTone(740, 0.06, 'sine', 0.036, 0, { attack: 0.006, slideTo: 580 });
+                playTone(740, 0.065, 'sine', 0.08, 0, { attack: 0.005, slideTo: 580, harmonics: false });
             },
             playTimeUp: () => {
                 if (!soundEnabled) return;
-                playTone(440.00, 0.28, 'triangle', 0.055, 0, { attack: 0.02 });
-                playTone(349.23, 0.48, 'sine', 0.055, 0.22, { attack: 0.025 });
+                playTone(440.00, 0.30, 'triangle', 0.125, 0, { attack: 0.016 });
+                playTone(329.63, 0.52, 'sine', 0.125, 0.20, { attack: 0.02 });
             },
             playWinFanfare: () => {
                 if (!soundEnabled) return;
-                playPadChord([261.63, 329.63, 392.00], 1.85, 0.032, 0);
-                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playTone(f, 0.62, 'sine', 0.072, i * 0.11, { attack: 0.02 }));
-                playTone(1046.50, 0.95, 'triangle', 0.042, 0.33, { attack: 0.04, detune: 5 });
+                playPadChord([261.63, 329.63, 392.00], 2.0, 0.065, 0);
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => playTone(f, 0.68, 'triangle', 0.145, i * 0.105, { attack: 0.014 }));
+                playTone(1046.50, 1.05, 'sine', 0.11, 0.34, { attack: 0.03, detune: 5 });
+                playTone(1318.51, 0.95, 'sine', 0.08, 0.40, { attack: 0.03, detune: -4, harmonics: false });
             }
         };
 
@@ -15647,8 +15810,8 @@
             resultsShownForMatch: null
         };
 
-        function playSfx(name) {
-            try { if (window.djSound && typeof window.djSound[name] === 'function') window.djSound[name](); } catch (e) {}
+        function playSfx(name, arg) {
+            try { if (window.djSound && typeof window.djSound[name] === 'function') window.djSound[name](arg); } catch (e) {}
         }
 
         function escapeText(s) {
@@ -16598,7 +16761,7 @@
                 // Strictly suppress Bonus Lines after any successful Box Steal!
                 state.suppressBonusLinesNext = Boolean(res.suppressBonusLines);
                 state.lockInChaining = false;
-                if (res.stolen) playSfx('playBonus');
+                playSfx('playBoxSteal', res.stolen);
                 renderAll();
                 await syncOnlineState();
                 await checkAndShowMatchEnd();
@@ -16614,7 +16777,7 @@
                         if (!state.originalOwners[bk]) state.originalOwners[bk] = pId;
                     });
                     state.goldenBox = null;
-                    playSfx('playBonus');
+                    playSfx('playGoldenBox');
                     state.linesRemaining = Math.max(1, state.linesRemaining);
                     renderAll();
                     await syncOnlineState();
@@ -16652,7 +16815,7 @@
                     state.boxPoints = pRes.boxPoints;
                     state.shieldedBoxes = pRes.shieldedBoxes;
                     swapDir = pRes.swapTurnDirection;
-                    playSfx('playBonus');
+                    playSfx('playPowerUp');
                 }
                 if (swapDir < 0) {
                     advanceTurn(-1);
@@ -16677,7 +16840,7 @@
                 state.lockInChaining = true; // Keep chaining boxes with NO extra trivia!
                 state.lastResetEdge = null;
                 state.stealableBoxes = [];
-                playSfx('playBonus');
+                playSfx('playBoxClaim');
                 renderAll();
                 await syncOnlineState();
                 await checkAndShowMatchEnd();
@@ -16706,7 +16869,7 @@
         async function handleEdgeClick(edgeKey) {
             if (state.status !== 'playing' || !isMyTurn() || state.activeTriviaPrompt) return;
             if (!E.isValidEdgeKey(edgeKey, state.gridSize) || state.edges[edgeKey]) return;
-            playSfx('playClick');
+            playSfx('playLineDraw');
 
             const completed = E.getNewlyCompletedBoxes(edgeKey, state.edges, state.boxes, state.gridSize);
 
@@ -16727,7 +16890,7 @@
                 state.boxPoints = res.boxPoints;
                 state.originalOwners = res.originalOwners;
                 state.turnId = res.nextTurnId;
-                if (res.bonusTurn && !res.win.finished) playSfx('playBonus');
+                playSfx('playLineDraw'); if (res.bonusTurn && !res.win.finished) playSfx('playBoxClaim');
                 renderAll();
                 await syncOnlineState();
                 await checkAndShowMatchEnd();
@@ -17040,6 +17203,10 @@
                     dbFfSubmissions: [],
                     dbActivePrompt: null
                 });
+                if (typeof window.addOrUpdateSavedVersusRoom === 'function') {
+                    window.addOrUpdateSavedVersusRoom(code, 0, myId);
+                }
+                if (typeof updateMyMatchesBadge === 'function') updateMyMatchesBadge();
                 if (state.version === 'trivia') await ensureQuestionBankLoaded();
                 attachOnlineListener(code);
             } catch (e) {
@@ -17069,6 +17236,11 @@
                 const myName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Guest';
                 const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'red_panda') || 'red_panda';
                 await window.joinOnlineVersusRoom(code, { id: myId, name: myName, avatarId: myAv });
+                const joinIdx = order.includes(myId) ? order.indexOf(myId) : order.length;
+                if (typeof window.addOrUpdateSavedVersusRoom === 'function') {
+                    window.addOrUpdateSavedVersusRoom(code, joinIdx, myId);
+                }
+                if (typeof updateMyMatchesBadge === 'function') updateMyMatchesBadge();
                 state.playMode = 'online';
                 state.roomCode = code;
                 state.myOnlineId = myId;
@@ -17099,6 +17271,20 @@
                 await beginNextTurnAfterMove();
             }
         }
+
+        window.resumeDotsBoxesRoomByCode = async function(code, roomData, myId) {
+            state.playMode = 'online';
+            state.roomCode = String(code || '').trim().toUpperCase();
+            state.myOnlineId = myId || (typeof window.getOrCreateClientId === 'function' ? window.getOrCreateClientId() : '');
+            state.isHost = Boolean(roomData && roomData.hostId === state.myOnlineId);
+            if (typeof window.addOrUpdateSavedVersusRoom === 'function') {
+                const order = (roomData && Array.isArray(roomData.playerOrder)) ? roomData.playerOrder : [];
+                const idx = order.indexOf(state.myOnlineId);
+                window.addOrUpdateSavedVersusRoom(state.roomCode, idx >= 0 ? idx : 0, state.myOnlineId);
+            }
+            if (roomData && roomData.dbVersion === 'trivia') await ensureQuestionBankLoaded();
+            attachOnlineListener(state.roomCode);
+        };
 
         // ---- Bind DOM Listeners ----
         const dashBtn = el('select-dotsboxes-btn');
