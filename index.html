@@ -2555,6 +2555,365 @@
             font-weight: 700;
         }
 
+
+        /* =========================================================
+           DOTS AND BOXES (v8)
+           ========================================================= */
+        .mode-card.dotsboxes-card {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: rgba(15, 23, 42, 0.72);
+        }
+        .mode-card.dotsboxes-card:hover {
+            border-color: #34d399;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
+        }
+        .db-segmented {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .db-segmented.cols-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .db-seg-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid #475569;
+            color: #cbd5e1;
+            border-radius: 10px;
+            padding: 0.65rem 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.16s, background 0.16s, color 0.16s, transform 0.08s;
+            text-align: center;
+        }
+        .db-seg-btn:hover {
+            border-color: #94a3b8;
+            color: #f8fafc;
+        }
+        .db-seg-btn.active {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.18);
+            color: #f8fafc;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+        }
+        .db-seg-btn.active-gold {
+            border-color: var(--accent-gold);
+            background: rgba(245, 158, 11, 0.18);
+            color: #fef3c7;
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+        }
+        .db-twist-card {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1.5px solid #334155;
+            border-radius: 10px;
+            padding: 0.72rem 0.85rem;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 0.16s, background 0.16s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            color: #e2e8f0;
+        }
+        .db-twist-card:hover { border-color: #94a3b8; }
+        .db-twist-card.active {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.13);
+        }
+        .db-twist-card strong { font-size: 0.92rem; color: #f8fafc; }
+        .db-twist-card span { font-size: 0.8rem; color: #cbd5e1; line-height: 1.38; }
+
+        .db-player-setup-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+        @media (max-width: 560px) {
+            .db-player-setup-grid { grid-template-columns: 1fr; }
+        }
+        .db-player-box {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .db-player-box.p1 { border-left: 4px solid #10b981; }
+        .db-player-box.p2 { border-left: 4px solid #38bdf8; }
+        .db-avatar-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.32rem;
+            margin-top: 0.2rem;
+        }
+        .db-avatar-pick {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: #0f172a;
+            overflow: hidden;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.12s, border-color 0.12s;
+        }
+        .db-avatar-pick img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .db-avatar-pick:hover { transform: scale(1.08); }
+        .db-avatar-pick.selected-p1 { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.45); }
+        .db-avatar-pick.selected-p2 { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.45); }
+
+        .db-scoreboard {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0.55rem;
+            align-items: center;
+            margin-bottom: 0.65rem;
+        }
+        .db-score-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 0.48rem 0.65rem;
+            min-width: 0;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .db-score-pill.p2 {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+        .db-score-pill.active-p1 {
+            border-color: #10b981;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.14);
+        }
+        .db-score-pill.active-p2 {
+            border-color: #38bdf8;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.14);
+        }
+        .db-score-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.25);
+            flex-shrink: 0;
+        }
+        .db-score-meta { min-width: 0; flex: 1; }
+        .db-score-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .db-score-num {
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+        .db-score-pill.p1 .db-score-num { color: #34d399; }
+        .db-score-pill.p2 .db-score-num { color: #38bdf8; }
+        .db-vs-center {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 0.15rem;
+        }
+
+        .db-status-banner {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 0.55rem 0.8rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f8fafc;
+            text-align: center;
+            min-height: 2.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+        .db-status-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.16rem 0.52rem;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.22);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.5);
+        }
+        .db-board-wrap {
+            background: rgba(15, 23, 42, 0.92);
+            border: 1.5px solid #334155;
+            border-radius: 14px;
+            padding: 0.55rem;
+            margin: 0 auto 0.85rem;
+            max-width: 520px;
+            width: 100%;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #db-board-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+        .db-edge-hit {
+            cursor: pointer;
+            stroke: transparent;
+            stroke-linecap: round;
+        }
+        .db-edge-hit.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+        .db-edge-vis {
+            stroke-linecap: round;
+            pointer-events: none;
+            transition: stroke 0.16s, stroke-width 0.16s, opacity 0.16s;
+        }
+        .db-edge-group:hover .db-edge-vis.open {
+            stroke: #94a3b8;
+            opacity: 0.85;
+        }
+        @keyframes dbPulseGold {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .db-edge-vis.pending-gold {
+            stroke: #f59e0b;
+            stroke-dasharray: 8 6;
+            animation: dbPulseGold 1.1s ease-in-out infinite;
+        }
+        .db-edge-vis.steal-hint {
+            stroke: rgba(245, 158, 11, 0.55);
+            stroke-dasharray: 5 5;
+        }
+        .db-toolbar-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .db-trivia-choice {
+            width: 100%;
+            text-align: left;
+            padding: 0.72rem 0.9rem;
+            border-radius: 10px;
+            border: 1.5px solid #475569;
+            background: rgba(30, 41, 59, 0.95);
+            color: #f8fafc;
+            font-size: 0.93rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.14s, background 0.14s;
+            line-height: 1.35;
+        }
+        .db-trivia-choice:hover:not(:disabled) {
+            border-color: var(--accent-purple);
+            background: rgba(139, 92, 246, 0.18);
+        }
+        .db-trivia-choice.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.25);
+            color: #d1fae5;
+        }
+        .db-trivia-choice.wrong {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.25);
+            color: #fee2e2;
+        }
+        .db-meta-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            justify-content: center;
+            margin-bottom: 0.65rem;
+        }
+        .db-meta-chip {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(51, 65, 85, 0.75);
+            color: #e2e8f0;
+            border: 1px solid #475569;
+        }
+        .db-lobby-code {
+            font-size: 1.85rem;
+            letter-spacing: 0.22em;
+            font-weight: 900;
+            color: var(--accent-gold);
+            background: #0f172a;
+            border: 1.5px dashed var(--accent-gold);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            margin: 0.5rem 0;
+            user-select: text;
+        }
+        .db-online-roster {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin: 0.65rem 0;
+        }
+        .db-roster-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+        }
+        .db-roster-row img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .db-winner-avatars {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0.65rem 0;
+        }
+        .db-winner-avatar-lg {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.4);
+        }
     </style>
 </head>
 <body>
@@ -2645,6 +3004,11 @@
                     <p>Multiplayer Tactical Rounds (2+ players online or local) with Round Rewards, Sabotage &amp; RPS Tiebreakers!</p>
                     <button id="select-versus-btn" class="btn-gold">Select Versus</button>
                 </div>
+                <div class="mode-card dotsboxes-card" id="mode-dotsboxes-card">
+                    <h3>🟩 Dots &amp; Boxes</h3>
+                    <p>Connect dots to claim boxes with your Koala Krew avatar! Classic or Trivia Mode (Lock-In or Bonus Lines) — Local or Online.</p>
+                    <button id="select-dotsboxes-btn" style="background: #10b981; color: #052e16; font-weight: 800;">Select Dots &amp; Boxes</button>
+                </div>
             </div>
         </section>
 
@@ -2691,6 +3055,210 @@
             <button id="start-run-btn" style="width:100%; padding:1rem; font-size:1.1rem; background-color:var(--accent-green);">Initialize Run</button>
         </section>
 
+
+
+        <!-- DOTS AND BOXES CONFIG SCREEN -->
+        <section id="dotsboxes-config-screen" class="card hidden">
+            <h2 style="color: #34d399; margin: 0;">🟩 Configure Dots &amp; Boxes</h2>
+            <p style="color: #cbd5e1; margin: 0.3rem 0 0; font-size: 0.9rem;">Connect adjacent dots to claim boxes with your Koala Krew avatar.</p>
+
+            <div id="db-quick-start-bar" class="quick-start-bar qs-stacked" style="margin-top:0.65rem; margin-bottom:0.85rem;">
+                <div class="qs-row-top">
+                    <select id="db-qs-select" aria-label="Quick Start saved Dots and Boxes setup"><option value="">Quick Start (Dots &amp; Boxes)...</option></select>
+                    <button type="button" id="db-qs-go-btn" class="btn-gold" style="padding:0.4rem 0.85rem; font-size:0.84rem;" disabled>Go</button>
+                    <button type="button" id="db-qs-remove-btn" class="btn-secondary" style="padding:0.4rem 0.65rem; font-size:0.86rem; line-height:1;" title="Remove selected preset" disabled>×</button>
+                </div>
+                <button type="button" id="db-qs-save-btn" class="quick-start-save-btn">☆ Save to Quick Start</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.95rem;">
+                <div class="form-group">
+                    <label>Multiplayer Mode:</label>
+                    <div class="db-segmented" role="group" aria-label="Dots and Boxes multiplayer mode">
+                        <button type="button" class="db-seg-btn active" data-db-playmode="local">👥 Local (Pass &amp; Play)</button>
+                        <button type="button" class="db-seg-btn" data-db-playmode="online">🌐 Online Versus</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Version:</label>
+                    <div class="db-segmented" role="group" aria-label="Dots and Boxes version">
+                        <button type="button" class="db-seg-btn active" data-db-version="classic">🟩 Classic Mode</button>
+                        <button type="button" class="db-seg-btn" data-db-version="trivia">🧠 Trivia Mode</button>
+                    </div>
+                </div>
+
+                <div id="db-trivia-options-wrap" class="hidden" style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.8rem;">
+                    <div class="form-group" style="margin:0;">
+                        <label>Choose Trivia Twist:</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <button type="button" class="db-twist-card active" data-db-twist="lock_in">
+                                <strong>🔒 Lock-In Trivia</strong>
+                                <span>Play normal Dots &amp; Boxes. When you draw the 4th side of a box, answer a quick question! <strong>Right</strong> → claim the box(es) + bonus turn. <strong>Wrong</strong> → the box stays unclaimed and the 4th line resets open so your opponent can steal on their turn.</span>
+                            </button>
+                            <button type="button" class="db-twist-card" data-db-twist="bonus_lines">
+                                <strong>⚡ Bonus Lines</strong>
+                                <span>Answer a quick question at the start of your turn! <strong>Right</strong> → place <strong>2 lines</strong> this turn. <strong>Wrong</strong> → place <strong>1 standard line</strong>. Closing a box still claims it with your avatar + grants a bonus turn!</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin:0;">
+                        <label for="db-category-select">Trivia Category:</label>
+                        <select id="db-category-select" class="form-control"></select>
+                    </div>
+
+                    <div class="form-group" style="margin:0;">
+                        <label for="db-difficulty-select">Difficulty:</label>
+                        <select id="db-difficulty-select" class="form-control">
+                            <option value="all">All Difficulties (Mixed)</option>
+                            <option value="easy">Easy Only</option>
+                            <option value="medium">Medium Only</option>
+                            <option value="hard">Hard Only</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group question-style-select-wrap" style="margin:0;">
+                        <label for="db-question-style-select">Question Style:</label>
+                        <select id="db-question-style-select" class="form-control">
+                            <option value="standard">Standard</option>
+                            <option value="mix_ttol">Mix in Two Truths &amp; One Lie</option>
+                            <option value="only_ttol">Two Truths &amp; One Lie Only</option>
+                        </select>
+                        <small>Spot the lie rounds pull from factual categories (skips Anagrams).</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Grid Size (Boxes):</label>
+                    <div class="db-segmented cols-4" role="group" aria-label="Dots and Boxes grid size">
+                        <button type="button" class="db-seg-btn" data-db-size="4">4×4</button>
+                        <button type="button" class="db-seg-btn active" data-db-size="5">5×5</button>
+                        <button type="button" class="db-seg-btn" data-db-size="6">6×6</button>
+                        <button type="button" class="db-seg-btn" data-db-size="8">8×8</button>
+                    </div>
+                </div>
+
+                <!-- LOCAL PLAYER SETUP -->
+                <div id="db-local-players-wrap" class="form-group">
+                    <label>Players &amp; Koala Krew Avatars:</label>
+                    <div class="db-player-setup-grid">
+                        <div class="db-player-box p1">
+                            <span style="font-size:0.8rem; font-weight:800; color:#34d399;">Player 1 (Emerald)</span>
+                            <input type="text" id="db-p1-name" class="form-control" maxlength="20" placeholder="Player 1 name">
+                            <div id="db-p1-avatars" class="db-avatar-strip" role="radiogroup" aria-label="Player 1 avatar"></div>
+                        </div>
+                        <div class="db-player-box p2">
+                            <span style="font-size:0.8rem; font-weight:800; color:#38bdf8;">Player 2 (Sky)</span>
+                            <input type="text" id="db-p2-name" class="form-control" maxlength="20" placeholder="Player 2 name">
+                            <div id="db-p2-avatars" class="db-avatar-strip" role="radiogroup" aria-label="Player 2 avatar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ONLINE ROOM SETUP -->
+                <div id="db-online-setup-wrap" class="hidden" style="background: rgba(15, 23, 42, 0.72); border: 1px solid #38bdf8; border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.4;">
+                        Create a private room with your chosen settings above, or enter a friend's room code to join live. Uses casual sync with no anti-cheat forfeits.
+                    </div>
+                    <button type="button" id="db-online-create-btn" class="btn-gold" style="width: 100%; padding: 0.8rem; font-size: 1rem;">Create Online Room</button>
+                    <div style="display: flex; gap: 0.45rem; align-items: center;">
+                        <input type="text" id="db-online-join-input" class="form-control" maxlength="8" placeholder="ROOM CODE" style="text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; flex: 1;">
+                        <button type="button" id="db-online-join-btn" style="background: #38bdf8; color: #082f49; font-weight: 800; padding: 0.72rem 1rem; white-space: nowrap;">Join Room</button>
+                    </div>
+                    <div id="db-online-setup-msg" style="font-size: 0.82rem; color: #fca5a5; min-height: 1.1rem;"></div>
+                </div>
+
+                <button type="button" id="db-start-local-btn" style="width: 100%; padding: 0.95rem; font-size: 1.05rem; background-color: var(--accent-green); color: #052e16; font-weight: 800;">Start Dots &amp; Boxes</button>
+                <button type="button" id="db-config-back-btn" class="btn-secondary" style="width: 100%;">Back to Dashboard</button>
+            </div>
+        </section>
+
+        <!-- DOTS AND BOXES ONLINE LOBBY -->
+        <section id="dotsboxes-lobby-screen" class="card hidden">
+            <h2 style="color: #38bdf8; margin: 0 0 0.25rem; text-align: center;">🌐 Dots &amp; Boxes Lobby</h2>
+            <p id="db-lobby-settings-summary" style="color: #cbd5e1; font-size: 0.85rem; text-align: center; margin: 0 0 0.65rem;"></p>
+            <div id="db-lobby-code" class="db-lobby-code">-----</div>
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+                <button type="button" id="db-copy-code-btn" class="btn-secondary" style="flex: 1;">Copy Code</button>
+                <button type="button" id="db-copy-link-btn" class="btn-secondary" style="flex: 1;">Copy Invite Link</button>
+            </div>
+            <div id="db-lobby-status" style="font-size: 0.88rem; color: #fde68a; text-align: center; margin-bottom: 0.5rem;">Waiting for Player 2 to join...</div>
+            <div id="db-lobby-roster" class="db-online-roster"></div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
+                <button type="button" id="db-lobby-start-btn" class="btn-gold" style="width: 100%; padding: 0.9rem;" disabled>Waiting for 2nd Player...</button>
+                <button type="button" id="db-lobby-leave-btn" class="btn-secondary" style="width: 100%;">Leave Lobby</button>
+            </div>
+        </section>
+
+        <!-- DOTS AND BOXES GAME SCREEN -->
+        <section id="dotsboxes-game-screen" class="card hidden" style="padding: 1rem;">
+            <div id="db-game-meta-chips" class="db-meta-chips"></div>
+
+            <div class="db-scoreboard">
+                <div id="db-score-pill-p1" class="db-score-pill p1 active-p1">
+                    <img id="db-score-av-p1" src="./assets/avatar-koala.webp" alt="Player 1" class="db-score-avatar">
+                    <div class="db-score-meta">
+                        <div id="db-score-name-p1" class="db-score-name">Player 1</div>
+                        <div id="db-score-num-p1" class="db-score-num">0</div>
+                    </div>
+                </div>
+                <div class="db-vs-center">
+                    <div id="db-boxes-left">25</div>
+                    <div>left</div>
+                </div>
+                <div id="db-score-pill-p2" class="db-score-pill p2">
+                    <img id="db-score-av-p2" src="./assets/avatar-red-panda.webp" alt="Player 2" class="db-score-avatar">
+                    <div class="db-score-meta">
+                        <div id="db-score-name-p2" class="db-score-name">Player 2</div>
+                        <div id="db-score-num-p2" class="db-score-num">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="db-status-banner" class="db-status-banner">Tap any line between two dots to begin!</div>
+
+            <div class="db-board-wrap">
+                <svg id="db-board-svg" viewBox="0 0 400 400" role="img" aria-label="Dots and Boxes game board"></svg>
+            </div>
+
+            <div class="db-toolbar-row">
+                <button type="button" id="db-reopen-trivia-btn" class="btn-gold hidden" style="font-size:0.85rem; padding:0.5rem 0.85rem;">Answer Trivia Question</button>
+                <button type="button" id="db-game-rematch-btn" class="btn-secondary" style="font-size:0.85rem; padding:0.5rem 0.85rem;">New Board</button>
+                <button type="button" id="db-game-exit-btn" class="btn-secondary" style="font-size:0.85rem; padding:0.5rem 0.85rem;">Exit to Setup</button>
+            </div>
+        </section>
+
+        <!-- DOTS AND BOXES TRIVIA MODAL -->
+        <div id="db-trivia-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="db-trivia-title">
+            <div class="modal-content" style="max-width: 480px; width: 95%; border: 1.5px solid var(--accent-gold); text-align: left;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
+                    <span id="db-trivia-badge" class="db-status-pill">🔒 Lock-In Trivia</span>
+                    <span id="db-trivia-cat" style="font-size:0.76rem; color:#94a3b8; font-weight:700;"></span>
+                </div>
+                <h3 id="db-trivia-title" style="margin: 0 0 0.35rem; font-size: 1rem; color: #f8fafc;">Player's Turn</h3>
+                <p id="db-trivia-rule-hint" style="margin: 0 0 0.7rem; font-size: 0.8rem; color: #cbd5e1; line-height: 1.38;"></p>
+                <div id="db-trivia-question" style="font-size: 1rem; font-weight: 700; color: #f8fafc; line-height: 1.42; margin-bottom: 0.8rem;"></div>
+                <div id="db-trivia-choices" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+                <div id="db-trivia-feedback" style="margin-top: 0.75rem; font-size: 0.88rem; font-weight: 700; min-height: 1.25rem; text-align: center;"></div>
+            </div>
+        </div>
+
+        <!-- DOTS AND BOXES RESULTS MODAL -->
+        <div id="db-results-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="db-results-title">
+            <div class="modal-content" style="max-width: 440px; width: 95%; border: 2px solid var(--accent-gold); text-align: center;">
+                <div id="db-results-eyebrow" style="font-size: 0.8rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">Match Complete</div>
+                <h2 id="db-results-title" style="margin: 0.25rem 0 0.4rem; color: #f8fafc;">Winner!</h2>
+                <div id="db-results-avatars" class="db-winner-avatars"></div>
+                <div id="db-results-scoreline" style="font-size: 1.05rem; font-weight: 800; color: #e2e8f0; margin-bottom: 0.35rem;"></div>
+                <div id="db-results-meta" style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 1rem;"></div>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <button type="button" id="db-results-rematch-btn" class="btn-gold" style="width: 100%; padding: 0.85rem;">🔄 Play Again</button>
+                    <button type="button" id="db-results-setup-btn" class="btn-secondary" style="width: 100%;">Change Settings</button>
+                    <button type="button" id="db-results-dashboard-btn" class="btn-secondary" style="width: 100%;">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
 
         <!-- VERSUS CONFIG SCREEN -->
         <section id="versus-config-screen" class="card hidden">
@@ -3405,7 +3973,7 @@
   <p style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 20px 0;">
     <strong style="color: #cbd5e1;">App:</strong> DJ's Trivia Party &nbsp;|&nbsp;
     <strong style="color: #cbd5e1;">Operator:</strong> Dennis Patrick Trebes &nbsp;|&nbsp;
-    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> December 25, 2026
+    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> January 1, 2027
   </p>
 
   <p style="margin: 0 0 16px 0;">
@@ -3434,7 +4002,7 @@
     </li>
     <li style="margin-bottom: 8px;">
       <strong style="color: #f8fafc;">Online Versus Rooms (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">versus_rooms</code>):</strong>
-      Room code and room state, turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
+      Room code and room state (including Dots &amp; Boxes board edges, claimed boxes, active trivia twist, category/difficulty, and prompt status in online Dots &amp; Boxes rooms), turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
     <li style="margin-bottom: 8px;"><strong style="color: #f8fafc;">Optional Push Notification Tokens (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">push_tokens</code>):</strong> Only created if you explicitly switch ON the <em>Alerts</em> toggle in the Options menu. Stores your random client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), browser Web Push/FCM token, your Notification Sound preference (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">soundEnabled</code>), your optional per-type Versus alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNudges</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNextRound</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertReward</code>, and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertInvites</code>), and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>. Automatically deleted when you turn <em>Alerts</em> OFF or on request via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>.
     </li>
   </ul>
@@ -3445,6 +4013,7 @@
   </p>
   <ul style="margin: 0 0 14px 0; padding-left: 22px;">
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_username</code> &mdash; your last entered display name.</li>
+    <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_db_quickstart</code> &mdash; your saved local Quick Start presets for Dots &amp; Boxes (up to 5 setups).</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_client_id</code> &mdash; a random browser-generated identifier used to keep your spot in Online Versus matches.</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_vs_room</code> (legacy) &mdash; the room code of your most recent active Online Versus room (kept for backward compatibility).</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_vs_rooms</code> &mdash; your multi-match list of joined or created Online Versus room codes displayed in the <em>My Matches</em> panel.</li>
@@ -3534,7 +4103,7 @@
   <p style="color: #94a3b8; font-size: 0.9rem; margin: 0 0 20px 0;">
     <strong style="color: #cbd5e1;">App:</strong> DJ's Trivia Party &nbsp;|&nbsp;
     <strong style="color: #cbd5e1;">Operator:</strong> Dennis Patrick Trebes &nbsp;|&nbsp;
-    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> December 25, 2026
+    <strong style="color: #cbd5e1;">Effective &amp; Last Updated:</strong> January 1, 2027
   </p>
 
   <p style="margin: 0 0 16px 0;">
@@ -3565,7 +4134,7 @@
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">3. Local Storage, Private Match History &amp; Silent Alerts</h2>
   <p style="margin: 0 0 14px 0;">
-    Certain features&mdash;including your saved display name, your <em>My Matches</em> room list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_vs_rooms</code>), your optional <em>Recent Opponents</em> list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_recent_opponents</code>, max 10 entries, removable or clearable anytime), your private saved match history (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_private_history</code>), and optional browser alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_enabled</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_sound_enabled</code>, and per-type Versus alert toggles for Nudges, Next round started, Reward turn, and Rematch invites)&mdash;are stored in your browser's <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code>. You can remove these local records anytime using <em>Clear My Local Data</em> inside the <em>Options</em> menu (which also deletes your device&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> record if Alerts was enabled) or by clearing browser data. Optional Text Size (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_text_size</code>) and Vibration/Haptics (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_haptics_enabled</code>) preferences are stored locally only and respect your device&rsquo;s system settings. Alerts are opt-in and OFF by default, include optional Notification Sound and per-type sub-toggles when enabled (stored in <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> while Alerts is ON), contain high-level status text only (never scores, streaks, or question numbers), and may optionally be delivered while the app is closed (including optional rematch invites) via Firebase Cloud Messaging (FCM) and a Cloudflare Worker. Shareable invite links use an optional <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?room=CODE</code> query parameter strictly to join a match. Delivery is best-effort and depends on your browser, network, and device battery/notification settings.
+    Certain features&mdash;including your saved display name, your <em>My Matches</em> room list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_vs_rooms</code>), your optional <em>Recent Opponents</em> list (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_recent_opponents</code>, max 10 entries, removable or clearable anytime), your Dots &amp; Boxes Quick Start presets (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_db_quickstart</code>), your private saved match history (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_private_history</code>), and optional browser alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_enabled</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_alerts_sound_enabled</code>, and per-type Versus alert toggles for Nudges, Next round started, Reward turn, and Rematch invites)&mdash;are stored in your browser's <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">localStorage</code>. You can remove these local records anytime using <em>Clear My Local Data</em> inside the <em>Options</em> menu (which also deletes your device&rsquo;s <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> record if Alerts was enabled) or by clearing browser data. Optional Text Size (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_text_size</code>) and Vibration/Haptics (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_haptics_enabled</code>) preferences are stored locally only and respect your device&rsquo;s system settings. Alerts are opt-in and OFF by default, include optional Notification Sound and per-type sub-toggles when enabled (stored in <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">push_tokens</code> while Alerts is ON), contain high-level status text only (never scores, streaks, or question numbers), and may optionally be delivered while the app is closed (including optional rematch invites) via Firebase Cloud Messaging (FCM) and a Cloudflare Worker. Shareable invite links use an optional <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">?room=CODE</code> query parameter strictly to join a match. Delivery is best-effort and depends on your browser, network, and device battery/notification settings.
   </p>
 
   <h2 style="color: #f8fafc; font-size: 1.2rem; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #334155;">4. Fair Play &amp; Acceptable Use</h2>
@@ -3993,6 +4562,14 @@
             <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-purple); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 0.85rem;">
                 <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Game Modes</h3>
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
+                    <li><strong>🟩 Dots &amp; Boxes (Local Pass &amp; Play &amp; Online Versus):</strong> Pick a grid size (<strong>4×4</strong>, <strong>5×5</strong> default, <strong>6×6</strong>, or <strong>8×8</strong> boxes) and claim boxes with your <strong>Koala Krew avatar</strong>. Re-tapping an already-drawn line is safely ignored, and online matches stay casual with no anti-cheat forfeits.
+                        <ul style="margin: 0.3rem 0 0; padding-left: 1.15rem; line-height: 1.45;">
+                            <li><strong>Classic Mode:</strong> Connect two adjacent dots per move. Closing the 4th side of a box (or two boxes in one move!) claims it with your avatar and grants a bonus turn.</li>
+                            <li><strong>Trivia Mode — 🔒 Lock-In Trivia:</strong> Play normal Dots &amp; Boxes with your chosen <strong>Category</strong>, <strong>Difficulty</strong>, and <strong>Question Style</strong> (Standard, Mix in Two Truths &amp; One Lie, or Two Truths &amp; One Lie Only). Closing the 4th side of a box opens a quick question: <strong>Right</strong> → claim the box(es) with your avatar + bonus turn; <strong>Wrong</strong> → the box stays unclaimed and that 4th line resets open so your opponent can steal it on their turn!</li>
+                            <li><strong>Trivia Mode — ⚡ Bonus Lines:</strong> At the start of your turn, answer a quick trivia question: <strong>Right</strong> → draw <strong>2 lines</strong> this turn; <strong>Wrong</strong> → draw <strong>1 standard line</strong>. Closing a box still claims it with your avatar and grants a bonus turn!</li>
+                            <li><strong>Scoring &amp; Winner:</strong> 1 point per claimed box. Most boxes when the grid is full wins (exact equal counts end in a tie). Save your favorite setup anytime with the <strong>Quick Start</strong> bar inside Configure Dots &amp; Boxes.</li>
+                        </ul>
+                    </li>
                     <li><strong>Survival (Solo):</strong> 3 lives, progressive Easy → Medium → Hard questions.</li>
                     <li><strong>Arcade (Solo):</strong> Standard score-building run for the Global Hall of Fame.</li>
                     <li><strong>⏱️ Time Crunch (Solo 20-Question Time Trial):</strong> Pick any of the 15 categories (including CA DMV Permit Test, Anagrams &amp; Hood Trivia) with a locked progression of <strong>10 Easy → 7 Medium → 3 Hard</strong> (no duplicates within a run). Plays with a local <code>performance.now()</code> stopwatch and no hard per-question countdown; the stopwatch <strong>pauses immediately after answering</strong> (while reading feedback or checking <strong>Source</strong>) and resumes only when you tap <strong>Next Question</strong> and the next question appears. Each wrong answer adds a <strong>+3.0s penalty</strong>. Results, your local personal best, and the Time Crunch Leaderboard track your <strong>Total Time</strong> (lowest first), <strong>category/categories played</strong>, <strong>score out of 20</strong> (e.g., <code>18/20</code>), and <strong>Highest Streak</strong>. Tiebreakers: most correct answers, then earliest run.</li>
@@ -7628,6 +8205,7 @@
             if (typeof resetQuickDrawUI === 'function') resetQuickDrawUI();
             if (typeof resetTimeCrunchUI === 'function') resetTimeCrunchUI();
             if (typeof resetQuickTextUI === 'function') resetQuickTextUI();
+            if (typeof window.resetDotsBoxesUI === 'function') window.resetDotsBoxesUI();
         }
 
 
@@ -14113,6 +14691,1480 @@
             document.getElementById('home-btn')?.classList.remove('hidden');
             showHandoff();
         };
+    })();
+    </script>
+
+
+    <!-- DOTS AND BOXES PURE ENGINE (v8) -->
+    <script>
+    (function(global) {
+        'use strict';
+
+        function edgeKeyH(r, c) { return `h_${r}_${c}`; }
+        function edgeKeyV(r, c) { return `v_${r}_${c}`; }
+        function boxKey(r, c) { return `b_${r}_${c}`; }
+
+        function parseEdgeKey(key) {
+            const parts = String(key || '').split('_');
+            if (parts.length !== 3) return null;
+            const type = parts[0];
+            const r = Number(parts[1]);
+            const c = Number(parts[2]);
+            if ((type !== 'h' && type !== 'v') || !Number.isInteger(r) || !Number.isInteger(c)) return null;
+            return { type, r, c };
+        }
+
+        function isValidEdgeKey(key, size) {
+            const p = parseEdgeKey(key);
+            if (!p) return false;
+            if (p.type === 'h') return p.r >= 0 && p.r <= size && p.c >= 0 && p.c < size;
+            return p.r >= 0 && p.r < size && p.c >= 0 && p.c <= size;
+        }
+
+        function getTotalBoxes(size) { return size * size; }
+        function getTotalEdges(size) { return 2 * size * (size + 1); }
+
+        function getBoxEdges(r, c) {
+            return [
+                edgeKeyH(r, c),
+                edgeKeyH(r + 1, c),
+                edgeKeyV(r, c),
+                edgeKeyV(r, c + 1)
+            ];
+        }
+
+        function getAdjacentBoxesForEdge(edgeKey, size) {
+            const p = parseEdgeKey(edgeKey);
+            if (!p) return [];
+            const adj = [];
+            if (p.type === 'h') {
+                if (p.r > 0 && p.c >= 0 && p.c < size) adj.push(boxKey(p.r - 1, p.c));
+                if (p.r < size && p.c >= 0 && p.c < size) adj.push(boxKey(p.r, p.c));
+            } else {
+                if (p.c > 0 && p.r >= 0 && p.r < size) adj.push(boxKey(p.r, p.c - 1));
+                if (p.c < size && p.r >= 0 && p.r < size) adj.push(boxKey(p.r, p.c));
+            }
+            return adj;
+        }
+
+        function countBoxSides(bKey, edges) {
+            const parts = String(bKey || '').split('_');
+            if (parts.length !== 3 || parts[0] !== 'b') return 0;
+            const r = Number(parts[1]);
+            const c = Number(parts[2]);
+            let count = 0;
+            getBoxEdges(r, c).forEach(ek => {
+                if (edges && edges[ek]) count++;
+            });
+            return count;
+        }
+
+        function getNewlyCompletedBoxes(edgeKey, edges, boxes, size) {
+            const tempEdges = Object.assign({}, edges || {});
+            tempEdges[edgeKey] = tempEdges[edgeKey] || 'pending';
+            const adj = getAdjacentBoxesForEdge(edgeKey, size);
+            return adj.filter(bk => !(boxes && boxes[bk]) && countBoxSides(bk, tempEdges) === 4);
+        }
+
+        function computeScores(boxes, p1Id, p2Id) {
+            let p1 = 0, p2 = 0, claimed = 0;
+            Object.values(boxes || {}).forEach(owner => {
+                if (!owner) return;
+                claimed++;
+                if (owner === p1Id) p1++;
+                else if (owner === p2Id) p2++;
+            });
+            return { [p1Id]: p1, [p2Id]: p2, claimed };
+        }
+
+        function getWinnerResult(boxes, size, p1Id, p2Id) {
+            const scores = computeScores(boxes, p1Id, p2Id);
+            const total = getTotalBoxes(size);
+            const isFinished = scores.claimed >= total;
+            if (!isFinished) {
+                return { finished: false, winnerId: null, isTie: false, scores, total, remaining: total - scores.claimed };
+            }
+            const s1 = scores[p1Id] || 0;
+            const s2 = scores[p2Id] || 0;
+            if (s1 > s2) return { finished: true, winnerId: p1Id, isTie: false, scores, total, remaining: 0 };
+            if (s2 > s1) return { finished: true, winnerId: p2Id, isTie: false, scores, total, remaining: 0 };
+            return { finished: true, winnerId: null, isTie: true, scores, total, remaining: 0 };
+        }
+
+        function applyClassicMove(state, edgeKey, playerId) {
+            const edges = Object.assign({}, state.edges || {});
+            const boxes = Object.assign({}, state.boxes || {});
+            if (!isValidEdgeKey(edgeKey, state.gridSize) || edges[edgeKey]) {
+                return { ignored: true, completed: [], bonusTurn: false, nextTurnId: playerId, edges, boxes };
+            }
+            edges[edgeKey] = playerId;
+            const completed = getNewlyCompletedBoxes(edgeKey, edges, boxes, state.gridSize);
+            completed.forEach(bk => { boxes[bk] = playerId; });
+            const bonusTurn = completed.length > 0;
+            const nextTurnId = bonusTurn ? playerId : (playerId === state.p1Id ? state.p2Id : state.p1Id);
+            const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
+            return { ignored: false, completed, bonusTurn, nextTurnId, edges, boxes, win };
+        }
+
+        function applyLockInAttempt(state, edgeKey, playerId) {
+            const edges = Object.assign({}, state.edges || {});
+            const boxes = Object.assign({}, state.boxes || {});
+            if (!isValidEdgeKey(edgeKey, state.gridSize) || edges[edgeKey]) {
+                return { ignored: true, needsTrivia: false, completed: [], edges, boxes };
+            }
+            const completed = getNewlyCompletedBoxes(edgeKey, edges, boxes, state.gridSize);
+            if (completed.length > 0) {
+                return { ignored: false, needsTrivia: true, pendingEdge: edgeKey, completed, edges, boxes };
+            }
+            edges[edgeKey] = playerId;
+            const nextTurnId = playerId === state.p1Id ? state.p2Id : state.p1Id;
+            return { ignored: false, needsTrivia: false, completed: [], bonusTurn: false, nextTurnId, edges, boxes };
+        }
+
+        function applyLockInResult(state, pendingEdgeKey, playerId, isCorrect) {
+            const edges = Object.assign({}, state.edges || {});
+            const boxes = Object.assign({}, state.boxes || {});
+            const otherId = playerId === state.p1Id ? state.p2Id : state.p1Id;
+            if (!isCorrect) {
+                // Wrong: box stays unclaimed AND 4th line resets cleanly so opponent can steal on their turn
+                delete edges[pendingEdgeKey];
+                const stealable = getNewlyCompletedBoxes(pendingEdgeKey, edges, boxes, state.gridSize);
+                const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
+                return { claimed: [], resetEdge: pendingEdgeKey, stealableBoxes: stealable, bonusTurn: false, nextTurnId: otherId, edges, boxes, win };
+            }
+            edges[pendingEdgeKey] = playerId;
+            const completed = getNewlyCompletedBoxes(pendingEdgeKey, edges, boxes, state.gridSize);
+            completed.forEach(bk => { boxes[bk] = playerId; });
+            const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
+            return { claimed: completed, resetEdge: null, stealableBoxes: [], bonusTurn: true, nextTurnId: playerId, edges, boxes, win };
+        }
+
+        function applyBonusLinesTriviaResult(isCorrect) {
+            return { linesRemaining: isCorrect ? 2 : 1, earnedBonus: Boolean(isCorrect) };
+        }
+
+        function applyBonusLinesMove(state, edgeKey, playerId) {
+            const edges = Object.assign({}, state.edges || {});
+            const boxes = Object.assign({}, state.boxes || {});
+            if (!isValidEdgeKey(edgeKey, state.gridSize) || edges[edgeKey]) {
+                return { ignored: true, completed: [], linesRemaining: state.linesRemaining || 1, turnEnded: false, needsStartTrivia: false, nextTurnId: playerId, edges, boxes };
+            }
+            edges[edgeKey] = playerId;
+            const completed = getNewlyCompletedBoxes(edgeKey, edges, boxes, state.gridSize);
+            completed.forEach(bk => { boxes[bk] = playerId; });
+            const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
+            const curRem = Math.max(1, Number(state.linesRemaining || 1));
+            let nextRem = curRem - 1;
+            let bonusTurn = false;
+            if (completed.length > 0 && !win.finished) {
+                // Closing a box rewards a bonus turn (at least 1 line left!)
+                nextRem = Math.max(nextRem, 1);
+                bonusTurn = true;
+            }
+            const turnEnded = !win.finished && nextRem <= 0;
+            const nextTurnId = turnEnded ? (playerId === state.p1Id ? state.p2Id : state.p1Id) : playerId;
+            return {
+                ignored: false,
+                completed,
+                bonusTurn,
+                linesRemaining: win.finished ? 0 : (turnEnded ? 0 : nextRem),
+                turnEnded,
+                needsStartTrivia: turnEnded,
+                nextTurnId,
+                edges,
+                boxes,
+                win
+            };
+        }
+
+        global.DotsAndBoxesEngine = {
+            edgeKeyH,
+            edgeKeyV,
+            boxKey,
+            parseEdgeKey,
+            isValidEdgeKey,
+            getTotalBoxes,
+            getTotalEdges,
+            getBoxEdges,
+            getAdjacentBoxesForEdge,
+            countBoxSides,
+            getNewlyCompletedBoxes,
+            computeScores,
+            getWinnerResult,
+            applyClassicMove,
+            applyLockInAttempt,
+            applyLockInResult,
+            applyBonusLinesTriviaResult,
+            applyBonusLinesMove
+        };
+    })(typeof window !== 'undefined' ? window : globalThis);
+    </script>
+
+    <!-- DOTS AND BOXES CONTROLLER (v8) -->
+    <script>
+    (function initDotsAndBoxesModule() {
+        'use strict';
+
+        const E = window.DotsAndBoxesEngine;
+        const QS_KEY = 'dj_trivia_db_quickstart';
+        const P1_COLOR = '#10b981';
+        const P2_COLOR = '#38bdf8';
+        const P1_FILL = 'rgba(16, 185, 129, 0.24)';
+        const P2_FILL = 'rgba(56, 189, 248, 0.24)';
+
+        const el = (id) => document.getElementById(id);
+        const cfgScreen = el('dotsboxes-config-screen');
+        const lobbyScreen = el('dotsboxes-lobby-screen');
+        const gameScreen = el('dotsboxes-game-screen');
+        const triviaModal = el('db-trivia-modal');
+        const resultsModal = el('db-results-modal');
+        const boardSvg = el('db-board-svg');
+
+        const state = {
+            playMode: 'local',     // 'local' | 'online'
+            version: 'classic',    // 'classic' | 'trivia'
+            twist: 'lock_in',      // 'lock_in' | 'bonus_lines'
+            gridSize: 5,           // 4 | 5 | 6 | 8
+            category: 'all',
+            difficulty: 'all',
+            questionStyle: 'standard',
+            p1: { id: 'p1', name: 'Player 1', avatarId: 'koala' },
+            p2: { id: 'p2', name: 'Player 2', avatarId: 'red_panda' },
+            // Live match state
+            active: false,
+            roomCode: null,
+            isHost: false,
+            myOnlineId: null,
+            unsubscribeRoom: null,
+            edges: {},
+            boxes: {},
+            turnId: 'p1',
+            linesRemaining: 1,
+            awaitingBonusTrivia: false,
+            pendingLockInEdge: null,
+            lastResetEdge: null,
+            stealableBoxes: [],
+            activeTriviaPrompt: null,
+            status: 'idle',        // 'idle' | 'lobby' | 'playing' | 'finished'
+            questionBank: null,
+            usedQKeys: new Set(),
+            triviaLock: false,
+            triviaAnswered: false,
+            resultsShownForMatch: null
+        };
+
+        function playSfx(name) {
+            try {
+                if (window.djSound && typeof window.djSound[name] === 'function') {
+                    window.djSound[name]();
+                }
+            } catch (e) {}
+        }
+
+        function escapeText(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function hideMainAppScreens() {
+            const ids = [
+                'dashboard', 'config-screen', 'versus-config-screen', 'online-lobby-screen',
+                'game-container', 'results-screen', 'dotsboxes-config-screen',
+                'dotsboxes-lobby-screen', 'dotsboxes-game-screen'
+            ];
+            ids.forEach(id => {
+                const node = el(id);
+                if (node) node.classList.add('hidden');
+            });
+            const ms = el('milestone-screen');
+            if (ms) ms.style.display = 'none';
+            const hb = el('home-btn');
+            if (hb) hb.classList.remove('hidden');
+            if (triviaModal) triviaModal.classList.add('hidden');
+            if (resultsModal) resultsModal.classList.add('hidden');
+        }
+
+        function stopOnlineListener() {
+            if (state.unsubscribeRoom) {
+                try { state.unsubscribeRoom(); } catch (e) {}
+                state.unsubscribeRoom = null;
+            }
+        }
+
+        window.resetDotsBoxesUI = function() {
+            stopOnlineListener();
+            state.active = false;
+            state.roomCode = null;
+            state.status = 'idle';
+            state.triviaAnswered = false;
+            state.triviaLock = false;
+            if (cfgScreen) cfgScreen.classList.add('hidden');
+            if (lobbyScreen) lobbyScreen.classList.add('hidden');
+            if (gameScreen) gameScreen.classList.add('hidden');
+            if (triviaModal) triviaModal.classList.add('hidden');
+            if (resultsModal) resultsModal.classList.add('hidden');
+        };
+
+        // ---- Quick Start persistence (dj_trivia_db_quickstart) ----
+        function loadQsPresets() {
+            try {
+                const raw = localStorage.getItem(QS_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr.slice(0, 5) : [];
+            } catch (e) { return []; }
+        }
+        function saveQsPresets(arr) {
+            try { localStorage.setItem(QS_KEY, JSON.stringify(arr.slice(0, 5))); } catch (e) {}
+        }
+        function renderQsBar() {
+            const sel = el('db-qs-select');
+            const goBtn = el('db-qs-go-btn');
+            const rmBtn = el('db-qs-remove-btn');
+            if (!sel) return;
+            const presets = loadQsPresets();
+            sel.innerHTML = '<option value="">Quick Start (Dots &amp; Boxes)...</option>';
+            presets.forEach((p, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = p.label;
+                sel.appendChild(opt);
+            });
+            const hasVal = sel.value !== '';
+            if (goBtn) goBtn.disabled = !hasVal;
+            if (rmBtn) rmBtn.disabled = !hasVal;
+        }
+        function buildQsLabel() {
+            const ver = state.version === 'classic' ? 'Classic' : (state.twist === 'lock_in' ? 'Lock-In' : 'Bonus Lines');
+            const mode = state.playMode === 'online' ? 'Online' : 'Local';
+            return `${state.gridSize}×${state.gridSize} • ${ver} • ${mode}`;
+        }
+
+        // ---- Populate Category Dropdown & Avatar Strips ----
+        function populateCategories() {
+            const sel = el('db-category-select');
+            if (!sel || sel.options.length > 0) return;
+            const list = (typeof ALL_CATEGORY_OPTIONS !== 'undefined' && Array.isArray(ALL_CATEGORY_OPTIONS))
+                ? ALL_CATEGORY_OPTIONS
+                : [{ value: 'all', label: '🎲 All Categories (Randomized Mix)' }];
+            list.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.value;
+                opt.textContent = item.label;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderAvatarStrip(containerId, playerNum) {
+            const box = el(containerId);
+            if (!box || !Array.isArray(window.KOALA_AVATARS)) return;
+            const currentId = playerNum === 1 ? state.p1.avatarId : state.p2.avatarId;
+            box.innerHTML = '';
+            window.KOALA_AVATARS.forEach(av => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'db-avatar-pick';
+                if (av.id === currentId) {
+                    btn.classList.add(playerNum === 1 ? 'selected-p1' : 'selected-p2');
+                }
+                btn.title = av.label;
+                btn.setAttribute('aria-label', `Player ${playerNum} avatar: ${av.label}`);
+                btn.innerHTML = `<img src="${av.src}" alt="${escapeText(av.label)}" loading="lazy" decoding="async">`;
+                btn.addEventListener('click', () => {
+                    if (playerNum === 1) state.p1.avatarId = av.id;
+                    else state.p2.avatarId = av.id;
+                    renderAvatarStrip('db-p1-avatars', 1);
+                    renderAvatarStrip('db-p2-avatars', 2);
+                });
+                box.appendChild(btn);
+            });
+        }
+
+        function syncConfigUI() {
+            document.querySelectorAll('[data-db-playmode]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.dbPlaymode === state.playMode);
+            });
+            document.querySelectorAll('[data-db-version]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.dbVersion === state.version);
+            });
+            document.querySelectorAll('[data-db-twist]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.dbTwist === state.twist);
+            });
+            document.querySelectorAll('[data-db-size]').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.dbSize) === state.gridSize);
+            });
+            const triviaWrap = el('db-trivia-options-wrap');
+            if (triviaWrap) triviaWrap.classList.toggle('hidden', state.version !== 'trivia');
+
+            const localWrap = el('db-local-players-wrap');
+            const onlineWrap = el('db-online-setup-wrap');
+            const startLocalBtn = el('db-start-local-btn');
+            if (localWrap) localWrap.classList.toggle('hidden', state.playMode !== 'local');
+            if (onlineWrap) onlineWrap.classList.toggle('hidden', state.playMode !== 'online');
+            if (startLocalBtn) startLocalBtn.classList.toggle('hidden', state.playMode !== 'local');
+
+            const catSel = el('db-category-select');
+            const diffSel = el('db-difficulty-select');
+            const styleSel = el('db-question-style-select');
+            if (catSel) catSel.value = state.category;
+            if (diffSel) diffSel.value = state.difficulty;
+            if (styleSel) styleSel.value = state.questionStyle;
+        }
+
+        function openDotsBoxesConfig() {
+            populateCategories();
+            const savedName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Player 1';
+            const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala') || 'koala';
+            state.p1.name = savedName;
+            state.p1.avatarId = myAv;
+            if (state.p2.avatarId === myAv) {
+                state.p2.avatarId = myAv === 'red_panda' ? 'fox' : 'red_panda';
+            }
+            const p1Input = el('db-p1-name');
+            const p2Input = el('db-p2-name');
+            if (p1Input && !p1Input.value) p1Input.value = state.p1.name;
+            if (p2Input && !p2Input.value) p2Input.value = state.p2.name;
+            renderAvatarStrip('db-p1-avatars', 1);
+            renderAvatarStrip('db-p2-avatars', 2);
+            renderQsBar();
+            syncConfigUI();
+            const msg = el('db-online-setup-msg');
+            if (msg) msg.textContent = '';
+            hideMainAppScreens();
+            cfgScreen.classList.remove('hidden');
+        }
+
+        // ---- Question Bank Loading & Picking ----
+        async function ensureQuestionBankLoaded() {
+            if (state.version !== 'trivia') return null;
+            if (typeof loadCategoryBank !== 'function') return null;
+            try {
+                const bank = await loadCategoryBank([state.category], state.questionStyle);
+                state.questionBank = bank;
+                state.usedQKeys = new Set();
+                return bank;
+            } catch (e) {
+                console.warn('Dots & Boxes question bank load error:', e);
+                return null;
+            }
+        }
+
+        function normalizeChoiceQuestion(raw) {
+            if (!raw || !raw.q) return null;
+            const opts = Array.isArray(raw.options) ? raw.options.filter(Boolean) : [];
+            if (opts.length < 2 || raw.a == null) return null;
+            const shuffled = (typeof window.shuffleArray === 'function')
+                ? window.shuffleArray(opts.slice())
+                : opts.slice();
+            return {
+                q: String(raw.q),
+                options: shuffled,
+                a: String(raw.a),
+                categoryTitle: raw.categoryTitle || getCategoryTitle(state.category),
+                difficulty: raw.difficulty || state.difficulty || 'medium'
+            };
+        }
+
+        function getCategoryTitle(catKey) {
+            if (catKey === 'all') return 'All Categories';
+            if (typeof CUSTOM_CATEGORIES !== 'undefined' && CUSTOM_CATEGORIES[catKey]) {
+                return CUSTOM_CATEGORIES[catKey].title;
+            }
+            return String(catKey || 'Trivia').replace(/_/g, ' ');
+        }
+
+        function pickNextQuestion() {
+            const bank = state.questionBank;
+            let pool = [];
+            if (bank && bank.type === 'custom') {
+                if (state.difficulty === 'easy') pool = bank.easy || [];
+                else if (state.difficulty === 'medium') pool = bank.medium || [];
+                else if (state.difficulty === 'hard') pool = bank.hard || [];
+                else pool = [...(bank.easy || []), ...(bank.medium || []), ...(bank.hard || [])];
+                if (!pool.length) pool = [...(bank.easy || []), ...(bank.medium || []), ...(bank.hard || [])];
+            } else if (bank && bank.list) {
+                if (state.difficulty === 'all') {
+                    pool = bank.list;
+                } else {
+                    pool = bank.list.filter(q => String(q.difficulty || '').toLowerCase() === state.difficulty);
+                    if (!pool.length) pool = bank.list;
+                }
+            }
+            if (!pool.length) {
+                return {
+                    q: 'Which ocean is the largest on Earth?',
+                    options: ['Pacific Ocean', 'Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'],
+                    a: 'Pacific Ocean',
+                    categoryTitle: 'General Knowledge',
+                    difficulty: 'easy'
+                };
+            }
+            let fresh = pool.filter(item => !state.usedQKeys.has(item.q));
+            if (!fresh.length) {
+                state.usedQKeys.clear();
+                fresh = pool;
+            }
+            const raw = fresh[Math.floor(Math.random() * fresh.length)];
+            state.usedQKeys.add(raw.q);
+            return normalizeChoiceQuestion(raw) || {
+                q: raw.q,
+                options: Array.isArray(raw.options) ? raw.options : [String(raw.a)],
+                a: String(raw.a),
+                categoryTitle: raw.categoryTitle || getCategoryTitle(state.category),
+                difficulty: raw.difficulty || 'medium'
+            };
+        }
+
+        // ---- Rendering SVG Board ----
+        function getPlayerObj(id) {
+            return id === state.p1.id ? state.p1 : state.p2;
+        }
+        function isMyTurn() {
+            if (state.playMode === 'local') return true;
+            return Boolean(state.myOnlineId && state.turnId === state.myOnlineId);
+        }
+
+        function renderGameMetaChips() {
+            const wrap = el('db-game-meta-chips');
+            if (!wrap) return;
+            const chips = [`${state.gridSize}×${state.gridSize} Grid`];
+            chips.push(state.playMode === 'online' ? `Online • ${state.roomCode || ''}` : 'Local Pass & Play');
+            if (state.version === 'classic') {
+                chips.push('Classic Mode');
+            } else {
+                chips.push(state.twist === 'lock_in' ? '🔒 Lock-In Trivia' : '⚡ Bonus Lines');
+                chips.push(getCategoryTitle(state.category));
+                const dLabel = state.difficulty === 'all' ? 'Mixed' : (state.difficulty[0].toUpperCase() + state.difficulty.slice(1));
+                chips.push(dLabel);
+            }
+            wrap.innerHTML = chips.map(c => `<span class="db-meta-chip">${escapeText(c)}</span>`).join('');
+        }
+
+        function renderScoreboardAndStatus() {
+            const scores = E.computeScores(state.boxes, state.p1.id, state.p2.id);
+            const total = E.getTotalBoxes(state.gridSize);
+            const rem = Math.max(0, total - scores.claimed);
+
+            el('db-score-name-p1').textContent = state.p1.name;
+            el('db-score-name-p2').textContent = state.p2.name;
+            el('db-score-num-p1').textContent = String(scores[state.p1.id] || 0);
+            el('db-score-num-p2').textContent = String(scores[state.p2.id] || 0);
+            el('db-boxes-left').textContent = String(rem);
+            el('db-score-av-p1').src = window.getAvatarSrcById(state.p1.avatarId);
+            el('db-score-av-p2').src = window.getAvatarSrcById(state.p2.avatarId);
+
+            el('db-score-pill-p1').classList.toggle('active-p1', state.turnId === state.p1.id && rem > 0);
+            el('db-score-pill-p2').classList.toggle('active-p2', state.turnId === state.p2.id && rem > 0);
+
+            const turnP = getPlayerObj(state.turnId);
+            const banner = el('db-status-banner');
+            const reopenBtn = el('db-reopen-trivia-btn');
+            if (reopenBtn) reopenBtn.classList.add('hidden');
+
+            if (rem === 0) {
+                const win = E.getWinnerResult(state.boxes, state.gridSize, state.p1.id, state.p2.id);
+                if (win.isTie) {
+                    banner.innerHTML = `🤝 It's a Tie! Both players claimed ${scores[state.p1.id]} boxes.`;
+                } else {
+                    const wp = getPlayerObj(win.winnerId);
+                    banner.innerHTML = `🏆 ${escapeText(wp.name)} wins with ${scores[win.winnerId]} boxes!`;
+                }
+                return;
+            }
+
+            if (state.pendingLockInEdge) {
+                const who = state.playMode === 'online' && !isMyTurn()
+                    ? `${escapeText(turnP.name)} is answering a Lock-In question…`
+                    : `${escapeText(turnP.name)} — answer Lock-In Trivia to claim!`;
+                banner.innerHTML = `${who} <span class="db-status-pill">🔒 4th Side</span>`;
+                if (reopenBtn && isMyTurn() && state.activeTriviaPrompt) reopenBtn.classList.remove('hidden');
+                return;
+            }
+
+            if (state.version === 'trivia' && state.twist === 'bonus_lines' && state.awaitingBonusTrivia) {
+                const who = state.playMode === 'online' && !isMyTurn()
+                    ? `${escapeText(turnP.name)} is answering for Bonus Lines…`
+                    : `${escapeText(turnP.name)} — answer for 2 lines this turn!`;
+                banner.innerHTML = `${who} <span class="db-status-pill">⚡ Bonus Lines</span>`;
+                if (reopenBtn && isMyTurn() && state.activeTriviaPrompt) reopenBtn.classList.remove('hidden');
+                return;
+            }
+
+            const turnLabel = (state.playMode === 'online' && isMyTurn())
+                ? `Your turn (${escapeText(turnP.name)})`
+                : `${escapeText(turnP.name)}'s turn`;
+
+            if (state.version === 'trivia' && state.twist === 'bonus_lines') {
+                const ln = state.linesRemaining || 1;
+                banner.innerHTML = `${turnLabel} <span class="db-status-pill">${ln} line${ln === 1 ? '' : 's'} left</span>`;
+            } else if (state.lastResetEdge) {
+                banner.innerHTML = `${turnLabel} <span class="db-status-pill">🔓 Steal available!</span>`;
+            } else {
+                banner.innerHTML = `${turnLabel} — tap any open line`;
+            }
+        }
+
+        function renderBoard() {
+            if (!boardSvg) return;
+            const n = state.gridSize;
+            const cell = 64;
+            const pad = 28;
+            const dim = pad * 2 + n * cell;
+            boardSvg.setAttribute('viewBox', `0 0 ${dim} ${dim}`);
+
+            const ns = 'http://www.w3.org/2000/svg';
+            const mk = (tag, attrs) => {
+                const node = document.createElementNS(ns, tag);
+                Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, String(v)));
+                return node;
+            };
+
+            boardSvg.innerHTML = '';
+
+            // Defs: circular clip paths for box avatars
+            const defs = mk('defs');
+            const avSize = Math.round(cell * 0.66);
+            const avHalf = avSize / 2;
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    const cx = pad + c * cell + cell / 2;
+                    const cy = pad + r * cell + cell / 2;
+                    const cp = mk('clipPath', { id: `db-clip-${r}-${c}` });
+                    cp.appendChild(mk('circle', { cx, cy, r: avHalf }));
+                    defs.appendChild(cp);
+                }
+            }
+            boardSvg.appendChild(defs);
+
+            // 1. Claimed boxes (tinted fill + circular Koala Krew avatar)
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    const bk = E.boxKey(r, c);
+                    const owner = state.boxes[bk];
+                    const x = pad + c * cell;
+                    const y = pad + r * cell;
+                    if (owner) {
+                        const isP1 = owner === state.p1.id;
+                        const p = getPlayerObj(owner);
+                        boardSvg.appendChild(mk('rect', {
+                            x: x + 4, y: y + 4,
+                            width: cell - 8, height: cell - 8,
+                            rx: 10,
+                            fill: isP1 ? P1_FILL : P2_FILL,
+                            stroke: isP1 ? 'rgba(16,185,129,0.55)' : 'rgba(56,189,248,0.55)',
+                            'stroke-width': 1.5
+                        }));
+                        const cx = x + cell / 2;
+                        const cy = y + cell / 2;
+                        const img = mk('image', {
+                            href: window.getAvatarSrcById(p.avatarId),
+                            x: cx - avHalf,
+                            y: cy - avHalf,
+                            width: avSize,
+                            height: avSize,
+                            'clip-path': `url(#db-clip-${r}-${c})`,
+                            preserveAspectRatio: 'xMidYMid slice'
+                        });
+                        boardSvg.appendChild(img);
+                    } else if (state.stealableBoxes && state.stealableBoxes.includes(bk)) {
+                        boardSvg.appendChild(mk('rect', {
+                            x: x + 6, y: y + 6,
+                            width: cell - 12, height: cell - 12,
+                            rx: 8,
+                            fill: 'rgba(245, 158, 11, 0.12)',
+                            stroke: 'rgba(245, 158, 11, 0.45)',
+                            'stroke-dasharray': '4 4',
+                            'stroke-width': 1.5
+                        }));
+                    }
+                }
+            }
+
+            const canInteract = state.status === 'playing'
+                && isMyTurn()
+                && !state.pendingLockInEdge
+                && !state.awaitingBonusTrivia;
+
+            const hitWidth = n >= 8 ? 22 : (n >= 6 ? 26 : 30);
+            const visLineWidth = n >= 8 ? 5.5 : 6.5;
+
+            function addEdge(edgeKey, x1, y1, x2, y2) {
+                const owner = state.edges[edgeKey];
+                const isPending = state.pendingLockInEdge === edgeKey;
+                const isResetHint = !owner && state.lastResetEdge === edgeKey;
+
+                const g = mk('g', { class: 'db-edge-group' });
+                let stroke = 'rgba(100, 116, 139, 0.28)';
+                let sw = n >= 8 ? 3.5 : 4;
+                let cls = 'db-edge-vis open';
+
+                if (isPending) {
+                    stroke = '#f59e0b';
+                    sw = visLineWidth;
+                    cls = 'db-edge-vis pending-gold';
+                } else if (owner) {
+                    stroke = owner === state.p1.id ? P1_COLOR : P2_COLOR;
+                    sw = visLineWidth;
+                    cls = 'db-edge-vis drawn';
+                } else if (isResetHint) {
+                    stroke = '#f59e0b';
+                    sw = n >= 8 ? 4 : 4.5;
+                    cls = 'db-edge-vis steal-hint';
+                }
+
+                g.appendChild(mk('line', {
+                    x1, y1, x2, y2,
+                    stroke,
+                    'stroke-width': sw,
+                    class: cls
+                }));
+
+                const hit = mk('line', {
+                    x1, y1, x2, y2,
+                    'stroke-width': hitWidth,
+                    class: (!canInteract || owner || isPending) ? 'db-edge-hit disabled' : 'db-edge-hit',
+                    'data-edge': edgeKey
+                });
+                hit.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    handleEdgeClick(edgeKey);
+                });
+                g.appendChild(hit);
+                boardSvg.appendChild(g);
+            }
+
+            // 2. Horizontal edges
+            for (let r = 0; r <= n; r++) {
+                for (let c = 0; c < n; c++) {
+                    const x1 = pad + c * cell;
+                    const y1 = pad + r * cell;
+                    addEdge(E.edgeKeyH(r, c), x1, y1, x1 + cell, y1);
+                }
+            }
+            // 3. Vertical edges
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c <= n; c++) {
+                    const x1 = pad + c * cell;
+                    const y1 = pad + r * cell;
+                    addEdge(E.edgeKeyV(r, c), x1, y1, x1, y1 + cell);
+                }
+            }
+
+            // 4. Dots on top
+            const dotR = n >= 8 ? 5.2 : 6.4;
+            for (let r = 0; r <= n; r++) {
+                for (let c = 0; c <= n; c++) {
+                    boardSvg.appendChild(mk('circle', {
+                        cx: pad + c * cell,
+                        cy: pad + r * cell,
+                        r: dotR,
+                        fill: '#f8fafc',
+                        stroke: '#0f172a',
+                        'stroke-width': 1.5
+                    }));
+                }
+            }
+        }
+
+        function renderAll() {
+            renderGameMetaChips();
+            renderScoreboardAndStatus();
+            renderBoard();
+        }
+
+        // ---- Trivia Prompt Modal ----
+        function showTriviaModalForPrompt(promptObj) {
+            if (!triviaModal || !promptObj) return;
+            state.triviaAnswered = false;
+            state.triviaLock = false;
+            const turnP = getPlayerObj(promptObj.playerId || state.turnId);
+            const isLockIn = promptObj.kind === 'lock_in';
+            el('db-trivia-badge').textContent = isLockIn ? '🔒 Lock-In Trivia' : '⚡ Bonus Lines';
+            el('db-trivia-cat').textContent = `${promptObj.categoryTitle || 'Trivia'} • ${String(promptObj.difficulty || 'mixed').toUpperCase()}`;
+            el('db-trivia-title').textContent = `${turnP.name}'s Question`;
+            el('db-trivia-rule-hint').textContent = isLockIn
+                ? 'Right → claim the box(es) + bonus turn. Wrong → box stays unclaimed and the 4th line resets open so your opponent can steal!'
+                : 'Right → place 2 lines this turn! Wrong → place 1 standard line. Closing a box still earns a bonus turn.';
+            el('db-trivia-question').textContent = promptObj.q;
+            el('db-trivia-feedback').textContent = '';
+            el('db-trivia-feedback').style.color = '#e2e8f0';
+
+            const choicesBox = el('db-trivia-choices');
+            choicesBox.innerHTML = '';
+            (promptObj.options || []).forEach(optText => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'db-trivia-choice';
+                btn.textContent = optText;
+                btn.addEventListener('click', () => handleTriviaChoice(btn, optText, promptObj));
+                choicesBox.appendChild(btn);
+            });
+
+            triviaModal.classList.remove('hidden');
+        }
+
+        async function handleTriviaChoice(clickedBtn, chosenText, promptObj) {
+            if (state.triviaAnswered || state.triviaLock) return;
+            state.triviaAnswered = true;
+            state.triviaLock = true;
+            const isCorrect = String(chosenText) === String(promptObj.a);
+            const fb = el('db-trivia-feedback');
+
+            document.querySelectorAll('#db-trivia-choices .db-trivia-choice').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === promptObj.a) b.classList.add('correct');
+                else if (b === clickedBtn && !isCorrect) b.classList.add('wrong');
+            });
+
+            if (isCorrect) {
+                playSfx('playCorrect');
+                playSfx('playBonus');
+                fb.style.color = '#34d399';
+                fb.textContent = promptObj.kind === 'lock_in'
+                    ? '✅ Locked in! Box claimed + bonus turn!'
+                    : '✅ Correct! Place 2 lines this turn!';
+            } else {
+                playSfx('playWrong');
+                fb.style.color = '#fca5a5';
+                fb.textContent = promptObj.kind === 'lock_in'
+                    ? `❌ Missed! 4th line stays open for ${getPlayerObj(state.turnId === state.p1.id ? state.p2.id : state.p1.id).name} to steal.`
+                    : `❌ Missed! Standard 1 line this turn. Answer: ${promptObj.a}`;
+            }
+
+            setTimeout(async () => {
+                if (triviaModal) triviaModal.classList.add('hidden');
+                state.triviaLock = false;
+                if (promptObj.kind === 'lock_in') {
+                    await finalizeLockInTrivia(promptObj.edgeKey, isCorrect);
+                } else {
+                    await finalizeBonusLinesTrivia(isCorrect);
+                }
+            }, 1150);
+        }
+
+        // ---- Move & Twist Resolution ----
+        async function syncOnlineState(extra = {}) {
+            if (state.playMode !== 'online' || !state.roomCode) return;
+            if (typeof window.updateOnlineVersusRoom !== 'function') return;
+            const payload = Object.assign({
+                dbEdges: state.edges,
+                dbBoxes: state.boxes,
+                dbTurnId: state.turnId,
+                dbLinesRemaining: state.linesRemaining,
+                dbAwaitingBonusTrivia: Boolean(state.awaitingBonusTrivia),
+                dbPendingLockInEdge: state.pendingLockInEdge || null,
+                dbLastResetEdge: state.lastResetEdge || null,
+                dbStealableBoxes: state.stealableBoxes || [],
+                dbActivePrompt: state.activeTriviaPrompt || null,
+                status: state.status
+            }, extra);
+            try {
+                await window.updateOnlineVersusRoom(state.roomCode, payload);
+            } catch (e) {
+                console.error('Online Dots & Boxes sync error:', e);
+            }
+        }
+
+        async function checkAndShowMatchEnd() {
+            const win = E.getWinnerResult(state.boxes, state.gridSize, state.p1.id, state.p2.id);
+            if (!win.finished) return false;
+            state.status = 'finished';
+            renderAll();
+            playSfx('playWinFanfare');
+
+            const matchKey = `${state.roomCode || 'local'}-${Object.keys(state.boxes).length}-${state.p1.id}-${state.p2.id}-${win.scores[state.p1.id]}-${win.scores[state.p2.id]}`;
+            if (state.resultsShownForMatch === matchKey) return true;
+            state.resultsShownForMatch = matchKey;
+
+            const avWrap = el('db-results-avatars');
+            if (win.isTie) {
+                el('db-results-title').textContent = "It's a Tie!";
+                avWrap.innerHTML = `
+                    <img src="${window.getAvatarSrcById(state.p1.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(state.p1.name)}">
+                    <img src="${window.getAvatarSrcById(state.p2.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(state.p2.name)}">
+                `;
+            } else {
+                const wp = getPlayerObj(win.winnerId);
+                el('db-results-title').textContent = `${wp.name} Wins!`;
+                avWrap.innerHTML = `<img src="${window.getAvatarSrcById(wp.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(wp.name)}">`;
+            }
+            el('db-results-scoreline').textContent = `${state.p1.name}: ${win.scores[state.p1.id]}  •  ${state.p2.name}: ${win.scores[state.p2.id]}`;
+            const modeLabel = state.version === 'classic' ? 'Classic Mode' : (state.twist === 'lock_in' ? 'Lock-In Trivia' : 'Bonus Lines');
+            el('db-results-meta').textContent = `${state.gridSize}×${state.gridSize} Grid • ${modeLabel} • ${state.playMode === 'online' ? 'Online Versus' : 'Local Pass & Play'}`;
+            resultsModal.classList.remove('hidden');
+            return true;
+        }
+
+        async function handleEdgeClick(edgeKey) {
+            if (state.status !== 'playing') return;
+            if (!isMyTurn()) return;
+            if (state.pendingLockInEdge || state.awaitingBonusTrivia) return;
+            // Silently ignore already drawn edges
+            if (!E.isValidEdgeKey(edgeKey, state.gridSize) || state.edges[edgeKey]) return;
+
+            playSfx('playClick');
+            const engineState = {
+                gridSize: state.gridSize,
+                edges: state.edges,
+                boxes: state.boxes,
+                p1Id: state.p1.id,
+                p2Id: state.p2.id,
+                linesRemaining: state.linesRemaining
+            };
+
+            if (state.version === 'classic') {
+                const res = E.applyClassicMove(engineState, edgeKey, state.turnId);
+                if (res.ignored) return;
+                state.edges = res.edges;
+                state.boxes = res.boxes;
+                state.lastResetEdge = null;
+                state.stealableBoxes = [];
+                state.turnId = res.nextTurnId;
+                if (res.bonusTurn && !res.win.finished) playSfx('playBonus');
+                renderAll();
+                await syncOnlineState();
+                await checkAndShowMatchEnd();
+                return;
+            }
+
+            if (state.twist === 'lock_in') {
+                const attempt = E.applyLockInAttempt(engineState, edgeKey, state.turnId);
+                if (attempt.ignored) return;
+                if (attempt.needsTrivia) {
+                    const q = pickNextQuestion();
+                    state.pendingLockInEdge = edgeKey;
+                    state.activeTriviaPrompt = { ...q, kind: 'lock_in', edgeKey, playerId: state.turnId };
+                    renderAll();
+                    await syncOnlineState();
+                    showTriviaModalForPrompt(state.activeTriviaPrompt);
+                } else {
+                    state.edges = attempt.edges;
+                    state.boxes = attempt.boxes;
+                    state.lastResetEdge = null;
+                    state.stealableBoxes = [];
+                    state.turnId = attempt.nextTurnId;
+                    renderAll();
+                    await syncOnlineState();
+                }
+                return;
+            }
+
+            // Bonus Lines move
+            const res = E.applyBonusLinesMove(engineState, edgeKey, state.turnId);
+            if (res.ignored) return;
+            state.edges = res.edges;
+            state.boxes = res.boxes;
+            state.lastResetEdge = null;
+            state.stealableBoxes = [];
+            state.linesRemaining = res.linesRemaining;
+            state.turnId = res.nextTurnId;
+            if (res.completed.length > 0 && !res.win.finished) playSfx('playBonus');
+
+            if (res.turnEnded && !res.win.finished) {
+                await beginBonusLinesTurn(res.nextTurnId);
+            } else {
+                renderAll();
+                await syncOnlineState();
+                await checkAndShowMatchEnd();
+            }
+        }
+
+        async function finalizeLockInTrivia(edgeKey, isCorrect) {
+            const engineState = {
+                gridSize: state.gridSize,
+                edges: state.edges,
+                boxes: state.boxes,
+                p1Id: state.p1.id,
+                p2Id: state.p2.id
+            };
+            const res = E.applyLockInResult(engineState, edgeKey, state.turnId, isCorrect);
+            state.edges = res.edges;
+            state.boxes = res.boxes;
+            state.pendingLockInEdge = null;
+            state.activeTriviaPrompt = null;
+            state.lastResetEdge = res.resetEdge || null;
+            state.stealableBoxes = res.stealableBoxes || [];
+            state.turnId = res.nextTurnId;
+            renderAll();
+            await syncOnlineState();
+            await checkAndShowMatchEnd();
+        }
+
+        async function beginBonusLinesTurn(playerId) {
+            state.turnId = playerId;
+            state.awaitingBonusTrivia = true;
+            state.linesRemaining = 1;
+            const q = pickNextQuestion();
+            state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId };
+            renderAll();
+            await syncOnlineState();
+            if (isMyTurn()) {
+                showTriviaModalForPrompt(state.activeTriviaPrompt);
+            }
+        }
+
+        async function finalizeBonusLinesTrivia(isCorrect) {
+            const res = E.applyBonusLinesTriviaResult(isCorrect);
+            state.awaitingBonusTrivia = false;
+            state.activeTriviaPrompt = null;
+            state.linesRemaining = res.linesRemaining;
+            renderAll();
+            await syncOnlineState();
+        }
+
+        // ---- Start Local Match ----
+        async function startLocalMatch() {
+            const p1Name = (el('db-p1-name').value || '').trim() || 'Player 1';
+            const p2Name = (el('db-p2-name').value || '').trim() || 'Player 2';
+            state.p1.id = 'p1';
+            state.p2.id = 'p2';
+            state.p1.name = p1Name;
+            state.p2.name = p2Name;
+            state.playMode = 'local';
+            state.roomCode = null;
+            state.myOnlineId = null;
+            state.edges = {};
+            state.boxes = {};
+            state.turnId = 'p1';
+            state.linesRemaining = 1;
+            state.awaitingBonusTrivia = false;
+            state.pendingLockInEdge = null;
+            state.lastResetEdge = null;
+            state.stealableBoxes = [];
+            state.activeTriviaPrompt = null;
+            state.resultsShownForMatch = null;
+            state.status = 'playing';
+            state.active = true;
+
+            if (state.version === 'trivia') await ensureQuestionBankLoaded();
+
+            hideMainAppScreens();
+            gameScreen.classList.remove('hidden');
+            renderAll();
+
+            if (state.version === 'trivia' && state.twist === 'bonus_lines') {
+                await beginBonusLinesTurn('p1');
+            }
+        }
+
+        // ---- Online Room Helpers (Reusing Firestore versus_rooms) ----
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        function setOnlineMsg(text, isError = true) {
+            const node = el('db-online-setup-msg');
+            if (!node) return;
+            node.style.color = isError ? '#fca5a5' : '#34d399';
+            node.textContent = text || '';
+        }
+
+        function renderLobby(room) {
+            const code = state.roomCode || '';
+            el('db-lobby-code').textContent = code;
+            const ver = room.dbVersion === 'classic' ? 'Classic Mode' : (room.dbTwist === 'lock_in' ? '🔒 Lock-In Trivia' : '⚡ Bonus Lines');
+            el('db-lobby-settings-summary').textContent = `${room.dbGridSize}×${room.dbGridSize} Grid • ${ver}` + (room.dbVersion === 'trivia' ? ` • ${getCategoryTitle(room.dbCategory)}` : '');
+
+            const order = room.playerOrder || [];
+            const map = room.playersMap || {};
+            const roster = el('db-lobby-roster');
+            roster.innerHTML = '';
+            order.forEach((pid, idx) => {
+                const p = map[pid];
+                if (!p) return;
+                const row = document.createElement('div');
+                row.className = 'db-roster-row';
+                const badge = idx === 0 ? 'Player 1 (Host • Emerald)' : 'Player 2 (Sky)';
+                row.innerHTML = `
+                    <img src="${window.getAvatarSrcById(p.avatarId)}" alt="${escapeText(p.name)}">
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-weight:800; color:#f8fafc; font-size:0.92rem;">${escapeText(p.name)}</div>
+                        <div style="font-size:0.75rem; color:${idx === 0 ? '#34d399' : '#38bdf8'};">${badge}</div>
+                    </div>
+                `;
+                roster.appendChild(row);
+            });
+
+            const startBtn = el('db-lobby-start-btn');
+            const st = el('db-lobby-status');
+            if (order.length >= 2) {
+                st.textContent = state.isHost ? 'Both players are ready!' : 'Waiting for host to start the board…';
+                startBtn.disabled = !state.isHost;
+                startBtn.textContent = state.isHost ? '🚀 Start Match' : 'Waiting for Host…';
+            } else {
+                st.textContent = 'Waiting for Player 2 to join…';
+                startBtn.disabled = true;
+                startBtn.textContent = 'Waiting for 2nd Player…';
+            }
+        }
+
+        function attachOnlineListener(roomCode) {
+            stopOnlineListener();
+            if (typeof window.listenToOnlineVersusRoom !== 'function') return;
+            state.unsubscribeRoom = window.listenToOnlineVersusRoom(roomCode, async (room) => {
+                if (!room || room.roomType !== 'dots_and_boxes') return;
+                const order = room.playerOrder || [];
+                const map = room.playersMap || {};
+                const p1Id = order[0] || 'p1';
+                const p2Id = order[1] || 'p2';
+                state.p1 = map[p1Id] ? { id: p1Id, name: map[p1Id].name, avatarId: map[p1Id].avatarId || 'koala' } : state.p1;
+                state.p2 = map[p2Id] ? { id: p2Id, name: map[p2Id].name, avatarId: map[p2Id].avatarId || 'red_panda' } : state.p2;
+
+                state.version = room.dbVersion || 'classic';
+                state.twist = room.dbTwist || 'lock_in';
+                state.gridSize = Number(room.dbGridSize) || 5;
+                state.category = room.dbCategory || 'all';
+                state.difficulty = room.dbDifficulty || 'all';
+                state.questionStyle = room.dbQuestionStyle || 'standard';
+
+                if (room.status === 'lobby') {
+                    state.status = 'lobby';
+                    hideMainAppScreens();
+                    lobbyScreen.classList.remove('hidden');
+                    renderLobby(room);
+                    return;
+                }
+
+                // Playing or finished
+                state.edges = room.dbEdges || {};
+                state.boxes = room.dbBoxes || {};
+                state.turnId = room.dbTurnId || p1Id;
+                state.linesRemaining = Number(room.dbLinesRemaining || 1);
+                state.awaitingBonusTrivia = Boolean(room.dbAwaitingBonusTrivia);
+                state.pendingLockInEdge = room.dbPendingLockInEdge || null;
+                state.lastResetEdge = room.dbLastResetEdge || null;
+                state.stealableBoxes = Array.isArray(room.dbStealableBoxes) ? room.dbStealableBoxes : [];
+                state.activeTriviaPrompt = room.dbActivePrompt || null;
+                state.status = room.status || 'playing';
+                state.active = true;
+
+                if (state.version === 'trivia' && !state.questionBank) {
+                    await ensureQuestionBankLoaded();
+                }
+
+                hideMainAppScreens();
+                gameScreen.classList.remove('hidden');
+                renderAll();
+
+                // Show trivia prompt modal ONLY to the active player whose turn it is
+                if (state.status === 'playing' && isMyTurn() && state.activeTriviaPrompt) {
+                    if (triviaModal.classList.contains('hidden')) {
+                        showTriviaModalForPrompt(state.activeTriviaPrompt);
+                    }
+                } else if (!isMyTurn() && triviaModal) {
+                    triviaModal.classList.add('hidden');
+                }
+
+                if (state.status === 'finished') {
+                    await checkAndShowMatchEnd();
+                }
+            });
+        }
+
+        async function createOnlineRoom() {
+            if (typeof window.createOnlineVersusRoom !== 'function' || typeof window.getOrCreateClientId !== 'function') {
+                setOnlineMsg('Online rooms are unavailable right now.');
+                return;
+            }
+            setOnlineMsg('Creating room…', false);
+            const myId = window.getOrCreateClientId();
+            const myName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Host';
+            const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala') || 'koala';
+            const code = generateRoomCode();
+            state.playMode = 'online';
+            state.roomCode = code;
+            state.isHost = true;
+            state.myOnlineId = myId;
+            state.status = 'lobby';
+
+            const initialState = {
+                roomType: 'dots_and_boxes',
+                status: 'lobby',
+                hostId: myId,
+                playerOrder: [myId],
+                playersMap: {
+                    [myId]: { id: myId, name: myName, avatarId: myAv }
+                },
+                dbVersion: state.version,
+                dbTwist: state.twist,
+                dbGridSize: state.gridSize,
+                dbCategory: state.category,
+                dbDifficulty: state.difficulty,
+                dbQuestionStyle: state.questionStyle,
+                dbEdges: {},
+                dbBoxes: {},
+                dbTurnId: myId,
+                dbLinesRemaining: 1,
+                dbAwaitingBonusTrivia: false,
+                dbPendingLockInEdge: null,
+                dbLastResetEdge: null,
+                dbStealableBoxes: [],
+                dbActivePrompt: null
+            };
+            try {
+                await window.createOnlineVersusRoom(code, initialState);
+                if (state.version === 'trivia') await ensureQuestionBankLoaded();
+                attachOnlineListener(code);
+            } catch (e) {
+                console.error(e);
+                setOnlineMsg('Could not create room. Please try again.');
+            }
+        }
+
+        async function joinOnlineRoom(rawCode) {
+            const code = String(rawCode || '').trim().toUpperCase();
+            if (!code) {
+                setOnlineMsg('Enter a valid room code.');
+                return;
+            }
+            if (typeof window.joinOnlineVersusRoom !== 'function' || typeof window.getOnlineVersusRoom !== 'function') {
+                setOnlineMsg('Online rooms are unavailable right now.');
+                return;
+            }
+            setOnlineMsg('Joining room…', false);
+            try {
+                const existing = await window.getOnlineVersusRoom(code);
+                if (!existing) {
+                    setOnlineMsg('Room not found. Double-check the code.');
+                    return;
+                }
+                if (existing.roomType !== 'dots_and_boxes') {
+                    setOnlineMsg('That code belongs to a regular Versus Trivia room.');
+                    return;
+                }
+                const myId = window.getOrCreateClientId();
+                const order = existing.playerOrder || [];
+                if (order.length >= 2 && !order.includes(myId)) {
+                    setOnlineMsg('That room already has 2 players.');
+                    return;
+                }
+                const myName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Guest';
+                const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'red_panda') || 'red_panda';
+                await window.joinOnlineVersusRoom(code, { id: myId, name: myName, avatarId: myAv });
+
+                state.playMode = 'online';
+                state.roomCode = code;
+                state.myOnlineId = myId;
+                state.isHost = existing.hostId === myId;
+                attachOnlineListener(code);
+            } catch (e) {
+                console.error(e);
+                setOnlineMsg('Could not join room. Please try again.');
+            }
+        }
+
+        async function startOnlineMatchFromLobby() {
+            if (!state.isHost || !state.roomCode) return;
+            if (state.version === 'trivia') await ensureQuestionBankLoaded();
+            state.edges = {};
+            state.boxes = {};
+            state.turnId = state.p1.id;
+            state.linesRemaining = 1;
+            state.lastResetEdge = null;
+            state.stealableBoxes = [];
+            state.pendingLockInEdge = null;
+            state.activeTriviaPrompt = null;
+            state.resultsShownForMatch = null;
+            state.status = 'playing';
+
+            if (state.version === 'trivia' && state.twist === 'bonus_lines') {
+                const q = pickNextQuestion();
+                state.awaitingBonusTrivia = true;
+                state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId: state.p1.id };
+            } else {
+                state.awaitingBonusTrivia = false;
+            }
+            await syncOnlineState({ status: 'playing' });
+        }
+
+        async function rematchCurrentMatch() {
+            resultsModal.classList.add('hidden');
+            state.resultsShownForMatch = null;
+            if (state.playMode === 'local') {
+                await startLocalMatch();
+            } else if (state.roomCode) {
+                state.edges = {};
+                state.boxes = {};
+                state.turnId = state.p1.id;
+                state.linesRemaining = 1;
+                state.lastResetEdge = null;
+                state.stealableBoxes = [];
+                state.pendingLockInEdge = null;
+                state.activeTriviaPrompt = null;
+                state.status = 'playing';
+                if (state.version === 'trivia' && state.twist === 'bonus_lines') {
+                    const q = pickNextQuestion();
+                    state.awaitingBonusTrivia = true;
+                    state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId: state.p1.id };
+                } else {
+                    state.awaitingBonusTrivia = false;
+                }
+                await syncOnlineState({ status: 'playing' });
+            }
+        }
+
+        // ---- Bind All DOM Listeners ----
+        const dashBtn = el('select-dotsboxes-btn');
+        if (dashBtn) dashBtn.addEventListener('click', openDotsBoxesConfig);
+
+        document.querySelectorAll('[data-db-playmode]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.playMode = btn.dataset.dbPlaymode;
+                syncConfigUI();
+            });
+        });
+        document.querySelectorAll('[data-db-version]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.version = btn.dataset.dbVersion;
+                syncConfigUI();
+            });
+        });
+        document.querySelectorAll('[data-db-twist]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.twist = btn.dataset.dbTwist;
+                syncConfigUI();
+            });
+        });
+        document.querySelectorAll('[data-db-size]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.gridSize = Number(btn.dataset.dbSize) || 5;
+                syncConfigUI();
+            });
+        });
+
+        const catSel = el('db-category-select');
+        if (catSel) catSel.addEventListener('change', () => { state.category = catSel.value; });
+        const diffSel = el('db-difficulty-select');
+        if (diffSel) diffSel.addEventListener('change', () => { state.difficulty = diffSel.value; });
+        const styleSel = el('db-question-style-select');
+        if (styleSel) styleSel.addEventListener('change', () => { state.questionStyle = styleSel.value; });
+
+        // Quick Start bar handlers
+        const qsSel = el('db-qs-select');
+        const qsGo = el('db-qs-go-btn');
+        const qsRm = el('db-qs-remove-btn');
+        const qsSave = el('db-qs-save-btn');
+        if (qsSel) qsSel.addEventListener('change', () => {
+            const has = qsSel.value !== '';
+            if (qsGo) qsGo.disabled = !has;
+            if (qsRm) qsRm.disabled = !has;
+        });
+        if (qsSave) qsSave.addEventListener('click', () => {
+            const arr = loadQsPresets();
+            arr.unshift({
+                label: buildQsLabel(),
+                playMode: state.playMode,
+                version: state.version,
+                twist: state.twist,
+                gridSize: state.gridSize,
+                category: state.category,
+                difficulty: state.difficulty,
+                questionStyle: state.questionStyle
+            });
+            saveQsPresets(arr);
+            renderQsBar();
+        });
+        if (qsGo) qsGo.addEventListener('click', () => {
+            const arr = loadQsPresets();
+            const p = arr[Number(qsSel.value)];
+            if (!p) return;
+            state.playMode = p.playMode || 'local';
+            state.version = p.version || 'classic';
+            state.twist = p.twist || 'lock_in';
+            state.gridSize = Number(p.gridSize) || 5;
+            state.category = p.category || 'all';
+            state.difficulty = p.difficulty || 'all';
+            state.questionStyle = p.questionStyle || 'standard';
+            syncConfigUI();
+        });
+        if (qsRm) qsRm.addEventListener('click', () => {
+            const arr = loadQsPresets();
+            const idx = Number(qsSel.value);
+            if (Number.isInteger(idx) && idx >= 0 && idx < arr.length) {
+                arr.splice(idx, 1);
+                saveQsPresets(arr);
+                renderQsBar();
+            }
+        });
+
+        el('db-start-local-btn').addEventListener('click', startLocalMatch);
+        el('db-config-back-btn').addEventListener('click', () => {
+            if (typeof resetToDashboard === 'function') resetToDashboard();
+            else {
+                window.resetDotsBoxesUI();
+                el('dashboard').classList.remove('hidden');
+            }
+        });
+
+        el('db-online-create-btn').addEventListener('click', createOnlineRoom);
+        el('db-online-join-btn').addEventListener('click', () => joinOnlineRoom(el('db-online-join-input').value));
+        el('db-lobby-start-btn').addEventListener('click', startOnlineMatchFromLobby);
+        el('db-lobby-leave-btn').addEventListener('click', () => {
+            stopOnlineListener();
+            state.roomCode = null;
+            openDotsBoxesConfig();
+        });
+        el('db-copy-code-btn').addEventListener('click', () => {
+            if (!state.roomCode) return;
+            navigator.clipboard?.writeText(state.roomCode).catch(() => {});
+            const b = el('db-copy-code-btn');
+            const orig = b.textContent;
+            b.textContent = 'Copied!';
+            setTimeout(() => { b.textContent = orig; }, 1200);
+        });
+        el('db-copy-link-btn').addEventListener('click', () => {
+            if (!state.roomCode) return;
+            const url = `${window.location.origin}${window.location.pathname}?dbroom=${encodeURIComponent(state.roomCode)}`;
+            navigator.clipboard?.writeText(url).catch(() => {});
+            const b = el('db-copy-link-btn');
+            const orig = b.textContent;
+            b.textContent = 'Link Copied!';
+            setTimeout(() => { b.textContent = orig; }, 1200);
+        });
+
+        el('db-reopen-trivia-btn').addEventListener('click', () => {
+            if (isMyTurn() && state.activeTriviaPrompt) showTriviaModalForPrompt(state.activeTriviaPrompt);
+        });
+        el('db-game-rematch-btn').addEventListener('click', rematchCurrentMatch);
+        el('db-game-exit-btn').addEventListener('click', () => {
+            stopOnlineListener();
+            state.roomCode = null;
+            openDotsBoxesConfig();
+        });
+        el('db-results-rematch-btn').addEventListener('click', rematchCurrentMatch);
+        el('db-results-setup-btn').addEventListener('click', () => {
+            resultsModal.classList.add('hidden');
+            stopOnlineListener();
+            state.roomCode = null;
+            openDotsBoxesConfig();
+        });
+        el('db-results-dashboard-btn').addEventListener('click', () => {
+            if (typeof resetToDashboard === 'function') resetToDashboard();
+            else {
+                window.resetDotsBoxesUI();
+                el('dashboard').classList.remove('hidden');
+            }
+        });
+
+        // Auto-open invite if ?dbroom=CODE is present
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const inviteCode = params.get('dbroom');
+            if (inviteCode) {
+                setTimeout(() => {
+                    openDotsBoxesConfig();
+                    state.playMode = 'online';
+                    syncConfigUI();
+                    const inp = el('db-online-join-input');
+                    if (inp) inp.value = inviteCode.toUpperCase();
+                }, 350);
+            }
+        } catch (e) {}
     })();
     </script>
 
