@@ -2988,6 +2988,229 @@
             border-radius: 999px;
             padding: 0.14rem 0.55rem;
         }
+
+        /* =========================================================
+           MENU & NAVIGATION CLEANUP (v10)
+           ========================================================= */
+        body {
+            padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        }
+        body.db-in-gameplay,
+        body.trivia-in-gameplay {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        header {
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 0.5rem !important;
+            padding: 0.6rem 0.9rem !important;
+            flex-wrap: nowrap !important;
+        }
+        header .nav-brand {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+            flex: 1 1 auto;
+            font-size: 1.05rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        header .nav-brand:hover span,
+        header .nav-brand:focus-visible span {
+            color: var(--accent-gold);
+        }
+        header .nav-brand span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+        header .nav-controls {
+            display: inline-flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.38rem !important;
+            width: auto !important;
+            flex: 0 0 auto;
+        }
+        header .nav-controls button {
+            padding: 0 !important;
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 1.08rem !important;
+            line-height: 1 !important;
+            flex-shrink: 0;
+        }
+        header .nav-controls #streak-counter {
+            font-size: 0.78rem;
+            padding: 0.25rem 0.5rem;
+            white-space: nowrap;
+        }
+        header .nav-controls #home-btn {
+            width: auto !important;
+            padding: 0 0.65rem !important;
+            border-radius: 999px !important;
+            font-size: 0.78rem !important;
+            font-weight: 700 !important;
+        }
+        @media (max-width: 480px) {
+            header {
+                padding: 0.52rem 0.7rem !important;
+            }
+            header .nav-brand {
+                font-size: 0.96rem;
+                gap: 0.42rem;
+            }
+            header .nav-controls button {
+                width: 36px !important;
+                height: 36px !important;
+                min-width: 36px !important;
+            }
+        }
+
+        /* Sticky Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.15rem;
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(148, 163, 184, 0.22);
+            padding: 0.42rem 0.35rem calc(0.42rem + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.38);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .bottom-nav.hidden-in-game {
+            transform: translateY(115%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .bottom-nav-btn {
+            position: relative;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #cbd5e1 !important;
+            padding: 0.28rem 0.2rem !important;
+            border-radius: 10px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.16rem !important;
+            font-size: 0.69rem !important;
+            font-weight: 700 !important;
+            line-height: 1.1 !important;
+            min-height: 46px !important;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bottom-nav-btn:hover,
+        .bottom-nav-btn:active {
+            background: rgba(139, 92, 246, 0.18) !important;
+            color: #f8fafc !important;
+        }
+        .bottom-nav-icon {
+            font-size: 1.15rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 1.25rem;
+        }
+        .bottom-nav-label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .bottom-nav-btn .badge-count {
+            position: absolute;
+            top: 2px;
+            right: calc(50% - 22px);
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            font-size: 0.65rem;
+            line-height: 16px;
+            margin: 0 !important;
+        }
+        .bottom-nav-btn .chat-unread-dot {
+            position: absolute;
+            top: 4px;
+            right: calc(50% - 16px);
+            margin: 0 !important;
+        }
+
+        /* Dashboard 3-Tab Segmented Bar */
+        .dashboard-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.35rem;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 12px;
+            padding: 0.28rem;
+            margin: 0.85rem 0 0.9rem;
+        }
+        .dashboard-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            font-weight: 800;
+            padding: 0.56rem 0.35rem;
+            cursor: pointer;
+            transition: background 0.16s, color 0.16s, border-color 0.16s, box-shadow 0.16s;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .dashboard-tab-btn:hover {
+            color: #f8fafc;
+            background: rgba(148, 163, 184, 0.1);
+        }
+        .dashboard-tab-btn.active {
+            background: rgba(139, 92, 246, 0.28);
+            border-color: rgba(167, 139, 250, 0.7);
+            color: #f8fafc;
+            box-shadow: 0 2px 10px rgba(139, 92, 246, 0.24);
+        }
+        .dash-tab-panel.hidden {
+            display: none !important;
+        }
+        .dash-tab-panel .dashboard-quiz-row {
+            margin: 0 !important;
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            gap: 0.7rem !important;
+        }
+        .dash-tab-panel .mode-select-grid {
+            margin-top: 0 !important;
+        }
+        footer {
+            margin-bottom: 0.75rem;
+        }
     </style>
 </head>
 <body>
@@ -3027,18 +3250,16 @@
 
     <div id="dashboard-ambient-fx" aria-hidden="true"></div>
     <header>
-        <div class="nav-brand"><img id="header-avatar-badge" src="./assets/avatar-koala.webp" alt="Your Koala Krew avatar" title="Change avatar in Options"><span>DJ's Trivia Party</span></div>
+        <div class="nav-brand" id="header-brand-home" role="button" tabindex="0" title="Back to Home">
+            <img id="header-avatar-badge" src="./assets/avatar-koala.webp" alt="Your Koala Krew avatar" title="DJ's Trivia Party Home">
+            <span>DJ's Trivia Party</span>
+        </div>
         <div class="nav-controls">
             <span id="streak-counter" class="hidden">🔥 Streak: 0</span>
-            <button id="my-matches-btn" class="btn-secondary">🎮 My Matches<span id="my-matches-badge" class="badge-count hidden">0</span></button>
-            <button type="button" id="friends-header-btn" class="btn-secondary">👥 Friends</button>
-            <button id="profile-btn" class="btn-secondary" style="display:inline-flex;align-items:center;gap:0.35rem;justify-content:center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg><span>Profile</span></button>
-            <button type="button" id="options-btn" class="btn-secondary">⚙️ Options</button>
-            <button id="chat-btn" style="position: relative;">💬 Global Chat<span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span></button>
-            <button id="leaderboard-btn">Leaderboard</button>
-            <button id="home-btn" class="hidden">Home</button>
+            <button id="home-btn" class="hidden" aria-label="Home" title="Back to Home">Home</button>
             <button type="button" id="header-sound-btn" class="btn-secondary" aria-label="Toggle Sound" title="Sound Muted — Tap to Unmute">🔇</button>
-            <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Update App" title="Update App" style="width: 40px; height: 40px; min-width: 40px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; line-height: 1;">↻</button>
+            <button type="button" id="update-app-btn" class="btn-secondary" aria-label="Refresh App" title="Refresh / Update App">↻</button>
+            <button type="button" id="options-btn" class="btn-secondary" aria-label="Options" title="Options &amp; Game Guide">⚙️</button>
         </div>
     </header>
 
@@ -3053,35 +3274,51 @@
                     <p style="margin: 0.35rem 0 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.4;">Choose solo play or go head-to-head in Versus Mode with the Koala Krew.</p>
                 </div>
             </div>
-            <div class="dashboard-quiz-row">
-                <button type="button" id="open-vibe-quiz-btn" class="dashboard-quiz-btn">✨ Vibe Quiz — Find My Modes &amp; Categories</button>
-                <button type="button" id="open-personality-quiz-btn" class="dashboard-quiz-btn">🎭 Personality Quizzes (50 Themes)</button>
+            <div id="dashboard-mode-tabs" class="dashboard-tabs" role="tablist" aria-label="Game Mode Categories">
+                <button type="button" class="dashboard-tab-btn active" role="tab" aria-selected="true" data-dash-tab="solo">Solo</button>
+                <button type="button" class="dashboard-tab-btn" role="tab" aria-selected="false" data-dash-tab="multiplayer">Multiplayer</button>
+                <button type="button" class="dashboard-tab-btn" role="tab" aria-selected="false" data-dash-tab="quizzes">Quizzes</button>
             </div>
-            <div class="mode-select-grid">
-                <div class="mode-card" id="mode-arcade-card">
-                    <h3>Endless Arcade</h3>
-                    <p>No life limit—play solo at your chosen difficulty tier.</p>
-                    <button id="select-arcade-btn">Select Arcade</button>
+
+            <div id="dash-panel-solo" class="dash-tab-panel" role="tabpanel">
+                <div class="mode-select-grid">
+                    <div class="mode-card" id="mode-arcade-card">
+                        <h3>Endless Arcade</h3>
+                        <p>No life limit—play solo at your chosen difficulty tier.</p>
+                        <button id="select-arcade-btn">Select Arcade</button>
+                    </div>
+                    <div class="mode-card active" id="mode-survival-card">
+                        <h3>Survival Mode</h3>
+                        <p>Solo survival with 3 lives, difficulty scaling, and Milestone Choices.</p>
+                        <button id="select-survival-btn">Select Survival</button>
+                    </div>
+                    <div class="mode-card" id="mode-timecrunch-card">
+                        <h3>⏱️ Time Crunch</h3>
+                        <p>Solo 20-question time trial (10 Easy → 7 Medium → 3 Hard). +3.0s per miss—lowest time wins!</p>
+                        <button id="select-timecrunch-btn">Select Time Crunch</button>
+                    </div>
                 </div>
-                <div class="mode-card active" id="mode-survival-card">
-                    <h3>Survival Mode</h3>
-                    <p>Solo survival with 3 lives, difficulty scaling, and Milestone Choices.</p>
-                    <button id="select-survival-btn">Select Survival</button>
+            </div>
+
+            <div id="dash-panel-multiplayer" class="dash-tab-panel hidden" role="tabpanel">
+                <div class="mode-select-grid">
+                    <div class="mode-card versus-card" id="mode-versus-card">
+                        <h3>⚔️ Versus Mode</h3>
+                        <p>Multiplayer Tactical Rounds (2+ players online or local) with Round Rewards, Sabotage &amp; RPS Tiebreakers!</p>
+                        <button id="select-versus-btn" class="btn-gold">Select Versus</button>
+                    </div>
+                    <div class="mode-card dotsboxes-card" id="mode-dotsboxes-card">
+                        <h3>🟩 Dots &amp; Boxes</h3>
+                        <p>2–6 players! Classic or Trivia Mode with 6 selectable twists, Local or Online.</p>
+                        <button id="select-dotsboxes-btn" style="background: #10b981; color: #052e16; font-weight: 800;">Select Dots &amp; Boxes</button>
+                    </div>
                 </div>
-                <div class="mode-card" id="mode-timecrunch-card">
-                    <h3>⏱️ Time Crunch</h3>
-                    <p>Solo 20-question time trial (10 Easy → 7 Medium → 3 Hard). +3.0s per miss—lowest time wins!</p>
-                    <button id="select-timecrunch-btn">Select Time Crunch</button>
-                </div>
-                <div class="mode-card versus-card" id="mode-versus-card">
-                    <h3>⚔️ Versus Mode</h3>
-                    <p>Multiplayer Tactical Rounds (2+ players online or local) with Round Rewards, Sabotage &amp; RPS Tiebreakers!</p>
-                    <button id="select-versus-btn" class="btn-gold">Select Versus</button>
-                </div>
-                <div class="mode-card dotsboxes-card" id="mode-dotsboxes-card">
-                    <h3>🟩 Dots &amp; Boxes</h3>
-                    <p>Connect dots to claim boxes with your Koala Krew avatar! Classic or Trivia Mode (Lock-In or Bonus Lines) — Local or Online.</p>
-                    <button id="select-dotsboxes-btn" style="background: #10b981; color: #052e16; font-weight: 800;">Select Dots &amp; Boxes</button>
+            </div>
+
+            <div id="dash-panel-quizzes" class="dash-tab-panel hidden" role="tabpanel">
+                <div class="dashboard-quiz-row">
+                    <button type="button" id="open-vibe-quiz-btn" class="dashboard-quiz-btn">✨ Vibe Quiz — Find My Modes &amp; Categories</button>
+                    <button type="button" id="open-personality-quiz-btn" class="dashboard-quiz-btn">🎭 Personality Quizzes (50 Themes)</button>
                 </div>
             </div>
         </section>
@@ -4065,6 +4302,7 @@
   <ul style="margin: 0 0 14px 0; padding-left: 22px;">
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_username</code> &mdash; your last entered display name.</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_db_quickstart</code> &mdash; your saved local Quick Start presets for Dots &amp; Boxes (up to 5 setups).</li>
+    <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_dashboard_tab</code> &mdash; remembers your last selected Dashboard tab (Solo, Multiplayer, or Quizzes).</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_client_id</code> &mdash; a random browser-generated identifier used to keep your spot in Online Versus matches.</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_vs_room</code> (legacy) &mdash; the room code of your most recent active Online Versus room (kept for backward compatibility).</li>
     <li style="margin-bottom: 6px;"><code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">dj_trivia_vs_rooms</code> &mdash; your multi-match list of joined or created Online Versus room codes displayed in the <em>My Matches</em> panel.</li>
@@ -4692,7 +4930,7 @@
                     <li><strong>Retakeable Vibe Quiz:</strong> Launch from the full-width Dashboard button or <strong>Options</strong> anytime for a fresh rotating mix of casual questions that recommends your <strong>Mode + Categories</strong> (you choose your own difficulty unless the mode uses a fixed progression). Includes one-tap <strong>Share Results</strong>.</li>
                     <li><strong>Personality Quiz Mode (50 Quizzes):</strong> Browse 50 witty BuzzFeed-style quizzes (20 questions each, including <em>Which Koala Krew Member Are You?</em>) directly from the Dashboard. Every result reveals <strong>one concrete named match</strong> (and rotates cleanly to a fresh matching name on retakes!). Pure fun with zero timers, scores, or leaderboard impact, plus one-tap <strong>Share Results</strong>.</li>
                     <li><strong>Avatars, Animated Dashboard &amp; Winner Celebration:</strong> Pick any of <strong>13 locally saved Koala Krew avatars</strong> inside <strong>Profile</strong> (Koala, Raccoon, Turtle, Trophy, Fox, Red Panda, Barn Owl, Sea Otter, Axolotl Knight, Skater Shiba, Capybara DJ, Arcade Cat, and Knight Crest). Avatars appear next to player names on <strong>Results / Final Standings</strong>, <strong>Quick Draw</strong> recaps, and the <strong>Global Leaderboard</strong>, and celebrate match winners with a <strong>3-second Winner Celebration</strong> showing their actual avatar badge before revealing scores.</li>
-                    <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Quick Start now lives right below the <strong>Configure</strong> heading inside each Solo and Versus setup screen (removed from the main Dashboard for a cleaner home view), saving up to <strong>5 setups per mode</strong> inline (zero pop-ups). Use the <strong>Profile</strong> button (person icon) for your avatar &amp; history, and <strong>⚙️ Options</strong> for settings &amp; this guide. <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
+                    <li><strong>Quick Start, Rematch?, My Matches &amp; Friends:</strong> Quick Start now lives right below the <strong>Configure</strong> heading inside each Solo and Versus setup screen (removed from the main Dashboard for a cleaner home view), saving up to <strong>5 setups per mode</strong> inline (zero pop-ups). Use the slim top header (tap the <strong>DJ's Trivia Party</strong> title/avatar to go Home, plus Sound, Refresh, and <strong>⚙️ Options</strong>), the sticky bottom bar (<strong>Matches</strong>, <strong>Friends</strong>, <strong>Chat</strong>, <strong>Ranks</strong>, <strong>Profile</strong>), and the <strong>Solo / Multiplayer / Quizzes</strong> tabs on the Dashboard. <strong>My Matches</strong> now displays each room's <strong>last-move date &amp; time</strong>. At the end of Online matches, any player can tap <strong>🔄 Rematch?</strong> — the first presser hosts the new room and others join automatically. The header <strong>👥 Friends</strong> button combines your saved <strong>Friends</strong> list (with push invites, no online/offline status) and <strong>Recently Played</strong> opponents (1-tap add to Friends).</li>
                     <li><strong>While You Wait (Online Versus):</strong> Browse shuffled <strong>Riddles</strong> (with hints &amp; reveal) and <strong>Fun Facts</strong> locally, or switch to the <strong>Watch Opponent</strong> tab to pick any still-playing opponent and see their current question &amp; choices (with no scores, timers, or opponent picks shown). You can guess locally just for fun with zero impact on the match, scores, timers, or DMV Review.</li>
                     <li><strong>Quick Text Alerts &amp; 🔔 Alert Me Toggle:</strong> When global Alerts are enabled in Options (OFF by default), sending a Quick Text triggers a high-level push notification (25s cooldown per sender/room). On the waiting screen, tap <strong>🔔 Alert Me</strong> to opt into a high-level ping when an opponent resumes playing (60s cooldown; auto-clears when your turn resumes). Notifications never include scores, streaks, or question numbers.</li>
                 </ul>
@@ -16818,6 +17056,105 @@
                 }, 350);
             }
         } catch (e) {}
+    })();
+    </script>
+
+
+    <!-- STICKY BOTTOM NAVIGATION BAR (v10) -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation">
+        <button type="button" id="my-matches-btn" class="bottom-nav-btn" aria-label="My Matches">
+            <span class="bottom-nav-icon" aria-hidden="true">🎮</span>
+            <span class="bottom-nav-label">Matches</span>
+            <span id="my-matches-badge" class="badge-count hidden">0</span>
+        </button>
+        <button type="button" id="friends-header-btn" class="bottom-nav-btn" aria-label="Friends">
+            <span class="bottom-nav-icon" aria-hidden="true">👥</span>
+            <span class="bottom-nav-label">Friends</span>
+        </button>
+        <button type="button" id="chat-btn" class="bottom-nav-btn" aria-label="Global Chat">
+            <span class="bottom-nav-icon" aria-hidden="true">💬</span>
+            <span class="bottom-nav-label">Chat</span>
+            <span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span>
+        </button>
+        <button type="button" id="leaderboard-btn" class="bottom-nav-btn" aria-label="Leaderboard">
+            <span class="bottom-nav-icon" aria-hidden="true">🏆</span>
+            <span class="bottom-nav-label">Ranks</span>
+        </button>
+        <button type="button" id="profile-btn" class="bottom-nav-btn" aria-label="Profile">
+            <span class="bottom-nav-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg>
+            </span>
+            <span class="bottom-nav-label">Profile</span>
+        </button>
+    </nav>
+
+    <!-- NAVIGATION CLEANUP CONTROLLER (v10) -->
+    <script>
+    (function initV10Navigation() {
+        'use strict';
+        const TAB_KEY = 'dj_trivia_dashboard_tab';
+        const VALID_TABS = ['solo', 'multiplayer', 'quizzes'];
+
+        // 1. Clicking logo/title goes Home cleanly (same path as homeBtn / resetToDashboard)
+        const brandHome = document.getElementById('header-brand-home');
+        function goHome() {
+            const hb = document.getElementById('home-btn');
+            if (typeof resetToDashboard === 'function') resetToDashboard();
+            else if (hb) hb.click();
+        }
+        if (brandHome) {
+            brandHome.addEventListener('click', goHome);
+            brandHome.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    goHome();
+                }
+            });
+        }
+
+        // 2. Dashboard 3-tab segmented switcher (remembers last tab in localStorage, defaults to Solo)
+        function applyDashTab(tab) {
+            const chosen = VALID_TABS.includes(tab) ? tab : 'solo';
+            document.querySelectorAll('[data-dash-tab]').forEach(btn => {
+                const isAct = btn.dataset.dashTab === chosen;
+                btn.classList.toggle('active', isAct);
+                btn.setAttribute('aria-selected', String(isAct));
+            });
+            VALID_TABS.forEach(t => {
+                const panel = document.getElementById(`dash-panel-${t}`);
+                if (panel) panel.classList.toggle('hidden', t !== chosen);
+            });
+            try { localStorage.setItem(TAB_KEY, chosen); } catch (e) {}
+        }
+
+        let initialTab = 'solo';
+        try {
+            const saved = localStorage.getItem(TAB_KEY);
+            if (VALID_TABS.includes(saved)) initialTab = saved;
+        } catch (e) {}
+        applyDashTab(initialTab);
+
+        document.querySelectorAll('[data-dash-tab]').forEach(btn => {
+            btn.addEventListener('click', () => applyDashTab(btn.dataset.dashTab));
+        });
+
+        // 3. Auto-hide sticky bottom nav during active gameplay for roomy board & question screens
+        const bottomNav = document.getElementById('bottom-nav');
+        const gameContainer = document.getElementById('game-container');
+        const dbGameScreen = document.getElementById('dotsboxes-game-screen');
+        function syncBottomNavVisibility() {
+            const inTrivia = Boolean(gameContainer && !gameContainer.classList.contains('hidden'));
+            const inDb = Boolean(dbGameScreen && !dbGameScreen.classList.contains('hidden'));
+            document.body.classList.toggle('trivia-in-gameplay', inTrivia);
+            document.body.classList.toggle('db-in-gameplay', inDb);
+            if (bottomNav) bottomNav.classList.toggle('hidden-in-game', inTrivia || inDb);
+        }
+        syncBottomNavVisibility();
+        if (typeof MutationObserver !== 'undefined') {
+            const obs = new MutationObserver(syncBottomNavVisibility);
+            if (gameContainer) obs.observe(gameContainer, { attributes: true, attributeFilter: ['class'] });
+            if (dbGameScreen) obs.observe(dbGameScreen, { attributes: true, attributeFilter: ['class'] });
+        }
     })();
     </script>
 
