@@ -2557,7 +2557,7 @@
 
 
         /* =========================================================
-           DOTS AND BOXES (v8)
+           DOTS AND BOXES (v9)
            ========================================================= */
         .mode-card.dotsboxes-card {
             border-color: rgba(16, 185, 129, 0.55);
@@ -2575,59 +2575,88 @@
         .db-segmented.cols-4 {
             grid-template-columns: repeat(4, minmax(0, 1fr));
         }
+        .db-segmented.cols-5 {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
         .db-seg-btn {
             background: rgba(15, 23, 42, 0.85);
             border: 1.5px solid #475569;
             color: #cbd5e1;
             border-radius: 10px;
-            padding: 0.65rem 0.6rem;
-            font-size: 0.9rem;
+            padding: 0.62rem 0.5rem;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
-            transition: border-color 0.16s, background 0.16s, color 0.16s, transform 0.08s;
+            transition: border-color 0.16s, background 0.16s, color 0.16s;
             text-align: center;
         }
-        .db-seg-btn:hover {
-            border-color: #94a3b8;
-            color: #f8fafc;
-        }
+        .db-seg-btn:hover { border-color: #94a3b8; color: #f8fafc; }
         .db-seg-btn.active {
             border-color: #10b981;
             background: rgba(16, 185, 129, 0.18);
             color: #f8fafc;
             box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
         }
-        .db-seg-btn.active-gold {
-            border-color: var(--accent-gold);
-            background: rgba(245, 158, 11, 0.18);
-            color: #fef3c7;
-            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
-        }
-        .db-twist-card {
-            background: rgba(15, 23, 42, 0.78);
-            border: 1.5px solid #334155;
+
+        /* Multi-select Trivia Twist dropdown matching category-checkbox-list */
+        .db-twist-dropdown-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1.5px solid #475569;
+            color: #f8fafc;
             border-radius: 10px;
-            padding: 0.72rem 0.85rem;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 700;
             cursor: pointer;
             text-align: left;
-            transition: border-color 0.16s, background 0.16s;
+            transition: border-color 0.15s;
+        }
+        .db-twist-dropdown-btn:hover { border-color: var(--accent-gold); }
+        .db-twist-dropdown-btn .db-twist-caret {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .db-twist-list {
+            margin-top: 0.45rem;
+            max-height: 310px;
+        }
+        .db-twist-list .category-checkbox-item {
+            align-items: flex-start;
+            padding: 0.6rem 0.72rem;
+            gap: 0.55rem;
+        }
+        .db-twist-list .category-checkbox-item input[type="checkbox"] {
+            margin-top: 0.18rem;
+            flex-shrink: 0;
+        }
+        .db-twist-text {
             display: flex;
             flex-direction: column;
-            gap: 0.2rem;
-            color: #e2e8f0;
+            gap: 0.12rem;
+            min-width: 0;
         }
-        .db-twist-card:hover { border-color: #94a3b8; }
-        .db-twist-card.active {
-            border-color: #f59e0b;
-            background: rgba(245, 158, 11, 0.13);
+        .db-twist-text strong {
+            font-size: 0.88rem;
+            color: #f8fafc;
+            line-height: 1.25;
         }
-        .db-twist-card strong { font-size: 0.92rem; color: #f8fafc; }
-        .db-twist-card span { font-size: 0.8rem; color: #cbd5e1; line-height: 1.38; }
+        .db-twist-text small {
+            font-size: 0.76rem;
+            color: #cbd5e1;
+            line-height: 1.32;
+            font-weight: 400;
+        }
 
         .db-player-setup-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.75rem;
+            gap: 0.65rem;
         }
         @media (max-width: 560px) {
             .db-player-setup-grid { grid-template-columns: 1fr; }
@@ -2635,23 +2664,22 @@
         .db-player-box {
             background: rgba(15, 23, 42, 0.72);
             border: 1px solid #334155;
+            border-left-width: 4px;
             border-radius: 10px;
-            padding: 0.75rem;
+            padding: 0.68rem;
             display: flex;
             flex-direction: column;
-            gap: 0.45rem;
+            gap: 0.4rem;
         }
-        .db-player-box.p1 { border-left: 4px solid #10b981; }
-        .db-player-box.p2 { border-left: 4px solid #38bdf8; }
         .db-avatar-strip {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.32rem;
-            margin-top: 0.2rem;
+            gap: 0.28rem;
+            margin-top: 0.12rem;
         }
         .db-avatar-pick {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             padding: 0;
             border-radius: 50%;
             border: 2px solid transparent;
@@ -2670,96 +2698,88 @@
             display: block;
         }
         .db-avatar-pick:hover { transform: scale(1.08); }
-        .db-avatar-pick.selected-p1 { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16,185,129,0.45); }
-        .db-avatar-pick.selected-p2 { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.45); }
 
         .db-scoreboard {
             display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 0.55rem;
-            align-items: center;
-            margin-bottom: 0.65rem;
+            grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+            gap: 0.42rem;
+            align-items: stretch;
+            margin-bottom: 0.55rem;
         }
         .db-score-pill {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
-            background: rgba(15, 23, 42, 0.85);
+            gap: 0.45rem;
+            background: rgba(15, 23, 42, 0.86);
             border: 2px solid #334155;
-            border-radius: 12px;
-            padding: 0.48rem 0.65rem;
+            border-radius: 11px;
+            padding: 0.38rem 0.52rem;
             min-width: 0;
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-        }
-        .db-score-pill.p2 {
-            flex-direction: row-reverse;
-            text-align: right;
-        }
-        .db-score-pill.active-p1 {
-            border-color: #10b981;
-            box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
-            background: rgba(16, 185, 129, 0.14);
-        }
-        .db-score-pill.active-p2 {
-            border-color: #38bdf8;
-            box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
-            background: rgba(56, 189, 248, 0.14);
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
         }
         .db-score-avatar {
-            width: 36px;
-            height: 36px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.28);
             flex-shrink: 0;
         }
         .db-score-meta { min-width: 0; flex: 1; }
         .db-score-name {
-            font-size: 0.82rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: #f8fafc;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 0.24rem;
+        }
+        .db-color-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
         .db-score-num {
-            font-size: 1.25rem;
+            font-size: 1.05rem;
             font-weight: 800;
             line-height: 1.1;
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
         }
-        .db-score-pill.p1 .db-score-num { color: #34d399; }
-        .db-score-pill.p2 .db-score-num { color: #38bdf8; }
-        .db-vs-center {
-            font-size: 0.72rem;
-            font-weight: 800;
+        .db-score-pts-label {
+            font-size: 0.65rem;
             color: #94a3b8;
-            text-align: center;
-            line-height: 1.2;
-            padding: 0 0.15rem;
+            font-weight: 700;
         }
 
         .db-status-banner {
             background: rgba(15, 23, 42, 0.88);
             border: 1px solid #475569;
             border-radius: 10px;
-            padding: 0.55rem 0.8rem;
-            margin-bottom: 0.7rem;
-            font-size: 0.9rem;
+            padding: 0.52rem 0.75rem;
+            margin-bottom: 0.65rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: #f8fafc;
             text-align: center;
-            min-height: 2.3rem;
+            min-height: 2.25rem;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 0.4rem;
+            gap: 0.35rem;
         }
         .db-status-pill {
             display: inline-block;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 800;
-            padding: 0.16rem 0.52rem;
+            padding: 0.14rem 0.5rem;
             border-radius: 999px;
             background: rgba(245, 158, 11, 0.22);
             color: #fde68a;
@@ -2769,8 +2789,8 @@
             background: rgba(15, 23, 42, 0.92);
             border: 1.5px solid #334155;
             border-radius: 14px;
-            padding: 0.55rem;
-            margin: 0 auto 0.85rem;
+            padding: 0.5rem;
+            margin: 0 auto 0.75rem;
             max-width: 520px;
             width: 100%;
             box-sizing: border-box;
@@ -2812,12 +2832,18 @@
             animation: dbPulseGold 1.1s ease-in-out infinite;
         }
         .db-edge-vis.steal-hint {
-            stroke: rgba(245, 158, 11, 0.55);
+            stroke: rgba(245, 158, 11, 0.65);
             stroke-dasharray: 5 5;
+        }
+        .db-gold-box-rect {
+            animation: dbPulseGold 1.5s ease-in-out infinite;
+        }
+        .db-stealable-box {
+            cursor: pointer;
         }
         .db-toolbar-row {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.45rem;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
@@ -2825,12 +2851,12 @@
         .db-trivia-choice {
             width: 100%;
             text-align: left;
-            padding: 0.72rem 0.9rem;
+            padding: 0.7rem 0.88rem;
             border-radius: 10px;
             border: 1.5px solid #475569;
             background: rgba(30, 41, 59, 0.95);
             color: #f8fafc;
-            font-size: 0.93rem;
+            font-size: 0.92rem;
             font-weight: 600;
             cursor: pointer;
             transition: border-color 0.14s, background 0.14s;
@@ -2853,14 +2879,14 @@
         .db-meta-chips {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.35rem;
+            gap: 0.32rem;
             justify-content: center;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.55rem;
         }
         .db-meta-chip {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            padding: 0.2rem 0.55rem;
+            padding: 0.18rem 0.5rem;
             border-radius: 999px;
             background: rgba(51, 65, 85, 0.75);
             color: #e2e8f0;
@@ -2879,11 +2905,24 @@
             margin: 0.5rem 0;
             user-select: text;
         }
+        .db-lobby-count-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #7dd3fc;
+            margin: 0 auto 0.45rem;
+        }
         .db-online-roster {
             display: flex;
             flex-direction: column;
-            gap: 0.45rem;
-            margin: 0.65rem 0;
+            gap: 0.42rem;
+            margin: 0.55rem 0;
         }
         .db-roster-row {
             display: flex;
@@ -2891,8 +2930,9 @@
             gap: 0.6rem;
             background: #0f172a;
             border: 1px solid #334155;
+            border-left-width: 4px;
             border-radius: 10px;
-            padding: 0.5rem 0.75rem;
+            padding: 0.48rem 0.72rem;
         }
         .db-roster-row img {
             width: 32px;
@@ -2903,16 +2943,50 @@
         .db-winner-avatars {
             display: flex;
             justify-content: center;
-            gap: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.6rem;
             margin: 0.65rem 0;
         }
         .db-winner-avatar-lg {
-            width: 72px;
-            height: 72px;
+            width: 66px;
+            height: 66px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--accent-gold);
             box-shadow: 0 0 22px rgba(245, 158, 11, 0.4);
+        }
+        .db-standings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin: 0.5rem 0 0.9rem;
+            text-align: left;
+        }
+        .db-standing-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.42rem 0.65rem;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            font-size: 0.86rem;
+        }
+        .db-standing-row img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .db-ff-timer {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #fbbf24;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 999px;
+            padding: 0.14rem 0.55rem;
         }
     </style>
 </head>
@@ -3060,7 +3134,7 @@
         <!-- DOTS AND BOXES CONFIG SCREEN -->
         <section id="dotsboxes-config-screen" class="card hidden">
             <h2 style="color: #34d399; margin: 0;">🟩 Configure Dots &amp; Boxes</h2>
-            <p style="color: #cbd5e1; margin: 0.3rem 0 0; font-size: 0.9rem;">Connect adjacent dots to claim boxes with your Koala Krew avatar.</p>
+            <p style="color: #cbd5e1; margin: 0.3rem 0 0; font-size: 0.9rem;">2–6 players! Connect adjacent dots to claim boxes with your Koala Krew avatar.</p>
 
             <div id="db-quick-start-bar" class="quick-start-bar qs-stacked" style="margin-top:0.65rem; margin-bottom:0.85rem;">
                 <div class="qs-row-top">
@@ -3075,8 +3149,8 @@
                 <div class="form-group">
                     <label>Multiplayer Mode:</label>
                     <div class="db-segmented" role="group" aria-label="Dots and Boxes multiplayer mode">
-                        <button type="button" class="db-seg-btn active" data-db-playmode="local">👥 Local (Pass &amp; Play)</button>
-                        <button type="button" class="db-seg-btn" data-db-playmode="online">🌐 Online Versus</button>
+                        <button type="button" class="db-seg-btn active" data-db-playmode="local">👥 Local (2–6 Players)</button>
+                        <button type="button" class="db-seg-btn" data-db-playmode="online">🌐 Online (Up to 6)</button>
                     </div>
                 </div>
 
@@ -3090,17 +3164,13 @@
 
                 <div id="db-trivia-options-wrap" class="hidden" style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.8rem;">
                     <div class="form-group" style="margin:0;">
-                        <label>Choose Trivia Twist:</label>
-                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                            <button type="button" class="db-twist-card active" data-db-twist="lock_in">
-                                <strong>🔒 Lock-In Trivia</strong>
-                                <span>Play normal Dots &amp; Boxes. When you draw the 4th side of a box, answer a quick question! <strong>Right</strong> → claim the box(es) + bonus turn. <strong>Wrong</strong> → the box stays unclaimed and the 4th line resets open so your opponent can steal on their turn.</span>
-                            </button>
-                            <button type="button" class="db-twist-card" data-db-twist="bonus_lines">
-                                <strong>⚡ Bonus Lines</strong>
-                                <span>Answer a quick question at the start of your turn! <strong>Right</strong> → place <strong>2 lines</strong> this turn. <strong>Wrong</strong> → place <strong>1 standard line</strong>. Closing a box still claims it with your avatar + grants a bonus turn!</span>
-                            </button>
-                        </div>
+                        <label>Trivia Twists (Multi-Select):</label>
+                        <button type="button" id="db-twist-dropdown-btn" class="db-twist-dropdown-btn" aria-expanded="true" aria-controls="db-twist-checkbox-list">
+                            <span id="db-twist-dropdown-label">Lock-In Trivia (1 selected)</span>
+                            <span class="db-twist-caret" id="db-twist-caret">▲</span>
+                        </button>
+                        <div id="db-twist-checkbox-list" class="category-checkbox-list db-twist-list" role="group" aria-label="Select Trivia Twists"></div>
+                        <small class="category-checkbox-hint" style="margin-top:0.35rem; color:#cbd5e1;">Mix any combination of twists. Box Steal never grants Bonus Lines or free lines, Mystery Power-Ups never include Free Line, and Golden Box reshuffles into an open spot on a miss.</small>
                     </div>
 
                     <div class="form-group" style="margin:0;">
@@ -3139,29 +3209,25 @@
                     </div>
                 </div>
 
-                <!-- LOCAL PLAYER SETUP -->
-                <div id="db-local-players-wrap" class="form-group">
-                    <label>Players &amp; Koala Krew Avatars:</label>
-                    <div class="db-player-setup-grid">
-                        <div class="db-player-box p1">
-                            <span style="font-size:0.8rem; font-weight:800; color:#34d399;">Player 1 (Emerald)</span>
-                            <input type="text" id="db-p1-name" class="form-control" maxlength="20" placeholder="Player 1 name">
-                            <div id="db-p1-avatars" class="db-avatar-strip" role="radiogroup" aria-label="Player 1 avatar"></div>
-                        </div>
-                        <div class="db-player-box p2">
-                            <span style="font-size:0.8rem; font-weight:800; color:#38bdf8;">Player 2 (Sky)</span>
-                            <input type="text" id="db-p2-name" class="form-control" maxlength="20" placeholder="Player 2 name">
-                            <div id="db-p2-avatars" class="db-avatar-strip" role="radiogroup" aria-label="Player 2 avatar"></div>
-                        </div>
+                <!-- LOCAL PLAYER SETUP (2–6 players) -->
+                <div id="db-local-players-wrap" class="form-group" style="display:flex; flex-direction:column; gap:0.65rem;">
+                    <label>Number of Players (Local Pass &amp; Play):</label>
+                    <div class="db-segmented cols-5" role="group" aria-label="Local player count">
+                        <button type="button" class="db-seg-btn active" data-db-pcount="2">2</button>
+                        <button type="button" class="db-seg-btn" data-db-pcount="3">3</button>
+                        <button type="button" class="db-seg-btn" data-db-pcount="4">4</button>
+                        <button type="button" class="db-seg-btn" data-db-pcount="5">5</button>
+                        <button type="button" class="db-seg-btn" data-db-pcount="6">6</button>
                     </div>
+                    <div id="db-local-players-grid" class="db-player-setup-grid"></div>
                 </div>
 
                 <!-- ONLINE ROOM SETUP -->
                 <div id="db-online-setup-wrap" class="hidden" style="background: rgba(15, 23, 42, 0.72); border: 1px solid #38bdf8; border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem;">
                     <div style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.4;">
-                        Create a private room with your chosen settings above, or enter a friend's room code to join live. Uses casual sync with no anti-cheat forfeits.
+                        Create a private room for <strong>2–6 players</strong> with your chosen settings above, or enter a friend's room code to join live. Uses casual sync with no anti-cheat forfeits.
                     </div>
-                    <button type="button" id="db-online-create-btn" class="btn-gold" style="width: 100%; padding: 0.8rem; font-size: 1rem;">Create Online Room</button>
+                    <button type="button" id="db-online-create-btn" class="btn-gold" style="width: 100%; padding: 0.8rem; font-size: 1rem;">Create Online Room (Up to 6)</button>
                     <div style="display: flex; gap: 0.45rem; align-items: center;">
                         <input type="text" id="db-online-join-input" class="form-control" maxlength="8" placeholder="ROOM CODE" style="text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; flex: 1;">
                         <button type="button" id="db-online-join-btn" style="background: #38bdf8; color: #082f49; font-weight: 800; padding: 0.72rem 1rem; white-space: nowrap;">Join Room</button>
@@ -3174,84 +3240,69 @@
             </div>
         </section>
 
-        <!-- DOTS AND BOXES ONLINE LOBBY -->
-        <section id="dotsboxes-lobby-screen" class="card hidden">
-            <h2 style="color: #38bdf8; margin: 0 0 0.25rem; text-align: center;">🌐 Dots &amp; Boxes Lobby</h2>
-            <p id="db-lobby-settings-summary" style="color: #cbd5e1; font-size: 0.85rem; text-align: center; margin: 0 0 0.65rem;"></p>
+        <!-- DOTS AND BOXES ONLINE LOBBY (2–6 players) -->
+        <section id="dotsboxes-lobby-screen" class="card hidden" style="text-align: center;">
+            <h2 style="color: #38bdf8; margin: 0 0 0.25rem;">🌐 Dots &amp; Boxes Lobby</h2>
+            <div id="db-lobby-count-badge" class="db-lobby-count-badge">1 / 6 Players</div>
+            <p id="db-lobby-settings-summary" style="color: #cbd5e1; font-size: 0.84rem; margin: 0 0 0.55rem;"></p>
             <div id="db-lobby-code" class="db-lobby-code">-----</div>
-            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.7rem;">
                 <button type="button" id="db-copy-code-btn" class="btn-secondary" style="flex: 1;">Copy Code</button>
                 <button type="button" id="db-copy-link-btn" class="btn-secondary" style="flex: 1;">Copy Invite Link</button>
             </div>
-            <div id="db-lobby-status" style="font-size: 0.88rem; color: #fde68a; text-align: center; margin-bottom: 0.5rem;">Waiting for Player 2 to join...</div>
-            <div id="db-lobby-roster" class="db-online-roster"></div>
+            <div id="db-lobby-status" style="font-size: 0.88rem; color: #fde68a; margin-bottom: 0.45rem;">Waiting for players (need 2+ to start, up to 6 max)…</div>
+            <div id="db-lobby-roster" class="db-online-roster" style="text-align: left;"></div>
             <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem;">
-                <button type="button" id="db-lobby-start-btn" class="btn-gold" style="width: 100%; padding: 0.9rem;" disabled>Waiting for 2nd Player...</button>
+                <button type="button" id="db-lobby-start-btn" class="btn-gold" style="width: 100%; padding: 0.9rem;" disabled>Waiting for 2+ Players…</button>
                 <button type="button" id="db-lobby-leave-btn" class="btn-secondary" style="width: 100%;">Leave Lobby</button>
             </div>
         </section>
 
         <!-- DOTS AND BOXES GAME SCREEN -->
-        <section id="dotsboxes-game-screen" class="card hidden" style="padding: 1rem;">
+        <section id="dotsboxes-game-screen" class="card hidden" style="padding: 0.95rem;">
             <div id="db-game-meta-chips" class="db-meta-chips"></div>
-
-            <div class="db-scoreboard">
-                <div id="db-score-pill-p1" class="db-score-pill p1 active-p1">
-                    <img id="db-score-av-p1" src="./assets/avatar-koala.webp" alt="Player 1" class="db-score-avatar">
-                    <div class="db-score-meta">
-                        <div id="db-score-name-p1" class="db-score-name">Player 1</div>
-                        <div id="db-score-num-p1" class="db-score-num">0</div>
-                    </div>
-                </div>
-                <div class="db-vs-center">
-                    <div id="db-boxes-left">25</div>
-                    <div>left</div>
-                </div>
-                <div id="db-score-pill-p2" class="db-score-pill p2">
-                    <img id="db-score-av-p2" src="./assets/avatar-red-panda.webp" alt="Player 2" class="db-score-avatar">
-                    <div class="db-score-meta">
-                        <div id="db-score-name-p2" class="db-score-name">Player 2</div>
-                        <div id="db-score-num-p2" class="db-score-num">0</div>
-                    </div>
-                </div>
-            </div>
-
+            <div id="db-scoreboard" class="db-scoreboard"></div>
             <div id="db-status-banner" class="db-status-banner">Tap any line between two dots to begin!</div>
-
             <div class="db-board-wrap">
                 <svg id="db-board-svg" viewBox="0 0 400 400" role="img" aria-label="Dots and Boxes game board"></svg>
             </div>
-
             <div class="db-toolbar-row">
-                <button type="button" id="db-reopen-trivia-btn" class="btn-gold hidden" style="font-size:0.85rem; padding:0.5rem 0.85rem;">Answer Trivia Question</button>
-                <button type="button" id="db-game-rematch-btn" class="btn-secondary" style="font-size:0.85rem; padding:0.5rem 0.85rem;">New Board</button>
-                <button type="button" id="db-game-exit-btn" class="btn-secondary" style="font-size:0.85rem; padding:0.5rem 0.85rem;">Exit to Setup</button>
+                <button type="button" id="db-reopen-trivia-btn" class="btn-gold hidden" style="font-size:0.84rem; padding:0.48rem 0.85rem;">Answer Trivia Question</button>
+                <button type="button" id="db-game-rematch-btn" class="btn-secondary" style="font-size:0.84rem; padding:0.48rem 0.85rem;">New Board</button>
+                <button type="button" id="db-game-exit-btn" class="btn-secondary" style="font-size:0.84rem; padding:0.48rem 0.85rem;">Exit to Setup</button>
             </div>
         </section>
 
         <!-- DOTS AND BOXES TRIVIA MODAL -->
         <div id="db-trivia-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="db-trivia-title">
             <div class="modal-content" style="max-width: 480px; width: 95%; border: 1.5px solid var(--accent-gold); text-align: left;">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.4rem;">
                     <span id="db-trivia-badge" class="db-status-pill">🔒 Lock-In Trivia</span>
-                    <span id="db-trivia-cat" style="font-size:0.76rem; color:#94a3b8; font-weight:700;"></span>
+                    <span id="db-ff-timer" class="db-ff-timer hidden">0.00s</span>
+                    <span id="db-trivia-cat" style="font-size:0.75rem; color:#94a3b8; font-weight:700;"></span>
                 </div>
-                <h3 id="db-trivia-title" style="margin: 0 0 0.35rem; font-size: 1rem; color: #f8fafc;">Player's Turn</h3>
-                <p id="db-trivia-rule-hint" style="margin: 0 0 0.7rem; font-size: 0.8rem; color: #cbd5e1; line-height: 1.38;"></p>
-                <div id="db-trivia-question" style="font-size: 1rem; font-weight: 700; color: #f8fafc; line-height: 1.42; margin-bottom: 0.8rem;"></div>
-                <div id="db-trivia-choices" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
-                <div id="db-trivia-feedback" style="margin-top: 0.75rem; font-size: 0.88rem; font-weight: 700; min-height: 1.25rem; text-align: center;"></div>
+                <h3 id="db-trivia-title" style="margin: 0 0 0.3rem; font-size: 1rem; color: #f8fafc;">Player's Question</h3>
+                <p id="db-trivia-rule-hint" style="margin: 0 0 0.65rem; font-size: 0.79rem; color: #cbd5e1; line-height: 1.38;"></p>
+                <div id="db-ff-handoff-wrap" class="hidden" style="text-align:center; padding: 0.85rem 0;">
+                    <p id="db-ff-handoff-text" style="color:#fde68a; font-size:0.95rem; font-weight:700; margin:0 0 0.75rem;">Pass device to next player!</p>
+                    <button type="button" id="db-ff-ready-btn" class="btn-gold" style="padding:0.75rem 1.25rem;">I'm Ready — Start My Timer</button>
+                </div>
+                <div id="db-trivia-body-wrap">
+                    <div id="db-trivia-question" style="font-size: 1rem; font-weight: 700; color: #f8fafc; line-height: 1.42; margin-bottom: 0.75rem;"></div>
+                    <div id="db-trivia-choices" style="display: flex; flex-direction: column; gap: 0.48rem;"></div>
+                </div>
+                <div id="db-trivia-feedback" style="margin-top: 0.7rem; font-size: 0.87rem; font-weight: 700; min-height: 1.2rem; text-align: center;"></div>
             </div>
         </div>
 
         <!-- DOTS AND BOXES RESULTS MODAL -->
         <div id="db-results-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="db-results-title">
-            <div class="modal-content" style="max-width: 440px; width: 95%; border: 2px solid var(--accent-gold); text-align: center;">
+            <div class="modal-content" style="max-width: 460px; width: 95%; border: 2px solid var(--accent-gold); text-align: center;">
                 <div id="db-results-eyebrow" style="font-size: 0.8rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">Match Complete</div>
                 <h2 id="db-results-title" style="margin: 0.25rem 0 0.4rem; color: #f8fafc;">Winner!</h2>
                 <div id="db-results-avatars" class="db-winner-avatars"></div>
-                <div id="db-results-scoreline" style="font-size: 1.05rem; font-weight: 800; color: #e2e8f0; margin-bottom: 0.35rem;"></div>
-                <div id="db-results-meta" style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 1rem;"></div>
+                <div id="db-results-meta" style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.5rem;"></div>
+                <div id="db-results-standings" class="db-standings-list"></div>
                 <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                     <button type="button" id="db-results-rematch-btn" class="btn-gold" style="width: 100%; padding: 0.85rem;">🔄 Play Again</button>
                     <button type="button" id="db-results-setup-btn" class="btn-secondary" style="width: 100%;">Change Settings</button>
@@ -4002,7 +4053,7 @@
     </li>
     <li style="margin-bottom: 8px;">
       <strong style="color: #f8fafc;">Online Versus Rooms (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">versus_rooms</code>):</strong>
-      Room code and room state (including Dots &amp; Boxes board edges, claimed boxes, active trivia twist, category/difficulty, and prompt status in online Dots &amp; Boxes rooms), turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
+      Room code and room state (including Dots &amp; Boxes board edges, claimed boxes, point values, shielded/mystery/golden box markers, active trivia twists (up to 6 players), Fastest Finger elapsed reaction times, category/difficulty, and prompt status in online Dots &amp; Boxes rooms), turn/player order (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">playerOrder</code>), player details keyed by a randomly generated client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), display name, scores, streaks, lives, forfeits, lightweight silent nudge and acknowledgment metadata (sender ID/name, target player ID, high-level phase such as &ldquo;Still playing&rdquo; or &ldquo;Picking reward,&rdquo; acknowledgment status/timestamp via <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">nudgeAck</code>&mdash;never question numbers, streaks, or scores), and update timestamps (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>). Anyone with the room code may view or participate in the room while it is active. <strong style="color: #f8fafc;">Private match history is never stored in Firestore.</strong></li>
     <li style="margin-bottom: 8px;"><strong style="color: #f8fafc;">Optional Push Notification Tokens (<code style="background-color: #0f172a; color: #c4b5fd; padding: 2px 6px; border-radius: 4px; font-size: 0.9em;">push_tokens</code>):</strong> Only created if you explicitly switch ON the <em>Alerts</em> toggle in the Options menu. Stores your random client ID (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">dj_trivia_client_id</code>), browser Web Push/FCM token, your Notification Sound preference (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">soundEnabled</code>), your optional per-type Versus alert preferences (<code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNudges</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertNextRound</code>, <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertReward</code>, and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">alertInvites</code>), and <code style="background-color: #0f172a; color: #cbd5e1; padding: 1px 4px; border-radius: 4px; font-size: 0.88em;">updatedAt</code>. Automatically deleted when you turn <em>Alerts</em> OFF or on request via <a href="mailto:scloverfield89@gmail.com" style="color: #f59e0b; text-decoration: underline;">scloverfield89@gmail.com</a>.
     </li>
   </ul>
@@ -4562,12 +4613,20 @@
             <div style="background: #0f172a; border: 1px solid #334155; border-left: 3px solid var(--accent-purple); border-radius: 10px; padding: 0.85rem 0.95rem; margin-bottom: 0.85rem;">
                 <h3 style="margin: 0 0 0.45rem; color: var(--accent-gold); font-size: 1rem;">Game Modes</h3>
                 <ul style="margin: 0; padding-left: 1.15rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.5;">
-                    <li><strong>🟩 Dots &amp; Boxes (Local Pass &amp; Play &amp; Online Versus):</strong> Pick a grid size (<strong>4×4</strong>, <strong>5×5</strong> default, <strong>6×6</strong>, or <strong>8×8</strong> boxes) and claim boxes with your <strong>Koala Krew avatar</strong>. Re-tapping an already-drawn line is safely ignored, and online matches stay casual with no anti-cheat forfeits.
+                    <li><strong>🟩 Dots &amp; Boxes (2–6 Players — Local Pass &amp; Play &amp; Online Versus):</strong> Pick a grid size (<strong>4×4</strong>, <strong>5×5</strong> default, <strong>6×6</strong>, or <strong>8×8</strong> boxes), <strong>2–6 players</strong> with 6 high-contrast colors (Emerald, Amber, Sky, Rose, Violet, Teal), and claim boxes with your <strong>Koala Krew avatar</strong>. Online lobbies show live count (<strong>X / 6</strong>) and let the host start as soon as <strong>2+ players</strong> join. Re-tapping an already-drawn line is safely ignored, and online matches stay casual with no anti-cheat forfeits.
                         <ul style="margin: 0.3rem 0 0; padding-left: 1.15rem; line-height: 1.45;">
                             <li><strong>Classic Mode:</strong> Connect two adjacent dots per move. Closing the 4th side of a box (or two boxes in one move!) claims it with your avatar and grants a bonus turn.</li>
-                            <li><strong>Trivia Mode — 🔒 Lock-In Trivia:</strong> Play normal Dots &amp; Boxes with your chosen <strong>Category</strong>, <strong>Difficulty</strong>, and <strong>Question Style</strong> (Standard, Mix in Two Truths &amp; One Lie, or Two Truths &amp; One Lie Only). Closing the 4th side of a box opens a quick question: <strong>Right</strong> → claim the box(es) with your avatar + bonus turn; <strong>Wrong</strong> → the box stays unclaimed and that 4th line resets open so your opponent can steal it on their turn!</li>
-                            <li><strong>Trivia Mode — ⚡ Bonus Lines:</strong> At the start of your turn, answer a quick trivia question: <strong>Right</strong> → draw <strong>2 lines</strong> this turn; <strong>Wrong</strong> → draw <strong>1 standard line</strong>. Closing a box still claims it with your avatar and grants a bonus turn!</li>
-                            <li><strong>Scoring &amp; Winner:</strong> 1 point per claimed box. Most boxes when the grid is full wins (exact equal counts end in a tie). Save your favorite setup anytime with the <strong>Quick Start</strong> bar inside Configure Dots &amp; Boxes.</li>
+                            <li><strong>Trivia Mode (Multi-Select Twists):</strong> Toggle any mix of <strong>6 twists</strong> alongside your <strong>Category</strong>, <strong>Difficulty</strong>, and <strong>Question Style</strong> (Standard, Mix in Two Truths &amp; One Lie, or Two Truths &amp; One Lie Only):
+                                <ul style="margin: 0.25rem 0 0; padding-left: 1.1rem; line-height: 1.4;">
+                                    <li><strong>🔒 Lock-In Trivia:</strong> Closing a box asks <strong>1 Easy or Medium</strong> question. Correct → claim the box and <strong>keep chaining boxes</strong> with no extra trivia questions until your chain stops! Wrong → box stays unclaimed and the 4th line resets open.</li>
+                                    <li><strong>⚡ Bonus Lines:</strong> Start-of-turn question — right gives <strong>2 lines</strong> instead of 1. <em>Never granted after a successful Box Steal.</em></li>
+                                    <li><strong>🏴‍☠️ Box Steal:</strong> Tap an unshielded opponent box to attempt a steal with a <strong>Hard</strong> question. Correct → steal the box for <strong>2 points</strong> (no free lines, Bonus Lines, or extra moves). Wrong → awards the box back to the <strong>original box closer</strong>.</li>
+                                    <li><strong>★ Mystery Power-Up Boxes:</strong> Star-marked boxes ask a trivia question when closed for a random power-up: <strong>Double Points (2 pts)</strong>, <strong>Shield</strong> (blocks steals), or <strong>Swap Turn</strong>. <em>No Free Line power-up.</em></li>
+                                    <li><strong>👑 Golden Box:</strong> One glowing gold box worth <strong>3 points</strong> on a <strong>Hard</strong> question. On a miss, it <strong>randomly reshuffles</strong> into another open unclaimed box (or disappears if none remain).</li>
+                                    <li><strong>⏱️ Fastest Finger:</strong> Everyone races the same question using your device's <strong>on-hardware <code>performance.now()</code> stopwatch</strong>. Fastest correct answer chooses the next line; <strong>wrong guesses skip the next round</strong>.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Scoring &amp; Winner:</strong> Standard box = 1 pt, Box Steal = 2 pts, Double Points Mystery Box = 2 pts, Golden Box = 3 pts. Highest total points when the grid is full wins (equal top scores tie). Save your favorite setup anytime with the <strong>Quick Start</strong> bar inside Configure Dots &amp; Boxes.</li>
                         </ul>
                     </li>
                     <li><strong>Survival (Solo):</strong> 3 lives, progressive Easy → Medium → Hard questions.</li>
@@ -14695,10 +14754,36 @@
     </script>
 
 
-    <!-- DOTS AND BOXES PURE ENGINE (v8) -->
+    <!-- DOTS AND BOXES PURE ENGINE (v9) -->
     <script>
     (function(global) {
         'use strict';
+
+        const MAX_PLAYERS = 6;
+        const PLAYER_COLORS = [
+            { id: 'emerald', name: 'Emerald', hex: '#10b981', soft: '#34d399', fill: 'rgba(16, 185, 129, 0.24)' },
+            { id: 'amber',   name: 'Amber',   hex: '#f59e0b', soft: '#fbbf24', fill: 'rgba(245, 158, 11, 0.24)' },
+            { id: 'sky',     name: 'Sky',     hex: '#38bdf8', soft: '#7dd3fc', fill: 'rgba(56, 189, 248, 0.24)' },
+            { id: 'rose',    name: 'Rose',    hex: '#f43f5e', soft: '#fb7185', fill: 'rgba(244, 63, 94, 0.24)' },
+            { id: 'violet',  name: 'Violet',  hex: '#a855f7', soft: '#c084fc', fill: 'rgba(168, 85, 247, 0.24)' },
+            { id: 'teal',    name: 'Teal',    hex: '#14b8a6', soft: '#2dd4bf', fill: 'rgba(20, 184, 166, 0.24)' }
+        ];
+
+        const ALL_TWISTS = [
+            { id: 'lock_in', label: 'Lock-In Trivia', icon: '🔒', desc: 'Closing a box asks 1 Easy or Medium question. Correct → claim and keep chaining boxes with no extra trivia until your chain stops.' },
+            { id: 'bonus_lines', label: 'Bonus Lines', icon: '⚡', desc: 'Turn-start question: right = 2 lines instead of 1. Never granted after a successful Box Steal.' },
+            { id: 'box_steal', label: 'Box Steal', icon: '🏴‍☠️', desc: 'Tap an unshielded opponent box to answer a Hard question. Correct = 2 pts (no free/bonus lines). Wrong = awards box back to original closer.' },
+            { id: 'mystery_powerups', label: 'Mystery Power-Up Boxes', icon: '★', desc: 'Star-marked boxes ask a question for Double Points (2 pts), Shield (blocks steals), or Swap Turn. No Free Line power-up.' },
+            { id: 'golden_box', label: 'Golden Box', icon: '👑', desc: 'One glowing gold box worth 3 pts on a Hard question. Miss → randomly reshuffles to an open box (or disappears if full).' },
+            { id: 'fastest_finger', label: 'Fastest Finger', icon: '⏱️', desc: 'Everyone races the same question on a hardware timer. Fastest correct chooses next line; wrong guesses skip the next round.' }
+        ];
+
+        // Explicitly NO Free Line power-up!
+        const MYSTERY_POWERUPS = ['double_points', 'shield', 'swap_turn'];
+
+        function getPlayerColor(index) {
+            return PLAYER_COLORS[((index % PLAYER_COLORS.length) + PLAYER_COLORS.length) % PLAYER_COLORS.length];
+        }
 
         function edgeKeyH(r, c) { return `h_${r}_${c}`; }
         function edgeKeyV(r, c) { return `v_${r}_${c}`; }
@@ -14724,13 +14809,16 @@
         function getTotalBoxes(size) { return size * size; }
         function getTotalEdges(size) { return 2 * size * (size + 1); }
 
+        function getAllBoxKeys(size) {
+            const out = [];
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) out.push(boxKey(r, c));
+            }
+            return out;
+        }
+
         function getBoxEdges(r, c) {
-            return [
-                edgeKeyH(r, c),
-                edgeKeyH(r + 1, c),
-                edgeKeyV(r, c),
-                edgeKeyV(r, c + 1)
-            ];
+            return [edgeKeyH(r, c), edgeKeyH(r + 1, c), edgeKeyV(r, c), edgeKeyV(r, c + 1)];
         }
 
         function getAdjacentBoxesForEdge(edgeKey, size) {
@@ -14753,131 +14841,287 @@
             const r = Number(parts[1]);
             const c = Number(parts[2]);
             let count = 0;
-            getBoxEdges(r, c).forEach(ek => {
-                if (edges && edges[ek]) count++;
-            });
+            getBoxEdges(r, c).forEach(ek => { if (edges && edges[ek]) count++; });
             return count;
         }
 
         function getNewlyCompletedBoxes(edgeKey, edges, boxes, size) {
             const tempEdges = Object.assign({}, edges || {});
             tempEdges[edgeKey] = tempEdges[edgeKey] || 'pending';
-            const adj = getAdjacentBoxesForEdge(edgeKey, size);
-            return adj.filter(bk => !(boxes && boxes[bk]) && countBoxSides(bk, tempEdges) === 4);
+            return getAdjacentBoxesForEdge(edgeKey, size)
+                .filter(bk => !(boxes && boxes[bk]) && countBoxSides(bk, tempEdges) === 4);
         }
 
-        function computeScores(boxes, p1Id, p2Id) {
-            let p1 = 0, p2 = 0, claimed = 0;
-            Object.values(boxes || {}).forEach(owner => {
+        function normalizeTwistList(twists) {
+            const valid = new Set(ALL_TWISTS.map(t => t.id));
+            const out = [];
+            (Array.isArray(twists) ? twists : []).forEach(id => {
+                if (valid.has(id) && !out.includes(id)) out.push(id);
+            });
+            return out;
+        }
+
+        function canJoinLobby(currentOrder, maxPlayers = MAX_PLAYERS) {
+            const len = Array.isArray(currentOrder) ? currentOrder.length : 0;
+            return len < Math.min(MAX_PLAYERS, maxPlayers);
+        }
+
+        function canStartLobby(currentOrder) {
+            const len = Array.isArray(currentOrder) ? currentOrder.length : 0;
+            return len >= 2 && len <= MAX_PLAYERS;
+        }
+
+        function getNextPlayerId(playerIds, currentId, skippedIds = [], direction = 1) {
+            const list = Array.isArray(playerIds) ? playerIds.filter(Boolean) : [];
+            if (!list.length) return currentId;
+            if (list.length === 1) return { nextId: list[0], consumedSkips: [] };
+            const skips = new Set(Array.isArray(skippedIds) ? skippedIds : []);
+            const consumed = [];
+            let idx = Math.max(0, list.indexOf(currentId));
+            const step = direction < 0 ? -1 : 1;
+            for (let attempt = 0; attempt < list.length; attempt++) {
+                idx = (idx + step + list.length) % list.length;
+                const cand = list[idx];
+                if (skips.has(cand) && attempt < list.length - 1) {
+                    consumed.push(cand);
+                    skips.delete(cand);
+                    continue;
+                }
+                return { nextId: cand, consumedSkips: consumed };
+            }
+            return { nextId: list[(Math.max(0, list.indexOf(currentId)) + 1) % list.length], consumedSkips: consumed };
+        }
+
+        function computeScores(boxes, boxPoints, playerIds) {
+            const scores = {};
+            const boxCounts = {};
+            (Array.isArray(playerIds) ? playerIds : []).forEach(id => {
+                scores[id] = 0;
+                boxCounts[id] = 0;
+            });
+            let claimed = 0;
+            Object.entries(boxes || {}).forEach(([bk, owner]) => {
                 if (!owner) return;
                 claimed++;
-                if (owner === p1Id) p1++;
-                else if (owner === p2Id) p2++;
+                const pts = (boxPoints && typeof boxPoints[bk] === 'number' && boxPoints[bk] > 0) ? boxPoints[bk] : 1;
+                scores[owner] = (scores[owner] || 0) + pts;
+                boxCounts[owner] = (boxCounts[owner] || 0) + 1;
             });
-            return { [p1Id]: p1, [p2Id]: p2, claimed };
+            return { scores, boxCounts, claimed };
         }
 
-        function getWinnerResult(boxes, size, p1Id, p2Id) {
-            const scores = computeScores(boxes, p1Id, p2Id);
+        function getWinnerResult(boxes, boxPoints, size, playerIds) {
+            const ids = Array.isArray(playerIds) ? playerIds : [];
+            const { scores, boxCounts, claimed } = computeScores(boxes, boxPoints, ids);
             const total = getTotalBoxes(size);
-            const isFinished = scores.claimed >= total;
-            if (!isFinished) {
-                return { finished: false, winnerId: null, isTie: false, scores, total, remaining: total - scores.claimed };
+            const finished = claimed >= total;
+            const standings = ids
+                .map(id => ({ id, score: scores[id] || 0, boxes: boxCounts[id] || 0 }))
+                .sort((a, b) => (b.score - a.score) || (b.boxes - a.boxes));
+            if (!finished) {
+                return { finished: false, winnerIds: [], winnerId: null, isTie: false, scores, boxCounts, standings, total, remaining: total - claimed };
             }
-            const s1 = scores[p1Id] || 0;
-            const s2 = scores[p2Id] || 0;
-            if (s1 > s2) return { finished: true, winnerId: p1Id, isTie: false, scores, total, remaining: 0 };
-            if (s2 > s1) return { finished: true, winnerId: p2Id, isTie: false, scores, total, remaining: 0 };
-            return { finished: true, winnerId: null, isTie: true, scores, total, remaining: 0 };
+            const topScore = standings.length ? standings[0].score : 0;
+            const winners = standings.filter(s => s.score === topScore).map(s => s.id);
+            return {
+                finished: true,
+                winnerIds: winners,
+                winnerId: winners.length === 1 ? winners[0] : null,
+                isTie: winners.length > 1,
+                scores,
+                boxCounts,
+                standings,
+                total,
+                remaining: 0
+            };
+        }
+
+        function pickRandomOpenBox(size, boxes, excludedSet, rng = Math.random) {
+            const excl = excludedSet instanceof Set ? excludedSet : new Set(excludedSet || []);
+            const open = getAllBoxKeys(size).filter(bk => !(boxes && boxes[bk]) && !excl.has(bk));
+            if (!open.length) return null;
+            const idx = Math.floor(rng() * open.length);
+            return open[Math.min(open.length - 1, Math.max(0, idx))];
+        }
+
+        function seedSpecialBoxes(size, twists, rng = Math.random) {
+            const active = new Set(normalizeTwistList(twists));
+            const mysteryBoxes = [];
+            let goldenBox = null;
+            const all = getAllBoxKeys(size);
+            const pool = all.slice();
+            function popRandom() {
+                if (!pool.length) return null;
+                const i = Math.floor(rng() * pool.length);
+                return pool.splice(Math.min(pool.length - 1, Math.max(0, i)), 1)[0];
+            }
+            if (active.has('mystery_powerups')) {
+                const count = Math.min(pool.length - (active.has('golden_box') ? 1 : 0), Math.max(2, Math.round(all.length * 0.14)));
+                for (let k = 0; k < count; k++) {
+                    const pick = popRandom();
+                    if (pick) mysteryBoxes.push(pick);
+                }
+            }
+            if (active.has('golden_box')) {
+                goldenBox = popRandom();
+            }
+            return { mysteryBoxes, goldenBox };
+        }
+
+        function canStealBox(state, bKey, thiefId) {
+            const twists = new Set(normalizeTwistList(state.twists));
+            if (!twists.has('box_steal')) return false;
+            const owner = state.boxes && state.boxes[bKey];
+            if (!owner || owner === thiefId) return false;
+            if (state.shieldedBoxes && state.shieldedBoxes[bKey]) return false;
+            return true;
+        }
+
+        function applyBoxStealResult(state, bKey, thiefId, isCorrect) {
+            const boxes = Object.assign({}, state.boxes || {});
+            const boxPoints = Object.assign({}, state.boxPoints || {});
+            const originalOwners = Object.assign({}, state.originalOwners || {});
+            const origOwner = originalOwners[bKey] || boxes[bKey];
+            if (!origOwner) return { stolen: false, error: 'Box has no owner' };
+
+            const next = getNextPlayerId(state.playerIds, thiefId, state.skippedIds || []);
+            if (isCorrect) {
+                boxes[bKey] = thiefId;
+                boxPoints[bKey] = 2; // Exactly 2 points for successful steal
+                originalOwners[bKey] = origOwner;
+                return {
+                    stolen: true,
+                    ownerId: thiefId,
+                    pointsAwarded: 2,
+                    // STRICT RULE: never grant Bonus Lines or free/extra/unlimited moves after Box Steal!
+                    linesRemaining: 0,
+                    suppressBonusLines: true,
+                    lockInChaining: false,
+                    bonusTurn: false,
+                    nextTurnId: next.nextId,
+                    consumedSkips: next.consumedSkips,
+                    boxes,
+                    boxPoints,
+                    originalOwners
+                };
+            }
+            // Wrong answer awards the box back to the original box closer
+            boxes[bKey] = origOwner;
+            if (!boxPoints[bKey]) boxPoints[bKey] = 1;
+            return {
+                stolen: false,
+                ownerId: origOwner,
+                pointsAwarded: 0,
+                linesRemaining: 0,
+                suppressBonusLines: false,
+                lockInChaining: false,
+                bonusTurn: false,
+                nextTurnId: next.nextId,
+                consumedSkips: next.consumedSkips,
+                boxes,
+                boxPoints,
+                originalOwners
+            };
+        }
+
+        function applyGoldenBoxMiss(state, missedBoxKey, rng = Math.random) {
+            const excl = new Set([missedBoxKey, ...(state.mysteryBoxes || [])]);
+            const nextGold = pickRandomOpenBox(state.gridSize, state.boxes, excl, rng);
+            return {
+                goldenBox: nextGold, // null means no open non-mystery spaces remain -> disappeared!
+                disappeared: nextGold === null
+            };
+        }
+
+        function rollMysteryPowerUp(rng = Math.random) {
+            const i = Math.floor(rng() * MYSTERY_POWERUPS.length);
+            return MYSTERY_POWERUPS[Math.min(MYSTERY_POWERUPS.length - 1, Math.max(0, i))];
+        }
+
+        function applyMysteryPowerUp(state, bKey, playerId, powerUp) {
+            const boxPoints = Object.assign({}, state.boxPoints || {});
+            const shieldedBoxes = Object.assign({}, state.shieldedBoxes || {});
+            let swapTurnDirection = 1;
+            if (powerUp === 'double_points') {
+                boxPoints[bKey] = 2;
+            } else if (powerUp === 'shield') {
+                shieldedBoxes[bKey] = true;
+            } else if (powerUp === 'swap_turn') {
+                swapTurnDirection = -1;
+            }
+            return { powerUp, boxPoints, shieldedBoxes, swapTurnDirection };
+        }
+
+        function evaluateLockInTrigger(state, edgeKey, completedBoxes) {
+            const twists = new Set(normalizeTwistList(state.twists));
+            if (!twists.has('lock_in') || !completedBoxes || !completedBoxes.length) {
+                return { needsLockIn: false };
+            }
+            // If player already answered Lock-In right and is chaining, NO extra trivia question!
+            if (state.lockInChaining) {
+                return { needsLockIn: false, chained: true };
+            }
+            return { needsLockIn: true, questionDifficulty: 'easy_or_medium' };
+        }
+
+        function evaluateFastestFingerSubmissions(submissions, playerIds, previousSkippedIds = []) {
+            const subs = Array.isArray(submissions) ? submissions : [];
+            const wrongPlayers = subs.filter(s => !s.isCorrect).map(s => s.playerId);
+            const correctSubs = subs
+                .filter(s => s.isCorrect && typeof s.elapsedMs === 'number' && s.elapsedMs >= 0)
+                .sort((a, b) => a.elapsedMs - b.elapsedMs);
+            const nextSkipped = Array.from(new Set([...(previousSkippedIds || []), ...wrongPlayers]));
+            if (correctSubs.length > 0) {
+                return {
+                    winnerId: correctSubs[0].playerId,
+                    winningMs: correctSubs[0].elapsedMs,
+                    wrongPlayers,
+                    nextSkippedIds: nextSkipped,
+                    allWrong: false
+                };
+            }
+            return {
+                winnerId: null,
+                winningMs: null,
+                wrongPlayers,
+                nextSkippedIds: nextSkipped,
+                allWrong: subs.length > 0
+            };
         }
 
         function applyClassicMove(state, edgeKey, playerId) {
             const edges = Object.assign({}, state.edges || {});
             const boxes = Object.assign({}, state.boxes || {});
+            const boxPoints = Object.assign({}, state.boxPoints || {});
+            const originalOwners = Object.assign({}, state.originalOwners || {});
             if (!isValidEdgeKey(edgeKey, state.gridSize) || edges[edgeKey]) {
-                return { ignored: true, completed: [], bonusTurn: false, nextTurnId: playerId, edges, boxes };
+                return { ignored: true, completed: [], bonusTurn: false, nextTurnId: playerId, edges, boxes, boxPoints, originalOwners };
             }
             edges[edgeKey] = playerId;
             const completed = getNewlyCompletedBoxes(edgeKey, edges, boxes, state.gridSize);
-            completed.forEach(bk => { boxes[bk] = playerId; });
+            completed.forEach(bk => {
+                boxes[bk] = playerId;
+                boxPoints[bk] = boxPoints[bk] || 1;
+                if (!originalOwners[bk]) originalOwners[bk] = playerId;
+            });
             const bonusTurn = completed.length > 0;
-            const nextTurnId = bonusTurn ? playerId : (playerId === state.p1Id ? state.p2Id : state.p1Id);
-            const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
-            return { ignored: false, completed, bonusTurn, nextTurnId, edges, boxes, win };
-        }
-
-        function applyLockInAttempt(state, edgeKey, playerId) {
-            const edges = Object.assign({}, state.edges || {});
-            const boxes = Object.assign({}, state.boxes || {});
-            if (!isValidEdgeKey(edgeKey, state.gridSize) || edges[edgeKey]) {
-                return { ignored: true, needsTrivia: false, completed: [], edges, boxes };
-            }
-            const completed = getNewlyCompletedBoxes(edgeKey, edges, boxes, state.gridSize);
-            if (completed.length > 0) {
-                return { ignored: false, needsTrivia: true, pendingEdge: edgeKey, completed, edges, boxes };
-            }
-            edges[edgeKey] = playerId;
-            const nextTurnId = playerId === state.p1Id ? state.p2Id : state.p1Id;
-            return { ignored: false, needsTrivia: false, completed: [], bonusTurn: false, nextTurnId, edges, boxes };
-        }
-
-        function applyLockInResult(state, pendingEdgeKey, playerId, isCorrect) {
-            const edges = Object.assign({}, state.edges || {});
-            const boxes = Object.assign({}, state.boxes || {});
-            const otherId = playerId === state.p1Id ? state.p2Id : state.p1Id;
-            if (!isCorrect) {
-                // Wrong: box stays unclaimed AND 4th line resets cleanly so opponent can steal on their turn
-                delete edges[pendingEdgeKey];
-                const stealable = getNewlyCompletedBoxes(pendingEdgeKey, edges, boxes, state.gridSize);
-                const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
-                return { claimed: [], resetEdge: pendingEdgeKey, stealableBoxes: stealable, bonusTurn: false, nextTurnId: otherId, edges, boxes, win };
-            }
-            edges[pendingEdgeKey] = playerId;
-            const completed = getNewlyCompletedBoxes(pendingEdgeKey, edges, boxes, state.gridSize);
-            completed.forEach(bk => { boxes[bk] = playerId; });
-            const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
-            return { claimed: completed, resetEdge: null, stealableBoxes: [], bonusTurn: true, nextTurnId: playerId, edges, boxes, win };
+            const next = bonusTurn
+                ? { nextId: playerId, consumedSkips: [] }
+                : getNextPlayerId(state.playerIds, playerId, state.skippedIds || []);
+            const win = getWinnerResult(boxes, boxPoints, state.gridSize, state.playerIds);
+            return { ignored: false, completed, bonusTurn, nextTurnId: next.nextId, consumedSkips: next.consumedSkips, edges, boxes, boxPoints, originalOwners, win };
         }
 
         function applyBonusLinesTriviaResult(isCorrect) {
             return { linesRemaining: isCorrect ? 2 : 1, earnedBonus: Boolean(isCorrect) };
         }
 
-        function applyBonusLinesMove(state, edgeKey, playerId) {
-            const edges = Object.assign({}, state.edges || {});
-            const boxes = Object.assign({}, state.boxes || {});
-            if (!isValidEdgeKey(edgeKey, state.gridSize) || edges[edgeKey]) {
-                return { ignored: true, completed: [], linesRemaining: state.linesRemaining || 1, turnEnded: false, needsStartTrivia: false, nextTurnId: playerId, edges, boxes };
-            }
-            edges[edgeKey] = playerId;
-            const completed = getNewlyCompletedBoxes(edgeKey, edges, boxes, state.gridSize);
-            completed.forEach(bk => { boxes[bk] = playerId; });
-            const win = getWinnerResult(boxes, state.gridSize, state.p1Id, state.p2Id);
-            const curRem = Math.max(1, Number(state.linesRemaining || 1));
-            let nextRem = curRem - 1;
-            let bonusTurn = false;
-            if (completed.length > 0 && !win.finished) {
-                // Closing a box rewards a bonus turn (at least 1 line left!)
-                nextRem = Math.max(nextRem, 1);
-                bonusTurn = true;
-            }
-            const turnEnded = !win.finished && nextRem <= 0;
-            const nextTurnId = turnEnded ? (playerId === state.p1Id ? state.p2Id : state.p1Id) : playerId;
-            return {
-                ignored: false,
-                completed,
-                bonusTurn,
-                linesRemaining: win.finished ? 0 : (turnEnded ? 0 : nextRem),
-                turnEnded,
-                needsStartTrivia: turnEnded,
-                nextTurnId,
-                edges,
-                boxes,
-                win
-            };
-        }
-
         global.DotsAndBoxesEngine = {
+            MAX_PLAYERS,
+            PLAYER_COLORS,
+            ALL_TWISTS,
+            MYSTERY_POWERUPS,
+            getPlayerColor,
             edgeKeyH,
             edgeKeyV,
             boxKey,
@@ -14885,34 +15129,41 @@
             isValidEdgeKey,
             getTotalBoxes,
             getTotalEdges,
+            getAllBoxKeys,
             getBoxEdges,
             getAdjacentBoxesForEdge,
             countBoxSides,
             getNewlyCompletedBoxes,
+            normalizeTwistList,
+            canJoinLobby,
+            canStartLobby,
+            getNextPlayerId,
             computeScores,
             getWinnerResult,
+            pickRandomOpenBox,
+            seedSpecialBoxes,
+            canStealBox,
+            applyBoxStealResult,
+            applyGoldenBoxMiss,
+            rollMysteryPowerUp,
+            applyMysteryPowerUp,
+            evaluateLockInTrigger,
+            evaluateFastestFingerSubmissions,
             applyClassicMove,
-            applyLockInAttempt,
-            applyLockInResult,
-            applyBonusLinesTriviaResult,
-            applyBonusLinesMove
+            applyBonusLinesTriviaResult
         };
     })(typeof window !== 'undefined' ? window : globalThis);
     </script>
 
-    <!-- DOTS AND BOXES CONTROLLER (v8) -->
+    <!-- DOTS AND BOXES CONTROLLER (v9) -->
     <script>
-    (function initDotsAndBoxesModule() {
+    (function initDotsAndBoxesModuleV9() {
         'use strict';
 
         const E = window.DotsAndBoxesEngine;
         const QS_KEY = 'dj_trivia_db_quickstart';
-        const P1_COLOR = '#10b981';
-        const P2_COLOR = '#38bdf8';
-        const P1_FILL = 'rgba(16, 185, 129, 0.24)';
-        const P2_FILL = 'rgba(56, 189, 248, 0.24)';
-
         const el = (id) => document.getElementById(id);
+
         const cfgScreen = el('dotsboxes-config-screen');
         const lobbyScreen = el('dotsboxes-lobby-screen');
         const gameScreen = el('dotsboxes-game-screen');
@@ -14920,17 +15171,29 @@
         const resultsModal = el('db-results-modal');
         const boardSvg = el('db-board-svg');
 
+        const DEFAULT_NAMES = ['Player 1', 'Player 2', 'Player 3', 'Player 4', 'Player 5', 'Player 6'];
+        const DEFAULT_AVATARS = ['koala', 'red_panda', 'fox', 'sea_otter', 'shiba', 'capybara'];
+
+        function makeDefaultLocalPlayers() {
+            const out = [];
+            for (let i = 0; i < E.MAX_PLAYERS; i++) {
+                out.push({ id: `p${i + 1}`, name: DEFAULT_NAMES[i], avatarId: DEFAULT_AVATARS[i], colorIdx: i });
+            }
+            return out;
+        }
+
         const state = {
-            playMode: 'local',     // 'local' | 'online'
-            version: 'classic',    // 'classic' | 'trivia'
-            twist: 'lock_in',      // 'lock_in' | 'bonus_lines'
-            gridSize: 5,           // 4 | 5 | 6 | 8
+            playMode: 'local',          // 'local' | 'online'
+            version: 'classic',         // 'classic' | 'trivia'
+            twists: ['lock_in'],        // multi-select array of twist IDs
+            gridSize: 5,                // 4 | 5 | 6 | 8
+            localPlayerCount: 2,        // 2..6
+            localRoster: makeDefaultLocalPlayers(),
             category: 'all',
             difficulty: 'all',
             questionStyle: 'standard',
-            p1: { id: 'p1', name: 'Player 1', avatarId: 'koala' },
-            p2: { id: 'p2', name: 'Player 2', avatarId: 'red_panda' },
             // Live match state
+            players: [],                // [{ id, name, avatarId, colorIdx }]
             active: false,
             roomCode: null,
             isHost: false,
@@ -14938,14 +15201,27 @@
             unsubscribeRoom: null,
             edges: {},
             boxes: {},
+            boxPoints: {},
+            originalOwners: {},
+            shieldedBoxes: {},
+            mysteryBoxes: [],
+            goldenBox: null,
             turnId: 'p1',
             linesRemaining: 1,
+            lockInChaining: false,
+            suppressBonusLinesNext: false,
             awaitingBonusTrivia: false,
             pendingLockInEdge: null,
+            pendingSpecialBox: null,    // { type: 'golden'|'mystery'|'steal', boxKey, edgeKey? }
             lastResetEdge: null,
             stealableBoxes: [],
+            skippedIds: [],
+            ffSubmissions: [],          // [{ playerId, isCorrect, elapsedMs }]
+            ffLocalIdx: 0,
+            ffStartPerf: 0,
+            ffTimerInterval: null,
             activeTriviaPrompt: null,
-            status: 'idle',        // 'idle' | 'lobby' | 'playing' | 'finished'
+            status: 'idle',             // 'idle' | 'lobby' | 'playing' | 'finished'
             questionBank: null,
             usedQKeys: new Set(),
             triviaLock: false,
@@ -14954,11 +15230,7 @@
         };
 
         function playSfx(name) {
-            try {
-                if (window.djSound && typeof window.djSound[name] === 'function') {
-                    window.djSound[name]();
-                }
-            } catch (e) {}
+            try { if (window.djSound && typeof window.djSound[name] === 'function') window.djSound[name](); } catch (e) {}
         }
 
         function escapeText(s) {
@@ -14969,13 +15241,57 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function hasTwist(id) {
+            return state.version === 'trivia' && state.twists.includes(id);
+        }
+
+        function getPlayerIds() {
+            return state.players.map(p => p.id);
+        }
+
+        function getPlayerIdx(id) {
+            const i = state.players.findIndex(p => p.id === id);
+            return i >= 0 ? i : 0;
+        }
+
+        function getPlayerObj(id) {
+            return state.players.find(p => p.id === id) || state.players[0] || { id: 'p1', name: 'Player 1', avatarId: 'koala', colorIdx: 0 };
+        }
+
+        function isMyTurn() {
+            if (state.playMode === 'local') return true;
+            return Boolean(state.myOnlineId && state.turnId === state.myOnlineId);
+        }
+
+        function stopFfTimer() {
+            if (state.ffTimerInterval) {
+                clearInterval(state.ffTimerInterval);
+                state.ffTimerInterval = null;
+            }
+            const t = el('db-ff-timer');
+            if (t) t.classList.add('hidden');
+        }
+
+        function startFfHardwareTimer() {
+            stopFfTimer();
+            state.ffStartPerf = performance.now();
+            const t = el('db-ff-timer');
+            if (t) {
+                t.textContent = '0.00s';
+                t.classList.remove('hidden');
+                state.ffTimerInterval = setInterval(() => {
+                    const sec = Math.max(0, (performance.now() - state.ffStartPerf) / 1000);
+                    t.textContent = `${sec.toFixed(2)}s`;
+                }, 60);
+            }
+        }
+
         function hideMainAppScreens() {
-            const ids = [
+            [
                 'dashboard', 'config-screen', 'versus-config-screen', 'online-lobby-screen',
                 'game-container', 'results-screen', 'dotsboxes-config-screen',
                 'dotsboxes-lobby-screen', 'dotsboxes-game-screen'
-            ];
-            ids.forEach(id => {
+            ].forEach(id => {
                 const node = el(id);
                 if (node) node.classList.add('hidden');
             });
@@ -14996,6 +15312,7 @@
 
         window.resetDotsBoxesUI = function() {
             stopOnlineListener();
+            stopFfTimer();
             state.active = false;
             state.roomCode = null;
             state.status = 'idle';
@@ -15008,7 +15325,7 @@
             if (resultsModal) resultsModal.classList.add('hidden');
         };
 
-        // ---- Quick Start persistence (dj_trivia_db_quickstart) ----
+        // ---- Quick Start persistence ----
         function loadQsPresets() {
             try {
                 const raw = localStorage.getItem(QS_KEY);
@@ -15037,12 +15354,14 @@
             if (rmBtn) rmBtn.disabled = !hasVal;
         }
         function buildQsLabel() {
-            const ver = state.version === 'classic' ? 'Classic' : (state.twist === 'lock_in' ? 'Lock-In' : 'Bonus Lines');
-            const mode = state.playMode === 'online' ? 'Online' : 'Local';
+            const ver = state.version === 'classic'
+                ? 'Classic'
+                : `${state.twists.length} Twist${state.twists.length === 1 ? '' : 's'}`;
+            const mode = state.playMode === 'online' ? 'Online' : `${state.localPlayerCount}P Local`;
             return `${state.gridSize}×${state.gridSize} • ${ver} • ${mode}`;
         }
 
-        // ---- Populate Category Dropdown & Avatar Strips ----
+        // ---- Populate Category Dropdown & Multi-Select Twist Picker ----
         function populateCategories() {
             const sel = el('db-category-select');
             if (!sel || sel.options.length > 0) return;
@@ -15057,29 +15376,90 @@
             });
         }
 
-        function renderAvatarStrip(containerId, playerNum) {
-            const box = el(containerId);
-            if (!box || !Array.isArray(window.KOALA_AVATARS)) return;
-            const currentId = playerNum === 1 ? state.p1.avatarId : state.p2.avatarId;
-            box.innerHTML = '';
-            window.KOALA_AVATARS.forEach(av => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'db-avatar-pick';
-                if (av.id === currentId) {
-                    btn.classList.add(playerNum === 1 ? 'selected-p1' : 'selected-p2');
-                }
-                btn.title = av.label;
-                btn.setAttribute('aria-label', `Player ${playerNum} avatar: ${av.label}`);
-                btn.innerHTML = `<img src="${av.src}" alt="${escapeText(av.label)}" loading="lazy" decoding="async">`;
-                btn.addEventListener('click', () => {
-                    if (playerNum === 1) state.p1.avatarId = av.id;
-                    else state.p2.avatarId = av.id;
-                    renderAvatarStrip('db-p1-avatars', 1);
-                    renderAvatarStrip('db-p2-avatars', 2);
+        function renderTwistPicker() {
+            const list = el('db-twist-checkbox-list');
+            const lbl = el('db-twist-dropdown-label');
+            if (!list) return;
+            list.innerHTML = '';
+            E.ALL_TWISTS.forEach(tw => {
+                const checked = state.twists.includes(tw.id);
+                const label = document.createElement('label');
+                label.className = 'category-checkbox-item' + (checked ? ' checked' : '');
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.value = tw.id;
+                cb.checked = checked;
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        if (!state.twists.includes(tw.id)) state.twists.push(tw.id);
+                    } else {
+                        state.twists = state.twists.filter(id => id !== tw.id);
+                        if (state.twists.length === 0) state.twists = ['lock_in'];
+                    }
+                    renderTwistPicker();
                 });
-                box.appendChild(btn);
+                const txt = document.createElement('span');
+                txt.className = 'db-twist-text';
+                txt.innerHTML = `<strong>${tw.icon} ${escapeText(tw.label)}</strong><small>${escapeText(tw.desc)}</small>`;
+                label.appendChild(cb);
+                label.appendChild(txt);
+                list.appendChild(label);
             });
+            if (lbl) {
+                const names = E.ALL_TWISTS.filter(t => state.twists.includes(t.id)).map(t => t.label);
+                lbl.textContent = names.length <= 2
+                    ? `${names.join(', ')} (${names.length} selected)`
+                    : `${names.slice(0, 2).join(', ')} +${names.length - 2} more`;
+            }
+        }
+
+        function renderLocalPlayersSetup() {
+            const grid = el('db-local-players-grid');
+            if (!grid || !Array.isArray(window.KOALA_AVATARS)) return;
+            grid.innerHTML = '';
+            for (let i = 0; i < state.localPlayerCount; i++) {
+                const p = state.localRoster[i];
+                const col = E.getPlayerColor(i);
+                const card = document.createElement('div');
+                card.className = 'db-player-box';
+                card.style.borderLeftColor = col.hex;
+
+                const title = document.createElement('span');
+                title.style.cssText = `font-size:0.78rem; font-weight:800; color:${col.soft};`;
+                title.textContent = `Player ${i + 1} (${col.name})`;
+                card.appendChild(title);
+
+                const inp = document.createElement('input');
+                inp.type = 'text';
+                inp.className = 'form-control';
+                inp.maxLength = 18;
+                inp.value = p.name;
+                inp.placeholder = `Player ${i + 1} name`;
+                inp.addEventListener('input', () => { state.localRoster[i].name = inp.value; });
+                card.appendChild(inp);
+
+                const strip = document.createElement('div');
+                strip.className = 'db-avatar-strip';
+                strip.setAttribute('role', 'radiogroup');
+                window.KOALA_AVATARS.forEach(av => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'db-avatar-pick';
+                    if (av.id === p.avatarId) {
+                        btn.style.borderColor = col.hex;
+                        btn.style.boxShadow = `0 0 0 2px ${col.fill}`;
+                    }
+                    btn.title = av.label;
+                    btn.innerHTML = `<img src="${av.src}" alt="${escapeText(av.label)}" loading="lazy" decoding="async">`;
+                    btn.addEventListener('click', () => {
+                        state.localRoster[i].avatarId = av.id;
+                        renderLocalPlayersSetup();
+                    });
+                    strip.appendChild(btn);
+                });
+                card.appendChild(strip);
+                grid.appendChild(card);
+            }
         }
 
         function syncConfigUI() {
@@ -15089,45 +15469,32 @@
             document.querySelectorAll('[data-db-version]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.dbVersion === state.version);
             });
-            document.querySelectorAll('[data-db-twist]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.dbTwist === state.twist);
-            });
             document.querySelectorAll('[data-db-size]').forEach(btn => {
                 btn.classList.toggle('active', Number(btn.dataset.dbSize) === state.gridSize);
             });
-            const triviaWrap = el('db-trivia-options-wrap');
-            if (triviaWrap) triviaWrap.classList.toggle('hidden', state.version !== 'trivia');
-
-            const localWrap = el('db-local-players-wrap');
-            const onlineWrap = el('db-online-setup-wrap');
-            const startLocalBtn = el('db-start-local-btn');
-            if (localWrap) localWrap.classList.toggle('hidden', state.playMode !== 'local');
-            if (onlineWrap) onlineWrap.classList.toggle('hidden', state.playMode !== 'online');
-            if (startLocalBtn) startLocalBtn.classList.toggle('hidden', state.playMode !== 'local');
-
+            document.querySelectorAll('[data-db-pcount]').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.dbPcount) === state.localPlayerCount);
+            });
+            el('db-trivia-options-wrap').classList.toggle('hidden', state.version !== 'trivia');
+            el('db-local-players-wrap').classList.toggle('hidden', state.playMode !== 'local');
+            el('db-online-setup-wrap').classList.toggle('hidden', state.playMode !== 'online');
+            el('db-start-local-btn').classList.toggle('hidden', state.playMode !== 'local');
             const catSel = el('db-category-select');
             const diffSel = el('db-difficulty-select');
             const styleSel = el('db-question-style-select');
             if (catSel) catSel.value = state.category;
             if (diffSel) diffSel.value = state.difficulty;
             if (styleSel) styleSel.value = state.questionStyle;
+            renderTwistPicker();
         }
 
         function openDotsBoxesConfig() {
             populateCategories();
             const savedName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Player 1';
             const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'koala') || 'koala';
-            state.p1.name = savedName;
-            state.p1.avatarId = myAv;
-            if (state.p2.avatarId === myAv) {
-                state.p2.avatarId = myAv === 'red_panda' ? 'fox' : 'red_panda';
-            }
-            const p1Input = el('db-p1-name');
-            const p2Input = el('db-p2-name');
-            if (p1Input && !p1Input.value) p1Input.value = state.p1.name;
-            if (p2Input && !p2Input.value) p2Input.value = state.p2.name;
-            renderAvatarStrip('db-p1-avatars', 1);
-            renderAvatarStrip('db-p2-avatars', 2);
+            state.localRoster[0].name = savedName;
+            state.localRoster[0].avatarId = myAv;
+            renderLocalPlayersSetup();
             renderQsBar();
             syncConfigUI();
             const msg = el('db-online-setup-msg');
@@ -15136,7 +15503,7 @@
             cfgScreen.classList.remove('hidden');
         }
 
-        // ---- Question Bank Loading & Picking ----
+        // ---- Question Bank Loading & Difficulty Filtering ----
         async function ensureQuestionBankLoaded() {
             if (state.version !== 'trivia') return null;
             if (typeof loadCategoryBank !== 'function') return null;
@@ -15151,112 +15518,119 @@
             }
         }
 
-        function normalizeChoiceQuestion(raw) {
-            if (!raw || !raw.q) return null;
-            const opts = Array.isArray(raw.options) ? raw.options.filter(Boolean) : [];
-            if (opts.length < 2 || raw.a == null) return null;
-            const shuffled = (typeof window.shuffleArray === 'function')
-                ? window.shuffleArray(opts.slice())
-                : opts.slice();
-            return {
-                q: String(raw.q),
-                options: shuffled,
-                a: String(raw.a),
-                categoryTitle: raw.categoryTitle || getCategoryTitle(state.category),
-                difficulty: raw.difficulty || state.difficulty || 'medium'
-            };
-        }
-
         function getCategoryTitle(catKey) {
             if (catKey === 'all') return 'All Categories';
-            if (typeof CUSTOM_CATEGORIES !== 'undefined' && CUSTOM_CATEGORIES[catKey]) {
-                return CUSTOM_CATEGORIES[catKey].title;
-            }
+            if (typeof CUSTOM_CATEGORIES !== 'undefined' && CUSTOM_CATEGORIES[catKey]) return CUSTOM_CATEGORIES[catKey].title;
             return String(catKey || 'Trivia').replace(/_/g, ' ');
         }
 
-        function pickNextQuestion() {
+        function pickNextQuestion(forcedDiff) {
             const bank = state.questionBank;
             let pool = [];
+            const wanted = forcedDiff || state.difficulty || 'all';
+
+            function extractByDiff(arr, d) {
+                if (!Array.isArray(arr)) return [];
+                if (d === 'easy_or_medium') return arr.filter(q => ['easy', 'medium'].includes(String(q.difficulty || '').toLowerCase()));
+                if (d === 'hard') return arr.filter(q => String(q.difficulty || '').toLowerCase() === 'hard');
+                if (d === 'easy') return arr.filter(q => String(q.difficulty || '').toLowerCase() === 'easy');
+                if (d === 'medium') return arr.filter(q => String(q.difficulty || '').toLowerCase() === 'medium');
+                return arr.slice();
+            }
+
             if (bank && bank.type === 'custom') {
-                if (state.difficulty === 'easy') pool = bank.easy || [];
-                else if (state.difficulty === 'medium') pool = bank.medium || [];
-                else if (state.difficulty === 'hard') pool = bank.hard || [];
+                if (wanted === 'easy_or_medium') pool = [...(bank.easy || []), ...(bank.medium || [])];
+                else if (wanted === 'hard') pool = bank.hard || [];
+                else if (wanted === 'easy') pool = bank.easy || [];
+                else if (wanted === 'medium') pool = bank.medium || [];
                 else pool = [...(bank.easy || []), ...(bank.medium || []), ...(bank.hard || [])];
                 if (!pool.length) pool = [...(bank.easy || []), ...(bank.medium || []), ...(bank.hard || [])];
             } else if (bank && bank.list) {
-                if (state.difficulty === 'all') {
-                    pool = bank.list;
-                } else {
-                    pool = bank.list.filter(q => String(q.difficulty || '').toLowerCase() === state.difficulty);
-                    if (!pool.length) pool = bank.list;
-                }
+                pool = extractByDiff(bank.list, wanted);
+                if (!pool.length) pool = bank.list.slice();
             }
+
             if (!pool.length) {
                 return {
-                    q: 'Which ocean is the largest on Earth?',
-                    options: ['Pacific Ocean', 'Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'],
-                    a: 'Pacific Ocean',
-                    categoryTitle: 'General Knowledge',
-                    difficulty: 'easy'
+                    q: 'Which planet is known as the Red Planet?',
+                    options: ['Mars', 'Venus', 'Mercury', 'Jupiter'],
+                    a: 'Mars',
+                    categoryTitle: 'Science & Technology',
+                    difficulty: wanted === 'hard' ? 'hard' : 'easy'
                 };
             }
             let fresh = pool.filter(item => !state.usedQKeys.has(item.q));
-            if (!fresh.length) {
-                state.usedQKeys.clear();
-                fresh = pool;
-            }
+            if (!fresh.length) { state.usedQKeys.clear(); fresh = pool; }
             const raw = fresh[Math.floor(Math.random() * fresh.length)];
             state.usedQKeys.add(raw.q);
-            return normalizeChoiceQuestion(raw) || {
-                q: raw.q,
-                options: Array.isArray(raw.options) ? raw.options : [String(raw.a)],
+            const opts = Array.isArray(raw.options) ? raw.options.filter(Boolean) : [String(raw.a)];
+            return {
+                q: String(raw.q),
+                options: typeof window.shuffleArray === 'function' ? window.shuffleArray(opts.slice()) : opts.slice(),
                 a: String(raw.a),
                 categoryTitle: raw.categoryTitle || getCategoryTitle(state.category),
-                difficulty: raw.difficulty || 'medium'
+                difficulty: raw.difficulty || (wanted === 'easy_or_medium' ? 'medium' : wanted)
             };
         }
 
-        // ---- Rendering SVG Board ----
-        function getPlayerObj(id) {
-            return id === state.p1.id ? state.p1 : state.p2;
-        }
-        function isMyTurn() {
-            if (state.playMode === 'local') return true;
-            return Boolean(state.myOnlineId && state.turnId === state.myOnlineId);
-        }
-
+        // ---- Rendering Meta Chips, 2–6 Player Scoreboard & Board ----
         function renderGameMetaChips() {
             const wrap = el('db-game-meta-chips');
             if (!wrap) return;
-            const chips = [`${state.gridSize}×${state.gridSize} Grid`];
-            chips.push(state.playMode === 'online' ? `Online • ${state.roomCode || ''}` : 'Local Pass & Play');
+            const total = E.getTotalBoxes(state.gridSize);
+            const claimed = Object.keys(state.boxes || {}).filter(k => state.boxes[k]).length;
+            const chips = [
+                `${state.gridSize}×${state.gridSize} (${Math.max(0, total - claimed)} left)`,
+                state.playMode === 'online' ? `Online • ${state.roomCode || ''}` : `${state.players.length}P Local`
+            ];
             if (state.version === 'classic') {
                 chips.push('Classic Mode');
             } else {
-                chips.push(state.twist === 'lock_in' ? '🔒 Lock-In Trivia' : '⚡ Bonus Lines');
-                chips.push(getCategoryTitle(state.category));
-                const dLabel = state.difficulty === 'all' ? 'Mixed' : (state.difficulty[0].toUpperCase() + state.difficulty.slice(1));
-                chips.push(dLabel);
+                state.twists.forEach(tid => {
+                    const tw = E.ALL_TWISTS.find(t => t.id === tid);
+                    if (tw) chips.push(`${tw.icon} ${tw.label}`);
+                });
             }
             wrap.innerHTML = chips.map(c => `<span class="db-meta-chip">${escapeText(c)}</span>`).join('');
         }
 
         function renderScoreboardAndStatus() {
-            const scores = E.computeScores(state.boxes, state.p1.id, state.p2.id);
+            const sb = el('db-scoreboard');
+            const ids = getPlayerIds();
+            const { scores, claimed } = E.computeScores(state.boxes, state.boxPoints, ids);
             const total = E.getTotalBoxes(state.gridSize);
-            const rem = Math.max(0, total - scores.claimed);
+            const rem = Math.max(0, total - claimed);
 
-            el('db-score-name-p1').textContent = state.p1.name;
-            el('db-score-name-p2').textContent = state.p2.name;
-            el('db-score-num-p1').textContent = String(scores[state.p1.id] || 0);
-            el('db-score-num-p2').textContent = String(scores[state.p2.id] || 0);
-            el('db-boxes-left').textContent = String(rem);
-            el('db-score-av-p1').src = window.getAvatarSrcById(state.p1.avatarId);
-            el('db-score-av-p2').src = window.getAvatarSrcById(state.p2.avatarId);
-
-            el('db-score-pill-p1').classList.toggle('active-p1', state.turnId === state.p1.id && rem > 0);
-            el('db-score-pill-p2').classList.toggle('active-p2', state.turnId === state.p2.id && rem > 0);
+            if (sb) {
+                sb.innerHTML = '';
+                state.players.forEach((p, idx) => {
+                    const col = E.getPlayerColor(idx);
+                    const isTurn = rem > 0 && state.turnId === p.id;
+                    const isSkipped = state.skippedIds.includes(p.id);
+                    const pill = document.createElement('div');
+                    pill.className = 'db-score-pill';
+                    if (isTurn) {
+                        pill.style.borderColor = col.hex;
+                        pill.style.background = col.fill;
+                        pill.style.boxShadow = `0 0 14px ${col.fill}`;
+                    }
+                    pill.innerHTML = `
+                        <img src="${window.getAvatarSrcById(p.avatarId)}" alt="${escapeText(p.name)}" class="db-score-avatar" style="border-color:${col.hex};">
+                        <div class="db-score-meta">
+                            <div class="db-score-name">
+                                <span class="db-color-dot" style="background:${col.hex};"></span>
+                                <span>${escapeText(p.name)}</span>
+                                ${isSkipped ? '<span title="Skips next round">⏭️</span>' : ''}
+                            </div>
+                            <div class="db-score-num" style="color:${col.soft};">
+                                <span>${scores[p.id] || 0}</span>
+                                <span class="db-score-pts-label">pts</span>
+                            </div>
+                        </div>
+                    `;
+                    sb.appendChild(pill);
+                });
+            }
 
             const turnP = getPlayerObj(state.turnId);
             const banner = el('db-status-banner');
@@ -15264,46 +15638,47 @@
             if (reopenBtn) reopenBtn.classList.add('hidden');
 
             if (rem === 0) {
-                const win = E.getWinnerResult(state.boxes, state.gridSize, state.p1.id, state.p2.id);
+                const win = E.getWinnerResult(state.boxes, state.boxPoints, state.gridSize, ids);
                 if (win.isTie) {
-                    banner.innerHTML = `🤝 It's a Tie! Both players claimed ${scores[state.p1.id]} boxes.`;
+                    banner.innerHTML = `🤝 It's a Tie at ${win.standings[0].score} pts!`;
                 } else {
                     const wp = getPlayerObj(win.winnerId);
-                    banner.innerHTML = `🏆 ${escapeText(wp.name)} wins with ${scores[win.winnerId]} boxes!`;
+                    banner.innerHTML = `🏆 ${escapeText(wp.name)} wins with ${scores[win.winnerId]} pts!`;
                 }
                 return;
             }
 
-            if (state.pendingLockInEdge) {
-                const who = state.playMode === 'online' && !isMyTurn()
-                    ? `${escapeText(turnP.name)} is answering a Lock-In question…`
-                    : `${escapeText(turnP.name)} — answer Lock-In Trivia to claim!`;
-                banner.innerHTML = `${who} <span class="db-status-pill">🔒 4th Side</span>`;
-                if (reopenBtn && isMyTurn() && state.activeTriviaPrompt) reopenBtn.classList.remove('hidden');
-                return;
-            }
-
-            if (state.version === 'trivia' && state.twist === 'bonus_lines' && state.awaitingBonusTrivia) {
-                const who = state.playMode === 'online' && !isMyTurn()
-                    ? `${escapeText(turnP.name)} is answering for Bonus Lines…`
-                    : `${escapeText(turnP.name)} — answer for 2 lines this turn!`;
-                banner.innerHTML = `${who} <span class="db-status-pill">⚡ Bonus Lines</span>`;
-                if (reopenBtn && isMyTurn() && state.activeTriviaPrompt) reopenBtn.classList.remove('hidden');
+            if (state.activeTriviaPrompt) {
+                const kind = state.activeTriviaPrompt.kind;
+                const badgeMap = {
+                    lock_in: '🔒 Lock-In Trivia',
+                    bonus_lines: '⚡ Bonus Lines',
+                    box_steal: '🏴‍☠️ Box Steal (Hard)',
+                    golden_box: '👑 Golden Box (3 pts)',
+                    mystery_powerup: '★ Mystery Power-Up',
+                    fastest_finger: '⏱️ Fastest Finger'
+                };
+                const label = badgeMap[kind] || 'Trivia';
+                const canAnswerNow = kind === 'fastest_finger'
+                    ? (state.playMode === 'local' || !state.ffSubmissions.some(s => s.playerId === state.myOnlineId))
+                    : isMyTurn();
+                banner.innerHTML = `${escapeText(kind === 'fastest_finger' ? 'Race to answer first!' : turnP.name + ' is answering…')} <span class="db-status-pill">${label}</span>`;
+                if (reopenBtn && canAnswerNow) reopenBtn.classList.remove('hidden');
                 return;
             }
 
             const turnLabel = (state.playMode === 'online' && isMyTurn())
                 ? `Your turn (${escapeText(turnP.name)})`
                 : `${escapeText(turnP.name)}'s turn`;
-
-            if (state.version === 'trivia' && state.twist === 'bonus_lines') {
-                const ln = state.linesRemaining || 1;
-                banner.innerHTML = `${turnLabel} <span class="db-status-pill">${ln} line${ln === 1 ? '' : 's'} left</span>`;
-            } else if (state.lastResetEdge) {
-                banner.innerHTML = `${turnLabel} <span class="db-status-pill">🔓 Steal available!</span>`;
-            } else {
-                banner.innerHTML = `${turnLabel} — tap any open line`;
+            const pills = [];
+            if (state.lockInChaining) pills.push('<span class="db-status-pill">🔥 Chain active — no extra trivia!</span>');
+            if (hasTwist('bonus_lines') && !state.suppressBonusLinesNext) {
+                const ln = Math.max(1, state.linesRemaining || 1);
+                pills.push(`<span class="db-status-pill">${ln} line${ln === 1 ? '' : 's'} left</span>`);
             }
+            if (hasTwist('box_steal')) pills.push('<span class="db-status-pill">🏴‍☠️ Tap enemy box to steal</span>');
+            if (state.lastResetEdge) pills.push('<span class="db-status-pill">🔓 Steal edge open!</span>');
+            banner.innerHTML = `${turnLabel} ${pills.join(' ')}`;
         }
 
         function renderBoard() {
@@ -15320,12 +15695,10 @@
                 Object.entries(attrs || {}).forEach(([k, v]) => node.setAttribute(k, String(v)));
                 return node;
             };
-
             boardSvg.innerHTML = '';
 
-            // Defs: circular clip paths for box avatars
             const defs = mk('defs');
-            const avSize = Math.round(cell * 0.66);
+            const avSize = Math.round(cell * 0.62);
             const avHalf = avSize / 2;
             for (let r = 0; r < n; r++) {
                 for (let c = 0; c < n; c++) {
@@ -15338,54 +15711,108 @@
             }
             boardSvg.appendChild(defs);
 
-            // 1. Claimed boxes (tinted fill + circular Koala Krew avatar)
+            const canInteract = state.status === 'playing' && isMyTurn() && !state.activeTriviaPrompt;
+
+            // 1. Boxes (claimed avatars, shields, point badges, mystery stars, golden box)
             for (let r = 0; r < n; r++) {
                 for (let c = 0; c < n; c++) {
                     const bk = E.boxKey(r, c);
                     const owner = state.boxes[bk];
                     const x = pad + c * cell;
                     const y = pad + r * cell;
+                    const cx = x + cell / 2;
+                    const cy = y + cell / 2;
+
                     if (owner) {
-                        const isP1 = owner === state.p1.id;
+                        const idx = getPlayerIdx(owner);
                         const p = getPlayerObj(owner);
-                        boardSvg.appendChild(mk('rect', {
+                        const col = E.getPlayerColor(idx);
+                        const shielded = Boolean(state.shieldedBoxes[bk]);
+                        const pts = state.boxPoints[bk] || 1;
+                        const stealable = canInteract && E.canStealBox({
+                            twists: state.twists,
+                            boxes: state.boxes,
+                            shieldedBoxes: state.shieldedBoxes
+                        }, bk, state.turnId);
+
+                        const rect = mk('rect', {
                             x: x + 4, y: y + 4,
                             width: cell - 8, height: cell - 8,
                             rx: 10,
-                            fill: isP1 ? P1_FILL : P2_FILL,
-                            stroke: isP1 ? 'rgba(16,185,129,0.55)' : 'rgba(56,189,248,0.55)',
-                            'stroke-width': 1.5
-                        }));
-                        const cx = x + cell / 2;
-                        const cy = y + cell / 2;
+                            fill: col.fill,
+                            stroke: shielded ? '#f8fafc' : col.hex,
+                            'stroke-width': shielded ? 2.4 : 1.5
+                        });
+                        if (stealable) {
+                            rect.classList.add('db-stealable-box');
+                            rect.addEventListener('click', (ev) => {
+                                ev.stopPropagation();
+                                handleBoxStealClick(bk);
+                            });
+                        }
+                        boardSvg.appendChild(rect);
+
                         const img = mk('image', {
                             href: window.getAvatarSrcById(p.avatarId),
-                            x: cx - avHalf,
-                            y: cy - avHalf,
-                            width: avSize,
-                            height: avSize,
+                            x: cx - avHalf, y: cy - avHalf,
+                            width: avSize, height: avSize,
                             'clip-path': `url(#db-clip-${r}-${c})`,
-                            preserveAspectRatio: 'xMidYMid slice'
+                            preserveAspectRatio: 'xMidYMid slice',
+                            style: stealable ? 'cursor:pointer;' : 'pointer-events:none;'
                         });
+                        if (stealable) {
+                            img.addEventListener('click', (ev) => {
+                                ev.stopPropagation();
+                                handleBoxStealClick(bk);
+                            });
+                        }
                         boardSvg.appendChild(img);
+
+                        if (shielded) {
+                            const sh = mk('text', { x: x + cell - 11, y: y + 17, 'font-size': 13, 'text-anchor': 'middle', style: 'pointer-events:none;' });
+                            sh.textContent = '🛡️';
+                            boardSvg.appendChild(sh);
+                        }
+                        if (pts >= 2) {
+                            const badge = mk('text', {
+                                x: x + 14, y: y + 18,
+                                'font-size': 11, 'font-weight': 900,
+                                fill: pts >= 3 ? '#fde047' : '#f8fafc',
+                                stroke: '#0f172a', 'stroke-width': 2.5, 'paint-order': 'stroke',
+                                'text-anchor': 'middle', style: 'pointer-events:none;'
+                            });
+                            badge.textContent = `${pts}p`;
+                            boardSvg.appendChild(badge);
+                        }
+                    } else if (state.goldenBox === bk) {
+                        boardSvg.appendChild(mk('rect', {
+                            x: x + 5, y: y + 5, width: cell - 10, height: cell - 10, rx: 10,
+                            fill: 'rgba(250, 204, 21, 0.25)',
+                            stroke: '#facc15', 'stroke-width': 2.5,
+                            class: 'db-gold-box-rect'
+                        }));
+                        const gIcon = mk('text', { x: cx, y: cy + 7, 'font-size': 22, 'text-anchor': 'middle', style: 'pointer-events:none;' });
+                        gIcon.textContent = '👑';
+                        boardSvg.appendChild(gIcon);
+                    } else if (state.mysteryBoxes.includes(bk)) {
+                        boardSvg.appendChild(mk('rect', {
+                            x: x + 6, y: y + 6, width: cell - 12, height: cell - 12, rx: 9,
+                            fill: 'rgba(168, 85, 247, 0.16)',
+                            stroke: 'rgba(192, 132, 252, 0.7)', 'stroke-dasharray': '4 3', 'stroke-width': 1.5
+                        }));
+                        const sIcon = mk('text', { x: cx, y: cy + 7, 'font-size': 20, 'text-anchor': 'middle', style: 'pointer-events:none;' });
+                        sIcon.textContent = '★';
+                        sIcon.setAttribute('fill', '#e9d5ff');
+                        boardSvg.appendChild(sIcon);
                     } else if (state.stealableBoxes && state.stealableBoxes.includes(bk)) {
                         boardSvg.appendChild(mk('rect', {
-                            x: x + 6, y: y + 6,
-                            width: cell - 12, height: cell - 12,
-                            rx: 8,
+                            x: x + 6, y: y + 6, width: cell - 12, height: cell - 12, rx: 8,
                             fill: 'rgba(245, 158, 11, 0.12)',
-                            stroke: 'rgba(245, 158, 11, 0.45)',
-                            'stroke-dasharray': '4 4',
-                            'stroke-width': 1.5
+                            stroke: 'rgba(245, 158, 11, 0.45)', 'stroke-dasharray': '4 4', 'stroke-width': 1.5
                         }));
                     }
                 }
             }
-
-            const canInteract = state.status === 'playing'
-                && isMyTurn()
-                && !state.pendingLockInEdge
-                && !state.awaitingBonusTrivia;
 
             const hitWidth = n >= 8 ? 22 : (n >= 6 ? 26 : 30);
             const visLineWidth = n >= 8 ? 5.5 : 6.5;
@@ -15394,33 +15821,19 @@
                 const owner = state.edges[edgeKey];
                 const isPending = state.pendingLockInEdge === edgeKey;
                 const isResetHint = !owner && state.lastResetEdge === edgeKey;
-
                 const g = mk('g', { class: 'db-edge-group' });
                 let stroke = 'rgba(100, 116, 139, 0.28)';
                 let sw = n >= 8 ? 3.5 : 4;
                 let cls = 'db-edge-vis open';
-
                 if (isPending) {
-                    stroke = '#f59e0b';
-                    sw = visLineWidth;
-                    cls = 'db-edge-vis pending-gold';
+                    stroke = '#f59e0b'; sw = visLineWidth; cls = 'db-edge-vis pending-gold';
                 } else if (owner) {
-                    stroke = owner === state.p1.id ? P1_COLOR : P2_COLOR;
-                    sw = visLineWidth;
-                    cls = 'db-edge-vis drawn';
+                    stroke = E.getPlayerColor(getPlayerIdx(owner)).hex;
+                    sw = visLineWidth; cls = 'db-edge-vis drawn';
                 } else if (isResetHint) {
-                    stroke = '#f59e0b';
-                    sw = n >= 8 ? 4 : 4.5;
-                    cls = 'db-edge-vis steal-hint';
+                    stroke = '#f59e0b'; sw = n >= 8 ? 4 : 4.5; cls = 'db-edge-vis steal-hint';
                 }
-
-                g.appendChild(mk('line', {
-                    x1, y1, x2, y2,
-                    stroke,
-                    'stroke-width': sw,
-                    class: cls
-                }));
-
+                g.appendChild(mk('line', { x1, y1, x2, y2, stroke, 'stroke-width': sw, class: cls }));
                 const hit = mk('line', {
                     x1, y1, x2, y2,
                     'stroke-width': hitWidth,
@@ -15435,34 +15848,23 @@
                 boardSvg.appendChild(g);
             }
 
-            // 2. Horizontal edges
             for (let r = 0; r <= n; r++) {
                 for (let c = 0; c < n; c++) {
-                    const x1 = pad + c * cell;
-                    const y1 = pad + r * cell;
-                    addEdge(E.edgeKeyH(r, c), x1, y1, x1 + cell, y1);
+                    addEdge(E.edgeKeyH(r, c), pad + c * cell, pad + r * cell, pad + (c + 1) * cell, pad + r * cell);
                 }
             }
-            // 3. Vertical edges
             for (let r = 0; r < n; r++) {
                 for (let c = 0; c <= n; c++) {
-                    const x1 = pad + c * cell;
-                    const y1 = pad + r * cell;
-                    addEdge(E.edgeKeyV(r, c), x1, y1, x1, y1 + cell);
+                    addEdge(E.edgeKeyV(r, c), pad + c * cell, pad + r * cell, pad + c * cell, pad + (r + 1) * cell);
                 }
             }
 
-            // 4. Dots on top
             const dotR = n >= 8 ? 5.2 : 6.4;
             for (let r = 0; r <= n; r++) {
                 for (let c = 0; c <= n; c++) {
                     boardSvg.appendChild(mk('circle', {
-                        cx: pad + c * cell,
-                        cy: pad + r * cell,
-                        r: dotR,
-                        fill: '#f8fafc',
-                        stroke: '#0f172a',
-                        'stroke-width': 1.5
+                        cx: pad + c * cell, cy: pad + r * cell, r: dotR,
+                        fill: '#f8fafc', stroke: '#0f172a', 'stroke-width': 1.5
                     }));
                 }
             }
@@ -15474,19 +15876,150 @@
             renderBoard();
         }
 
-        // ---- Trivia Prompt Modal ----
-        function showTriviaModalForPrompt(promptObj) {
+        // ---- Firestore Sync ----
+        async function syncOnlineState(extra = {}) {
+            if (state.playMode !== 'online' || !state.roomCode) return;
+            if (typeof window.updateOnlineVersusRoom !== 'function') return;
+            const payload = Object.assign({
+                dbEdges: state.edges,
+                dbBoxes: state.boxes,
+                dbBoxPoints: state.boxPoints,
+                dbOriginalOwners: state.originalOwners,
+                dbShieldedBoxes: state.shieldedBoxes,
+                dbMysteryBoxes: state.mysteryBoxes,
+                dbGoldenBox: state.goldenBox || null,
+                dbTurnId: state.turnId,
+                dbLinesRemaining: state.linesRemaining,
+                dbLockInChaining: Boolean(state.lockInChaining),
+                dbSuppressBonusLinesNext: Boolean(state.suppressBonusLinesNext),
+                dbAwaitingBonusTrivia: Boolean(state.awaitingBonusTrivia),
+                dbPendingLockInEdge: state.pendingLockInEdge || null,
+                dbLastResetEdge: state.lastResetEdge || null,
+                dbStealableBoxes: state.stealableBoxes || [],
+                dbSkippedIds: state.skippedIds || [],
+                dbFfSubmissions: state.ffSubmissions || [],
+                dbActivePrompt: state.activeTriviaPrompt || null,
+                status: state.status
+            }, extra);
+            try {
+                await window.updateOnlineVersusRoom(state.roomCode, payload);
+            } catch (e) {
+                console.error('Online Dots & Boxes sync error:', e);
+            }
+        }
+
+        function advanceTurn(direction = 1) {
+            const next = E.getNextPlayerId(getPlayerIds(), state.turnId, state.skippedIds, direction);
+            state.turnId = next.nextId;
+            if (next.consumedSkips.length) {
+                state.skippedIds = state.skippedIds.filter(id => !next.consumedSkips.includes(id));
+            }
+            state.lockInChaining = false;
+            return state.turnId;
+        }
+
+        async function beginNextTurnAfterMove() {
+            const win = await checkAndShowMatchEnd();
+            if (win) return;
+
+            if (hasTwist('fastest_finger')) {
+                const q = pickNextQuestion();
+                state.ffSubmissions = [];
+                state.ffLocalIdx = 0;
+                state.activeTriviaPrompt = { ...q, kind: 'fastest_finger' };
+                renderAll();
+                await syncOnlineState();
+                openFastestFingerPrompt();
+                return;
+            }
+
+            if (hasTwist('bonus_lines') && !state.suppressBonusLinesNext) {
+                const q = pickNextQuestion();
+                state.awaitingBonusTrivia = true;
+                state.linesRemaining = 1;
+                state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId: state.turnId };
+                renderAll();
+                await syncOnlineState();
+                if (isMyTurn()) showTriviaModalForPrompt(state.activeTriviaPrompt);
+                return;
+            }
+
+            state.suppressBonusLinesNext = false;
+            state.linesRemaining = 1;
+            renderAll();
+            await syncOnlineState();
+        }
+
+        // ---- End-of-Game Standings ----
+        async function checkAndShowMatchEnd() {
+            const ids = getPlayerIds();
+            const win = E.getWinnerResult(state.boxes, state.boxPoints, state.gridSize, ids);
+            if (!win.finished) return false;
+            state.status = 'finished';
+            state.activeTriviaPrompt = null;
+            stopFfTimer();
+            renderAll();
+            playSfx('playWinFanfare');
+
+            const matchKey = `${state.roomCode || 'local'}-${win.standings.map(s => s.id + ':' + s.score).join(',')}`;
+            if (state.resultsShownForMatch === matchKey) return true;
+            state.resultsShownForMatch = matchKey;
+
+            const avWrap = el('db-results-avatars');
+            if (win.isTie) {
+                el('db-results-title').textContent = "It's a Tie!";
+                avWrap.innerHTML = win.winnerIds.map(id => {
+                    const p = getPlayerObj(id);
+                    return `<img src="${window.getAvatarSrcById(p.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(p.name)}">`;
+                }).join('');
+            } else {
+                const wp = getPlayerObj(win.winnerId);
+                el('db-results-title').textContent = `${wp.name} Wins!`;
+                avWrap.innerHTML = `<img src="${window.getAvatarSrcById(wp.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(wp.name)}">`;
+            }
+
+            el('db-results-meta').textContent = `${state.gridSize}×${state.gridSize} Grid • ${state.players.length} Players • ${state.version === 'classic' ? 'Classic Mode' : state.twists.length + ' Twist(s)'}`;
+            el('db-results-standings').innerHTML = win.standings.map((row, rIdx) => {
+                const p = getPlayerObj(row.id);
+                const col = E.getPlayerColor(getPlayerIdx(row.id));
+                return `
+                    <div class="db-standing-row" style="border-left: 4px solid ${col.hex};">
+                        <span style="font-weight:900; color:#94a3b8; width:1.3rem;">#${rIdx + 1}</span>
+                        <img src="${window.getAvatarSrcById(p.avatarId)}" alt="${escapeText(p.name)}">
+                        <span style="flex:1; font-weight:700; color:#f8fafc;">${escapeText(p.name)}</span>
+                        <span style="font-weight:800; color:${col.soft};">${row.score} pts</span>
+                        <span style="font-size:0.75rem; color:#94a3b8;">(${row.boxes} box${row.boxes === 1 ? '' : 'es'})</span>
+                    </div>
+                `;
+            }).join('');
+            resultsModal.classList.remove('hidden');
+            return true;
+        }
+
+        // ---- Trivia Modal (Standard, Steal, Golden, Mystery, Lock-In, Bonus, Fastest Finger) ----
+        function showTriviaModalForPrompt(promptObj, ffPlayerOverride = null) {
             if (!triviaModal || !promptObj) return;
             state.triviaAnswered = false;
             state.triviaLock = false;
-            const turnP = getPlayerObj(promptObj.playerId || state.turnId);
-            const isLockIn = promptObj.kind === 'lock_in';
-            el('db-trivia-badge').textContent = isLockIn ? '🔒 Lock-In Trivia' : '⚡ Bonus Lines';
+            stopFfTimer();
+            el('db-ff-handoff-wrap').classList.add('hidden');
+            el('db-trivia-body-wrap').classList.remove('hidden');
+
+            const isFf = promptObj.kind === 'fastest_finger';
+            const turnP = ffPlayerOverride || getPlayerObj(promptObj.playerId || state.turnId);
+            const metaMap = {
+                lock_in: ['🔒 Lock-In Trivia', 'Easy or Medium question. Right → claim box(es) + keep chaining boxes with NO extra trivia until your chain stops! Wrong → resets 4th line open.'],
+                bonus_lines: ['⚡ Bonus Lines', 'Right → place 2 lines this turn! Wrong → place 1 standard line. (Never granted after a Box Steal.)'],
+                box_steal: ['🏴‍☠️ Box Steal', 'Hard question! Right → steal box for 2 points (no free or bonus lines). Wrong → awarded back to the original closer.'],
+                golden_box: ['👑 Golden Box (3 pts)', 'Hard question! Right → claim Golden Box for 3 points! Wrong → reshuffles into another open box (or disappears if none left).'],
+                mystery_powerup: ['★ Mystery Power-Up', 'Right → random power-up: Double Points (2 pts), Shield (blocks steals), or Swap Turn! No Free Line power-up.'],
+                fastest_finger: ['⏱️ Fastest Finger', 'Race using your device hardware timer! Fastest correct picks the next line; wrong guesses skip the next round.']
+            };
+            const [badge, hint] = metaMap[promptObj.kind] || ['Trivia', ''];
+            el('db-trivia-badge').textContent = badge;
             el('db-trivia-cat').textContent = `${promptObj.categoryTitle || 'Trivia'} • ${String(promptObj.difficulty || 'mixed').toUpperCase()}`;
             el('db-trivia-title').textContent = `${turnP.name}'s Question`;
-            el('db-trivia-rule-hint').textContent = isLockIn
-                ? 'Right → claim the box(es) + bonus turn. Wrong → box stays unclaimed and the 4th line resets open so your opponent can steal!'
-                : 'Right → place 2 lines this turn! Wrong → place 1 standard line. Closing a box still earns a bonus turn.';
+            el('db-trivia-rule-hint').textContent = hint;
             el('db-trivia-question').textContent = promptObj.q;
             el('db-trivia-feedback').textContent = '';
             el('db-trivia-feedback').style.color = '#e2e8f0';
@@ -15498,129 +16031,283 @@
                 btn.type = 'button';
                 btn.className = 'db-trivia-choice';
                 btn.textContent = optText;
-                btn.addEventListener('click', () => handleTriviaChoice(btn, optText, promptObj));
+                btn.addEventListener('click', () => handleTriviaChoice(btn, optText, promptObj, turnP.id));
                 choicesBox.appendChild(btn);
             });
 
             triviaModal.classList.remove('hidden');
+            if (isFf) startFfHardwareTimer();
         }
 
-        async function handleTriviaChoice(clickedBtn, chosenText, promptObj) {
+        function openFastestFingerPrompt() {
+            const prompt = state.activeTriviaPrompt;
+            if (!prompt || prompt.kind !== 'fastest_finger') return;
+            if (state.playMode === 'online') {
+                const already = state.ffSubmissions.some(s => s.playerId === state.myOnlineId);
+                if (!already) showTriviaModalForPrompt(prompt, getPlayerObj(state.myOnlineId));
+                return;
+            }
+            // Local Pass & Play handoff with hardware timer per player
+            const p = state.players[state.ffLocalIdx];
+            if (!p) return;
+            triviaModal.classList.remove('hidden');
+            el('db-trivia-badge').textContent = '⏱️ Fastest Finger';
+            el('db-trivia-cat').textContent = `${prompt.categoryTitle || 'Trivia'}`;
+            el('db-trivia-title').textContent = `Pass to ${p.name}`;
+            el('db-trivia-rule-hint').textContent = 'Same question for every player — timed on hardware! Wrong guesses skip the next round.';
+            el('db-trivia-body-wrap').classList.add('hidden');
+            el('db-ff-handoff-wrap').classList.remove('hidden');
+            el('db-ff-handoff-text').textContent = `Ready, ${p.name}? (${state.ffLocalIdx + 1} / ${state.players.length})`;
+            el('db-trivia-feedback').textContent = '';
+            el('db-ff-ready-btn').onclick = () => showTriviaModalForPrompt(prompt, p);
+        }
+
+        async function handleTriviaChoice(clickedBtn, chosenText, promptObj, answeringPlayerId) {
             if (state.triviaAnswered || state.triviaLock) return;
             state.triviaAnswered = true;
             state.triviaLock = true;
+            const elapsedMs = Math.max(0, performance.now() - state.ffStartPerf);
+            stopFfTimer();
+
             const isCorrect = String(chosenText) === String(promptObj.a);
             const fb = el('db-trivia-feedback');
-
             document.querySelectorAll('#db-trivia-choices .db-trivia-choice').forEach(b => {
                 b.disabled = true;
                 if (b.textContent === promptObj.a) b.classList.add('correct');
                 else if (b === clickedBtn && !isCorrect) b.classList.add('wrong');
             });
 
-            if (isCorrect) {
-                playSfx('playCorrect');
-                playSfx('playBonus');
-                fb.style.color = '#34d399';
-                fb.textContent = promptObj.kind === 'lock_in'
-                    ? '✅ Locked in! Box claimed + bonus turn!'
-                    : '✅ Correct! Place 2 lines this turn!';
-            } else {
-                playSfx('playWrong');
-                fb.style.color = '#fca5a5';
-                fb.textContent = promptObj.kind === 'lock_in'
-                    ? `❌ Missed! 4th line stays open for ${getPlayerObj(state.turnId === state.p1.id ? state.p2.id : state.p1.id).name} to steal.`
-                    : `❌ Missed! Standard 1 line this turn. Answer: ${promptObj.a}`;
+            if (isCorrect) { playSfx('playCorrect'); fb.style.color = '#34d399'; }
+            else { playSfx('playWrong'); fb.style.color = '#fca5a5'; }
+
+            if (promptObj.kind === 'fastest_finger') {
+                fb.textContent = isCorrect
+                    ? `✅ Correct in ${(elapsedMs / 1000).toFixed(2)}s!`
+                    : `❌ Wrong — you'll skip the next round!`;
+            } else if (promptObj.kind === 'lock_in') {
+                fb.textContent = isCorrect ? '✅ Locked in! Keep chaining boxes with no extra trivia!' : '❌ Missed! 4th line resets open.';
+            } else if (promptObj.kind === 'bonus_lines') {
+                fb.textContent = isCorrect ? '✅ Correct! Place 2 lines this turn!' : '❌ Missed! Standard 1 line this turn.';
+            } else if (promptObj.kind === 'box_steal') {
+                fb.textContent = isCorrect ? '✅ Stolen for 2 pts! (No bonus/free lines.)' : '❌ Missed! Box awarded back to original closer.';
+            } else if (promptObj.kind === 'golden_box') {
+                fb.textContent = isCorrect ? '👑 Golden Box claimed for 3 points!' : '❌ Missed! Golden Box reshuffles to an open spot.';
+            } else if (promptObj.kind === 'mystery_powerup') {
+                fb.textContent = isCorrect ? '★ Correct! Rolling your Mystery Power-Up…' : '❌ Missed! No power-up awarded.';
             }
 
             setTimeout(async () => {
-                if (triviaModal) triviaModal.classList.add('hidden');
                 state.triviaLock = false;
-                if (promptObj.kind === 'lock_in') {
-                    await finalizeLockInTrivia(promptObj.edgeKey, isCorrect);
+                if (promptObj.kind === 'fastest_finger') {
+                    await handleFastestFingerSubmission(answeringPlayerId, isCorrect, elapsedMs);
                 } else {
-                    await finalizeBonusLinesTrivia(isCorrect);
+                    triviaModal.classList.add('hidden');
+                    await finalizePromptOutcome(promptObj, isCorrect);
                 }
-            }, 1150);
+            }, 950);
         }
 
-        // ---- Move & Twist Resolution ----
-        async function syncOnlineState(extra = {}) {
-            if (state.playMode !== 'online' || !state.roomCode) return;
-            if (typeof window.updateOnlineVersusRoom !== 'function') return;
-            const payload = Object.assign({
-                dbEdges: state.edges,
-                dbBoxes: state.boxes,
-                dbTurnId: state.turnId,
-                dbLinesRemaining: state.linesRemaining,
-                dbAwaitingBonusTrivia: Boolean(state.awaitingBonusTrivia),
-                dbPendingLockInEdge: state.pendingLockInEdge || null,
-                dbLastResetEdge: state.lastResetEdge || null,
-                dbStealableBoxes: state.stealableBoxes || [],
-                dbActivePrompt: state.activeTriviaPrompt || null,
-                status: state.status
-            }, extra);
-            try {
-                await window.updateOnlineVersusRoom(state.roomCode, payload);
-            } catch (e) {
-                console.error('Online Dots & Boxes sync error:', e);
-            }
-        }
+        async function handleFastestFingerSubmission(playerId, isCorrect, elapsedMs) {
+            const nextSubs = state.ffSubmissions.filter(s => s.playerId !== playerId);
+            nextSubs.push({ playerId, isCorrect, elapsedMs });
+            state.ffSubmissions = nextSubs;
 
-        async function checkAndShowMatchEnd() {
-            const win = E.getWinnerResult(state.boxes, state.gridSize, state.p1.id, state.p2.id);
-            if (!win.finished) return false;
-            state.status = 'finished';
-            renderAll();
-            playSfx('playWinFanfare');
-
-            const matchKey = `${state.roomCode || 'local'}-${Object.keys(state.boxes).length}-${state.p1.id}-${state.p2.id}-${win.scores[state.p1.id]}-${win.scores[state.p2.id]}`;
-            if (state.resultsShownForMatch === matchKey) return true;
-            state.resultsShownForMatch = matchKey;
-
-            const avWrap = el('db-results-avatars');
-            if (win.isTie) {
-                el('db-results-title').textContent = "It's a Tie!";
-                avWrap.innerHTML = `
-                    <img src="${window.getAvatarSrcById(state.p1.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(state.p1.name)}">
-                    <img src="${window.getAvatarSrcById(state.p2.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(state.p2.name)}">
-                `;
+            if (state.playMode === 'local') {
+                state.ffLocalIdx++;
+                if (state.ffLocalIdx < state.players.length) {
+                    openFastestFingerPrompt();
+                    return;
+                }
+                triviaModal.classList.add('hidden');
+                await resolveFastestFingerRound();
             } else {
-                const wp = getPlayerObj(win.winnerId);
-                el('db-results-title').textContent = `${wp.name} Wins!`;
-                avWrap.innerHTML = `<img src="${window.getAvatarSrcById(wp.avatarId)}" class="db-winner-avatar-lg" alt="${escapeText(wp.name)}">`;
+                triviaModal.classList.add('hidden');
+                await syncOnlineState();
+                if (state.ffSubmissions.length >= state.players.length) {
+                    await resolveFastestFingerRound();
+                } else {
+                    renderAll();
+                }
             }
-            el('db-results-scoreline').textContent = `${state.p1.name}: ${win.scores[state.p1.id]}  •  ${state.p2.name}: ${win.scores[state.p2.id]}`;
-            const modeLabel = state.version === 'classic' ? 'Classic Mode' : (state.twist === 'lock_in' ? 'Lock-In Trivia' : 'Bonus Lines');
-            el('db-results-meta').textContent = `${state.gridSize}×${state.gridSize} Grid • ${modeLabel} • ${state.playMode === 'online' ? 'Online Versus' : 'Local Pass & Play'}`;
-            resultsModal.classList.remove('hidden');
-            return true;
+        }
+
+        async function resolveFastestFingerRound() {
+            const res = E.evaluateFastestFingerSubmissions(state.ffSubmissions, getPlayerIds(), state.skippedIds);
+            state.skippedIds = res.nextSkippedIds;
+            state.activeTriviaPrompt = null;
+            state.ffSubmissions = [];
+            state.ffLocalIdx = 0;
+            if (res.winnerId) {
+                state.turnId = res.winnerId;
+                playSfx('playBonus');
+            } else {
+                advanceTurn(1);
+            }
+            state.linesRemaining = 1;
+            state.suppressBonusLinesNext = false;
+            renderAll();
+            await syncOnlineState();
+        }
+
+        async function finalizePromptOutcome(promptObj, isCorrect) {
+            const pId = promptObj.playerId || state.turnId;
+            state.activeTriviaPrompt = null;
+            state.pendingLockInEdge = null;
+
+            if (promptObj.kind === 'bonus_lines') {
+                const res = E.applyBonusLinesTriviaResult(isCorrect);
+                state.awaitingBonusTrivia = false;
+                state.linesRemaining = res.linesRemaining;
+                renderAll();
+                await syncOnlineState();
+                return;
+            }
+
+            if (promptObj.kind === 'box_steal') {
+                const res = E.applyBoxStealResult({
+                    boxes: state.boxes,
+                    boxPoints: state.boxPoints,
+                    originalOwners: state.originalOwners,
+                    playerIds: getPlayerIds(),
+                    skippedIds: state.skippedIds
+                }, promptObj.boxKey, pId, isCorrect);
+                state.boxes = res.boxes;
+                state.boxPoints = res.boxPoints;
+                state.originalOwners = res.originalOwners;
+                state.turnId = res.nextTurnId;
+                if (res.consumedSkips.length) state.skippedIds = state.skippedIds.filter(id => !res.consumedSkips.includes(id));
+                state.linesRemaining = 1;
+                // Strictly suppress Bonus Lines after any successful Box Steal!
+                state.suppressBonusLinesNext = Boolean(res.suppressBonusLines);
+                state.lockInChaining = false;
+                if (res.stolen) playSfx('playBonus');
+                renderAll();
+                await syncOnlineState();
+                await checkAndShowMatchEnd();
+                return;
+            }
+
+            if (promptObj.kind === 'golden_box') {
+                if (isCorrect) {
+                    state.edges[promptObj.edgeKey] = pId;
+                    (promptObj.completed || [promptObj.boxKey]).forEach(bk => {
+                        state.boxes[bk] = pId;
+                        state.boxPoints[bk] = bk === promptObj.boxKey ? 3 : 1;
+                        if (!state.originalOwners[bk]) state.originalOwners[bk] = pId;
+                    });
+                    state.goldenBox = null;
+                    playSfx('playBonus');
+                    state.linesRemaining = Math.max(1, state.linesRemaining);
+                    renderAll();
+                    await syncOnlineState();
+                    await checkAndShowMatchEnd();
+                } else {
+                    const gRes = E.applyGoldenBoxMiss({
+                        gridSize: state.gridSize,
+                        boxes: state.boxes,
+                        mysteryBoxes: state.mysteryBoxes
+                    }, promptObj.boxKey);
+                    state.goldenBox = gRes.goldenBox;
+                    delete state.edges[promptObj.edgeKey];
+                    state.lastResetEdge = promptObj.edgeKey;
+                    advanceTurn(1);
+                    await beginNextTurnAfterMove();
+                }
+                return;
+            }
+
+            if (promptObj.kind === 'mystery_powerup') {
+                state.edges[promptObj.edgeKey] = pId;
+                let swapDir = 1;
+                (promptObj.completed || []).forEach(bk => {
+                    state.boxes[bk] = pId;
+                    state.boxPoints[bk] = state.boxPoints[bk] || 1;
+                    if (!state.originalOwners[bk]) state.originalOwners[bk] = pId;
+                });
+                state.mysteryBoxes = state.mysteryBoxes.filter(bk => bk !== promptObj.boxKey);
+                if (isCorrect) {
+                    const pup = E.rollMysteryPowerUp();
+                    const pRes = E.applyMysteryPowerUp({
+                        boxPoints: state.boxPoints,
+                        shieldedBoxes: state.shieldedBoxes
+                    }, promptObj.boxKey, pId, pup);
+                    state.boxPoints = pRes.boxPoints;
+                    state.shieldedBoxes = pRes.shieldedBoxes;
+                    swapDir = pRes.swapTurnDirection;
+                    playSfx('playBonus');
+                }
+                if (swapDir < 0) {
+                    advanceTurn(-1);
+                    await beginNextTurnAfterMove();
+                } else {
+                    renderAll();
+                    await syncOnlineState();
+                    await checkAndShowMatchEnd();
+                }
+                return;
+            }
+
+            // Lock-In Trivia
+            if (isCorrect) {
+                state.edges[promptObj.edgeKey] = pId;
+                const completed = E.getNewlyCompletedBoxes(promptObj.edgeKey, state.edges, state.boxes, state.gridSize);
+                completed.forEach(bk => {
+                    state.boxes[bk] = pId;
+                    state.boxPoints[bk] = state.boxPoints[bk] || 1;
+                    if (!state.originalOwners[bk]) state.originalOwners[bk] = pId;
+                });
+                state.lockInChaining = true; // Keep chaining boxes with NO extra trivia!
+                state.lastResetEdge = null;
+                state.stealableBoxes = [];
+                playSfx('playBonus');
+                renderAll();
+                await syncOnlineState();
+                await checkAndShowMatchEnd();
+            } else {
+                delete state.edges[promptObj.edgeKey];
+                state.lockInChaining = false;
+                state.lastResetEdge = promptObj.edgeKey;
+                state.stealableBoxes = E.getNewlyCompletedBoxes(promptObj.edgeKey, state.edges, state.boxes, state.gridSize);
+                advanceTurn(1);
+                await beginNextTurnAfterMove();
+            }
+        }
+
+        // ---- Board Interactions ----
+        async function handleBoxStealClick(bKey) {
+            if (state.status !== 'playing' || !isMyTurn() || state.activeTriviaPrompt) return;
+            if (!E.canStealBox({ twists: state.twists, boxes: state.boxes, shieldedBoxes: state.shieldedBoxes }, bKey, state.turnId)) return;
+            playSfx('playClick');
+            const q = pickNextQuestion('hard'); // Box Steal always asks a Hard question
+            state.activeTriviaPrompt = { ...q, kind: 'box_steal', boxKey: bKey, playerId: state.turnId };
+            renderAll();
+            await syncOnlineState();
+            showTriviaModalForPrompt(state.activeTriviaPrompt);
         }
 
         async function handleEdgeClick(edgeKey) {
-            if (state.status !== 'playing') return;
-            if (!isMyTurn()) return;
-            if (state.pendingLockInEdge || state.awaitingBonusTrivia) return;
-            // Silently ignore already drawn edges
+            if (state.status !== 'playing' || !isMyTurn() || state.activeTriviaPrompt) return;
             if (!E.isValidEdgeKey(edgeKey, state.gridSize) || state.edges[edgeKey]) return;
-
             playSfx('playClick');
-            const engineState = {
-                gridSize: state.gridSize,
-                edges: state.edges,
-                boxes: state.boxes,
-                p1Id: state.p1.id,
-                p2Id: state.p2.id,
-                linesRemaining: state.linesRemaining
-            };
 
+            const completed = E.getNewlyCompletedBoxes(edgeKey, state.edges, state.boxes, state.gridSize);
+
+            // Classic Mode (or non-closing move)
             if (state.version === 'classic') {
-                const res = E.applyClassicMove(engineState, edgeKey, state.turnId);
+                const res = E.applyClassicMove({
+                    gridSize: state.gridSize,
+                    edges: state.edges,
+                    boxes: state.boxes,
+                    boxPoints: state.boxPoints,
+                    originalOwners: state.originalOwners,
+                    playerIds: getPlayerIds(),
+                    skippedIds: state.skippedIds
+                }, edgeKey, state.turnId);
                 if (res.ignored) return;
                 state.edges = res.edges;
                 state.boxes = res.boxes;
-                state.lastResetEdge = null;
-                state.stealableBoxes = [];
+                state.boxPoints = res.boxPoints;
+                state.originalOwners = res.originalOwners;
                 state.turnId = res.nextTurnId;
                 if (res.bonusTurn && !res.win.finished) playSfx('playBonus');
                 renderAll();
@@ -15629,127 +16316,126 @@
                 return;
             }
 
-            if (state.twist === 'lock_in') {
-                const attempt = E.applyLockInAttempt(engineState, edgeKey, state.turnId);
-                if (attempt.ignored) return;
-                if (attempt.needsTrivia) {
-                    const q = pickNextQuestion();
-                    state.pendingLockInEdge = edgeKey;
-                    state.activeTriviaPrompt = { ...q, kind: 'lock_in', edgeKey, playerId: state.turnId };
-                    renderAll();
-                    await syncOnlineState();
-                    showTriviaModalForPrompt(state.activeTriviaPrompt);
-                } else {
-                    state.edges = attempt.edges;
-                    state.boxes = attempt.boxes;
-                    state.lastResetEdge = null;
-                    state.stealableBoxes = [];
-                    state.turnId = attempt.nextTurnId;
-                    renderAll();
-                    await syncOnlineState();
-                }
+            // Trivia Mode: check if closing Golden Box first (Hard question, 3 pts, reshuffles on miss)
+            if (completed.length > 0 && hasTwist('golden_box') && state.goldenBox && completed.includes(state.goldenBox)) {
+                const q = pickNextQuestion('hard');
+                state.pendingLockInEdge = edgeKey;
+                state.activeTriviaPrompt = { ...q, kind: 'golden_box', edgeKey, boxKey: state.goldenBox, completed, playerId: state.turnId };
+                renderAll();
+                await syncOnlineState();
+                showTriviaModalForPrompt(state.activeTriviaPrompt);
                 return;
             }
 
-            // Bonus Lines move
-            const res = E.applyBonusLinesMove(engineState, edgeKey, state.turnId);
-            if (res.ignored) return;
-            state.edges = res.edges;
-            state.boxes = res.boxes;
+            // Mystery Power-Up Box (no Free Line!)
+            const hitMystery = completed.find(bk => state.mysteryBoxes.includes(bk));
+            if (hitMystery && hasTwist('mystery_powerups')) {
+                const q = pickNextQuestion('easy_or_medium');
+                state.pendingLockInEdge = edgeKey;
+                state.activeTriviaPrompt = { ...q, kind: 'mystery_powerup', edgeKey, boxKey: hitMystery, completed, playerId: state.turnId };
+                renderAll();
+                await syncOnlineState();
+                showTriviaModalForPrompt(state.activeTriviaPrompt);
+                return;
+            }
+
+            // Lock-In Trivia (Easy or Medium; chaining skips extra questions!)
+            const lockCheck = E.evaluateLockInTrigger({ twists: state.twists, lockInChaining: state.lockInChaining }, edgeKey, completed);
+            if (lockCheck.needsLockIn) {
+                const q = pickNextQuestion('easy_or_medium');
+                state.pendingLockInEdge = edgeKey;
+                state.activeTriviaPrompt = { ...q, kind: 'lock_in', edgeKey, completed, playerId: state.turnId };
+                renderAll();
+                await syncOnlineState();
+                showTriviaModalForPrompt(state.activeTriviaPrompt);
+                return;
+            }
+
+            // Place the line directly
+            state.edges[edgeKey] = state.turnId;
             state.lastResetEdge = null;
             state.stealableBoxes = [];
-            state.linesRemaining = res.linesRemaining;
-            state.turnId = res.nextTurnId;
-            if (res.completed.length > 0 && !res.win.finished) playSfx('playBonus');
+            completed.forEach(bk => {
+                state.boxes[bk] = state.turnId;
+                state.boxPoints[bk] = state.boxPoints[bk] || 1;
+                if (!state.originalOwners[bk]) state.originalOwners[bk] = state.turnId;
+            });
 
-            if (res.turnEnded && !res.win.finished) {
-                await beginBonusLinesTurn(res.nextTurnId);
-            } else {
+            if (completed.length > 0) {
+                playSfx('playBonus');
+                state.linesRemaining = Math.max(1, state.linesRemaining);
                 renderAll();
                 await syncOnlineState();
                 await checkAndShowMatchEnd();
+                return;
             }
-        }
 
-        async function finalizeLockInTrivia(edgeKey, isCorrect) {
-            const engineState = {
-                gridSize: state.gridSize,
-                edges: state.edges,
-                boxes: state.boxes,
-                p1Id: state.p1.id,
-                p2Id: state.p2.id
-            };
-            const res = E.applyLockInResult(engineState, edgeKey, state.turnId, isCorrect);
-            state.edges = res.edges;
-            state.boxes = res.boxes;
-            state.pendingLockInEdge = null;
-            state.activeTriviaPrompt = null;
-            state.lastResetEdge = res.resetEdge || null;
-            state.stealableBoxes = res.stealableBoxes || [];
-            state.turnId = res.nextTurnId;
-            renderAll();
-            await syncOnlineState();
-            await checkAndShowMatchEnd();
-        }
-
-        async function beginBonusLinesTurn(playerId) {
-            state.turnId = playerId;
-            state.awaitingBonusTrivia = true;
-            state.linesRemaining = 1;
-            const q = pickNextQuestion();
-            state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId };
-            renderAll();
-            await syncOnlineState();
-            if (isMyTurn()) {
-                showTriviaModalForPrompt(state.activeTriviaPrompt);
+            // Non-closing move: stop any Lock-In chain and consume a line
+            state.lockInChaining = false;
+            const remLines = Math.max(0, (state.linesRemaining || 1) - 1);
+            if (remLines > 0 && hasTwist('bonus_lines') && !state.suppressBonusLinesNext) {
+                state.linesRemaining = remLines;
+                renderAll();
+                await syncOnlineState();
+                return;
             }
+            advanceTurn(1);
+            await beginNextTurnAfterMove();
         }
 
-        async function finalizeBonusLinesTrivia(isCorrect) {
-            const res = E.applyBonusLinesTriviaResult(isCorrect);
-            state.awaitingBonusTrivia = false;
-            state.activeTriviaPrompt = null;
-            state.linesRemaining = res.linesRemaining;
-            renderAll();
-            await syncOnlineState();
-        }
-
-        // ---- Start Local Match ----
+        // ---- Start Local Match (2–6 players) ----
         async function startLocalMatch() {
-            const p1Name = (el('db-p1-name').value || '').trim() || 'Player 1';
-            const p2Name = (el('db-p2-name').value || '').trim() || 'Player 2';
-            state.p1.id = 'p1';
-            state.p2.id = 'p2';
-            state.p1.name = p1Name;
-            state.p2.name = p2Name;
+            state.players = [];
+            for (let i = 0; i < state.localPlayerCount; i++) {
+                const src = state.localRoster[i];
+                state.players.push({
+                    id: `p${i + 1}`,
+                    name: (src.name || '').trim() || `Player ${i + 1}`,
+                    avatarId: src.avatarId || DEFAULT_AVATARS[i],
+                    colorIdx: i
+                });
+            }
             state.playMode = 'local';
             state.roomCode = null;
             state.myOnlineId = null;
-            state.edges = {};
-            state.boxes = {};
-            state.turnId = 'p1';
-            state.linesRemaining = 1;
-            state.awaitingBonusTrivia = false;
-            state.pendingLockInEdge = null;
-            state.lastResetEdge = null;
-            state.stealableBoxes = [];
-            state.activeTriviaPrompt = null;
-            state.resultsShownForMatch = null;
-            state.status = 'playing';
-            state.active = true;
-
+            resetBoardStateForNewMatch(state.players[0].id);
             if (state.version === 'trivia') await ensureQuestionBankLoaded();
 
             hideMainAppScreens();
             gameScreen.classList.remove('hidden');
             renderAll();
-
-            if (state.version === 'trivia' && state.twist === 'bonus_lines') {
-                await beginBonusLinesTurn('p1');
-            }
+            await beginNextTurnAfterMove();
         }
 
-        // ---- Online Room Helpers (Reusing Firestore versus_rooms) ----
+        function resetBoardStateForNewMatch(firstTurnId) {
+            state.edges = {};
+            state.boxes = {};
+            state.boxPoints = {};
+            state.originalOwners = {};
+            state.shieldedBoxes = {};
+            const specials = state.version === 'trivia'
+                ? E.seedSpecialBoxes(state.gridSize, state.twists)
+                : { mysteryBoxes: [], goldenBox: null };
+            state.mysteryBoxes = specials.mysteryBoxes;
+            state.goldenBox = specials.goldenBox;
+            state.turnId = firstTurnId;
+            state.linesRemaining = 1;
+            state.lockInChaining = false;
+            state.suppressBonusLinesNext = false;
+            state.awaitingBonusTrivia = false;
+            state.pendingLockInEdge = null;
+            state.lastResetEdge = null;
+            state.stealableBoxes = [];
+            state.skippedIds = [];
+            state.ffSubmissions = [];
+            state.ffLocalIdx = 0;
+            state.activeTriviaPrompt = null;
+            state.resultsShownForMatch = null;
+            state.status = 'playing';
+            state.active = true;
+        }
+
+        // ---- Online Lobby & Sync (2–6 players) ----
         function generateRoomCode() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
             let code = '';
@@ -15765,26 +16451,31 @@
         }
 
         function renderLobby(room) {
-            const code = state.roomCode || '';
-            el('db-lobby-code').textContent = code;
-            const ver = room.dbVersion === 'classic' ? 'Classic Mode' : (room.dbTwist === 'lock_in' ? '🔒 Lock-In Trivia' : '⚡ Bonus Lines');
-            el('db-lobby-settings-summary').textContent = `${room.dbGridSize}×${room.dbGridSize} Grid • ${ver}` + (room.dbVersion === 'trivia' ? ` • ${getCategoryTitle(room.dbCategory)}` : '');
-
+            el('db-lobby-code').textContent = state.roomCode || '';
             const order = room.playerOrder || [];
             const map = room.playersMap || {};
+            const twists = Array.isArray(room.dbTwists) ? room.dbTwists : (room.dbTwist ? [room.dbTwist] : []);
+            const verLabel = room.dbVersion === 'classic'
+                ? 'Classic Mode'
+                : `${twists.length} Twist${twists.length === 1 ? '' : 's'} (${getCategoryTitle(room.dbCategory)})`;
+
+            el('db-lobby-count-badge').textContent = `${order.length} / ${E.MAX_PLAYERS} Players`;
+            el('db-lobby-settings-summary').textContent = `${room.dbGridSize}×${room.dbGridSize} Grid • ${verLabel}`;
+
             const roster = el('db-lobby-roster');
             roster.innerHTML = '';
             order.forEach((pid, idx) => {
                 const p = map[pid];
                 if (!p) return;
+                const col = E.getPlayerColor(idx);
                 const row = document.createElement('div');
                 row.className = 'db-roster-row';
-                const badge = idx === 0 ? 'Player 1 (Host • Emerald)' : 'Player 2 (Sky)';
+                row.style.borderLeftColor = col.hex;
                 row.innerHTML = `
-                    <img src="${window.getAvatarSrcById(p.avatarId)}" alt="${escapeText(p.name)}">
+                    <img src="${window.getAvatarSrcById(p.avatarId)}" alt="${escapeText(p.name)}" style="border: 2px solid ${col.hex};">
                     <div style="flex:1; min-width:0;">
-                        <div style="font-weight:800; color:#f8fafc; font-size:0.92rem;">${escapeText(p.name)}</div>
-                        <div style="font-size:0.75rem; color:${idx === 0 ? '#34d399' : '#38bdf8'};">${badge}</div>
+                        <div style="font-weight:800; color:#f8fafc; font-size:0.9rem;">${escapeText(p.name)}${pid === room.hostId ? ' 👑' : ''}</div>
+                        <div style="font-size:0.74rem; color:${col.soft}; font-weight:700;">Player ${idx + 1} • ${col.name}${pid === room.hostId ? ' (Host)' : ''}</div>
                     </div>
                 `;
                 roster.appendChild(row);
@@ -15792,14 +16483,17 @@
 
             const startBtn = el('db-lobby-start-btn');
             const st = el('db-lobby-status');
-            if (order.length >= 2) {
-                st.textContent = state.isHost ? 'Both players are ready!' : 'Waiting for host to start the board…';
+            const ready = E.canStartLobby(order);
+            if (ready) {
+                st.textContent = state.isHost
+                    ? `${order.length} / ${E.MAX_PLAYERS} players joined — ready to start anytime!`
+                    : `Waiting for host to start (${order.length} / ${E.MAX_PLAYERS} players ready)…`;
                 startBtn.disabled = !state.isHost;
-                startBtn.textContent = state.isHost ? '🚀 Start Match' : 'Waiting for Host…';
+                startBtn.textContent = state.isHost ? `🚀 Start Game (${order.length} Players)` : 'Waiting for Host…';
             } else {
-                st.textContent = 'Waiting for Player 2 to join…';
+                st.textContent = `Waiting for players (${order.length} / ${E.MAX_PLAYERS} joined — need 2+ to start)…`;
                 startBtn.disabled = true;
-                startBtn.textContent = 'Waiting for 2nd Player…';
+                startBtn.textContent = 'Waiting for 2+ Players…';
             }
         }
 
@@ -15810,13 +16504,15 @@
                 if (!room || room.roomType !== 'dots_and_boxes') return;
                 const order = room.playerOrder || [];
                 const map = room.playersMap || {};
-                const p1Id = order[0] || 'p1';
-                const p2Id = order[1] || 'p2';
-                state.p1 = map[p1Id] ? { id: p1Id, name: map[p1Id].name, avatarId: map[p1Id].avatarId || 'koala' } : state.p1;
-                state.p2 = map[p2Id] ? { id: p2Id, name: map[p2Id].name, avatarId: map[p2Id].avatarId || 'red_panda' } : state.p2;
+                state.players = order.map((pid, idx) => ({
+                    id: pid,
+                    name: (map[pid] && map[pid].name) || `Player ${idx + 1}`,
+                    avatarId: (map[pid] && map[pid].avatarId) || DEFAULT_AVATARS[idx % DEFAULT_AVATARS.length],
+                    colorIdx: idx
+                }));
 
                 state.version = room.dbVersion || 'classic';
-                state.twist = room.dbTwist || 'lock_in';
+                state.twists = Array.isArray(room.dbTwists) ? E.normalizeTwistList(room.dbTwists) : (room.dbTwist ? [room.dbTwist] : ['lock_in']);
                 state.gridSize = Number(room.dbGridSize) || 5;
                 state.category = room.dbCategory || 'all';
                 state.difficulty = room.dbDifficulty || 'all';
@@ -15830,39 +16526,48 @@
                     return;
                 }
 
-                // Playing or finished
                 state.edges = room.dbEdges || {};
                 state.boxes = room.dbBoxes || {};
-                state.turnId = room.dbTurnId || p1Id;
+                state.boxPoints = room.dbBoxPoints || {};
+                state.originalOwners = room.dbOriginalOwners || {};
+                state.shieldedBoxes = room.dbShieldedBoxes || {};
+                state.mysteryBoxes = Array.isArray(room.dbMysteryBoxes) ? room.dbMysteryBoxes : [];
+                state.goldenBox = room.dbGoldenBox || null;
+                state.turnId = room.dbTurnId || (order[0] || 'p1');
                 state.linesRemaining = Number(room.dbLinesRemaining || 1);
+                state.lockInChaining = Boolean(room.dbLockInChaining);
+                state.suppressBonusLinesNext = Boolean(room.dbSuppressBonusLinesNext);
                 state.awaitingBonusTrivia = Boolean(room.dbAwaitingBonusTrivia);
                 state.pendingLockInEdge = room.dbPendingLockInEdge || null;
                 state.lastResetEdge = room.dbLastResetEdge || null;
                 state.stealableBoxes = Array.isArray(room.dbStealableBoxes) ? room.dbStealableBoxes : [];
+                state.skippedIds = Array.isArray(room.dbSkippedIds) ? room.dbSkippedIds : [];
+                state.ffSubmissions = Array.isArray(room.dbFfSubmissions) ? room.dbFfSubmissions : [];
                 state.activeTriviaPrompt = room.dbActivePrompt || null;
                 state.status = room.status || 'playing';
                 state.active = true;
 
-                if (state.version === 'trivia' && !state.questionBank) {
-                    await ensureQuestionBankLoaded();
-                }
+                if (state.version === 'trivia' && !state.questionBank) await ensureQuestionBankLoaded();
 
                 hideMainAppScreens();
                 gameScreen.classList.remove('hidden');
                 renderAll();
 
-                // Show trivia prompt modal ONLY to the active player whose turn it is
-                if (state.status === 'playing' && isMyTurn() && state.activeTriviaPrompt) {
-                    if (triviaModal.classList.contains('hidden')) {
+                if (state.status === 'playing' && state.activeTriviaPrompt) {
+                    if (state.activeTriviaPrompt.kind === 'fastest_finger') {
+                        const already = state.ffSubmissions.some(s => s.playerId === state.myOnlineId);
+                        if (!already && triviaModal.classList.contains('hidden')) openFastestFingerPrompt();
+                        else if (already && !triviaModal.classList.contains('hidden')) triviaModal.classList.add('hidden');
+                    } else if (isMyTurn() && triviaModal.classList.contains('hidden')) {
                         showTriviaModalForPrompt(state.activeTriviaPrompt);
+                    } else if (!isMyTurn() && !triviaModal.classList.contains('hidden')) {
+                        triviaModal.classList.add('hidden');
                     }
-                } else if (!isMyTurn() && triviaModal) {
+                } else if (!state.activeTriviaPrompt && triviaModal && !triviaModal.classList.contains('hidden')) {
                     triviaModal.classList.add('hidden');
                 }
 
-                if (state.status === 'finished') {
-                    await checkAndShowMatchEnd();
-                }
+                if (state.status === 'finished') await checkAndShowMatchEnd();
             });
         }
 
@@ -15881,33 +16586,42 @@
             state.isHost = true;
             state.myOnlineId = myId;
             state.status = 'lobby';
+            const specials = state.version === 'trivia'
+                ? E.seedSpecialBoxes(state.gridSize, state.twists)
+                : { mysteryBoxes: [], goldenBox: null };
 
-            const initialState = {
-                roomType: 'dots_and_boxes',
-                status: 'lobby',
-                hostId: myId,
-                playerOrder: [myId],
-                playersMap: {
-                    [myId]: { id: myId, name: myName, avatarId: myAv }
-                },
-                dbVersion: state.version,
-                dbTwist: state.twist,
-                dbGridSize: state.gridSize,
-                dbCategory: state.category,
-                dbDifficulty: state.difficulty,
-                dbQuestionStyle: state.questionStyle,
-                dbEdges: {},
-                dbBoxes: {},
-                dbTurnId: myId,
-                dbLinesRemaining: 1,
-                dbAwaitingBonusTrivia: false,
-                dbPendingLockInEdge: null,
-                dbLastResetEdge: null,
-                dbStealableBoxes: [],
-                dbActivePrompt: null
-            };
             try {
-                await window.createOnlineVersusRoom(code, initialState);
+                await window.createOnlineVersusRoom(code, {
+                    roomType: 'dots_and_boxes',
+                    status: 'lobby',
+                    hostId: myId,
+                    playerOrder: [myId],
+                    playersMap: { [myId]: { id: myId, name: myName, avatarId: myAv } },
+                    dbVersion: state.version,
+                    dbTwists: state.twists.slice(),
+                    dbGridSize: state.gridSize,
+                    dbCategory: state.category,
+                    dbDifficulty: state.difficulty,
+                    dbQuestionStyle: state.questionStyle,
+                    dbEdges: {},
+                    dbBoxes: {},
+                    dbBoxPoints: {},
+                    dbOriginalOwners: {},
+                    dbShieldedBoxes: {},
+                    dbMysteryBoxes: specials.mysteryBoxes,
+                    dbGoldenBox: specials.goldenBox,
+                    dbTurnId: myId,
+                    dbLinesRemaining: 1,
+                    dbLockInChaining: false,
+                    dbSuppressBonusLinesNext: false,
+                    dbAwaitingBonusTrivia: false,
+                    dbPendingLockInEdge: null,
+                    dbLastResetEdge: null,
+                    dbStealableBoxes: [],
+                    dbSkippedIds: [],
+                    dbFfSubmissions: [],
+                    dbActivePrompt: null
+                });
                 if (state.version === 'trivia') await ensureQuestionBankLoaded();
                 attachOnlineListener(code);
             } catch (e) {
@@ -15918,10 +16632,7 @@
 
         async function joinOnlineRoom(rawCode) {
             const code = String(rawCode || '').trim().toUpperCase();
-            if (!code) {
-                setOnlineMsg('Enter a valid room code.');
-                return;
-            }
+            if (!code) { setOnlineMsg('Enter a valid room code.'); return; }
             if (typeof window.joinOnlineVersusRoom !== 'function' || typeof window.getOnlineVersusRoom !== 'function') {
                 setOnlineMsg('Online rooms are unavailable right now.');
                 return;
@@ -15929,24 +16640,17 @@
             setOnlineMsg('Joining room…', false);
             try {
                 const existing = await window.getOnlineVersusRoom(code);
-                if (!existing) {
-                    setOnlineMsg('Room not found. Double-check the code.');
-                    return;
-                }
-                if (existing.roomType !== 'dots_and_boxes') {
-                    setOnlineMsg('That code belongs to a regular Versus Trivia room.');
-                    return;
-                }
+                if (!existing) { setOnlineMsg('Room not found. Double-check the code.'); return; }
+                if (existing.roomType !== 'dots_and_boxes') { setOnlineMsg('That code belongs to a regular Versus Trivia room.'); return; }
                 const myId = window.getOrCreateClientId();
                 const order = existing.playerOrder || [];
-                if (order.length >= 2 && !order.includes(myId)) {
-                    setOnlineMsg('That room already has 2 players.');
+                if (!order.includes(myId) && !E.canJoinLobby(order, E.MAX_PLAYERS)) {
+                    setOnlineMsg(`That room is full (${E.MAX_PLAYERS} / ${E.MAX_PLAYERS} players).`);
                     return;
                 }
                 const myName = (typeof window.getStoredUsername === 'function' ? window.getStoredUsername() : '') || 'Guest';
                 const myAv = (typeof window.getMyAvatarId === 'function' ? window.getMyAvatarId() : 'red_panda') || 'red_panda';
                 await window.joinOnlineVersusRoom(code, { id: myId, name: myName, avatarId: myAv });
-
                 state.playMode = 'online';
                 state.roomCode = code;
                 state.myOnlineId = myId;
@@ -15959,27 +16663,11 @@
         }
 
         async function startOnlineMatchFromLobby() {
-            if (!state.isHost || !state.roomCode) return;
+            if (!state.isHost || !state.roomCode || !E.canStartLobby(getPlayerIds())) return;
             if (state.version === 'trivia') await ensureQuestionBankLoaded();
-            state.edges = {};
-            state.boxes = {};
-            state.turnId = state.p1.id;
-            state.linesRemaining = 1;
-            state.lastResetEdge = null;
-            state.stealableBoxes = [];
-            state.pendingLockInEdge = null;
-            state.activeTriviaPrompt = null;
-            state.resultsShownForMatch = null;
-            state.status = 'playing';
-
-            if (state.version === 'trivia' && state.twist === 'bonus_lines') {
-                const q = pickNextQuestion();
-                state.awaitingBonusTrivia = true;
-                state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId: state.p1.id };
-            } else {
-                state.awaitingBonusTrivia = false;
-            }
+            resetBoardStateForNewMatch(state.players[0].id);
             await syncOnlineState({ status: 'playing' });
+            await beginNextTurnAfterMove();
         }
 
         async function rematchCurrentMatch() {
@@ -15988,54 +16676,43 @@
             if (state.playMode === 'local') {
                 await startLocalMatch();
             } else if (state.roomCode) {
-                state.edges = {};
-                state.boxes = {};
-                state.turnId = state.p1.id;
-                state.linesRemaining = 1;
-                state.lastResetEdge = null;
-                state.stealableBoxes = [];
-                state.pendingLockInEdge = null;
-                state.activeTriviaPrompt = null;
-                state.status = 'playing';
-                if (state.version === 'trivia' && state.twist === 'bonus_lines') {
-                    const q = pickNextQuestion();
-                    state.awaitingBonusTrivia = true;
-                    state.activeTriviaPrompt = { ...q, kind: 'bonus_lines', playerId: state.p1.id };
-                } else {
-                    state.awaitingBonusTrivia = false;
-                }
+                resetBoardStateForNewMatch(state.players[0].id);
                 await syncOnlineState({ status: 'playing' });
+                await beginNextTurnAfterMove();
             }
         }
 
-        // ---- Bind All DOM Listeners ----
+        // ---- Bind DOM Listeners ----
         const dashBtn = el('select-dotsboxes-btn');
         if (dashBtn) dashBtn.addEventListener('click', openDotsBoxesConfig);
 
         document.querySelectorAll('[data-db-playmode]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.playMode = btn.dataset.dbPlaymode;
-                syncConfigUI();
-            });
+            btn.addEventListener('click', () => { state.playMode = btn.dataset.dbPlaymode; syncConfigUI(); });
         });
         document.querySelectorAll('[data-db-version]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.version = btn.dataset.dbVersion;
-                syncConfigUI();
-            });
-        });
-        document.querySelectorAll('[data-db-twist]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                state.twist = btn.dataset.dbTwist;
-                syncConfigUI();
-            });
+            btn.addEventListener('click', () => { state.version = btn.dataset.dbVersion; syncConfigUI(); });
         });
         document.querySelectorAll('[data-db-size]').forEach(btn => {
+            btn.addEventListener('click', () => { state.gridSize = Number(btn.dataset.dbSize) || 5; syncConfigUI(); });
+        });
+        document.querySelectorAll('[data-db-pcount]').forEach(btn => {
             btn.addEventListener('click', () => {
-                state.gridSize = Number(btn.dataset.dbSize) || 5;
+                state.localPlayerCount = Math.min(E.MAX_PLAYERS, Math.max(2, Number(btn.dataset.dbPcount) || 2));
+                renderLocalPlayersSetup();
                 syncConfigUI();
             });
         });
+
+        const twistBtn = el('db-twist-dropdown-btn');
+        const twistList = el('db-twist-checkbox-list');
+        const twistCaret = el('db-twist-caret');
+        if (twistBtn && twistList) {
+            twistBtn.addEventListener('click', () => {
+                const open = twistList.classList.toggle('hidden');
+                twistBtn.setAttribute('aria-expanded', String(!open));
+                if (twistCaret) twistCaret.textContent = open ? '▼' : '▲';
+            });
+        }
 
         const catSel = el('db-category-select');
         if (catSel) catSel.addEventListener('change', () => { state.category = catSel.value; });
@@ -16044,7 +16721,7 @@
         const styleSel = el('db-question-style-select');
         if (styleSel) styleSel.addEventListener('change', () => { state.questionStyle = styleSel.value; });
 
-        // Quick Start bar handlers
+        // Quick Start bar
         const qsSel = el('db-qs-select');
         const qsGo = el('db-qs-go-btn');
         const qsRm = el('db-qs-remove-btn');
@@ -16060,8 +16737,9 @@
                 label: buildQsLabel(),
                 playMode: state.playMode,
                 version: state.version,
-                twist: state.twist,
+                twists: state.twists.slice(),
                 gridSize: state.gridSize,
+                localPlayerCount: state.localPlayerCount,
                 category: state.category,
                 difficulty: state.difficulty,
                 questionStyle: state.questionStyle
@@ -16070,88 +16748,63 @@
             renderQsBar();
         });
         if (qsGo) qsGo.addEventListener('click', () => {
-            const arr = loadQsPresets();
-            const p = arr[Number(qsSel.value)];
+            const p = loadQsPresets()[Number(qsSel.value)];
             if (!p) return;
             state.playMode = p.playMode || 'local';
             state.version = p.version || 'classic';
-            state.twist = p.twist || 'lock_in';
+            state.twists = Array.isArray(p.twists) ? E.normalizeTwistList(p.twists) : (p.twist ? [p.twist] : ['lock_in']);
             state.gridSize = Number(p.gridSize) || 5;
+            state.localPlayerCount = Math.min(E.MAX_PLAYERS, Math.max(2, Number(p.localPlayerCount) || 2));
             state.category = p.category || 'all';
             state.difficulty = p.difficulty || 'all';
             state.questionStyle = p.questionStyle || 'standard';
+            renderLocalPlayersSetup();
             syncConfigUI();
         });
         if (qsRm) qsRm.addEventListener('click', () => {
             const arr = loadQsPresets();
             const idx = Number(qsSel.value);
             if (Number.isInteger(idx) && idx >= 0 && idx < arr.length) {
-                arr.splice(idx, 1);
-                saveQsPresets(arr);
-                renderQsBar();
+                arr.splice(idx, 1); saveQsPresets(arr); renderQsBar();
             }
         });
 
         el('db-start-local-btn').addEventListener('click', startLocalMatch);
         el('db-config-back-btn').addEventListener('click', () => {
             if (typeof resetToDashboard === 'function') resetToDashboard();
-            else {
-                window.resetDotsBoxesUI();
-                el('dashboard').classList.remove('hidden');
-            }
+            else { window.resetDotsBoxesUI(); el('dashboard').classList.remove('hidden'); }
         });
-
         el('db-online-create-btn').addEventListener('click', createOnlineRoom);
         el('db-online-join-btn').addEventListener('click', () => joinOnlineRoom(el('db-online-join-input').value));
         el('db-lobby-start-btn').addEventListener('click', startOnlineMatchFromLobby);
-        el('db-lobby-leave-btn').addEventListener('click', () => {
-            stopOnlineListener();
-            state.roomCode = null;
-            openDotsBoxesConfig();
-        });
+        el('db-lobby-leave-btn').addEventListener('click', () => { stopOnlineListener(); state.roomCode = null; openDotsBoxesConfig(); });
         el('db-copy-code-btn').addEventListener('click', () => {
             if (!state.roomCode) return;
             navigator.clipboard?.writeText(state.roomCode).catch(() => {});
-            const b = el('db-copy-code-btn');
-            const orig = b.textContent;
-            b.textContent = 'Copied!';
+            const b = el('db-copy-code-btn'); const orig = b.textContent; b.textContent = 'Copied!';
             setTimeout(() => { b.textContent = orig; }, 1200);
         });
         el('db-copy-link-btn').addEventListener('click', () => {
             if (!state.roomCode) return;
             const url = `${window.location.origin}${window.location.pathname}?dbroom=${encodeURIComponent(state.roomCode)}`;
             navigator.clipboard?.writeText(url).catch(() => {});
-            const b = el('db-copy-link-btn');
-            const orig = b.textContent;
-            b.textContent = 'Link Copied!';
+            const b = el('db-copy-link-btn'); const orig = b.textContent; b.textContent = 'Link Copied!';
             setTimeout(() => { b.textContent = orig; }, 1200);
         });
-
         el('db-reopen-trivia-btn').addEventListener('click', () => {
-            if (isMyTurn() && state.activeTriviaPrompt) showTriviaModalForPrompt(state.activeTriviaPrompt);
+            if (!state.activeTriviaPrompt) return;
+            if (state.activeTriviaPrompt.kind === 'fastest_finger') openFastestFingerPrompt();
+            else if (isMyTurn()) showTriviaModalForPrompt(state.activeTriviaPrompt);
         });
         el('db-game-rematch-btn').addEventListener('click', rematchCurrentMatch);
-        el('db-game-exit-btn').addEventListener('click', () => {
-            stopOnlineListener();
-            state.roomCode = null;
-            openDotsBoxesConfig();
-        });
+        el('db-game-exit-btn').addEventListener('click', () => { stopOnlineListener(); stopFfTimer(); state.roomCode = null; openDotsBoxesConfig(); });
         el('db-results-rematch-btn').addEventListener('click', rematchCurrentMatch);
-        el('db-results-setup-btn').addEventListener('click', () => {
-            resultsModal.classList.add('hidden');
-            stopOnlineListener();
-            state.roomCode = null;
-            openDotsBoxesConfig();
-        });
+        el('db-results-setup-btn').addEventListener('click', () => { resultsModal.classList.add('hidden'); stopOnlineListener(); state.roomCode = null; openDotsBoxesConfig(); });
         el('db-results-dashboard-btn').addEventListener('click', () => {
             if (typeof resetToDashboard === 'function') resetToDashboard();
-            else {
-                window.resetDotsBoxesUI();
-                el('dashboard').classList.remove('hidden');
-            }
+            else { window.resetDotsBoxesUI(); el('dashboard').classList.remove('hidden'); }
         });
 
-        // Auto-open invite if ?dbroom=CODE is present
         try {
             const params = new URLSearchParams(window.location.search);
             const inviteCode = params.get('dbroom');
