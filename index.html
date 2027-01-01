@@ -1856,7 +1856,7 @@
             background-repeat: no-repeat;
             background-position: center center;
             background-size: contain;
-            opacity: 0.42;
+            opacity: 0.68;
             pointer-events: none;
             transition: background-image 0.25s ease, opacity 0.25s ease;
         }
@@ -1868,7 +1868,7 @@
         @media (max-width: 600px) {
             body.has-mode-bg::before {
                 background-position: center bottom;
-                opacity: 0.38;
+                opacity: 0.62;
             }
         }
         #wait-watch-section {
@@ -2133,7 +2133,7 @@
         /* === VNEXT: Animated Dashboard BG & Ambient Particles === */
         body.bg-mode-dashboard {
             background-color: #0b1622;
-            background-image: linear-gradient(rgba(11, 22, 34, 0.56), rgba(11, 22, 34, 0.68)), url('./assets/bg-dashboard-menu.webp');
+            background-image: linear-gradient(rgba(11, 22, 34, 0.22), rgba(11, 22, 34, 0.30)), url('./assets/bg-dashboard-menu.webp');
             background-size: contain;
             background-position: center center;
             background-repeat: no-repeat;
@@ -3211,6 +3211,151 @@
         footer {
             margin-bottom: 0.75rem;
         }
+
+        /* =========================================================
+           v11 POLISH: BOTTOM NAV LAYERING, HERO, CARD COLORS, SCRIM
+           ========================================================= */
+        body {
+            padding-bottom: 0 !important;
+        }
+        body.db-in-gameplay,
+        body.trivia-in-gameplay {
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+        }
+        footer {
+            margin-bottom: 0 !important;
+            padding: 1rem 1.25rem calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+            position: relative;
+            z-index: 10;
+        }
+        .bottom-nav {
+            z-index: 950 !important;
+            pointer-events: auto !important;
+        }
+        .bottom-nav-btn {
+            position: relative !important;
+            z-index: 2 !important;
+            pointer-events: auto !important;
+        }
+        .bottom-nav-btn * {
+            pointer-events: none;
+        }
+
+        /* Compact text-only Select Game Mode hero box */
+        .dashboard-hero-banner.hero-text-only {
+            justify-content: center;
+            padding: 1rem 1.15rem !important;
+            background: rgba(15, 23, 42, 0.82) !important;
+            border: 1px solid rgba(148, 163, 184, 0.32);
+        }
+
+        /* Consistent dark semi-translucent card interiors for crisp readability over lighter BG */
+        .mode-card {
+            background: rgba(15, 23, 42, 0.88) !important;
+            border-width: 1.5px !important;
+        }
+
+        /* Distinct card color treatments across Solo, Multiplayer & Quizzes */
+        /* Solo: Endless Arcade (Sky Blue / Cyan) */
+        #mode-arcade-card {
+            border-color: rgba(56, 189, 248, 0.72) !important;
+        }
+        #mode-arcade-card:hover {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.22);
+        }
+        #mode-arcade-card h3 {
+            color: #38bdf8 !important;
+        }
+        #select-arcade-btn {
+            background: #38bdf8 !important;
+            color: #082f49 !important;
+            font-weight: 800 !important;
+        }
+
+        /* Solo: Survival Mode (Violet / Purple) */
+        #mode-survival-card {
+            border-color: rgba(167, 139, 250, 0.82) !important;
+        }
+        #mode-survival-card:hover {
+            border-color: #a78bfa !important;
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.26);
+        }
+        #mode-survival-card h3 {
+            color: #a78bfa !important;
+        }
+        #select-survival-btn {
+            background: #8b5cf6 !important;
+            color: #f8fafc !important;
+            font-weight: 800 !important;
+        }
+
+        /* Solo: Time Crunch (Coral / Rose-Orange) */
+        #mode-timecrunch-card {
+            border-color: rgba(251, 113, 133, 0.78) !important;
+        }
+        #mode-timecrunch-card:hover {
+            border-color: #fb7185 !important;
+            box-shadow: 0 8px 24px rgba(244, 63, 94, 0.24);
+        }
+        #mode-timecrunch-card h3 {
+            color: #fb7185 !important;
+        }
+        #select-timecrunch-btn {
+            background: linear-gradient(135deg, #f43f5e, #f97316) !important;
+            color: #ffffff !important;
+            font-weight: 800 !important;
+        }
+
+        /* Multiplayer: Versus Mode (Amber / Gold) */
+        #mode-versus-card {
+            border-color: rgba(245, 158, 11, 0.8) !important;
+        }
+        #mode-versus-card h3 {
+            color: #fbbf24 !important;
+        }
+
+        /* Multiplayer: Dots & Boxes (Emerald — fixes blue title mismatch!) */
+        #mode-dotsboxes-card {
+            border-color: rgba(16, 185, 129, 0.8) !important;
+        }
+        #mode-dotsboxes-card h3 {
+            color: #34d399 !important;
+        }
+
+        /* Quizzes: Vibe Quiz (Pink / Magenta) */
+        #mode-vibequiz-card {
+            border-color: rgba(244, 114, 182, 0.78) !important;
+        }
+        #mode-vibequiz-card:hover {
+            border-color: #f472b6 !important;
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.24);
+        }
+        #mode-vibequiz-card h3 {
+            color: #f472b6 !important;
+        }
+        .btn-vibe-quiz {
+            background: #ec4899 !important;
+            color: #ffffff !important;
+            font-weight: 800 !important;
+        }
+
+        /* Quizzes: Personality Quizzes (Teal / Aqua) */
+        #mode-personality-card {
+            border-color: rgba(45, 212, 191, 0.78) !important;
+        }
+        #mode-personality-card:hover {
+            border-color: #2dd4bf !important;
+            box-shadow: 0 8px 24px rgba(20, 184, 166, 0.24);
+        }
+        #mode-personality-card h3 {
+            color: #2dd4bf !important;
+        }
+        .btn-personality-quiz {
+            background: #14b8a6 !important;
+            color: #042f2e !important;
+            font-weight: 800 !important;
+        }
     </style>
 </head>
 <body>
@@ -3267,11 +3412,10 @@
     <main>
         <!-- DASHBOARD -->
         <section id="dashboard" class="card">
-            <div class="dashboard-hero-banner">
-                <img src="./assets/bg-home-hero.webp" alt="DJ's Trivia Party Koala Krew crew on stage" class="dashboard-hero-thumb" loading="lazy" decoding="async">
-                <div style="min-width: 0;">
-                    <h1 style="margin: 0; font-size: 1.45rem; line-height: 1.2;">Select Game Mode</h1>
-                    <p style="margin: 0.35rem 0 0; color: #cbd5e1; font-size: 0.92rem; line-height: 1.4;">Choose solo play or go head-to-head in Versus Mode with the Koala Krew.</p>
+            <div class="dashboard-hero-banner hero-text-only">
+                <div style="min-width: 0; width: 100%; text-align: center;">
+                    <h1 style="margin: 0; font-size: 1.5rem; line-height: 1.2;">Select Game Mode</h1>
+                    <p style="margin: 0.35rem auto 0; max-width: 440px; color: #e2e8f0; font-size: 0.92rem; line-height: 1.4;">Choose solo play, go head-to-head in Multiplayer, or explore Quizzes with the Koala Krew.</p>
                 </div>
             </div>
             <div id="dashboard-mode-tabs" class="dashboard-tabs" role="tablist" aria-label="Game Mode Categories">
@@ -3316,9 +3460,17 @@
             </div>
 
             <div id="dash-panel-quizzes" class="dash-tab-panel hidden" role="tabpanel">
-                <div class="dashboard-quiz-row">
-                    <button type="button" id="open-vibe-quiz-btn" class="dashboard-quiz-btn">✨ Vibe Quiz — Find My Modes &amp; Categories</button>
-                    <button type="button" id="open-personality-quiz-btn" class="dashboard-quiz-btn">🎭 Personality Quizzes (50 Themes)</button>
+                <div class="mode-select-grid">
+                    <div class="mode-card vibe-quiz-card" id="mode-vibequiz-card">
+                        <h3>✨ Vibe Quiz</h3>
+                        <p>Answer a quick rotating mix of casual questions to discover your best Mode &amp; Categories.</p>
+                        <button type="button" id="open-vibe-quiz-btn" class="btn-vibe-quiz">Start Vibe Quiz</button>
+                    </div>
+                    <div class="mode-card personality-quiz-card" id="mode-personality-card">
+                        <h3>🎭 Personality Quizzes (50 Themes)</h3>
+                        <p>Take 50 witty BuzzFeed-style quizzes — every result reveals one concrete named match!</p>
+                        <button type="button" id="open-personality-quiz-btn" class="btn-personality-quiz">Browse 50 Quizzes</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -4249,6 +4401,34 @@
         <span>&bull;</span>
         <button type="button" id="open-terms-btn" class="footer-link-btn">Terms of Use</button>
     </footer>
+
+    <!-- STICKY BOTTOM NAVIGATION BAR (v11 — placed before scripts so all handlers attach cleanly) -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation">
+        <button type="button" id="my-matches-btn" class="bottom-nav-btn" aria-label="My Matches">
+            <span class="bottom-nav-icon" aria-hidden="true">🎮</span>
+            <span class="bottom-nav-label">Matches</span>
+            <span id="my-matches-badge" class="badge-count hidden">0</span>
+        </button>
+        <button type="button" id="friends-header-btn" class="bottom-nav-btn" aria-label="Friends">
+            <span class="bottom-nav-icon" aria-hidden="true">👥</span>
+            <span class="bottom-nav-label">Friends</span>
+        </button>
+        <button type="button" id="chat-btn" class="bottom-nav-btn" aria-label="Global Chat">
+            <span class="bottom-nav-icon" aria-hidden="true">💬</span>
+            <span class="bottom-nav-label">Chat</span>
+            <span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span>
+        </button>
+        <button type="button" id="leaderboard-btn" class="bottom-nav-btn" aria-label="Leaderboard">
+            <span class="bottom-nav-icon" aria-hidden="true">🏆</span>
+            <span class="bottom-nav-label">Ranks</span>
+        </button>
+        <button type="button" id="profile-btn" class="bottom-nav-btn" aria-label="Profile">
+            <span class="bottom-nav-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg>
+            </span>
+            <span class="bottom-nav-label">Profile</span>
+        </button>
+    </nav>
 
 
     <!-- PRIVACY POLICY MODAL -->
@@ -17060,33 +17240,7 @@
     </script>
 
 
-    <!-- STICKY BOTTOM NAVIGATION BAR (v10) -->
-    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation">
-        <button type="button" id="my-matches-btn" class="bottom-nav-btn" aria-label="My Matches">
-            <span class="bottom-nav-icon" aria-hidden="true">🎮</span>
-            <span class="bottom-nav-label">Matches</span>
-            <span id="my-matches-badge" class="badge-count hidden">0</span>
-        </button>
-        <button type="button" id="friends-header-btn" class="bottom-nav-btn" aria-label="Friends">
-            <span class="bottom-nav-icon" aria-hidden="true">👥</span>
-            <span class="bottom-nav-label">Friends</span>
-        </button>
-        <button type="button" id="chat-btn" class="bottom-nav-btn" aria-label="Global Chat">
-            <span class="bottom-nav-icon" aria-hidden="true">💬</span>
-            <span class="bottom-nav-label">Chat</span>
-            <span id="chat-unread-dot" class="chat-unread-dot hidden" aria-label="Unread chat messages"></span>
-        </button>
-        <button type="button" id="leaderboard-btn" class="bottom-nav-btn" aria-label="Leaderboard">
-            <span class="bottom-nav-icon" aria-hidden="true">🏆</span>
-            <span class="bottom-nav-label">Ranks</span>
-        </button>
-        <button type="button" id="profile-btn" class="bottom-nav-btn" aria-label="Profile">
-            <span class="bottom-nav-icon" aria-hidden="true">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg>
-            </span>
-            <span class="bottom-nav-label">Profile</span>
-        </button>
-    </nav>
+
 
     <!-- NAVIGATION CLEANUP CONTROLLER (v10) -->
     <script>
